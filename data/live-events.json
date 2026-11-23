@@ -13,7 +13,8 @@
       "link": "https://tsebuffalo.com/products/autograph-ticket-get-any-item-of-yours-signed-in-person-by-tj-sanders",
       "notes": "AUTOGRAPH TICKET: Get Any Item of Yours Signed in Person by TJ Sanders",
       "source": "tsebuffalo.com",
-      "addedAt": "2026-10-30"
+      "addedAt": "2026-10-30",
+      "linkBroken": true
     },
     {
       "id": "tse_autograph-ticket-get-any-item-of-yours-signed-in-person-by-tj-parker",
@@ -26,7 +27,8 @@
       "link": "https://tsebuffalo.com/products/autograph-ticket-get-any-item-of-yours-signed-in-person-by-tj-parker",
       "notes": "AUTOGRAPH TICKET: Get Any Item of Yours Signed in Person by TJ Parker",
       "source": "tsebuffalo.com",
-      "addedAt": "2026-10-30"
+      "addedAt": "2026-10-30",
+      "linkBroken": true
     },
     {
       "id": "tse_autograph-ticket-get-any-item-of-yours-signed-in-person-by-john-fina",
@@ -39,7 +41,8 @@
       "link": "https://tsebuffalo.com/products/autograph-ticket-get-any-item-of-yours-signed-in-person-by-john-fina",
       "notes": "AUTOGRAPH TICKET: Get Any Item of Yours Signed in Person by John Fina",
       "source": "tsebuffalo.com",
-      "addedAt": "2026-10-30"
+      "addedAt": "2026-10-30",
+      "linkBroken": true
     },
     {
       "id": "eb_1795200192574_sjk9o",
@@ -1961,5 +1964,6 @@
       "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Ric_Flair_Photo_Op_GalaxyCon_Richmond_2025.jpg/330px-Ric_Flair_Photo_Op_GalaxyCon_Richmond_2025.jpg",
       "linkBroken": true
     }
-  ]
+  ],
+  "linkCheckedAt": "2026-11-23T17:33:57.024Z"
 }
