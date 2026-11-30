@@ -1,48 +1,31 @@
 {
-  "generatedAt": "2026-11-25T20:10:21.714Z",
-  "count": 183,
+  "generatedAt": "2026-11-30T23:25:36.166Z",
+  "count": 120,
   "events": [
     {
-      "id": "live_1795636292547_qy2mk",
+      "id": "live_1796080480625_dr445",
       "player": "Limited Edition",
       "title": "meetandgreet.events: Top Meet & Greet Events 2026 ...",
       "sport": "basketball",
       "date": "2026-11-30",
       "link": "https://meetandgreet.events/",
-      "notes": "New York Knicks Autographed Fanatics Authentic 2026 NBA. Limited Edition of 500 Reserve Now. Ships on or before Monday, November 30, 2026. https://store.nba.com.",
+      "notes": "New York Knicks Autographed Fanatics Authentic 2026 NBA. Limited Edition of 500 Reserve Now. Ships on or before Monday, November 30, 2026. https://store.nba.com ...",
       "source": "https://meetandgreet.events",
       "addedAt": "2026-10-25"
     },
     {
-      "id": "eb_1795637170320_upm7q",
-      "player": "Tom Kenny",
-      "title": "Collector's Outlet Signing Nov 29th",
-      "sport": "celeb",
-      "date": "2026-11-29",
-      "venue": "COLLECTORS OUTLET",
-      "city": "Downey",
-      "link": "https://www.eventbrite.com/e/collectors-outlet-tom-kenny-signing-nov-29th-tickets-2004447189502",
-      "notes": "Collector's Outlet  Tom Kenny  Signing Nov 29th",
-      "source": "eventbrite.com",
-      "addedAt": "2026-11-10",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Tom_Kenny_by_Gage_Skidmore_2.jpg/330px-Tom_Kenny_by_Gage_Skidmore_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "id": "live_1796080534457_y4swp",
+      "player": "Kyle Williams",
+      "title": "Events",
+      "sport": "football",
+      "date": "2026-11-30",
+      "link": "https://fanfavorite.com/collections/events?srsltid=AY6E9616pzZdA-JwQMFrEvwQAPWsKKkMZdUWeB_cuqm1AqrqSryGoKS4",
+      "notes": "Kyle Williams autograph signing, November 30, 2026, 7:00–8: November 30, 2026 Price $40—$75. Eli Raridon Patriots TE Meet & Greet | November 17, 2026",
+      "source": "https://fanfavorite.com › collections › events",
+      "addedAt": "2026-11-30"
     },
     {
-      "id": "eb_1795637170321_ez4vw",
-      "player": "Tom Kenny",
-      "title": "Session 2 Collector's Outlet Signing Nov 29th",
-      "sport": "celeb",
-      "date": "2026-11-29",
-      "venue": "COLLECTORS OUTLET",
-      "city": "Downey",
-      "link": "https://www.eventbrite.com/e/session-2-collectors-outlet-tom-kenny-signing-nov-29th-tickets-2004524308166",
-      "notes": "Session 2  Collector's Outlet  Tom Kenny  Signing Nov 29th",
-      "source": "eventbrite.com",
-      "addedAt": "2026-11-15",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Tom_Kenny_by_Gage_Skidmore_2.jpg/330px-Tom_Kenny_by_Gage_Skidmore_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "id": "eb_1795637170321_aro3g",
+      "id": "eb_1796080833749_rkkqm",
       "player": "Troy Fautanu",
       "title": "autograph signing. Dec. 15 2026. 6:00pm 7:00pm",
       "sport": "football",
@@ -56,7 +39,7 @@
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Fautanu2025.jpg/330px-Fautanu2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
-      "id": "eb_1795637171001_xknh2",
+      "id": "eb_1796080833815_3vmlf",
       "player": "TCC Event Center Sports Card Show and",
       "title": "Autograph Signings",
       "sport": "other",
@@ -69,20 +52,21 @@
       "addedAt": "2026-10-25"
     },
     {
-      "id": "eb_1795637172928_31fvx",
-      "player": "Lou Gramm Released VIP Album Signing and",
-      "title": "Meet & Greet",
-      "sport": "other",
-      "date": "2026-12-05",
-      "venue": "Mount Dora Music Hall",
-      "city": "Mount Dora",
-      "link": "https://www.eventbrite.com/e/lou-gramm-released-vip-album-signing-and-meet-greet-tickets-2004139664687",
-      "notes": "Lou Gramm Released VIP Album Signing and Meet & Greet",
+      "id": "eb_1796080834584_orris",
+      "player": "Max Hurleman",
+      "title": "Autograph Session. Dec. 8 2026. 6pm 7pm",
+      "sport": "football",
+      "date": "2026-12-08",
+      "venue": "Baseball Card Castle",
+      "city": "Cranberry Twp",
+      "link": "https://www.eventbrite.com/e/max-hurleman-autograph-session-dec-82026-6pm-7pm-tickets-2005491053728",
+      "notes": "Max Hurleman Autograph Session. Dec. 8,2026. 6pm -7pm",
       "source": "eventbrite.com",
-      "addedAt": "2026-11-20"
+      "addedAt": "2026-11-30",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Max_Hurleman.jpg/330px-Max_Hurleman.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
-      "id": "eb_1795637173250_xd7wv",
+      "id": "eb_1796080835235_jl7kg",
       "player": "Lou Gramm Released VIP Album Signing and",
       "title": "Meet & Greet",
       "sport": "other",
@@ -95,7 +79,20 @@
       "addedAt": "2026-11-20"
     },
     {
-      "id": "eb_1795637173626_xq59y",
+      "id": "eb_1796080835549_hen00",
+      "player": "Lou Gramm Released VIP Album Signing and",
+      "title": "Meet & Greet",
+      "sport": "other",
+      "date": "2026-12-05",
+      "venue": "Mount Dora Music Hall",
+      "city": "Mount Dora",
+      "link": "https://www.eventbrite.com/e/lou-gramm-released-vip-album-signing-and-meet-greet-tickets-2004139664687",
+      "notes": "Lou Gramm Released VIP Album Signing and Meet & Greet",
+      "source": "eventbrite.com",
+      "addedAt": "2026-11-20"
+    },
+    {
+      "id": "eb_1796080835814_31akq",
       "player": "Lou Gramm Released VIP Album Signing and",
       "title": "Meet & Greet",
       "sport": "other",
@@ -108,7 +105,7 @@
       "addedAt": "2026-11-25"
     },
     {
-      "id": "eb_1795637182768_43vx7",
+      "id": "eb_1796080842788_zxiya",
       "player": "UGLY SWEATER",
       "title": "MEET & GREET",
       "sport": "other",
@@ -121,33 +118,7 @@
       "addedAt": "2026-11-10"
     },
     {
-      "id": "eb_1795637182842_pf6ne",
-      "player": "Director Mark Spates Smith",
-      "title": "Black Creatives Meetup LA: Meet & Greet with",
-      "sport": "other",
-      "date": "2026-12-03",
-      "venue": "7065 Sunset Blvd",
-      "city": "Los Angeles",
-      "link": "https://www.eventbrite.com/e/black-creatives-meetup-la-meet-greet-with-director-mark-spates-smith-tickets-2004971673247",
-      "notes": "Black Creatives Meetup LA: Meet & Greet with Director Mark Spates Smith",
-      "source": "eventbrite.com",
-      "addedAt": "2026-11-20"
-    },
-    {
-      "id": "eb_1795637182914_jefly",
-      "player": "Odin VIP",
-      "title": "Meet&Greet",
-      "sport": "other",
-      "date": "2027-01-30",
-      "venue": "Whisky a Go Go",
-      "city": "West Hollywood",
-      "link": "https://www.eventbrite.com/e/odin-vip-meetgreet-tickets-2003042209168",
-      "notes": "Odin VIP Meet&Greet",
-      "source": "eventbrite.com",
-      "addedAt": "2026-11-15"
-    },
-    {
-      "id": "eb_1795637183060_195hn",
+      "id": "eb_1796080842830_7ldwl",
       "player": "Mama Ruby",
       "title": "Meet & Greet",
       "sport": "other",
@@ -160,33 +131,59 @@
       "addedAt": "2026-11-15"
     },
     {
-      "id": "eb_1795637189196_f9vij",
-      "player": "Brian Kilmeade",
-      "title": "Meet & Greet with",
+      "id": "eb_1796080842841_j9o27",
+      "player": "Odin VIP",
+      "title": "Meet&Greet",
       "sport": "other",
-      "date": "2026-12-05",
-      "venue": "Books-A-Million",
-      "city": "Sevierville",
-      "link": "https://www.eventbrite.com/e/meet-greet-with-brian-kilmeade-tickets-2003771672011",
-      "notes": "Meet & Greet with Brian Kilmeade",
+      "date": "2027-01-30",
+      "venue": "Whisky a Go Go",
+      "city": "West Hollywood",
+      "link": "https://www.eventbrite.com/e/odin-vip-meetgreet-tickets-2003042209168",
+      "notes": "Odin VIP Meet&Greet",
       "source": "eventbrite.com",
-      "addedAt": "2026-11-25"
+      "addedAt": "2026-11-15"
     },
     {
-      "id": "eb_1795637189269_inpwu",
-      "player": "February Pineapple",
-      "title": "Meet & Greet: Mister J's 40th Birthday!",
+      "id": "eb_1796080842850_7suat",
+      "player": "Director Mark Spates Smith",
+      "title": "Black Creatives Meetup LA: Meet & Greet with",
       "sport": "other",
-      "date": "2027-02-20",
-      "venue": "West End Trading Company",
-      "city": "Sanford",
-      "link": "https://www.eventbrite.com/e/february-pineapple-meet-greet-mister-js-40th-birthday-tickets-2003558430199",
-      "notes": "February Pineapple Meet & Greet: Mister J's 40th Birthday!",
+      "date": "2026-12-03",
+      "venue": "7065 Sunset Blvd",
+      "city": "Los Angeles",
+      "link": "https://www.eventbrite.com/e/black-creatives-meetup-la-meet-greet-with-director-mark-spates-smith-tickets-2004971673247",
+      "notes": "Black Creatives Meetup LA: Meet & Greet with Director Mark Spates Smith",
       "source": "eventbrite.com",
-      "addedAt": "2026-11-25"
+      "addedAt": "2026-11-20"
     },
     {
-      "id": "eb_1795637199758_bb82l",
+      "id": "eb_1796080852839_8nue4",
+      "player": "Pat the Patriot",
+      "title": "Meet & Greet with !",
+      "sport": "other",
+      "date": "2026-12-28",
+      "venue": "Old Colony YMCA - Easton Branch",
+      "city": "Easton",
+      "link": "https://www.eventbrite.com/e/meet-greet-with-pat-the-patriot-tickets-2005476070914",
+      "notes": "Meet & Greet with Pat the Patriot!",
+      "source": "eventbrite.com",
+      "addedAt": "2026-11-30"
+    },
+    {
+      "id": "eb_1796080852895_dh5w1",
+      "player": "IRONMAN Champion",
+      "title": "Meet & Greet",
+      "sport": "other",
+      "date": "2026-12-03",
+      "venue": "Trek Bicycle Madison West",
+      "city": "Madison",
+      "link": "https://www.eventbrite.com/e/ironman-champion-meet-greet-tickets-2004453999872",
+      "notes": "IRONMAN Champion Meet & Greet",
+      "source": "eventbrite.com",
+      "addedAt": "2026-11-15"
+    },
+    {
+      "id": "eb_1796080865585_toy41",
       "player": "Talk and",
       "title": "Book Signing with Bestselling Author Sarah Hepola",
       "sport": "book",
@@ -199,7 +196,7 @@
       "addedAt": "2026-11-25"
     },
     {
-      "id": "eb_1795637199759_yc3vo",
+      "id": "eb_1796080865585_2fc5d",
       "player": "Elin Hilderbrand at Beacon Hill Books",
       "title": "Book Signing with",
       "sport": "book",
@@ -209,792 +206,6 @@
       "link": "https://www.eventbrite.com/e/book-signing-with-elin-hilderbrand-at-beacon-hill-books-tickets-2004767984007",
       "notes": "Book Signing with Elin Hilderbrand at Beacon Hill Books",
       "source": "eventbrite.com",
-      "addedAt": "2026-11-20"
-    },
-    {
-      "id": "epic_wwe-survivor-series_cm-punk",
-      "player": "CM Punk",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/cm-punk",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-20",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/CM_Punk_at_San_Diego_Comic_Con_2026.jpg/330px-CM_Punk_at_San_Diego_Comic_Con_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "id": "epic_wwe-survivor-series_946",
-      "player": "Alexa Bliss",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/946",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-20",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Alexa_Bliss_RR25_%281%29_%28cropped%29.jpg/330px-Alexa_Bliss_RR25_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "id": "epic_wwe-survivor-series_alexa-bliss",
-      "player": "Bayley",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/alexa-bliss",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_bayley",
-      "player": "Becky Lynch",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/bayley",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-10",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Becky_Lynch_at_Vulture_Festival_2024_03_%28cropped%29.jpg/330px-Becky_Lynch_at_Vulture_Festival_2024_03_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "id": "epic_wwe-survivor-series_becky-lynch",
-      "player": "Blake Monroe",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/becky-lynch",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Mariah_May_in_April_2024_%28cropped%29.jpg/330px-Mariah_May_in_April_2024_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "id": "epic_wwe-survivor-series_blake-monroe",
-      "player": "Booker T",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/blake-monroe",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_booker-t",
-      "player": "Bron Breakker",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/booker-t",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Breakker_vs_Rollins_%28cropped-2%29.jpg/330px-Breakker_vs_Rollins_%28cropped-2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "id": "epic_wwe-survivor-series_bron-breakker",
-      "player": "Cathy Kelly",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/bron-breakker",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_cathy-kelly",
-      "player": "Charlotte Flair",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/cathy-kelly",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-20"
-    },
-    {
-      "id": "epic_wwe-survivor-series_charlotte-flair",
-      "player": "Chelsea Green",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/charlotte-flair",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_chelsea-green",
-      "player": "Damian Priest",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/chelsea-green",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_damian-priest",
-      "player": "Danhausen",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/damian-priest",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_danhausen",
-      "player": "Dominik Mysterio",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/danhausen",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_dominik-mysterio",
-      "player": "Dragon Lee",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/dominik-mysterio",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-20"
-    },
-    {
-      "id": "epic_wwe-survivor-series_dragon-lee",
-      "player": "El Grande Americano",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/dragon-lee",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-20",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/El_Grande_Americano_-_August_2025.jpg/330px-El_Grande_Americano_-_August_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "id": "epic_wwe-survivor-series_el-grande-americano",
-      "player": "Fatal Influence",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/el-grande-americano",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_fatal-influence",
-      "player": "Finn Bálor",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/fatal-influence",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_finn-balor",
-      "player": "Gunther",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/finn-balor",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_gunther",
-      "player": "Iyo Sky",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/gunther",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_iyo-sky",
-      "player": "Jacob Fatu",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/iyo-sky",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-10"
-    },
-    {
-      "id": "epic_wwe-survivor-series_jacob-fatu",
-      "player": "Jacy Jayne",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/jacob-fatu",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-20"
-    },
-    {
-      "id": "epic_wwe-survivor-series_jacy-jayne",
-      "player": "Jade Cargill",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/jacy-jayne",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_jade-cargill",
-      "player": "Jade Cargill with Michin &amp; B-Fab",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/jade-cargill",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_jade-cargill-with-michin-b-fab",
-      "player": "Je'Von Evans",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/jade-cargill-with-michin-b-fab",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_jevon-evans",
-      "player": "Jey Uso",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/jevon-evans",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_jey-uso",
-      "player": "Jimmy Uso",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/jey-uso",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-20"
-    },
-    {
-      "id": "epic_wwe-survivor-series_jimmy-uso",
-      "player": "John Cena",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/jimmy-uso",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-20"
-    },
-    {
-      "id": "epic_wwe-survivor-series_john-cena",
-      "player": "Kane",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/john-cena",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-20"
-    },
-    {
-      "id": "epic_wwe-survivor-series_kane",
-      "player": "Kendal Grey",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/kane",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_kendal-grey",
-      "player": "Kevin Owens",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/kendal-grey",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_kevin-owens",
-      "player": "La Catalina",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/kevin-owens",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-15"
-    },
-    {
-      "id": "epic_wwe-survivor-series_la-catalina",
-      "player": "LA Knight",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/la-catalina",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-20"
-    },
-    {
-      "id": "epic_wwe-survivor-series_la-knight",
-      "player": "La Parka",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/la-knight",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25"
-    },
-    {
-      "id": "epic_wwe-survivor-series_la-parka",
-      "player": "Liv Morgan",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/la-parka",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-20"
-    },
-    {
-      "id": "epic_wwe-survivor-series_liv-morgan",
-      "player": "Lola Vice",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/liv-morgan",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-10"
-    },
-    {
-      "id": "epic_wwe-survivor-series_lola-vice",
-      "player": "Matt Cardona",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/lola-vice",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-10"
-    },
-    {
-      "id": "epic_wwe-survivor-series_matt-cardona",
-      "player": "Maxxine Dupri",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/matt-cardona",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-15"
-    },
-    {
-      "id": "epic_wwe-survivor-series_maxxine-dupri",
-      "player": "Mr. Iguana",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/maxxine-dupri",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-15"
-    },
-    {
-      "id": "epic_wwe-survivor-series_mr-iguana",
-      "player": "Oba Femi",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/mr-iguana",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_oba-femi",
-      "player": "Omos",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/oba-femi",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-10"
-    },
-    {
-      "id": "epic_wwe-survivor-series_omos",
-      "player": "Paige",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/omos",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_paige",
-      "player": "Penta",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/paige",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_penta",
-      "player": "Perros del Mal",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/penta",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_perros-del-mal",
-      "player": "Psycho Clown",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/perros-del-mal",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_psycho-clown",
-      "player": "Raquel Rodriguez",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/psycho-clown",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_raquel-rodriguez",
-      "player": "Rey Fenix",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/raquel-rodriguez",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-10"
-    },
-    {
-      "id": "epic_wwe-survivor-series_rey-fenix",
-      "player": "Roxanne Perez",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/rey-fenix",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_roxanne-perez",
-      "player": "Sami Zayn",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/roxanne-perez",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-10"
-    },
-    {
-      "id": "epic_wwe-survivor-series_sami-zayn",
-      "player": "Seth Rollins",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/sami-zayn",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-10"
-    },
-    {
-      "id": "epic_wwe-survivor-series_seth-rollins",
-      "player": "Seth Rollins &amp; Becky Lynch",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/seth-rollins",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_seth-rollins-becky-lynch",
-      "player": "Sol Ruca",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/seth-rollins-becky-lynch",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_sol-ruca",
-      "player": "Solo Sikoa",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/sol-ruca",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-10"
-    },
-    {
-      "id": "epic_wwe-survivor-series_solo-sikoa",
-      "player": "Stephanie Vaquer",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/solo-sikoa",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-20"
-    },
-    {
-      "id": "epic_wwe-survivor-series_stephanie-vaquer",
-      "player": "Tatum Paxley",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/stephanie-vaquer",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_tatum-paxley",
-      "player": "The Miz",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/tatum-paxley",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_the-miz",
-      "player": "The Usos",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/the-miz",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_the-usos",
-      "player": "Trick Williams",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/the-usos",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-20"
-    },
-    {
-      "id": "epic_wwe-survivor-series_trick-williams",
-      "player": "Undertaker",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/trick-williams",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_undertaker",
-      "player": "Undertaker &amp; Kane",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/undertaker",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "epic_wwe-survivor-series_undertaker-kane",
-      "player": "Zilla Fatu",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/undertaker-kane",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
       "addedAt": "2026-11-20"
     },
     {
@@ -1009,7 +220,7 @@
       "notes": "WWE x ESPN Wide World of Sports 2026 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
       "addedAt": "2026-11-25",
-      "linkBroken": true
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/AJ_Styles_RR24_%281%29_%28cropped%29.jpg/330px-AJ_Styles_RR24_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "id": "epic_wwe-espn-wwos_charlotte-flair",
@@ -1023,7 +234,7 @@
       "notes": "WWE x ESPN Wide World of Sports 2026 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
       "addedAt": "2026-11-25",
-      "linkBroken": true
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Fatal_influence_%28cropped%29.jpg/330px-Fatal_influence_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "id": "epic_wwe-espn-wwos_fatal-influence",
@@ -1036,8 +247,7 @@
       "link": "https://store.epic.leapevent.tech/wwe-espn-wwos/2026/fatal-influence",
       "notes": "WWE x ESPN Wide World of Sports 2026 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_wwe-espn-wwos_grayson-waller",
@@ -1050,8 +260,7 @@
       "link": "https://store.epic.leapevent.tech/wwe-espn-wwos/2026/grayson-waller",
       "notes": "WWE x ESPN Wide World of Sports 2026 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_wwe-espn-wwos_izzi-dame",
@@ -1064,8 +273,7 @@
       "link": "https://store.epic.leapevent.tech/wwe-espn-wwos/2026/izzi-dame",
       "notes": "WWE x ESPN Wide World of Sports 2026 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_wwe-espn-wwos_kelani-jordan",
@@ -1079,7 +287,7 @@
       "notes": "WWE x ESPN Wide World of Sports 2026 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
       "addedAt": "2026-11-25",
-      "linkBroken": true
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Kelly_Kelly_133874.jpg/330px-Kelly_Kelly_133874.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "id": "epic_wwe-espn-wwos_kelly-kelly",
@@ -1092,8 +300,7 @@
       "link": "https://store.epic.leapevent.tech/wwe-espn-wwos/2026/kelly-kelly",
       "notes": "WWE x ESPN Wide World of Sports 2026 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_wwe-espn-wwos_kendal-grey",
@@ -1106,8 +313,7 @@
       "link": "https://store.epic.leapevent.tech/wwe-espn-wwos/2026/kendal-grey",
       "notes": "WWE x ESPN Wide World of Sports 2026 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_wwe-espn-wwos_lita",
@@ -1121,7 +327,7 @@
       "notes": "WWE x ESPN Wide World of Sports 2026 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
       "addedAt": "2026-11-25",
-      "linkBroken": true
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Big_E%2C_Liv_Morgan_%26_Tyler_Breeze_%281%29_%28cropped_2%29.jpg/330px-Big_E%2C_Liv_Morgan_%26_Tyler_Breeze_%281%29_%28cropped_2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "id": "epic_wwe-espn-wwos_liv-morgan",
@@ -1134,8 +340,7 @@
       "link": "https://store.epic.leapevent.tech/wwe-espn-wwos/2026/liv-morgan",
       "notes": "WWE x ESPN Wide World of Sports 2026 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_wwe-espn-wwos_naraku",
@@ -1148,8 +353,7 @@
       "link": "https://store.epic.leapevent.tech/wwe-espn-wwos/2026/naraku",
       "notes": "WWE x ESPN Wide World of Sports 2026 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_wwe-espn-wwos_romeo-moreno",
@@ -1162,8 +366,7 @@
       "link": "https://store.epic.leapevent.tech/wwe-espn-wwos/2026/romeo-moreno",
       "notes": "WWE x ESPN Wide World of Sports 2026 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_wwe-espn-wwos_santino-marella",
@@ -1176,8 +379,7 @@
       "link": "https://store.epic.leapevent.tech/wwe-espn-wwos/2026/santino-marella",
       "notes": "WWE x ESPN Wide World of Sports 2026 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_wwe-espn-wwos_undertaker",
@@ -1190,8 +392,7 @@
       "link": "https://store.epic.leapevent.tech/wwe-espn-wwos/2026/undertaker",
       "notes": "WWE x ESPN Wide World of Sports 2026 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_wwe-espn-wwos_zaria",
@@ -1204,8 +405,7 @@
       "link": "https://store.epic.leapevent.tech/wwe-espn-wwos/2026/zaria",
       "notes": "WWE x ESPN Wide World of Sports 2026 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_fan-expo-new-orleans_teamup-hocus-pocus",
@@ -1270,8 +470,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/teamup-hocus-pocus-max-allison",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-10-10",
-      "linkBroken": true
+      "addedAt": "2026-10-10"
     },
     {
       "id": "epic_fan-expo-new-orleans_teamup-once-upon-a-time",
@@ -1284,8 +483,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/teamup-once-upon-a-time",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-15",
-      "linkBroken": true
+      "addedAt": "2026-11-15"
     },
     {
       "id": "epic_fan-expo-new-orleans_teamup-supernatural",
@@ -1298,8 +496,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/teamup-supernatural",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-09-30",
-      "linkBroken": true
+      "addedAt": "2026-09-30"
     },
     {
       "id": "epic_fan-expo-new-orleans_teamup-supernatural-bobby-and-sam",
@@ -1312,8 +509,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/teamup-supernatural-bobby-and-sam",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-09-30",
-      "linkBroken": true
+      "addedAt": "2026-09-30"
     },
     {
       "id": "epic_fan-expo-new-orleans_teamup-supernatural-crowley-and-rowena",
@@ -1326,8 +522,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/teamup-supernatural-crowley-and-rowena",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-09-30",
-      "linkBroken": true
+      "addedAt": "2026-09-30"
     },
     {
       "id": "epic_fan-expo-new-orleans_teamup-supernatural-sam-and-crowley",
@@ -1340,8 +535,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/teamup-supernatural-sam-and-crowley",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-09-30",
-      "linkBroken": true
+      "addedAt": "2026-09-30"
     },
     {
       "id": "epic_fan-expo-new-orleans_teamup-supernatural-sam-and-lucifer",
@@ -1354,8 +548,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/teamup-supernatural-sam-and-lucifer",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-09-30",
-      "linkBroken": true
+      "addedAt": "2026-09-30"
     },
     {
       "id": "epic_fan-expo-new-orleans_colin-odonoghue-vip-meet-and-greet",
@@ -1368,8 +561,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/colin-odonoghue-vip-meet-and-greet",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-10-25",
-      "linkBroken": true
+      "addedAt": "2026-10-25"
     },
     {
       "id": "epic_fan-expo-new-orleans_adam-savage",
@@ -1382,8 +574,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/adam-savage",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-09-20",
-      "linkBroken": true
+      "addedAt": "2026-09-20"
     },
     {
       "id": "epic_fan-expo-new-orleans_brendan-wayne",
@@ -1396,8 +587,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/brendan-wayne",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-20",
-      "linkBroken": true
+      "addedAt": "2026-11-20"
     },
     {
       "id": "epic_fan-expo-new-orleans_catherine-bell",
@@ -1410,8 +600,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/catherine-bell",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05",
-      "linkBroken": true
+      "addedAt": "2026-11-05"
     },
     {
       "id": "epic_fan-expo-new-orleans_colin-odonoghue",
@@ -1424,8 +613,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/colin-odonoghue",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-10-25",
-      "linkBroken": true
+      "addedAt": "2026-10-25"
     },
     {
       "id": "epic_fan-expo-new-orleans_famke-janssen",
@@ -1438,9 +626,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/famke-janssen",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-10-15",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Jared_Padalecki_at_Creation_Entertainment_in_Orlando_2026.jpg/330px-Jared_Padalecki_at_Creation_Entertainment_in_Orlando_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "linkBroken": true
+      "addedAt": "2026-10-15"
     },
     {
       "id": "epic_fan-expo-new-orleans_jared-padalecki",
@@ -1453,8 +639,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/jared-padalecki",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-09-30",
-      "linkBroken": true
+      "addedAt": "2026-09-30"
     },
     {
       "id": "epic_fan-expo-new-orleans_jason-marsden",
@@ -1467,8 +652,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/jason-marsden",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-10-10",
-      "linkBroken": true
+      "addedAt": "2026-10-10"
     },
     {
       "id": "epic_fan-expo-new-orleans_jennifer-english",
@@ -1481,8 +665,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/jennifer-english",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05",
-      "linkBroken": true
+      "addedAt": "2026-11-05"
     },
     {
       "id": "epic_fan-expo-new-orleans_jim-beaver",
@@ -1495,8 +678,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/jim-beaver",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-09-30",
-      "linkBroken": true
+      "addedAt": "2026-09-30"
     },
     {
       "id": "epic_fan-expo-new-orleans_lana-parrilla",
@@ -1509,8 +691,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/lana-parrilla",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-15",
-      "linkBroken": true
+      "addedAt": "2026-11-15"
     },
     {
       "id": "epic_fan-expo-new-orleans_mark-pellegrino",
@@ -1523,8 +704,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/mark-pellegrino",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-09-30",
-      "linkBroken": true
+      "addedAt": "2026-09-30"
     },
     {
       "id": "epic_fan-expo-new-orleans_mark-sheppard",
@@ -1537,8 +717,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/mark-sheppard",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-09-30",
-      "linkBroken": true
+      "addedAt": "2026-09-30"
     },
     {
       "id": "epic_fan-expo-new-orleans_neil-newbon",
@@ -1551,8 +730,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/neil-newbon",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05",
-      "linkBroken": true
+      "addedAt": "2026-11-05"
     },
     {
       "id": "epic_fan-expo-new-orleans_nick-apostolides",
@@ -1565,8 +743,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/nick-apostolides",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05",
-      "linkBroken": true
+      "addedAt": "2026-11-05"
     },
     {
       "id": "epic_fan-expo-new-orleans_nolan-north",
@@ -1579,8 +756,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/nolan-north",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05",
-      "linkBroken": true
+      "addedAt": "2026-11-05"
     },
     {
       "id": "epic_fan-expo-new-orleans_omri-katz",
@@ -1593,8 +769,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/omri-katz",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-10-10",
-      "linkBroken": true
+      "addedAt": "2026-10-10"
     },
     {
       "id": "epic_fan-expo-new-orleans_peggy-the-dog-aka-dogpool",
@@ -1607,9 +782,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/peggy-the-dog-aka-dogpool",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Ruth_Connell_at_a_Creation_Entertainment_Convention_in_Philadelphia.jpg/330px-Ruth_Connell_at_a_Creation_Entertainment_Convention_in_Philadelphia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "linkBroken": true
+      "addedAt": "2026-11-05"
     },
     {
       "id": "epic_fan-expo-new-orleans_ruth-connell",
@@ -1622,8 +795,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/ruth-connell",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-09-30",
-      "linkBroken": true
+      "addedAt": "2026-09-30"
     },
     {
       "id": "epic_fan-expo-new-orleans_vinessa-shaw",
@@ -1636,9 +808,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/vinessa-shaw",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-10-25",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Yuri_Lowenthal_2018_cropped.jpg/330px-Yuri_Lowenthal_2018_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "linkBroken": true
+      "addedAt": "2026-10-25"
     },
     {
       "id": "epic_fan-expo-new-orleans_yuri-lowenthal",
@@ -1651,8 +821,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-new-orleans/2027/yuri-lowenthal",
       "notes": "FAN EXPO New Orleans 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-20",
-      "linkBroken": true
+      "addedAt": "2026-11-20"
     },
     {
       "id": "epic_fan-expo-portland_brandon-rogers",
@@ -1665,8 +834,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-portland/2027/brandon-rogers",
       "notes": "FAN EXPO Portland 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-15",
-      "linkBroken": true
+      "addedAt": "2026-11-15"
     },
     {
       "id": "epic_fan-expo-portland_catherine-bell",
@@ -1692,8 +860,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-portland/2027/colin-odonoghue",
       "notes": "FAN EXPO Portland 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-10-25",
-      "linkBroken": true
+      "addedAt": "2026-10-25"
     },
     {
       "id": "epic_fan-expo-portland_david-tennant",
@@ -1706,8 +873,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-portland/2027/david-tennant",
       "notes": "FAN EXPO Portland 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-20",
-      "linkBroken": true
+      "addedAt": "2026-11-20"
     },
     {
       "id": "epic_fan-expo-portland_david-w-collins",
@@ -1720,9 +886,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-portland/2027/david-w-collins",
       "notes": "FAN EXPO Portland 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Dolph_Lundgren_Photo_Op_GalaxyCon_Richmond_2024.jpg/330px-Dolph_Lundgren_Photo_Op_GalaxyCon_Richmond_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "linkBroken": true
+      "addedAt": "2026-11-05"
     },
     {
       "id": "epic_fan-expo-portland_dolph-lundgren",
@@ -1735,8 +899,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-portland/2027/dolph-lundgren",
       "notes": "FAN EXPO Portland 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05",
-      "linkBroken": true
+      "addedAt": "2026-11-05"
     },
     {
       "id": "epic_fan-expo-portland_harvey-guillen",
@@ -1749,8 +912,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-portland/2027/harvey-guillen",
       "notes": "FAN EXPO Portland 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-15",
-      "linkBroken": true
+      "addedAt": "2026-11-15"
     },
     {
       "id": "epic_fan-expo-portland_jason-marsden",
@@ -1763,8 +925,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-portland/2027/jason-marsden",
       "notes": "FAN EXPO Portland 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-10-15",
-      "linkBroken": true
+      "addedAt": "2026-10-15"
     },
     {
       "id": "epic_fan-expo-portland_matthew-wood",
@@ -1777,8 +938,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-portland/2027/matthew-wood",
       "notes": "FAN EXPO Portland 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05",
-      "linkBroken": true
+      "addedAt": "2026-11-05"
     },
     {
       "id": "epic_fan-expo-portland_omri-katz",
@@ -1791,8 +951,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-portland/2027/omri-katz",
       "notes": "FAN EXPO Portland 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-10-15",
-      "linkBroken": true
+      "addedAt": "2026-10-15"
     },
     {
       "id": "epic_fan-expo-portland_pam-grier",
@@ -1805,8 +964,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-portland/2027/pam-grier",
       "notes": "FAN EXPO Portland 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_fan-expo-portland_peggy-the-dog-aka-dogpool",
@@ -1819,9 +977,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-portland/2027/peggy-the-dog-aka-dogpool",
       "notes": "FAN EXPO Portland 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Sam_Witwer_GalaxyCon_St_Louis_10-24-2026_0023.JPG/330px-Sam_Witwer_GalaxyCon_St_Louis_10-24-2026_0023.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_fan-expo-portland_sam-witwer",
@@ -1834,8 +990,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-portland/2027/sam-witwer",
       "notes": "FAN EXPO Portland 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05",
-      "linkBroken": true
+      "addedAt": "2026-11-05"
     },
     {
       "id": "epic_fan-expo-portland_vanessa-marshall",
@@ -1848,8 +1003,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-portland/2027/vanessa-marshall",
       "notes": "FAN EXPO Portland 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05",
-      "linkBroken": true
+      "addedAt": "2026-11-05"
     },
     {
       "id": "epic_fan-expo-portland_vinessa-shaw",
@@ -1862,8 +1016,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-portland/2027/vinessa-shaw",
       "notes": "FAN EXPO Portland 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-10-15",
-      "linkBroken": true
+      "addedAt": "2026-10-15"
     },
     {
       "id": "epic_fan-expo-portland_vivienne-medrano",
@@ -1876,8 +1029,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-portland/2027/vivienne-medrano",
       "notes": "FAN EXPO Portland 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-15",
-      "linkBroken": true
+      "addedAt": "2026-11-15"
     },
     {
       "id": "epic_fan-expo-portland_teamup-helluva-boss-cast",
@@ -1890,8 +1042,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-portland/2027/teamup-helluva-boss-cast",
       "notes": "FAN EXPO Portland 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-15",
-      "linkBroken": true
+      "addedAt": "2026-11-15"
     },
     {
       "id": "epic_fan-expo-portland_teamup-helluva-boss-cast-sunday",
@@ -1904,8 +1055,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-portland/2027/teamup-helluva-boss-cast-sunday",
       "notes": "FAN EXPO Portland 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-20",
-      "linkBroken": true
+      "addedAt": "2026-11-20"
     },
     {
       "id": "epic_fan-expo-portland_teamup-hocus-pocus",
@@ -1918,8 +1068,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-portland/2027/teamup-hocus-pocus",
       "notes": "FAN EXPO Portland 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05",
-      "linkBroken": true
+      "addedAt": "2026-11-05"
     },
     {
       "id": "epic_fan-expo-portland_teamup-imp",
@@ -1932,8 +1081,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-portland/2027/teamup-imp",
       "notes": "FAN EXPO Portland 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-15",
-      "linkBroken": true
+      "addedAt": "2026-11-15"
     },
     {
       "id": "epic_fan-expo-portland_teamup-imp-sunday",
@@ -1946,8 +1094,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-portland/2027/teamup-imp-sunday",
       "notes": "FAN EXPO Portland 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-20",
-      "linkBroken": true
+      "addedAt": "2026-11-20"
     },
     {
       "id": "epic_fan-expo-portland_teamup-moxxie-millie",
@@ -1960,8 +1107,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-portland/2027/teamup-moxxie-millie",
       "notes": "FAN EXPO Portland 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-15",
-      "linkBroken": true
+      "addedAt": "2026-11-15"
     },
     {
       "id": "epic_fan-expo-portland_teamup-star-wars-maul-shadow-lord",
@@ -1974,8 +1120,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-portland/2027/teamup-star-wars-maul-shadow-lord",
       "notes": "FAN EXPO Portland 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-15",
-      "linkBroken": true
+      "addedAt": "2026-11-15"
     },
     {
       "id": "epic_fan-expo-vancouver_ben-starr",
@@ -1988,8 +1133,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-vancouver/2027/ben-starr",
       "notes": "FAN EXPO Vancouver 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-15",
-      "linkBroken": true
+      "addedAt": "2026-11-15"
     },
     {
       "id": "epic_fan-expo-vancouver_catherine-bell",
@@ -2002,8 +1146,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-vancouver/2027/catherine-bell",
       "notes": "FAN EXPO Vancouver 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_fan-expo-vancouver_colin-odonoghue",
@@ -2016,9 +1159,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-vancouver/2027/colin-odonoghue",
       "notes": "FAN EXPO Vancouver 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-15",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Dolph_Lundgren_Photo_Op_GalaxyCon_Richmond_2024.jpg/330px-Dolph_Lundgren_Photo_Op_GalaxyCon_Richmond_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "linkBroken": true
+      "addedAt": "2026-11-15"
     },
     {
       "id": "epic_fan-expo-vancouver_dolph-lundgren",
@@ -2031,8 +1172,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-vancouver/2027/dolph-lundgren",
       "notes": "FAN EXPO Vancouver 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05",
-      "linkBroken": true
+      "addedAt": "2026-11-05"
     },
     {
       "id": "epic_fan-expo-vancouver_famke-janssen",
@@ -2045,8 +1185,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-vancouver/2027/famke-janssen",
       "notes": "FAN EXPO Vancouver 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-10-15",
-      "linkBroken": true
+      "addedAt": "2026-10-15"
     },
     {
       "id": "epic_fan-expo-vancouver_jennifer-english",
@@ -2059,8 +1198,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-vancouver/2027/jennifer-english",
       "notes": "FAN EXPO Vancouver 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-15",
-      "linkBroken": true
+      "addedAt": "2026-11-15"
     },
     {
       "id": "epic_fan-expo-vancouver_joe-quesada",
@@ -2073,8 +1211,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-vancouver/2027/joe-quesada",
       "notes": "FAN EXPO Vancouver 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05",
-      "linkBroken": true
+      "addedAt": "2026-11-05"
     },
     {
       "id": "epic_fan-expo-vancouver_colin-odonoghue-vip-meet-and-greet",
@@ -2087,8 +1224,7 @@
       "link": "https://store.epic.leapevent.tech/fan-expo-vancouver/2027/colin-odonoghue-vip-meet-and-greet",
       "notes": "FAN EXPO Vancouver 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-15",
-      "linkBroken": true
+      "addedAt": "2026-11-15"
     },
     {
       "id": "epic_emerald-city-comic-con_angela-kinsey",
@@ -2101,8 +1237,7 @@
       "link": "https://store.epic.leapevent.tech/emerald-city-comic-con/2027/angela-kinsey",
       "notes": "Emerald City Comic Con 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_emerald-city-comic-con_barry-gordon",
@@ -2115,8 +1250,7 @@
       "link": "https://store.epic.leapevent.tech/emerald-city-comic-con/2027/barry-gordon",
       "notes": "Emerald City Comic Con 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_emerald-city-comic-con_cam-clarke",
@@ -2129,8 +1263,7 @@
       "link": "https://store.epic.leapevent.tech/emerald-city-comic-con/2027/cam-clarke",
       "notes": "Emerald City Comic Con 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_emerald-city-comic-con_felicia-day",
@@ -2143,8 +1276,7 @@
       "link": "https://store.epic.leapevent.tech/emerald-city-comic-con/2027/felicia-day",
       "notes": "Emerald City Comic Con 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_emerald-city-comic-con_jeff-lewis",
@@ -2157,8 +1289,7 @@
       "link": "https://store.epic.leapevent.tech/emerald-city-comic-con/2027/jeff-lewis",
       "notes": "Emerald City Comic Con 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_emerald-city-comic-con_pat-fraley",
@@ -2171,8 +1302,7 @@
       "link": "https://store.epic.leapevent.tech/emerald-city-comic-con/2027/pat-fraley",
       "notes": "Emerald City Comic Con 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_emerald-city-comic-con_rainn-wilson",
@@ -2185,8 +1315,7 @@
       "link": "https://store.epic.leapevent.tech/emerald-city-comic-con/2027/rainn-wilson",
       "notes": "Emerald City Comic Con 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_emerald-city-comic-con_renae-jacobs",
@@ -2199,8 +1328,7 @@
       "link": "https://store.epic.leapevent.tech/emerald-city-comic-con/2027/renae-jacobs",
       "notes": "Emerald City Comic Con 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_emerald-city-comic-con_rob-paulsen",
@@ -2213,8 +1341,7 @@
       "link": "https://store.epic.leapevent.tech/emerald-city-comic-con/2027/rob-paulsen",
       "notes": "Emerald City Comic Con 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_emerald-city-comic-con_robin-thorsen",
@@ -2227,8 +1354,7 @@
       "link": "https://store.epic.leapevent.tech/emerald-city-comic-con/2027/robin-thorsen",
       "notes": "Emerald City Comic Con 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_emerald-city-comic-con_sandeep-parikh",
@@ -2241,8 +1367,7 @@
       "link": "https://store.epic.leapevent.tech/emerald-city-comic-con/2027/sandeep-parikh",
       "notes": "Emerald City Comic Con 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_emerald-city-comic-con_townsend-coleman",
@@ -2255,8 +1380,7 @@
       "link": "https://store.epic.leapevent.tech/emerald-city-comic-con/2027/townsend-coleman",
       "notes": "Emerald City Comic Con 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_emerald-city-comic-con_vincent-caso",
@@ -2269,8 +1393,7 @@
       "link": "https://store.epic.leapevent.tech/emerald-city-comic-con/2027/vincent-caso",
       "notes": "Emerald City Comic Con 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_emerald-city-comic-con_teamup-teenage-mutant-ninja-turtles",
@@ -2283,8 +1406,7 @@
       "link": "https://store.epic.leapevent.tech/emerald-city-comic-con/2027/teamup-teenage-mutant-ninja-turtles",
       "notes": "Emerald City Comic Con 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_emerald-city-comic-con_teamup-the-guild",
@@ -2297,8 +1419,7 @@
       "link": "https://store.epic.leapevent.tech/emerald-city-comic-con/2027/teamup-the-guild",
       "notes": "Emerald City Comic Con 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_emerald-city-comic-con_teamup-the-office-duo",
@@ -2311,8 +1432,7 @@
       "link": "https://store.epic.leapevent.tech/emerald-city-comic-con/2027/teamup-the-office-duo",
       "notes": "Emerald City Comic Con 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
       "id": "epic_emerald-city-comic-con_hot-flips-top-loaders",
@@ -2325,21 +1445,33 @@
       "link": "https://store.epic.leapevent.tech/emerald-city-comic-con/2027/hot-flips-top-loaders",
       "notes": "Emerald City Comic Con 2027 — meet & greet / autograph signing",
       "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-25",
-      "linkBroken": true
+      "addedAt": "2026-11-25"
     },
     {
-      "id": "eb_1795200210393_smp10",
-      "player": "IRONMAN Champion",
-      "title": "Meet & Greet",
+      "id": "eb_1795637189196_f9vij",
+      "player": "Brian Kilmeade",
+      "title": "Meet & Greet with",
       "sport": "other",
-      "date": "2026-12-03",
-      "venue": "Trek Bicycle Madison West",
-      "city": "Madison",
-      "link": "https://www.eventbrite.com/e/ironman-champion-meet-greet-tickets-2004453999872",
-      "notes": "IRONMAN Champion Meet & Greet",
+      "date": "2026-12-05",
+      "venue": "Books-A-Million",
+      "city": "Sevierville",
+      "link": "https://www.eventbrite.com/e/meet-greet-with-brian-kilmeade-tickets-2003771672011",
+      "notes": "Meet & Greet with Brian Kilmeade",
       "source": "eventbrite.com",
-      "addedAt": "2026-11-15"
+      "addedAt": "2026-11-25"
+    },
+    {
+      "id": "eb_1795637189269_inpwu",
+      "player": "February Pineapple",
+      "title": "Meet & Greet: Mister J's 40th Birthday!",
+      "sport": "other",
+      "date": "2027-02-20",
+      "venue": "West End Trading Company",
+      "city": "Sanford",
+      "link": "https://www.eventbrite.com/e/february-pineapple-meet-greet-mister-js-40th-birthday-tickets-2003558430199",
+      "notes": "February Pineapple Meet & Greet: Mister J's 40th Birthday!",
+      "source": "eventbrite.com",
+      "addedAt": "2026-11-25"
     },
     {
       "id": "eb_1795200216907_d5np3",
@@ -2380,48 +1512,6 @@
       "source": "store.epic.leapevent.tech",
       "addedAt": "2026-11-05",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Ruth_Connell_at_a_Creation_Entertainment_Convention_in_Philadelphia.jpg/330px-Ruth_Connell_at_a_Creation_Entertainment_Convention_in_Philadelphia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "linkBroken": true
-    },
-    {
-      "id": "epic_wwe-survivor-series_jack-cartwheel",
-      "player": "Jacy Jayne",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/jack-cartwheel",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05",
-      "linkBroken": true
-    },
-    {
-      "id": "epic_wwe-survivor-series_mini-vikingo",
-      "player": "Mr. Iguana",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/mini-vikingo",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05",
-      "linkBroken": true
-    },
-    {
-      "id": "epic_wwe-survivor-series_r-truth",
-      "player": "Raquel Rodriguez",
-      "title": "WWE Survivor Series 2026",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "George R. Brown Convention Center",
-      "city": "Houston, TX",
-      "link": "https://store.epic.leapevent.tech/wwe-survivor-series/2026/r-truth",
-      "notes": "WWE Survivor Series 2026 — meet & greet / autograph signing",
-      "source": "store.epic.leapevent.tech",
-      "addedAt": "2026-11-05",
       "linkBroken": true
     },
     {
@@ -2472,22 +1562,6 @@
       "notes": "New York Knicks Autographed Fanatics Authentic 2026 NBA. Limited Edition of 500 Reserve Now. Ships on or before Monday, November 30, 2026.",
       "source": "https://store.nba.com › new-york-knicks › t-25586353+...",
       "addedAt": "2026-07-30"
-    },
-    {
-      "id": "fiterman_ric_flair_public_autograph_event_wrestlecade_winston_salem_nc",
-      "player": "Ric Flair",
-      "title": "PUBLIC AUTOGRAPH EVENT WrestleCade &#8211; Winston Salem NC",
-      "sport": "wrestling",
-      "date": "2026-11-27",
-      "venue": "Fiterman Sports",
-      "city": "Salem, NC",
-      "link": "https://fitermansports.com/event/ric-flair-public-autograph-event-wrestlecade-winston-salem-nc/",
-      "notes": "",
-      "source": "fitermansports.com",
-      "addedAt": "2026-06-05",
-      "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Ric_Flair_Photo_Op_GalaxyCon_Richmond_2025.jpg/330px-Ric_Flair_Photo_Op_GalaxyCon_Richmond_2025.jpg",
-      "linkBroken": true
     }
-  ],
-  "linkCheckedAt": "2026-11-30T18:34:40.483Z"
+  ]
 }
