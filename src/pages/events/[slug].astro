@@ -185,6 +185,11 @@ const breadcrumbSchema = {
         </div>
 
         <h2 style="font-size:1rem;font-weight:700;margin-top:6px">Event Overview</h2>
+        {!event.mgConfirmed && (
+          <div class="no-mg-badge" style="margin-top:8px;padding:7px 11px;font-size:0.78rem">
+            ⚠️ Note: Meet &amp; Greet is not explicitly listed as included in this organizer’s description — verify autograph/photo op tiers directly on the ticket link before purchasing.
+          </div>
+        )}
         <p class="event-prose">{event.notes}</p>
         <p class="event-prose">
           Scheduled for <strong>{formattedDate}</strong> at <strong>{event.venue}</strong>

@@ -138,6 +138,12 @@ const eventUrl = `https://meetandgreet.events/events/${event.slug}/`;
         <span class="card-notes-clamp">{event.notes}</span>
       </div>
     )}
+
+    {!event.mgConfirmed && (
+      <div class="no-mg-badge" title="The organizer listing does not explicitly state that a Meet & Greet is included — confirm details before purchasing.">
+        ⚠️ Meet &amp; Greet not explicitly listed as included
+      </div>
+    )}
   </div>
 
   <div class="cf">

@@ -48,6 +48,7 @@ export interface EventItem {
   lang?: string;
   linkBroken: boolean;
   noMG: boolean;
+  mgConfirmed: boolean;
   isNew: boolean;
   isVerified: boolean;
 }
@@ -414,6 +415,8 @@ export function getEventsBundle(): EventsBundle {
     const addedAt = raw.addedAt || generatedAt.slice(0, 10);
     const isNew = nowMs - new Date(`${addedAt}T00:00:00Z`).getTime() < 5 * 86400000;
     const isVerified = Boolean(raw.id && !raw.id.startsWith('live_') && !raw.id.startsWith('evt_'));
+    const mgText = `${player} ${title} ${notes}`;
+    const mgConfirmed = !raw.noMG && /\b(meet\s*(?:&|and|\+|\/)\s*greet|m&g)\b/i.test(mgText);
 
     items.push({
       id: raw.id,
@@ -439,7 +442,8 @@ export function getEventsBundle(): EventsBundle {
       img: raw.img,
       lang: raw.lang,
       linkBroken: Boolean(raw.linkBroken),
-      noMG: Boolean(raw.noMG),
+      noMG: !mgConfirmed,
+      mgConfirmed,
       isNew,
       isVerified,
     });
