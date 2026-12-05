@@ -2,7 +2,8 @@ name: Auto-update meet and greet events
 
 on:
   schedule:
-    - cron: '0 10 5,10,15,20,25,30 * *'   # days 5,10,15,20,25,30 — ~6 runs/month
+    - cron: '0 8,20 * * *'                  # Twice daily: 20 FREE direct scrapers + RSS + photos + IndexNow
+    - cron: '0 10 5,10,15,20,25,30 * *'     # Every 5 days: also runs SerpAPI + Ticketmaster + Instagram search (~6 runs/month)
   workflow_dispatch:
 
 jobs:
@@ -30,7 +31,8 @@ jobs:
       - name: Validate seed dates
         run: node scripts/validate-seeds.js
 
-      - name: Run search & API event updater
+      - name: Run search & API event updater (every 5 days or manual dispatch)
+        if: github.event.schedule == '0 10 5,10,15,20,25,30 * *' || github.event_name == 'workflow_dispatch'
         run: node scripts/update-events.js
         env:
           SERPAPI_KEY_1: ${{ secrets.SERPAPI_KEY_1 }}
@@ -43,8 +45,19 @@ jobs:
           SCRAPERAPI_KEY: ${{ secrets.SCRAPERAPI_KEY }}
           TM_API_KEY:     ${{ secrets.TM_API_KEY }}
 
-      - name: Fetch direct sports organizers (CraveTheAuto, Superstar Speakers, Legends 7, Palm Beach)
+      - name: Fetch all 20 direct zero-quota sources (Shopify, UK/EU soccer, Fane, Waterfront, Monopoly, SeeTickets, CardShopMap, SCD, Eventbrite, Epic)
         run: node scripts/fetch-direct-sports.js
+
+      - name: Scan fresh Instagram posts & reels + Pop-Up News RSS (past 7 days, twice daily)
+        run: node scripts/fetch-instagram-events.js
+        env:
+          SERPER_KEY:     ${{ secrets.SERPER_KEY }}
+          SERPER_KEY_2:   ${{ secrets.SERPER_KEY_2 }}
+          SEARCHAPI_KEY:  ${{ secrets.SEARCHAPI_KEY }}
+          SERPAPI_KEY_1:  ${{ secrets.SERPAPI_KEY_1 }}
+          SERPAPI_KEY_2:  ${{ secrets.SERPAPI_KEY_2 }}
+          SERPAPI_KEY_3:  ${{ secrets.SERPAPI_KEY_3 }}
+          SERPAPI_KEY_4:  ${{ secrets.SERPAPI_KEY_4 }}
 
       - name: Enrich missing portrait photos from Wikipedia
         run: node scripts/enrich-photos.js

@@ -228,6 +228,23 @@ const ALL_QUERIES = [
   { q: 'site:mlssoccer.com player appearance fan event signing 2026',        sport: 'soccer', lang: 'en' },
   { q: 'site:soccerex.com meet greet player experience appearance 2026',     sport: 'soccer', lang: 'en' },
   { q: '"soccer legends" "meet and greet" OR "VIP experience" 2026',         sport: 'soccer', lang: 'en' },
+  // ── World Leaders, Politicians & VIP "An Evening With" Speaking Tours (Obama, Fane, Waterfront, O2) ──
+  { q: '"An Evening with" "Barack Obama" OR "Michelle Obama" OR "Bill Clinton" tickets 2026', sport: 'book', lang: 'en' },
+  { q: 'site:fane.co.uk "An Evening with" OR "In Conversation" tickets 2026',                 sport: 'book', lang: 'en' },
+  { q: 'site:waterfront.co.uk OR site:ulsterhall.co.uk "Evening with" OR "Legends" 2026',     sport: 'soccer', lang: 'en' },
+  { q: 'site:seetickets.com "An Evening With" football OR legend OR boxing 2026',             sport: 'soccer', lang: 'en' },
+  // ── Monopoly Events UK Comic-Cons (Comic Con Liverpool, Scotland, Wales, Midlands, Manchester) ──
+  { q: 'site:comicconventionliverpool.co.uk OR site:comicconventionscotland.co.uk guests 2026', sport: 'celeb', lang: 'en' },
+  { q: 'site:comicconventionwales.co.uk OR site:comicconventionmidlands.co.uk guests 2026',     sport: 'celeb', lang: 'en' },
+  { q: '"Comic Con Liverpool" OR "Comic Con Scotland" guest announcement photo op 2026',        sport: 'celeb', lang: 'en' },
+  // ── Spanish LaLiga, Italian Serie A & German Bundesliga Club / Store Player Signings ──
+  { q: 'site:getafecf.com OR site:atleticodemadrid.com OR site:valenciacf.com "firma de autógrafos" 2026', sport: 'soccer', lang: 'es' },
+  { q: 'site:fcbarcelona.es OR site:realbetisbalompie.es OR site:athletic-club.eus "firma de autógrafos" 2026', sport: 'soccer', lang: 'es' },
+  { q: '"Autogrammstunde" Bundesliga OR Bayern OR Dortmund OR HSV OR Schalke 2026',             sport: 'soccer', lang: 'de' },
+  // ── Last-Minute Instagram Pop-Up & Artist / Celebrity / Athlete Meet & Greets ──
+  { q: 'site:instagram.com/p/ "meet & greet" OR "meet and greet" "pop up" OR "merch pop up" 2026', sport: 'celeb', lang: 'en' },
+  { q: 'site:instagram.com/p/ "meet & greet" "minimum purchase" OR "free entry" OR "in-store" 2026', sport: 'celeb', lang: 'en' },
+  { q: 'site:instagram.com/p/ "meet and greet" Miami OR "New York" OR "Los Angeles" OR London 2026', sport: 'celeb', lang: 'en' },
 ];
 
 // ── INSTAGRAM ACCOUNTS — venue/organizer accounts to monitor via SerpAPI ──────
@@ -298,6 +315,11 @@ const INSTAGRAM_ACCOUNTS = [
   // ── LaLiga — El Partidazo legend watch-party events (eventbrite.es, not .com) ──
   'laliga',
   'laligausa',      // US-specific LaLiga account announcing El Partidazo legend events
+  'getafecf',       // Getafe CF official — club store autograph signings (e.g. Dani Carvajal)
+  'faneproductions', // Fane UK — Barack Obama, Arsène Wenger, sports legends & author live tours
+  'monopolyevents', // Monopoly Events — Comic Con Liverpool, Scotland, Wales, Midlands, Manchester
+  'comicconliverpool', // Comic Con Liverpool official guest announcements (e.g. Emilia Clarke)
+  'waterfronthallbelfast', // Waterfront Hall & Ulster Hall Belfast — Henrik Larsson, NI Legends, Yorke & Cole
   'vipnation',      // VIP Nation — posts new artist M&G tour packages
   'vipnationeu',    // VIP Nation Europe — European artist M&G packages
   'livenation',     // Live Nation — major concert promoter, posts VIP upgrade packages
@@ -1627,9 +1649,10 @@ async function parseOrganic(data, lang, forceSport = null) {
     const combined = (res.title + ' ' + (res.snippet || '')).toLowerCase();
     // When forceSport is set (e.g. soccer player queries), relax the relevant-words check
     // since snippets may not contain M&G keywords explicitly
+    const isInstagramUrl = /instagram\.com\/(p|reel)\//i.test(res.link || '');
     if (!forceSport && !RELEVANT_WORDS.some(w => combined.includes(w))) continue;
-    if (forceSport && !mentionsTargetYear(combined) && !mentionsTargetYear(res.link)) continue;
-    if (!forceSport && !mentionsTargetYear(combined)) continue;
+    if (!isInstagramUrl && forceSport && !mentionsTargetYear(combined) && !mentionsTargetYear(res.link)) continue;
+    if (!isInstagramUrl && !forceSport && !mentionsTargetYear(combined)) continue;
     if (!res.link) continue;
     if (/mail-?in signing|ship your|private signing/.test(combined)) continue;
 

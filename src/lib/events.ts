@@ -350,8 +350,13 @@ let cachedBundle: EventsBundle | null = null;
 
 function verifyEventSport(rawSport: SportKey, player: string, title: string, notes = '', source = ''): SportKey {
   const head = `${player} ${title}`;
-  if (/\b(wwe|aew|tna|wrestl(?:er|ing)|boxing|boxer|ufc|mma|mike\s+tyson|floyd\s+mayweather|joe\s+calzaghe|frank\s+bruno|nigel\s+benn|carl\s+froch|leigh\s+wood|gerry\s+cooney|thiago\s+alves|bill\s+goldberg|ted\s+dibiase|kane\b.*nitro|demolition)\b/i.test(head)) {
+  if (/fortheloveofwrestling\.co\.uk/i.test(source)) return 'wrestling';
+  if (/comicconvention(?:liverpool|scotland|wales|midlands|manchester)\.co\.uk/i.test(source)) return 'celeb';
+  if (/\b(wwe|aew|tna|wrestl(?:er|ing)|boxing|boxer|ufc|mma|mike\s+tyson|floyd\s+mayweather|joe\s+calzaghe|frank\s+bruno|nigel\s+benn|carl\s+froch|carl\s+frampton|leigh\s+wood|gerry\s+cooney|thiago\s+alves|bill\s+goldberg|ted\s+dibiase|kane\b.*nitro|demolition)\b/i.test(head)) {
     return 'wrestling';
+  }
+  if (/\b(henrik\s+larsson|paddy\s+kenny|carlton\s+palmer|sean\s+dyche|dwight\s+yorke|andy\s+cole|ni\s+football\s+legends)\b/i.test(head)) {
+    return 'soccer';
   }
   if (/\b(nhl|hockey|new\s+york\s+rangers|boston\s+bruins|minnesota\s+wild|detroit\s+red\s+wings|buffalo\s+sabres|tampa\s+bay\s+lightning|washington\s+capitals|new\s+jersey\s+devils|minnesota\s+north\s+stars|stanley\s+cup|henrik\s+lundqvist|andrei\s+vasilevskiy|billy\s+smith|dino\s+ciccarelli|grace\s+zumwinkle|jesper\s+wallstedt|joel\s+eriksson\s+ek|ilya\s+mikheyev|moritz\s+seider|tage\s+thompson|gerry\s+cheevers|terry\s+o'reilly|alex\s+tuch|will\s+cuylle|noah\s+laba|dylan\s+garand|tye\s+kartye|braden\s+schneider|mark\s+johnson|nick\s+fotiu|john\s+wensink|michael\s+mccarron|yakov\s+trenin)\b/i.test(head)) {
     return 'hockey';
@@ -359,7 +364,7 @@ function verifyEventSport(rawSport: SportKey, player: string, title: string, not
   if (/\b(rugby|\brfc\b|shane\s+williams|james\s+hook|lee\s+byrne|nascar|richard\s+petty|formula\s*1|\bf1\b)\b/i.test(head)) {
     return 'other';
   }
-  if (/\b(cuba\s+gooding|brian\s+baumgartner|the\s+office|brian\s+kilmeade|dure\s+fishan|lou\s+gramm|album\s+signing|melanie\s+kohn|jeremy\s+miller|mama\s+ruby|odin\s+vip|tam\s+cowan)\b/i.test(head)) {
+  if (/\b(cuba\s+gooding|brian\s+baumgartner|the\s+office|brian\s+kilmeade|dure\s+fishan|lou\s+gramm|album\s+signing|melanie\s+kohn|jeremy\s+miller|mama\s+ruby|odin\s+vip|tam\s+cowan|coleen\s+nolan|miriam's\s+full\s+english|miriam\s+margolyes)\b/i.test(head)) {
     return 'celeb';
   }
   if (/\b(book\s+signing|reading\s+conversation|author\s+talk)\b/i.test(head)) {

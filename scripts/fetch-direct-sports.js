@@ -110,7 +110,7 @@ function parseMonthDayYear(text) {
 function classifyByHeadliner(player, rawTitle, meta = '', fallback = null) {
   const head = `${player} ${rawTitle}`;
   // 1. Combat sports: Boxing, UFC, MMA & Pro Wrestling
-  if (/\b(wwe|aew|tna|wrestl(?:er|ing)|pro\s+wrestling|boxing|boxer|heavyweight|ufc|mma|mike\s+tyson|floyd\s+mayweather|joe\s+calzaghe|frank\s+bruno|nigel\s+benn|carl\s+froch|leigh\s+wood|gerry\s+cooney|thiago\s+alves|bill\s+goldberg|ted\s+dibiase|kane\b.*nitro|demolition|victoria\s+professional\s+wrestler)\b/i.test(head)) {
+  if (/\b(wwe|aew|tna|wrestl(?:er|ing)|pro\s+wrestling|boxing|boxer|heavyweight|ufc|mma|mike\s+tyson|floyd\s+mayweather|joe\s+calzaghe|frank\s+bruno|nigel\s+benn|carl\s+froch|carl\s+frampton|leigh\s+wood|gerry\s+cooney|thiago\s+alves|bill\s+goldberg|ted\s+dibiase|kane\b.*nitro|demolition|victoria\s+professional\s+wrestler)\b/i.test(head)) {
     return 'wrestling';
   }
   // 2. NHL Hockey (check BEFORE soccer so "New York Rangers" never matches Rangers FC)
@@ -122,7 +122,7 @@ function classifyByHeadliner(player, rawTitle, meta = '', fallback = null) {
     return 'other';
   }
   // 3. Soccer / Football (Europe & MLS)
-  if (/\b(soccer|mls|nwsl|premier\s+league|fifa|la\s+liga|serie\s+a|bundesliga|champions\s+league|liverpool|manchester\s+united|man\s+utd|arsenal|everton|newcastle|celtic\s+(?:fc|legend)|rangers\s+(?:fc|legend)|glasgow\s+rangers|aston\s+villa|villa\s+legends|leeds\s+united|chelsea\s+legends|tottenham\s+legends|west\s+ham\s+legends|football\s+legend|ryan\s+giggs|bryan\s+robson|tony\s+adams|steven\s+gerrard|david\s+beckham|graeme\s+souness|john\s+hartson|liam\s+brady|alan\s+smith|eric\s+cantona|dwight\s+yorke|andy\s+cole|yorke\s*&\s*cole|razor\s+ruddock|neil\s+ruddock|paul\s+gascoigne|paul\s+merson|matt\s+le\s+tissier|robbie\s+fowler|jamie\s+carragher|peter\s+schmeichel|roy\s+keane|gary\s+neville|ian\s+rush|kenny\s+dalglish|john\s+barnes|bruce\s+grobbelaar|glenn\s+hoddle|harry\s+redknapp|f[uú]tbol|calcio|fu[sß]ball)\b/i.test(head)) {
+  if (/\b(soccer|mls|nwsl|premier\s+league|fifa|la\s+liga|serie\s+a|bundesliga|champions\s+league|liverpool|manchester\s+united|man\s+utd|arsenal|everton|newcastle|celtic\s+(?:fc|legend)|rangers\s+(?:fc|legend)|glasgow\s+rangers|aston\s+villa|villa\s+legends|leeds\s+united|chelsea\s+legends|tottenham\s+legends|west\s+ham\s+legends|football\s+legend|ni\s+legends|northern\s+ireland.*legends|ryan\s+giggs|bryan\s+robson|tony\s+adams|steven\s+gerrard|david\s+beckham|graeme\s+souness|john\s+hartson|liam\s+brady|alan\s+smith|eric\s+cantona|dwight\s+yorke|andy\s+cole|yorke\s*(?:&|and)\s*cole|henrik\s+larsson|sean\s+dyche|dani\s+carvajal|razor\s+ruddock|neil\s+ruddock|paul\s+gascoigne|paul\s+merson|matt\s+le\s+tissier|robbie\s+fowler|jamie\s+carragher|peter\s+schmeichel|roy\s+keane|gary\s+neville|ian\s+rush|kenny\s+dalglish|john\s+barnes|bruce\s+grobbelaar|glenn\s+hoddle|harry\s+redknapp|geoff\s+hurst|gerry\s+armstrong|david\s+healy|steven\s+davis|f[uú]tbol|calcio|fu[sß]ball|autogrammstunde|firma\s+de\s+aut[oó]grafos)\b/i.test(head)) {
     return 'soccer';
   }
   // 4. Celebrities / Actors / Musicians / Comic-Cons
@@ -1168,6 +1168,407 @@ async function fetchCardShopMap() {
   return events;
 }
 
+// ── 13. WATERFRONT HALL & ULSTER HALL BELFAST (Henrik Larsson, Yorke & Cole, NI Legends, Frampton, Speakers) ──
+async function fetchWaterfrontAndUlsterHall() {
+  const events = [];
+  const seenUrl = new Set();
+  const listUrls = [
+    'https://www.waterfront.co.uk/what-s-on/sport/',
+    'https://www.waterfront.co.uk/what-s-on/an-audience-with/',
+    'https://www.ulsterhall.co.uk/what-s-on/sport/',
+    'https://www.ulsterhall.co.uk/what-s-on/an-audience-with/',
+  ];
+  const candidateUrls = new Set();
+  const SKIP_WF_RE = /waterfront-hall-tour|sleeping-beauty|blues-brothers|candlelight|springsteen|snooker|betvictor|30th-anniversary|murderer|medium|paddy-mcdonnell|rachel-tucker|operation-mi6|shameless-night/i;
+
+  for (const listUrl of listUrls) {
+    try {
+      const html = await fetchText(listUrl, 10000);
+      const matches = [...html.matchAll(/href="(https?:\/\/www\.(?:waterfront|ulsterhall)\.co\.uk\/what-s-on\/([a-z0-9-]+)\/)"/gi)];
+      for (const m of matches) {
+        const [, fullUrl, slug] = m;
+        if (/^(music|comedy|family|theatre|sport|dance|an-audience-with|visitor-experience)$/i.test(slug)) continue;
+        if (SKIP_WF_RE.test(slug)) continue;
+        candidateUrls.add(fullUrl);
+      }
+    } catch {}
+  }
+
+  const parsed = await mapConcurrent([...candidateUrls], 5, async (url) => {
+    try {
+      const html = await fetchText(url, 9000);
+      const lds = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+      let evObj = null;
+      for (const m of lds) {
+        try {
+          const j = JSON.parse(m[1]);
+          const arr = Array.isArray(j) ? j : [j];
+          const found = arr.find((x) => x && x['@type'] === 'Event');
+          if (found) { evObj = found; break; }
+        } catch {}
+      }
+      if (!evObj || !evObj.startDate) return null;
+      const date = String(evObj.startDate).slice(0, 10);
+      if (date < todayStr) return null;
+
+      const rawName = stripHtml(evObj.name || '');
+      const desc = stripHtml(evObj.description || '');
+      const dedupKey = `${date}|${rawName.toLowerCase().replace(/[^a-z0-9]+/g, '')}`;
+      if (seenUrl.has(dedupKey)) return null;
+      seenUrl.add(dedupKey);
+
+      const venue = stripHtml(evObj.location?.name || (url.includes('ulsterhall') ? 'Ulster Hall' : 'Waterfront Hall'));
+      const city = 'Belfast, UK';
+      const player = rawName
+        .replace(/^(?:An\s+(?:Exclusive\s+)?(?:Evening|Audience)\s+with|Live\s+in\s+Conversation:\s*)/i, '')
+        .trim();
+      const isSportUrl = /larsson|yorke|cole|ni-legends|frampton/i.test(url + ' ' + rawName);
+      const sport = classifyByHeadliner(player, `${rawName} ${desc}`, '', isSportUrl ? 'soccer' : 'book');
+
+      return {
+        id: 'wf_' + url.split('/').filter(Boolean).pop().replace(/[^a-z0-9]+/g, '_').slice(0, 52),
+        player: player || rawName,
+        title: rawName,
+        sport,
+        date,
+        endDate: evObj.endDate && evObj.endDate.slice(0, 10) !== date ? evObj.endDate.slice(0, 10) : undefined,
+        venue,
+        city,
+        link: url,
+        notes: (desc || `${rawName} live at ${venue}, Belfast.`).slice(0, 260),
+        source: url.includes('ulsterhall') ? 'ulsterhall.co.uk' : 'waterfront.co.uk',
+        addedAt: todayStr,
+      };
+    } catch {
+      return null;
+    }
+  });
+  events.push(...parsed);
+  return events;
+}
+
+// ── 14. FANE UK (Official Promoter of Barack Obama, Sports Legends, Authors & Hollywood Tours) ──
+async function fetchFaneUK() {
+  const events = [];
+  try {
+    const html = await fetchText('https://www.fane.co.uk/whats-on', 12000);
+    const slugs = [...new Set([...html.matchAll(/<div class="cardv2--img">\s*<a href="(\/[^"]+)"/gi)].map((m) => m[1]))];
+    const SKIP_FANE = /bayeux-tapestry|candlelight|podcast|quiz/i;
+
+    const results = await mapConcurrent(slugs.filter((s) => !SKIP_FANE.test(s)).slice(0, 40), 5, async (slug) => {
+      const url = `https://www.fane.co.uk${slug}`;
+      const page = await fetchText(url, 9000);
+      const titleM = page.match(/<title>([\s\S]*?)<\/title>/i);
+      const rawTitle = stripHtml(titleM ? titleM[1] : slug)
+        .replace(/\s*Tickets\s*&\s*Tour\s*Dates\s*[-–|]\s*Fane.*$/i, '')
+        .replace(/\s*[-–|]\s*Fane.*$/i, '')
+        .trim();
+      const dateBlockM = page.match(/<h3>Dates<\/h3>\s*<p>([\s\S]*?)<\/p>/i);
+      const dateText = stripHtml(dateBlockM ? dateBlockM[1] : '');
+      const dateMatches = [...dateText.matchAll(/\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(202[6-9])\b/gi)];
+      if (!dateMatches.length) return null;
+
+      // Pick first upcoming date on or after today
+      let startIso = null;
+      let endIso = null;
+      for (const dm of dateMatches) {
+        const mo = MONTHS[dm[2].toLowerCase().slice(0, 3)];
+        if (!mo) continue;
+        const iso = `${dm[3]}-${mo}-${dm[1].padStart(2, '0')}`;
+        if (!startIso || iso >= todayStr) {
+          if (!startIso) startIso = iso;
+          endIso = iso;
+        }
+      }
+      if (!endIso || endIso < todayStr) return null;
+      const date = startIso >= todayStr ? startIso : todayStr;
+
+      const priceM = page.match(/class="tickets_from_price"[^>]*>([\s\S]*?)<\/p>/i);
+      const price = priceM ? stripHtml(priceM[1]).replace(/^Tickets\s+/i, '') : undefined;
+      const metaDescM = page.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
+      const desc = stripHtml(metaDescM ? metaDescM[1] : `${rawTitle} — Live UK Theatre Tour by Fane Productions.`);
+
+      const player = rawTitle
+        .replace(/^(?:An\s+(?:Exclusive\s+)?(?:Evening|Audience)\s+with|In\s+Conversation\s+with|Live\s+with)\s+/i, '')
+        .replace(/\s*[:–-]\s*(?:Live|UK\s+Tour|Tickets).*$/i, '')
+        .trim();
+
+      const sport = classifyByHeadliner(player, `${rawTitle} ${desc}`, '', 'book');
+
+      return {
+        id: 'fane_' + slug.replace(/[^a-z0-9]+/g, '_').slice(0, 52),
+        player: player.slice(0, 80) || rawTitle.slice(0, 80),
+        title: `${rawTitle} — Live UK Tour (Fane)`,
+        sport,
+        date,
+        endDate: endIso !== date ? endIso : undefined,
+        venue: 'UK Theatre Tour (Multiple Venues)',
+        city: 'London, UK',
+        price,
+        link: url,
+        notes: desc.slice(0, 260),
+        source: 'fane.co.uk',
+        addedAt: todayStr,
+      };
+    });
+    events.push(...results);
+  } catch (e) {
+    console.warn('Fane UK failed:', e.message);
+  }
+  return events;
+}
+
+// ── 15. MONOPOLY EVENTS UK COMIC-CONS (Liverpool, Scotland, Wales, Midlands, Manchester & Wrestling) ──
+async function fetchMonopolyEventsUK() {
+  const events = [];
+  const SHOWS = [
+    { name: 'Comic Con Liverpool', domain: 'https://www.comicconventionliverpool.co.uk', city: 'Liverpool, UK', venue: 'Exhibition Centre Liverpool', sport: 'celeb' },
+    { name: 'Comic Con Scotland', domain: 'https://www.comicconventionscotland.co.uk', city: 'Edinburgh, UK', venue: 'Royal Highland Centre', sport: 'celeb' },
+    { name: 'Comic Con Wales', domain: 'https://www.comicconventionwales.co.uk', city: 'Newport, UK', venue: 'ICC Wales', sport: 'celeb' },
+    { name: 'Comic Con Midlands', domain: 'https://www.comicconventionmidlands.co.uk', city: 'Telford, UK', venue: 'Telford International Centre', sport: 'celeb' },
+    { name: 'Comic Con Manchester', domain: 'https://www.comicconventionmanchester.co.uk', city: 'Manchester, UK', venue: 'BEC Arena', sport: 'celeb' },
+    { name: 'For The Love of Wrestling', domain: 'https://www.fortheloveofwrestling.co.uk', city: 'Manchester, UK', venue: 'BEC Arena', sport: 'wrestling' },
+  ];
+
+  await mapConcurrent(SHOWS, 3, async (show) => {
+    try {
+      const html = await fetchText(`${show.domain}/guests`, 10000);
+      const text = stripHtml(html);
+      // Match ordinal date ranges like "24th-25th April, 2027" or "10-11 October 2027"
+      const dm = text.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s*[-–&]\s*(\d{1,2})(?:st|nd|rd|th)?\s+(January|February|March|April|May|June|July|August|September|October|November|December),?\s+(202[6-9])\b/i);
+      if (!dm) return;
+      const mo = MONTHS[dm[3].toLowerCase().slice(0, 3)];
+      if (!mo) return;
+      const date = `${dm[4]}-${mo}-${dm[1].padStart(2, '0')}`;
+      const endDate = `${dm[4]}-${mo}-${dm[2].padStart(2, '0')}`;
+      if (date < todayStr) return;
+
+      // Extract individual confirmed guests via Monopoly's "AVAILABLE 8x10 IMAGES" links
+      const guestRe = /href="(https?:\/\/[^"]+\/([a-z0-9-]+))"[^>]*aria-label="AVAILABLE 8x10/gi;
+      const seen = new Set();
+      let m;
+      let guestCount = 0;
+      while ((m = guestRe.exec(html)) !== null) {
+        const [, gUrl, gSlug] = m;
+        if (seen.has(gSlug) || /guests|tickets|faqs|app|home|shop/i.test(gSlug)) continue;
+        seen.add(gSlug);
+        const guestName = titleCase(gSlug.replace(/-/g, ' '));
+        if (guestName.length < 4) continue;
+
+        // Extract Auto/Photo pricing just before the button
+        const pre = stripHtml(html.slice(Math.max(0, m.index - 450), m.index));
+        const priceM = pre.match(/Auto:\s*(£\d+(?:\.\d{2})?)/i);
+        const price = priceM ? `Auto ${priceM[1]}` : undefined;
+
+        events.push({
+          id: `mon_${show.name.toLowerCase().replace(/[^a-z0-9]+/g, '_')}_${gSlug}`.slice(0, 62),
+          player: guestName,
+          title: `${show.name} ${dm[4]} — Autographs & Photo Ops`,
+          sport: show.sport,
+          date,
+          endDate,
+          venue: show.venue,
+          city: show.city,
+          price,
+          link: gUrl,
+          notes: `${guestName} appearing in person for autographs & photo ops at ${show.name} (${show.venue}, ${show.city}).`,
+          source: new URL(show.domain).hostname.replace(/^www\./, ''),
+          addedAt: todayStr,
+        });
+        guestCount++;
+      }
+
+      // Always include the main show entry if no individual guests are posted yet
+      if (guestCount === 0) {
+        events.push({
+          id: `mon_${show.name.toLowerCase().replace(/[^a-z0-9]+/g, '_')}_${date}`,
+          player: `${show.name} ${dm[4]}`,
+          title: `${show.name} ${dm[4]} — Celebrity Autographs & Photo Ops`,
+          sport: show.sport,
+          date,
+          endDate,
+          venue: show.venue,
+          city: show.city,
+          link: `${show.domain}/guests`,
+          notes: `Official Monopoly Events UK convention featuring celebrity autographs, photo ops & meet & greets at ${show.venue}.`,
+          source: new URL(show.domain).hostname.replace(/^www\./, ''),
+          addedAt: todayStr,
+        });
+      }
+    } catch {}
+  });
+
+  return events;
+}
+
+// ── 16. SEETICKETS UK ("An Evening With" Sports Legends & Live Conversations) + SIXTH & I DC ──
+async function fetchSeeTicketsAndSixthAndI() {
+  const events = [];
+
+  // 16a. SeeTickets UK targeted searches
+  const ST_QUERIES = [
+    'https://www.seetickets.com/search?q=evening+with+legends',
+    'https://www.seetickets.com/search?q=evening+with+football',
+    'https://www.seetickets.com/search?q=an+evening+with',
+    'https://www.seetickets.com/search?q=in+conversation+with',
+  ];
+  const ST_KEEP = /\b(an?\s+evening\s+with|in\s+conversation\s+with|legends|dyche|vaughan|cohen|larsson|cantona|gerrard|robson|gascoigne|redknapp|hoddle|hurst|obama|boxing|football|rugby|cricket)\b/i;
+  const ST_SKIP = /\b(tribute|candlelight|band|choir|orchestra|symphony|babyshambles|black\s+flag|rak-su|drag|burlesque|medium|psychic|murder\s+mystery|comedy\s+club|rave|dj\s+set|opera|ballet|pink\s+floyd|fleetwood|queen\s+by|abba)\b/i;
+  const seenSt = new Set();
+
+  for (const qUrl of ST_QUERIES) {
+    try {
+      const html = await fetchText(qUrl, 10000);
+      const blocks = html.split('<li class="g-blocklist-item">').slice(1);
+      for (const b of blocks) {
+        const hrefM = b.match(/href="(\/(?:event|tour)\/[^"?#]+)"/i);
+        const titleM = b.match(/<span class="event-title">([\s\S]*?)<\/span>/i);
+        const venueM = b.match(/<span class="ev-listing-venue">[\s\S]*?<\/svg>([\s\S]*?)<\/span>/i);
+        const dateM = b.match(/datetime="(\d{2})\/(\d{2})\/(\d{4})"/i);
+        if (!hrefM || !titleM || !dateM) continue;
+
+        const link = `https://www.seetickets.com${hrefM[1]}`;
+        if (seenSt.has(link)) continue;
+        const title = stripHtml(titleM[1]);
+        if (!ST_KEEP.test(title) || ST_SKIP.test(title)) continue;
+
+        const date = `${dateM[3]}-${dateM[2]}-${dateM[1]}`;
+        if (date < todayStr) continue;
+        seenSt.add(link);
+
+        const venueFull = stripHtml(venueM ? venueM[1] : '');
+        const parts = venueFull.split(',').map((s) => s.trim()).filter(Boolean);
+        const venue = parts[0] || 'UK Theatre Venue';
+        const city = parts.length > 1 ? `${parts[parts.length - 1]}, UK` : 'United Kingdom';
+        const player = title
+          .replace(/^[-–\s]*(?:An?\s+(?:Exclusive\s+)?(?:Evening|Audience)\s+With|In\s+Conversation\s+With)\s+/i, '')
+          .replace(/[-–\s]+$/, '')
+          .trim();
+        if (!player || player.length < 4) continue;
+
+        const sport = classifyByHeadliner(player, title, '', /rugby|cricket|ben cohen|michael vaughan/i.test(title) ? 'other' : 'book');
+        events.push({
+          id: 'st_' + hrefM[1].replace(/[^a-z0-9]+/gi, '_').slice(0, 56),
+          player,
+          title,
+          sport,
+          date,
+          venue,
+          city,
+          link,
+          notes: `${title} live at ${venueFull || venue}. Official tickets via SeeTickets UK.`,
+          source: 'seetickets.com',
+          addedAt: todayStr,
+        });
+      }
+    } catch {}
+    await sleep(300);
+  }
+
+  // 16b. Sixth & I Washington DC (Authors, Politicians & Public Figures — clean JSON-LD)
+  try {
+    const html = await fetchText('https://www.sixthandi.org/events/', 10000);
+    const lds = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+    for (const m of lds) {
+      let arr;
+      try { arr = JSON.parse(m[1]); } catch { continue; }
+      const list = Array.isArray(arr) ? arr : [arr];
+      for (const ev of list) {
+        if (!ev || ev['@type'] !== 'Event' || !ev.name || !ev.startDate || !ev.url) continue;
+        const name = stripHtml(ev.name);
+        const desc = stripHtml(ev.description || '');
+        if (!/\b(in conversation|book|author|signing|meet\s*&\s*greet|senator|governor|president|journalist|memoir|talk)\b/i.test(`${name} ${desc}`)) continue;
+        if (/\b(shabbat|torah|hebrew|meditation|yoga|passover|hanukkah|purim|seder|minyan|havdalah)\b/i.test(name)) continue;
+        const date = String(ev.startDate).slice(0, 10);
+        if (date < todayStr) continue;
+
+        events.push({
+          id: 's6i_' + ev.url.split('/').filter(Boolean).pop().replace(/[^a-z0-9]+/g, '_').slice(0, 52),
+          player: name.slice(0, 80),
+          title: `${name} — Live Conversation & Book Event`,
+          sport: 'book',
+          date,
+          venue: 'Sixth & I Historic Synagogue',
+          city: 'Washington, DC',
+          link: ev.url,
+          notes: desc.slice(0, 260),
+          source: 'sixthandi.org',
+          addedAt: todayStr,
+        });
+      }
+    }
+  } catch {}
+
+  return events;
+}
+
+// ── 17. GOOGLE NEWS RSS — EUROPEAN CLUB SIGNINGS (Spain LaLiga, Italy Serie A, Germany Bundesliga) ──
+async function fetchEuropeanClubSigningsRSS() {
+  const events = [];
+  const FEEDS = [
+    { url: 'https://news.google.com/rss/search?q=%22firma+de+aut%C3%B3grafos%22+OR+%22sesi%C3%B3n+de+firmas%22+futbol+when:14d&hl=es&gl=ES&ceid=ES:es', country: 'Spain', lang: 'es' },
+    { url: 'https://news.google.com/rss/search?q=%22Autogrammstunde%22+Fu%C3%9Fball+OR+Bundesliga+when:14d&hl=de&gl=DE&ceid=DE:de', country: 'Germany', lang: 'de' },
+    { url: 'https://news.google.com/rss/search?q=%22meet+and+greet%22+OR+%22firma+autografi%22+calcio+OR+calciatore+when:14d&hl=it&gl=IT&ceid=IT:it', country: 'Italy', lang: 'it' },
+  ];
+  const EU_MONTHS = {
+    enero: '01', febrero: '02', marzo: '03', abril: '04', mayo: '05', junio: '06',
+    julio: '07', agosto: '08', septiembre: '09', octubre: '10', noviembre: '11', diciembre: '12',
+    gennaio: '01', febbraio: '02', aprile: '04', maggio: '05', giugno: '06',
+    luglio: '07', settembre: '09', ottobre: '10', novembre: '11', dicembre: '12',
+    januar: '01', februar: '02', märz: '03', maerz: '03', mai: '05', juni: '06',
+    juli: '07', oktober: '10', dezember: '12',
+  };
+
+  for (const feed of FEEDS) {
+    try {
+      const xml = await fetchText(feed.url, 10000);
+      const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)].map((m) => m[1]);
+      for (const raw of items.slice(0, 12)) {
+        const titleM = raw.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/i);
+        const linkM = raw.match(/<link>([\s\S]*?)<\/link>/i);
+        const pubM = raw.match(/<pubDate>([\s\S]*?)<\/pubDate>/i);
+        if (!titleM || !linkM) continue;
+        const title = stripHtml(titleM[1]).replace(/\s*[-–|]\s*[^-–|]{2,40}$/, '').trim();
+        const link = linkM[1].trim();
+        if (!/autogrammstunde|firma\s+de\s+aut[oó]grafos|sesi[oó]n\s+de\s+firmas|firma\s+autografi|meet\s*(?:&|and)\s*greet/i.test(title)) continue;
+        // Skip clearly past recap articles ("grande successo", "éxito", "video")
+        if (/\b(video|galer[ií]a|grande\s+successo|fotos|resumen|war\s+ein\s+erfolg|begeisterte)\b/i.test(title)) continue;
+
+        // Parse explicit EU date in title like "12. Dezember" or "15 de diciembre"
+        let date = null;
+        const dm = title.match(/\b(\d{1,2})\.?\s+(?:de\s+)?(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|gennaio|febbraio|aprile|maggio|giugno|luglio|settembre|ottobre|novembre|dicembre|januar|februar|m[äa]rz|mai|juni|juli|oktober|dezember)\b/i);
+        if (dm) {
+          const mo = EU_MONTHS[dm[2].toLowerCase()];
+          if (mo) {
+            const curMo = new Date().getMonth() + 1;
+            const curYr = new Date().getFullYear();
+            const yr = Number(mo) < curMo ? curYr + 1 : curYr;
+            date = `${yr}-${mo}-${dm[1].padStart(2, '0')}`;
+          }
+        }
+        // Only add when we have a confirmed upcoming date >= today
+        if (!date || date < todayStr) continue;
+
+        events.push({
+          id: 'gnews_' + `${feed.lang}_${date}_${title}`.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 54),
+          player: title.slice(0, 80),
+          title,
+          sport: 'soccer',
+          date,
+          venue: `Club / Sponsor Signing (${feed.country})`,
+          city: feed.country,
+          link,
+          notes: title,
+          source: 'news.google.com',
+          lang: feed.lang,
+          addedAt: todayStr,
+        });
+      }
+    } catch {}
+  }
+  return events;
+}
+
 // ── REPAIR EPIC/LEAP OFF-BY-ONE IN EXISTING DATA ─────────────────────────────
 function normAlphaNum(s) {
   return (s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -1221,7 +1622,7 @@ function repairEpicEvents(events) {
 
 async function main() {
   console.log('Fetching direct sports, Shopify, EU soccer & convention sources...');
-  const [cta, ss, l7, pba, fhq, pt12, gsc, psm, frcs, a1, epic, cacLfcc, scd, csm] = await Promise.all([
+  const [cta, ss, l7, pba, fhq, pt12, gsc, psm, frcs, a1, epic, cacLfcc, scd, csm, wf, fane, mon, stS6i, euNews] = await Promise.all([
     fetchCraveTheAutoJSON(),
     fetchSuperstarSpeakers(),
     fetchLegends7(),
@@ -1236,6 +1637,11 @@ async function main() {
     fetchCollectAConAndLFCC(),
     fetchSportsCollectorsDigest(),
     fetchCardShopMap(),
+    fetchWaterfrontAndUlsterHall(),
+    fetchFaneUK(),
+    fetchMonopolyEventsUK(),
+    fetchSeeTicketsAndSixthAndI(),
+    fetchEuropeanClubSigningsRSS(),
   ]);
   // Run Eventbrite separately with polite sequential throttle
   const eb = await fetchEventbriteDirect();
@@ -1243,6 +1649,11 @@ async function main() {
   console.log(`  CraveTheAuto JSON:        ${cta.length}`);
   console.log(`  Superstar Speakers (UK):  ${ss.length}`);
   console.log(`  A1 Sporting Speakers (UK):${a1.length}`);
+  console.log(`  Waterfront & Ulster Hall: ${wf.length}`);
+  console.log(`  Fane UK (Live Tours):     ${fane.length}`);
+  console.log(`  Monopoly Events (UK CC):  ${mon.length}`);
+  console.log(`  SeeTickets & Sixth & I:   ${stS6i.length}`);
+  console.log(`  EU Club Signings (GNews): ${euNews.length}`);
   console.log(`  Legends 7 (UK):           ${l7.length}`);
   console.log(`  Palm Beach Autographs:    ${pba.length}`);
   console.log(`  Powers Sports (Shopify):  ${psm.length}`);
@@ -1266,7 +1677,7 @@ async function main() {
   if (repaired > 0) console.log(`  Repaired ${repaired} shifted Epic/Leap entries`);
 
   const existingByLink = new Map(existing.map((e) => [e.link, e]));
-  const incoming = [...cta, ...ss, ...a1, ...l7, ...pba, ...psm, ...frcs, ...fhq, ...pt12, ...gsc, ...epic, ...eb, ...cacLfcc, ...scd, ...csm];
+  const incoming = [...cta, ...ss, ...a1, ...wf, ...fane, ...mon, ...stS6i, ...euNews, ...l7, ...pba, ...psm, ...frcs, ...fhq, ...pt12, ...gsc, ...epic, ...eb, ...cacLfcc, ...scd, ...csm];
 
   const byLink = new Map();
   // Keep valid upcoming existing events first
@@ -1295,7 +1706,12 @@ async function main() {
   const finalEvents = [...byLink.values()]
     .filter((ev) => !EB_SPAM_RE.test(`${ev.player || ''} ${ev.title || ''}`))
     .map((ev) => {
-      const verified = classifyByHeadliner(ev.player || '', ev.title || '', '', ev.sport || 'other');
+      const src = ev.source || '';
+      const verified = /fortheloveofwrestling\.co\.uk/i.test(src)
+        ? 'wrestling'
+        : /comicconvention(?:liverpool|scotland|wales|midlands|manchester)\.co\.uk/i.test(src)
+          ? 'celeb'
+          : classifyByHeadliner(ev.player || '', ev.title || '', '', ev.sport || 'other');
       const cleanNotes = ev.notes ? stripHtml(ev.notes) : ev.notes;
       return { ...ev, sport: verified || ev.sport || 'other', notes: cleanNotes };
     });
