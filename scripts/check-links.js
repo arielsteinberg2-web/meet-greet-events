@@ -60,48 +60,71 @@ async function checkLink(url, hops = 0) {
   });
 }
 
+// Treat only true dead HTTP statuses (404/410) as broken; 403/405/429 are WAF/HEAD-method blocks on live sites
+const isDeadStatus = (status) => status === 404 || status === 410;
+
 async function main() {
   const data = JSON.parse(readFileSync(DATA_FILE, 'utf8'));
-  const events = data.events;
+  const events = data.events || [];
 
-  let checked = 0, broken = 0, recovered = 0, skipped = 0;
-  let photoBroken = 0, photoCleared = 0;
+  let checked = 0, broken = 0, recovered = 0, skipped = 0, photoBroken = 0;
+  let dirty = false;
 
-  for (const ev of events) {
-    // ── Check event link ──────────────────────────────────────────────────
-    if (ev.link && ev.link.startsWith('http') && !SKIP_RE.test(ev.link)) {
-      const { ok, status } = await checkLink(ev.link);
-      checked++;
-      if (!ok) {
-        console.log(`BROKEN LINK [${status || 'timeout'}] ${ev.player} — ${ev.link}`);
-        ev.linkBroken = true;
-        broken++;
-      } else if (ev.linkBroken) {
-        console.log(`RECOVERED LINK [${status}] ${ev.player} — ${ev.link}`);
-        delete ev.linkBroken;
-        recovered++;
+  // Deduplicate identical URLs (e.g. shared convention/calendar links & thumbnails)
+  const linkCache = new Map();
+  const checkCached = async (url) => {
+    if (linkCache.has(url)) return linkCache.get(url);
+    const res = await checkLink(url);
+    linkCache.set(url, res);
+    return res;
+  };
+
+  // Run with bounded concurrency=10 (21 min -> ~25s)
+  const CONCURRENCY = 10;
+  let idx = 0;
+  const worker = async () => {
+    while (idx < events.length) {
+      const ev = events[idx++];
+      if (ev.link && ev.link.startsWith('http') && !SKIP_RE.test(ev.link)) {
+        const { ok, status } = await checkCached(ev.link);
+        checked++;
+        if (isDeadStatus(status)) {
+          console.log(`BROKEN LINK [${status}] ${ev.player} — ${ev.link}`);
+          if (!ev.linkBroken) { ev.linkBroken = true; dirty = true; }
+          broken++;
+        } else if (ok && ev.linkBroken) {
+          console.log(`RECOVERED LINK [${status}] ${ev.player} — ${ev.link}`);
+          delete ev.linkBroken;
+          dirty = true;
+          recovered++;
+        }
+      } else {
+        skipped++;
       }
-      await sleep(300);
-    } else {
-      skipped++;
-    }
 
-    // ── Check photo URL ───────────────────────────────────────────────────
-    if (ev.img && ev.img.startsWith('http')) {
-      const { ok, status } = await checkLink(ev.img);
-      if (!ok) {
-        console.log(`BROKEN PHOTO [${status || 'timeout'}] ${ev.player} — ${ev.img}`);
-        delete ev.img; // clear so Wikipedia auto-fetch can retry on next run
-        photoBroken++;
+      if (ev.img && ev.img.startsWith('http')) {
+        const { status } = await checkCached(ev.img);
+        if (isDeadStatus(status)) {
+          console.log(`BROKEN PHOTO [${status}] ${ev.player} — ${ev.img}`);
+          delete ev.img;
+          dirty = true;
+          photoBroken++;
+        }
       }
-      await sleep(200);
     }
+  };
+
+  await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
+
+  if (!dirty) {
+    console.log(`\nLink check done: ${checked} checked (${linkCache.size} unique URLs), 0 changes — skipping write.`);
+    return;
   }
 
   data.linkCheckedAt = new Date().toISOString();
-  writeFileSync(DATA_FILE, JSON.stringify(data, null, 2));
+  writeFileSync(DATA_FILE, JSON.stringify(data, null, 2) + '\n');
 
-  console.log(`\nLink check done: ${checked} links checked, ${broken} broken, ${recovered} recovered, ${skipped} skipped`);
+  console.log(`\nLink check done: ${checked} links checked (${linkCache.size} unique), ${broken} broken, ${recovered} recovered, ${skipped} skipped`);
   console.log(`Photo check done: ${photoBroken} broken photos cleared`);
 }
 

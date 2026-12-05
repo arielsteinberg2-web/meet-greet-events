@@ -2,13 +2,32 @@ name: Auto-update meet and greet events
 
 on:
   schedule:
-    - cron: '0 8,20 * * *'                  # Twice daily: 20 FREE direct scrapers + RSS + photos + IndexNow
-    - cron: '0 10 5,10,15,20,25,30 * *'     # Every 5 days: also runs SerpAPI + Ticketmaster + Instagram search (~6 runs/month)
+    # Unified twice-daily cadence (zero overlapping crons):
+    # - 08:00 UTC (UK/EU morning) & 20:00 UTC (US afternoon): Fast direct scrapers (15 sources) + Fresh IG Scanner (7 queries) + Incremental Photos
+    # - Every 3rd morning (day % 3 == 0 @ 08:00 UTC): Full 20 direct sources (adds slow bulk card-show/convention aggregators)
+    # - Every Monday 08:00 UTC: Weekly long-tail Search API + Ticketmaster Discovery + noMG resolver (0 ScraperAPI credits)
+    - cron: '0 8,20 * * *'
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Run mode (auto, fast, deep, full)'
+        required: false
+        default: 'full'
+        type: choice
+        options:
+          - auto
+          - fast
+          - deep
+          - full
+
+concurrency:
+  group: update-events
+  cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
 
@@ -22,17 +41,49 @@ jobs:
           node-version: '20'
           cache: 'npm'
 
-      - name: Install dependencies
-        run: npm ci || npm install
+      - name: Determine scraping tier for this run
+        id: plan
+        run: |
+          HOUR=$(date -u +%H)
+          DAY=$(date -u +%-d)
+          DOW=$(date -u +%u) # 1 = Monday
+          MODE="${{ github.event.inputs.mode || 'auto' }}"
 
+          DIRECT_TIER="fast"
+          RUN_WEEKLY="false"
+
+          if [ "$MODE" = "full" ]; then
+            DIRECT_TIER="all"
+            RUN_WEEKLY="true"
+          elif [ "$MODE" = "deep" ]; then
+            DIRECT_TIER="all"
+          elif [ "$MODE" = "auto" ]; then
+            # Morning slot (08:00 UTC, allow up to 11:59 UTC for GitHub cron jitter)
+            if [ "$HOUR" -lt 14 ]; then
+              if [ $((DAY % 3)) -eq 0 ]; then
+                DIRECT_TIER="all"
+              fi
+              if [ "$DOW" -eq 1 ]; then
+                RUN_WEEKLY="true"
+                DIRECT_TIER="all"
+              fi
+            fi
+          fi
+
+          echo "direct_tier=$DIRECT_TIER" >> "$GITHUB_OUTPUT"
+          echo "run_weekly=$RUN_WEEKLY" >> "$GITHUB_OUTPUT"
+          echo "Plan -> mode=$MODE | utc_hour=$HOUR | day=$DAY | dow=$DOW | direct_tier=$DIRECT_TIER | run_weekly=$RUN_WEEKLY"
+
+      # All scraping scripts use built-in Node 20 APIs (zero npm_modules needed),
+      # so npm ci + Astro build are deferred until AFTER we confirm data actually changed!
       - name: Auto-remove past seeds
         run: node scripts/clean-seeds.js
 
       - name: Validate seed dates
         run: node scripts/validate-seeds.js
 
-      - name: Run search & API event updater (every 5 days or manual dispatch)
-        if: github.event.schedule == '0 10 5,10,15,20,25,30 * *' || github.event_name == 'workflow_dispatch'
+      - name: Run weekly long-tail Search & Ticketmaster updater (Mondays / manual full)
+        if: steps.plan.outputs.run_weekly == 'true'
         run: node scripts/update-events.js
         env:
           SERPAPI_KEY_1: ${{ secrets.SERPAPI_KEY_1 }}
@@ -41,42 +92,64 @@ jobs:
           SERPAPI_KEY_4: ${{ secrets.SERPAPI_KEY_4 }}
           SERPER_KEY:    ${{ secrets.SERPER_KEY }}
           SERPER_KEY_2:  ${{ secrets.SERPER_KEY_2 }}
-          SEARCHAPI_KEY:  ${{ secrets.SEARCHAPI_KEY }}
-          SCRAPERAPI_KEY: ${{ secrets.SCRAPERAPI_KEY }}
-          TM_API_KEY:     ${{ secrets.TM_API_KEY }}
+          SEARCHAPI_KEY: ${{ secrets.SEARCHAPI_KEY }}
+          TM_API_KEY:    ${{ secrets.TM_API_KEY }}
 
-      - name: Fetch all 20 direct zero-quota sources (Shopify, UK/EU soccer, Fane, Waterfront, Monopoly, SeeTickets, CardShopMap, SCD, Eventbrite, Epic)
-        run: node scripts/fetch-direct-sports.js
+      - name: Fetch direct zero-quota sources (tier=${{ steps.plan.outputs.direct_tier }})
+        run: node scripts/fetch-direct-sports.js --tier=${{ steps.plan.outputs.direct_tier }}
 
-      - name: Scan fresh Instagram posts & reels + Pop-Up News RSS (past 7 days, twice daily)
+      - name: Scan fresh Instagram posts & reels + Pop-Up News RSS (past 7 days)
         run: node scripts/fetch-instagram-events.js
         env:
-          SERPER_KEY:     ${{ secrets.SERPER_KEY }}
-          SERPER_KEY_2:   ${{ secrets.SERPER_KEY_2 }}
-          SEARCHAPI_KEY:  ${{ secrets.SEARCHAPI_KEY }}
-          SERPAPI_KEY_1:  ${{ secrets.SERPAPI_KEY_1 }}
-          SERPAPI_KEY_2:  ${{ secrets.SERPAPI_KEY_2 }}
-          SERPAPI_KEY_3:  ${{ secrets.SERPAPI_KEY_3 }}
-          SERPAPI_KEY_4:  ${{ secrets.SERPAPI_KEY_4 }}
+          SERPER_KEY:    ${{ secrets.SERPER_KEY }}
+          SERPER_KEY_2:  ${{ secrets.SERPER_KEY_2 }}
+          SEARCHAPI_KEY: ${{ secrets.SEARCHAPI_KEY }}
+          SERPAPI_KEY_1: ${{ secrets.SERPAPI_KEY_1 }}
+          SERPAPI_KEY_2: ${{ secrets.SERPAPI_KEY_2 }}
+          SERPAPI_KEY_3: ${{ secrets.SERPAPI_KEY_3 }}
+          SERPAPI_KEY_4: ${{ secrets.SERPAPI_KEY_4 }}
 
-      - name: Enrich missing portrait photos from Wikipedia
+      - name: Enrich newly added events with Wikipedia portraits (incremental)
         run: node scripts/enrich-photos.js
 
+      - name: Check if event data actually changed
+        id: changes
+        run: |
+          if git diff --quiet data/live-events.json data/seeds.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No event changes detected — skipping npm ci, Astro build, deploy & IndexNow!"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Event changes detected — proceeding with build, commit & IndexNow."
+          fi
+
+      - name: Install dependencies (only when events changed)
+        if: steps.changes.outputs.changed == 'true'
+        run: npm ci --prefer-offline || npm install
+
       - name: Build Astro site (verify & generate sitemap for IndexNow)
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
         run: npm run build
 
       - name: Commit and push updated data
+        if: steps.changes.outputs.changed == 'true'
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/live-events.json data/seeds.json
+          if [ -f data/photo-cache.json ]; then
+            git add data/photo-cache.json
+          fi
           if git diff --staged --quiet; then
-            echo "No changes to commit."
+            echo "No staged changes to commit."
           else
             git commit -m "chore: auto-update live events $(date -u +%Y-%m-%dT%H:%MZ)"
             git pull --rebase
             git push
           fi
 
-      - name: Ping IndexNow with all sitemap URLs
+      - name: Ping IndexNow with updated sitemap URLs
+        if: steps.changes.outputs.changed == 'true'
         run: node scripts/ping-indexnow.js

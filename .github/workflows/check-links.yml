@@ -5,9 +5,14 @@ on:
     - cron: '0 6 * * 1'   # every Monday 06:00 UTC
   workflow_dispatch:        # allow manual trigger
 
+concurrency:
+  group: update-events
+  cancel-in-progress: false
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 6
     permissions:
       contents: write
 

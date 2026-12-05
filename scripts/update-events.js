@@ -66,7 +66,7 @@ const ALL_QUERIES = [
   { q: 'Formula 1 pilota autografi firma zona fan Gran Premio 2026',           lang: 'it' },
   { q: 'firma autografos futbolista OR autografi calciatore 2026',             lang: 'en' },
   { q: 'meet and greet sports player autograph signing 2026',                  lang: 'en' },
-  { q: 'site:cravetheauto.com autograph signing meet greet 2026',             lang: 'en' },
+  // cravetheauto.com removed from SerpAPI — scraped directly for free via JSON API in fetch-direct-sports.js
   { q: 'site:instagram.com gentlemanscutbourbon meet greet athlete signing',   lang: 'en' },
   { q: '"gentlemanscutbourbon" meet greet athlete autograph signing event',    lang: 'en' },
   // ── Organizers discovered via CraveTheAuto event pages ──
@@ -80,18 +80,12 @@ const ALL_QUERIES = [
   { q: 'site:indycardexchange.com autograph signing athlete appearance 2026',  lang: 'en' },
   { q: 'site:luckycardshows.com autograph signing card show athlete 2026',     lang: 'en' },
   { q: 'site:ultimatelegendsnight.com VIP meet greet legends event 2026',      lang: 'en' },
-  // ── New organizers discovered via deep scout ──
-  { q: 'site:palmbeachautographs.com autograph signing public event',         lang: 'en' },
+  // ── New organizers discovered via deep scout (direct-scraped domains removed to save quota) ──
   { q: 'site:bighornautographs.com autograph signing athlete appearance',      lang: 'en' },
   { q: 'site:513autographs.com autograph signing athlete appearance',          lang: 'en' },
-  { q: 'site:tsebuffalo.com autograph signing athlete appearance',             lang: 'en' },
   { q: 'site:signingshotline.com autograph appearance athlete 2026',           lang: 'en' },
   { q: 'site:sportscollectors.net signing appearance athlete 2026',            lang: 'en' },
-  { q: 'site:legends7.co.uk evening dinner meet greet athlete 2026',          lang: 'en' },
-  { q: 'site:authentic-autographs.com.au meet greet athlete signing 2026',    lang: 'en' },
-  { q: 'site:store.epic.leapevent.tech autograph signing meet greet athlete', lang: 'en' },
-  // ── UK event organizers ──
-  { q: 'site:superstarspeakers.co.uk evening meet greet autograph 2026',      lang: 'en' },
+  // ── UK event organizers (superstarspeakers & legends7 are scraped directly in fetch-direct-sports.js) ──
   { q: 'site:greenmountevents.co.uk signing meet greet autograph 2026',       lang: 'en' },
   { q: 'site:worldwidesigningsevents.co.uk meet greet signing 2026',          lang: 'en' },
   { q: 'site:allstarsignings.com autograph signing meet greet 2026',          lang: 'en' },
@@ -120,16 +114,10 @@ const ALL_QUERIES = [
   { q: 'soccer club fan weekend USA meet legends VIP experience 2026',         lang: 'en' },
   { q: 'Atletico Madrid Barcelona Real Madrid fan event meet greet USA 2026',  lang: 'en' },
   { q: 'Premier League club fan tour USA meet greet event 2026',               lang: 'en' },
-  // ── Talks venues ──
-  // SeatUnique / Fane — UK premium ticket platform for speaker/talks events (e.g. Usain Bolt at The O2)
+  // ── Talks venues (fane.co.uk & sixthandi.org are scraped directly in fetch-direct-sports.js) ──
   { q: 'site:seatunique.com/culture-tickets/talks VIP meet greet sport athlete 2026', lang: 'en' },
-  { q: 'site:fane.co.uk sport athlete VIP meet greet 2026',                  lang: 'en' },
   { q: 'site:92ny.org "in conversation" OR "an evening with" 2026',           lang: 'en' },
-  { q: 'site:92ny.org celebrity actor musician athlete author 2026',           lang: 'en' },
-  { q: '92ny.org event celebrity famous actor musician athlete 2026',          lang: 'en' },
-  { q: 'site:sixthandi.org famous celebrity politician speaker event 2026',   lang: 'en' },
   { q: 'university commencement speaker 2026 celebrity athlete famous',       lang: 'en' },
-  { q: 'commencement speaker 2026 announced famous celebrity',                lang: 'en' },
   { q: 'site:streicker.nyc sports celebrity speaker event 2026',              lang: 'en' },
   // ── Book signings — Italy ──
   { q: 'site:eventi.mondadoristore.it firma calciatore sportivo 2026',        lang: 'it' },
@@ -143,14 +131,7 @@ const ALL_QUERIES = [
   { q: 'site:londonfestivaloffootballwriting.org event author 2026',          lang: 'en' },
   // ── Book signings aggregator — US ──
   { q: 'site:booksigningcentral.com sports athlete signing 2026',             lang: 'en' },
-  // ── Eventbrite — sports & celebrity meet & greet events ──
-  { q: 'site:eventbrite.com autograph signing athlete meet greet 2026',       lang: 'en' },
-  { q: 'site:eventbrite.com soccer football player meet greet fan 2026',      lang: 'en' },
-  { q: 'site:eventbrite.com NBA basketball player signing appearance 2026',   lang: 'en' },
-  { q: 'site:eventbrite.com WWE boxing MMA fighter meet greet signing 2026',  lang: 'en' },
-  { q: 'site:eventbrite.com celebrity athlete book signing tour 2026',        lang: 'en' },
-  // Brand-partnership fan events (e.g. Nike, Dick's, Madison Reed, Oakley) don't appear in
-  // sports/signing categories — search by top athlete names directly on Eventbrite
+  // ── Eventbrite niche queries (generic Eventbrite US/UK/EU is scraped directly in fetch-direct-sports.js) ──
   { q: 'site:eventbrite.com "Paige Bueckers" OR "Caitlin Clark" OR "Angel Reese" fan appearance 2026', lang: 'en' },
   { q: 'site:eventbrite.com WNBA player fan event appearance meet 2026',      lang: 'en' },
   // Oakley / brand-store athlete appearances are posted on the athlete's personal Instagram,
@@ -228,23 +209,12 @@ const ALL_QUERIES = [
   { q: 'site:mlssoccer.com player appearance fan event signing 2026',        sport: 'soccer', lang: 'en' },
   { q: 'site:soccerex.com meet greet player experience appearance 2026',     sport: 'soccer', lang: 'en' },
   { q: '"soccer legends" "meet and greet" OR "VIP experience" 2026',         sport: 'soccer', lang: 'en' },
-  // ── World Leaders, Politicians & VIP "An Evening With" Speaking Tours (Obama, Fane, Waterfront, O2) ──
+  // ── World Leaders & VIP Speaking Tours (fane, waterfront, monopoly, seetickets & IG pop-ups have dedicated free/daily scrapers) ──
   { q: '"An Evening with" "Barack Obama" OR "Michelle Obama" OR "Bill Clinton" tickets 2026', sport: 'book', lang: 'en' },
-  { q: 'site:fane.co.uk "An Evening with" OR "In Conversation" tickets 2026',                 sport: 'book', lang: 'en' },
-  { q: 'site:waterfront.co.uk OR site:ulsterhall.co.uk "Evening with" OR "Legends" 2026',     sport: 'soccer', lang: 'en' },
-  { q: 'site:seetickets.com "An Evening With" football OR legend OR boxing 2026',             sport: 'soccer', lang: 'en' },
-  // ── Monopoly Events UK Comic-Cons (Comic Con Liverpool, Scotland, Wales, Midlands, Manchester) ──
-  { q: 'site:comicconventionliverpool.co.uk OR site:comicconventionscotland.co.uk guests 2026', sport: 'celeb', lang: 'en' },
-  { q: 'site:comicconventionwales.co.uk OR site:comicconventionmidlands.co.uk guests 2026',     sport: 'celeb', lang: 'en' },
-  { q: '"Comic Con Liverpool" OR "Comic Con Scotland" guest announcement photo op 2026',        sport: 'celeb', lang: 'en' },
-  // ── Spanish LaLiga, Italian Serie A & German Bundesliga Club / Store Player Signings ──
+  // ── Spanish LaLiga & German Bundesliga Club / Store Player Signings ──
   { q: 'site:getafecf.com OR site:atleticodemadrid.com OR site:valenciacf.com "firma de autógrafos" 2026', sport: 'soccer', lang: 'es' },
   { q: 'site:fcbarcelona.es OR site:realbetisbalompie.es OR site:athletic-club.eus "firma de autógrafos" 2026', sport: 'soccer', lang: 'es' },
   { q: '"Autogrammstunde" Bundesliga OR Bayern OR Dortmund OR HSV OR Schalke 2026',             sport: 'soccer', lang: 'de' },
-  // ── Last-Minute Instagram Pop-Up & Artist / Celebrity / Athlete Meet & Greets ──
-  { q: 'site:instagram.com/p/ "meet & greet" OR "meet and greet" "pop up" OR "merch pop up" 2026', sport: 'celeb', lang: 'en' },
-  { q: 'site:instagram.com/p/ "meet & greet" "minimum purchase" OR "free entry" OR "in-store" 2026', sport: 'celeb', lang: 'en' },
-  { q: 'site:instagram.com/p/ "meet and greet" Miami OR "New York" OR "Los Angeles" OR London 2026', sport: 'celeb', lang: 'en' },
 ];
 
 // ── INSTAGRAM ACCOUNTS — venue/organizer accounts to monitor via SerpAPI ──────
@@ -1204,27 +1174,19 @@ const INSTAGRAM_QUERIES = ACCOUNTS_TODAY.map(account => ({
   lang: 'en',
 }));
 
-// Rotate ALL_QUERIES to stay within monthly API quota.
-// First 16 (broad sport/celeb queries) run every time.
-// The remaining ~147 are split into 4 groups; one group runs per 4-day cycle.
-// Result: ~53 constant queries per run instead of 163, cycling full coverage every 16 days.
-// 2 groups × 4-day schedule = every query revisited every 8 days (within 10-day max).
-// ~90 queries/run. Early-month runs use full SerpAPI quota; later runs fall back to Serper.
-// Carry-forward preserves events found in quota-rich runs throughout the month.
-const CORE_QUERIES = ALL_QUERIES.slice(0, 16);
-const POOL_QUERIES = ALL_QUERIES.slice(16);
-const poolGroup = Math.floor(dayOfYear / 4) % 2;
-const POOL_TODAY  = POOL_QUERIES.filter((_, i) => i % 2 === poolGroup);
+// Rotate ALL_QUERIES across 3 groups (runs weekly -> ~55 queries/run = ~220/mo across 7 keys).
+const CORE_QUERIES = ALL_QUERIES.slice(0, 12);
+const POOL_QUERIES = ALL_QUERIES.slice(12);
+const poolGroup = Math.floor(dayOfYear / 7) % 3;
+const POOL_TODAY  = POOL_QUERIES.filter((_, i) => i % 3 === poolGroup);
 // ── VIP Nation + Live Nation — artist M&G upgrade packages (always run) ──────
 const VIPNATION_QUERIES = [
-  { q: 'site:vipnation.com "meet and greet" artist 2026',                   lang: 'en' },
-  { q: 'site:vipnation.com "meet & greet" VIP upgrade tour 2026',           lang: 'en' },
-  { q: 'site:vipnation.eu "meet and greet" OR "meet & greet" 2026',         lang: 'en' },
-  { q: 'site:livenation.com "meet and greet" "not a concert ticket" 2026',  lang: 'en' },
-  { q: 'site:livenation.com "pre-show m&g" OR "meet & greet upgrade" 2026', lang: 'en' },
+  { q: 'site:vipnation.com "meet and greet" OR "meet & greet" artist VIP 2026', lang: 'en' },
+  { q: 'site:vipnation.eu "meet and greet" OR "meet & greet" 2026',              lang: 'en' },
+  { q: 'site:livenation.com "meet and greet" OR "pre-show m&g" upgrade 2026',   lang: 'en' },
 ];
 
-console.log(`Query rotation: ${CORE_QUERIES.length} core + ${POOL_TODAY.length} pool (group ${poolGroup + 1}/2) + ${PLAYER_QUERIES.length} players + ${INSTAGRAM_QUERIES.length} instagram + ${VIPNATION_QUERIES.length} vipnation`);
+console.log(`Query rotation: ${CORE_QUERIES.length} core + ${POOL_TODAY.length} pool (group ${poolGroup + 1}/3) + ${PLAYER_QUERIES.length} players + ${INSTAGRAM_QUERIES.length} instagram + ${VIPNATION_QUERIES.length} vipnation`);
 
 // Final query list: core + today's pool slice + today's player queries + today's Instagram accounts + always-run VIP Nation/Live Nation
 const QUERIES = [...CORE_QUERIES, ...POOL_TODAY, ...PLAYER_QUERIES, ...INSTAGRAM_QUERIES, ...VIPNATION_QUERIES]
@@ -1945,59 +1907,19 @@ async function main() {
     await new Promise(r => setTimeout(r, 1100));
   }
 
-  // Direct-fetch LL12 city events (bypasses SerpAPI)
-  console.log('Fetching LL12 city pages directly...');
-  const ll12Events = await fetchLL12Events();
-  console.log(`LL12 direct: ${ll12Events.length} upcoming events found`);
-  results.push(...ll12Events);
-
-  // Direct-crawl CraveTheAuto listing page (catches same-day additions before Google indexes)
-  console.log('Fetching CraveTheAuto events directly...');
-  const ctaEvents = await fetchCraveTheAuto();
-  console.log(`CraveTheAuto direct: ${ctaEvents.length} events found`);
-  results.push(...ctaEvents);
-
-  // Direct-crawl Fiterman Sports
-  console.log('Fetching Fiterman Sports events directly...');
-  const fitermanEvents = await fetchFitermanSports();
-  console.log(`Fiterman Sports: ${fitermanEvents.length} events found`);
-  results.push(...fitermanEvents);
-
-  // Direct-crawl TSE Buffalo (Shopify — AUTOGRAPH TICKET products only)
-  console.log('Fetching TSE Buffalo events directly...');
-  const tseEvents = await fetchTSEBuffalo();
-  console.log(`TSE Buffalo: ${tseEvents.length} events found`);
-  results.push(...tseEvents);
-
-  // Direct-crawl Inscriptagraphs (Shopify, Las Vegas)
-  console.log('Fetching Inscriptagraphs events directly...');
-  const inscripEvents = await fetchInscriptagraphs();
-  console.log(`Inscriptagraphs: ${inscripEvents.length} events found`);
-  results.push(...inscripEvents);
-
-  // Direct-crawl Sportsworld USA (Shopify, Saugus MA)
-  console.log('Fetching Sportsworld USA events directly...');
-  const swusaEvents = await fetchSportsworldUSA();
-  console.log(`Sportsworld USA: ${swusaEvents.length} events found`);
-  results.push(...swusaEvents);
-
-  // Direct-crawl Authentic Autographs (AU, WordPress)
-  console.log('Fetching Authentic Autographs (AU) events directly...');
-  const authauEvents = await fetchAuthenticAutographs();
-  console.log(`Authentic Autographs AU: ${authauEvents.length} events found`);
-  results.push(...authauEvents);
-
-  // Direct-scrape Eventbrite search pages via ScraperAPI
-  console.log('Fetching Eventbrite events via ScraperAPI...');
-  const ebEvents = await fetchEventbriteEvents();
-  console.log(`Eventbrite: ${ebEvents.length} events found`);
-  results.push(...ebEvents);
-
-  // Direct-crawl Epic / Leap Event Technology (store.epic.leapevent.tech)
-  console.log('Fetching Epic/Leap Event Technology events directly...');
-  const epicEvents = await fetchEpicEvents();
-  console.log(`Epic/Leap: ${epicEvents.length} events found`);
-  results.push(...epicEvents);
+  // Direct-fetch free zero-quota storefronts & LL12 (CraveTheAuto, Eventbrite & Epic/Leap
+  // are already scraped directly without ScraperAPI in fetch-direct-sports.js — saves ~4,000+ credits/mo!)
+  console.log('Fetching LL12, Shopify & AU direct sources (0 ScraperAPI credits)...');
+  const [ll12Events, fitermanEvents, tseEvents, inscripEvents, swusaEvents, authauEvents] = await Promise.all([
+    fetchLL12Events(),
+    fetchFitermanSports(),
+    fetchTSEBuffalo(),
+    fetchInscriptagraphs(),
+    fetchSportsworldUSA(),
+    fetchAuthenticAutographs(),
+  ]);
+  console.log(`Direct zero-quota sources: LL12=${ll12Events.length}, Fiterman=${fitermanEvents.length}, TSE=${tseEvents.length}, Inscript=${inscripEvents.length}, SWUSA=${swusaEvents.length}, AuthAU=${authauEvents.length}`);
+  results.push(...ll12Events, ...fitermanEvents, ...tseEvents, ...inscripEvents, ...swusaEvents, ...authauEvents);
 
   // De-duplicate by link
   const seen   = new Set();
@@ -2057,27 +1979,8 @@ async function main() {
 
   console.log(`Found ${future.length} live events this run; ${carried.length} carried from previous; ${finalEvents.length} total`);
 
-  // ── WIKI IMAGE ENRICHMENT — fill missing img from Wikipedia thumbnails ────────
-  // wikiLookup is already cached for players seen during this run; new calls are
-  // needed only for athletes (who skip wiki-check in parseOrganic). One call per
-  // unique player name. Skip multi-person entries (contain & / vs).
-  {
-    const toEnrich = finalEvents.filter(e => !e.img && e.player && !/\s+(&|vs\.?)\s+/i.test(e.player));
-    const uniquePlayers = [...new Set(toEnrich.map(e => e.player))];
-    console.log(`Wiki img enrichment: ${uniquePlayers.length} unique players without img`);
-    for (const name of uniquePlayers) {
-      const wasCached = WIKI_CACHE.has(name);
-      let { img } = await wikiLookup(name);
-      // Fallback: Google image search via Serper when Wikipedia has no thumbnail
-      if (!img) img = await fetchSerperImage(name);
-      if (img) {
-        for (const ev of finalEvents) {
-          if (!ev.img && ev.player === name) ev.img = img;
-        }
-      }
-      if (!wasCached) await new Promise(r => setTimeout(r, 300));
-    }
-  }
+  // Portrait photo enrichment is handled by scripts/enrich-photos.js right after this step
+  // (batched, fame-ranked Wikipedia lookup with 0 Serper Image Search credits).
 
   // ── noMG CHECKER — rotate through unconfirmed M&G events, search for updates ─
   const noMGEvents = finalEvents.filter(e => e.noMG && new Date(e.date + 'T12:00:00') >= today);
@@ -2109,12 +2012,19 @@ async function main() {
     }
   }
 
+  finalEvents.sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.link || '').localeCompare(b.link || ''));
+  const prevSorted = [...prevEvents].sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.link || '').localeCompare(b.link || ''));
+  if (JSON.stringify(finalEvents) === JSON.stringify(prevSorted)) {
+    console.log('No event changes in update-events.js — skipping write.');
+    return;
+  }
+
   mkdirSync(join(__dirname, '../data'), { recursive: true });
   writeFileSync(OUT_FILE, JSON.stringify({
     generatedAt: new Date().toISOString(),
     count: finalEvents.length,
     events: finalEvents,
-  }, null, 2));
+  }, null, 2) + '\n');
 
   console.log(`Written to ${OUT_FILE}`);
 }

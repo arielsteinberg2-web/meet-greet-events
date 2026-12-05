@@ -889,17 +889,18 @@ const EB_QUERIES = [
   { url: 'https://www.eventbrite.com/d/united-states/celebrity-meet-and-greet/', country: 'USA', defaultSport: 'celeb' },
 ];
 
-async function fetchEventbriteDirect() {
+async function fetchEventbriteDirect(maxQueries = EB_QUERIES.length) {
   const events = [];
   const seenUrl = new Set();
   let consecutive429 = 0;
 
-  // Rotate start offset daily so automated runs smoothly cover every country/page without hitting rate limits
-  const dayOffset = Math.floor(Date.now() / 86400000) % EB_QUERIES.length;
+  // Rotate start offset by half-day slot so fast 24-query slices cover all 72 pages every 1.5 days with zero 429s
+  const halfDaySlot = Math.floor(Date.now() / 43200000);
+  const startOffset = (halfDaySlot * Math.min(maxQueries, EB_QUERIES.length)) % EB_QUERIES.length;
   const orderedQueries = [
-    ...EB_QUERIES.slice(dayOffset),
-    ...EB_QUERIES.slice(0, dayOffset),
-  ];
+    ...EB_QUERIES.slice(startOffset),
+    ...EB_QUERIES.slice(0, startOffset),
+  ].slice(0, maxQueries);
 
   // Sequential polite throttle with circuit-breaker on consecutive 429s
   for (const q of orderedQueries) {
@@ -1621,8 +1622,14 @@ function repairEpicEvents(events) {
 }
 
 async function main() {
-  console.log('Fetching direct sports, Shopify, EU soccer & convention sources...');
-  const [cta, ss, l7, pba, fhq, pt12, gsc, psm, frcs, a1, epic, cacLfcc, scd, csm, wf, fane, mon, stS6i, euNews] = await Promise.all([
+  const tierArg = process.argv.find((a) => a.startsWith('--tier='));
+  const tier = tierArg ? tierArg.split('=')[1].toLowerCase() : 'all';
+  const isFast = tier === 'fast';
+
+  console.log(`Fetching direct sources [tier=${tier}]...`);
+
+  // Fast tier (15 high-churn sources — runs twice daily)
+  const fastPromise = Promise.all([
     fetchCraveTheAutoJSON(),
     fetchSuperstarSpeakers(),
     fetchLegends7(),
@@ -1631,20 +1638,35 @@ async function main() {
     fetchPrimeTime12(),
     fetchGrandSlam(),
     fetchPowersSports(),
-    fetchFrontRowCardShow(),
     fetchA1SportingSpeakers(),
-    fetchEpicDirect(),
-    fetchCollectAConAndLFCC(),
-    fetchSportsCollectorsDigest(),
-    fetchCardShopMap(),
     fetchWaterfrontAndUlsterHall(),
     fetchFaneUK(),
     fetchMonopolyEventsUK(),
     fetchSeeTicketsAndSixthAndI(),
     fetchEuropeanClubSigningsRSS(),
   ]);
-  // Run Eventbrite separately with polite sequential throttle
-  const eb = await fetchEventbriteDirect();
+
+  // Deep/slow tier (5 quarterly/heavy bulk sources — runs every 3 days or manual dispatch)
+  const deepPromise = isFast
+    ? Promise.resolve([[], [], [], [], []])
+    : Promise.all([
+        fetchFrontRowCardShow(),
+        fetchEpicDirect(),
+        fetchCollectAConAndLFCC(),
+        fetchSportsCollectorsDigest(),
+        fetchCardShopMap(),
+      ]);
+
+  // Run Eventbrite in parallel with other domains (its internal loop stays politely throttled sequentially)
+  const [
+    [cta, ss, l7, pba, fhq, pt12, gsc, psm, a1, wf, fane, mon, stS6i, euNews],
+    [frcs, epic, cacLfcc, scd, csm],
+    eb,
+  ] = await Promise.all([
+    fastPromise,
+    deepPromise,
+    fetchEventbriteDirect(isFast ? 24 : EB_QUERIES.length),
+  ]);
 
   console.log(`  CraveTheAuto JSON:        ${cta.length}`);
   console.log(`  Superstar Speakers (UK):  ${ss.length}`);
@@ -1657,21 +1679,27 @@ async function main() {
   console.log(`  Legends 7 (UK):           ${l7.length}`);
   console.log(`  Palm Beach Autographs:    ${pba.length}`);
   console.log(`  Powers Sports (Shopify):  ${psm.length}`);
-  console.log(`  Front Row Card Show:      ${frcs.length}`);
   console.log(`  Fan HQ (Shopify):         ${fhq.length}`);
   console.log(`  PrimeTime12 (Shopify):    ${pt12.length}`);
   console.log(`  Grand Slam (Shopify):     ${gsc.length}`);
-  console.log(`  Epic/Leap Direct SSR:     ${epic.length}`);
   console.log(`  Eventbrite (UK/EU/US):    ${eb.length}`);
-  console.log(`  Collect-A-Con & LFCC UK:  ${cacLfcc.length}`);
-  console.log(`  Sports Collectors Digest: ${scd.length}`);
-  console.log(`  CardShopMap (US Shows):   ${csm.length}`);
+  if (!isFast) {
+    console.log(`  Front Row Card Show:      ${frcs.length}`);
+    console.log(`  Epic/Leap Direct SSR:     ${epic.length}`);
+    console.log(`  Collect-A-Con & LFCC UK:  ${cacLfcc.length}`);
+    console.log(`  Sports Collectors Digest: ${scd.length}`);
+    console.log(`  CardShopMap (US Shows):   ${csm.length}`);
+  } else {
+    console.log('  [Skipped 5 slow/bulk sources in --tier=fast mode]');
+  }
 
   let existing = [];
   if (existsSync(DATA_FILE)) {
     const parsed = JSON.parse(readFileSync(DATA_FILE, 'utf8'));
     existing = Array.isArray(parsed.events) ? parsed.events : [];
   }
+
+  const prevSnapshot = JSON.stringify(existing);
 
   const repaired = repairEpicEvents(existing);
   if (repaired > 0) console.log(`  Repaired ${repaired} shifted Epic/Leap entries`);
@@ -1714,7 +1742,14 @@ async function main() {
           : classifyByHeadliner(ev.player || '', ev.title || '', '', ev.sport || 'other');
       const cleanNotes = ev.notes ? stripHtml(ev.notes) : ev.notes;
       return { ...ev, sport: verified || ev.sport || 'other', notes: cleanNotes };
-    });
+    })
+    .sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.link || '').localeCompare(b.link || ''));
+
+  const nextSnapshot = JSON.stringify(finalEvents);
+  if (nextSnapshot === prevSnapshot) {
+    console.log(`\nNo event changes (${finalEvents.length} total) — skipping live-events.json write to avoid no-op deploy.`);
+    return;
+  }
 
   const bySport = {};
   for (const e of finalEvents) bySport[e.sport] = (bySport[e.sport] || 0) + 1;

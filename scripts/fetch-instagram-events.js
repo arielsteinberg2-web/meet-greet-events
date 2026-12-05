@@ -45,14 +45,14 @@ const PROVIDERS = [
 
 const deadProviders = new Set();
 
-// ── 8 DAILY PAST-7-DAYS (`qdr:w`) INSTAGRAM POST & REEL QUERIES ──────────────
+// ── 6 CONSOLIDATED DAILY PAST-7-DAYS (`qdr:w`) INSTAGRAM POST & REEL QUERIES ─
 const IG_DAILY_QUERIES = [
   {
     q: 'site:instagram.com/p/ ("meet & greet" OR "meet and greet") ("pop-up" OR "pop up" OR "merch" OR "in-store" OR "free entry")',
     hintSport: 'celeb',
   },
   {
-    q: 'site:instagram.com/p/ ("meet & greet" OR "meet and greet" OR "autograph signing") (NBA OR NFL OR MLB OR NHL OR WWE OR UFC OR boxing)',
+    q: 'site:instagram.com/p/ ("meet & greet" OR "autograph signing" OR "photo op") (NBA OR NFL OR MLB OR NHL OR WWE OR UFC OR boxing)',
     hintSport: null,
   },
   {
@@ -60,19 +60,11 @@ const IG_DAILY_QUERIES = [
     hintSport: null,
   },
   {
-    q: 'site:instagram.com/p/ ("firma de autógrafos" OR "sesión de firmas" OR "meet & greet") (futbol OR fútbol OR LaLiga OR "Real Madrid" OR Barcelona OR Getafe OR Atlético)',
+    q: 'site:instagram.com/p/ ("firma de autógrafos" OR "sesión de firmas" OR "Autogrammstunde" OR "firma autografi" OR "séance de dédicaces") (LaLiga OR Bundesliga OR "Serie A" OR futbol OR football OR calcio)',
     hintSport: 'soccer',
   },
   {
-    q: 'site:instagram.com/p/ ("Autogrammstunde" OR "Signierstunde" OR "firma autografi" OR "séance de dédicaces") (Bundesliga OR Bayern OR Dortmund OR "Serie A" OR calcio OR football)',
-    hintSport: 'soccer',
-  },
-  {
-    q: 'site:instagram.com/p/ ("book signing" OR "signing tour" OR "meet the author") (tickets OR RSVP OR Waterstones OR "Barnes & Noble" OR bookshop)',
-    hintSport: 'book',
-  },
-  {
-    q: 'site:instagram.com/p/ ("comic con" OR "fan expo" OR "guest announcement") ("photo op" OR "autograph" OR "meet")',
+    q: 'site:instagram.com/p/ ("book signing" OR "signing tour" OR "comic con" OR "fan expo" OR "guest announcement") ("photo op" OR "autograph" OR tickets OR RSVP)',
     hintSport: 'celeb',
   },
   {
@@ -434,10 +426,13 @@ async function searchGoogle(q, tbs = 'qdr:w') {
   return { provider: 'none', items: [] };
 }
 
-async function processSearchItem(item, hintSport, isInstagramOnly) {
+async function processSearchItem(item, hintSport, isInstagramOnly, existingLinks = null) {
   const rawLink = item.link || '';
   if (!rawLink) return null;
   if (isInstagramOnly && !/instagram\.com\/(?:[^/]+\/)?(p|reel)\//i.test(rawLink)) return null;
+
+  const link = isInstagramOnly ? normalizeIgLink(rawLink) : rawLink;
+  if (existingLinks && existingLinks.has(link)) return null; // Skip already-stored URLs before calling Wikipedia!
 
   const title = decodeEntities(item.title);
   const snippet = decodeEntities(item.snippet);
@@ -458,7 +453,6 @@ async function processSearchItem(item, hintSport, isInstagramOnly) {
   }
   if (!verified) return null;
 
-  const link = isInstagramOnly ? normalizeIgLink(rawLink) : rawLink;
   const city = inferCity(combined);
   const sport = inferSport(combined, verified.desc, hintSport);
   const priceM = combined.match(/(?:free entry|free admission|(?:£|\$|€)\s*\d+(?:\.\d{2})?)/i);
@@ -486,7 +480,7 @@ async function processSearchItem(item, hintSport, isInstagramOnly) {
 }
 
 // ── ZERO-QUOTA GOOGLE NEWS RSS POP-UP & SIGNING LAYER ────────────────────────
-async function fetchNewsPopupRss() {
+async function fetchNewsPopupRss(existingLinks) {
   const found = [];
   for (const feed of NEWS_RSS_QUERIES) {
     try {
@@ -498,7 +492,7 @@ async function fetchNewsPopupRss() {
         const title = decodeEntities(m[1].match(/<title>([\s\S]*?)<\/title>/i)?.[1] || '');
         const link = decodeEntities(m[1].match(/<link>([\s\S]*?)<\/link>/i)?.[1] || '');
         const desc = decodeEntities(m[1].match(/<description>([\s\S]*?)<\/description>/i)?.[1] || '');
-        const ev = await processSearchItem({ title, link, snippet: desc }, feed.hintSport, false);
+        const ev = await processSearchItem({ title, link, snippet: desc }, feed.hintSport, false, existingLinks);
         if (ev) found.push(ev);
       }
     } catch {}
@@ -510,73 +504,68 @@ async function main() {
   console.log(`=== fetch-instagram-events.js (${TODAY_ISO}) ===`);
   const discovered = [];
 
+  // Pre-load existing links so repeated qdr:w search hits short-circuit BEFORE Wikipedia API calls
+  let live = null;
+  let existing = [];
+  const seenLinks = new Set();
+  if (existsSync(LIVE_FILE)) {
+    live = JSON.parse(readFileSync(LIVE_FILE, 'utf8'));
+    existing = Array.isArray(live.events) ? live.events : [];
+    for (const e of existing) {
+      const k = normalizeIgLink(e.link || '');
+      if (k) seenLinks.add(k);
+    }
+  }
+
   if (PROVIDERS.length === 0) {
     console.log('No search API keys in env (local run) — skipping Search API Instagram queries, running free RSS layer only.');
   } else {
-    // 1. Run the 8 daily past-7-days Instagram post & reel queries
+    // 1. Run the 6 consolidated past-7-days Instagram post & reel queries
     for (const qObj of IG_DAILY_QUERIES) {
       const { provider, items } = await searchGoogle(qObj.q, 'qdr:w');
       let added = 0;
       for (const item of items) {
-        const ev = await processSearchItem(item, qObj.hintSport, true);
-        if (ev) { discovered.push(ev); added++; }
+        const ev = await processSearchItem(item, qObj.hintSport, true, seenLinks);
+        if (ev) { discovered.push(ev); seenLinks.add(ev.link); added++; }
       }
-      console.log(`  [IG ${provider}] ${items.length} hits -> ${added} verified upcoming | ${qObj.q.slice(0, 62)}`);
-      await sleep(700);
+      console.log(`  [IG ${provider}] ${items.length} hits -> ${added} new verified | ${qObj.q.slice(0, 58)}`);
+      await sleep(500);
     }
 
-    // 2. Rotate 2 high-signal organizer/club Instagram handles per run (qdr:m = past 30 days)
-    const offset = (DAY_OF_YEAR * 2) % HIGH_SIGNAL_IG_HANDLES.length;
-    const batch = [
-      HIGH_SIGNAL_IG_HANDLES[offset],
-      HIGH_SIGNAL_IG_HANDLES[(offset + 1) % HIGH_SIGNAL_IG_HANDLES.length],
-    ];
-    for (const acc of batch) {
-      const q = `site:instagram.com/${acc.handle}/ ("meet" OR "greet" OR "signing" OR "autograph" OR "photo op" OR "firma" OR "Autogrammstunde" OR "tickets")`;
-      const { provider, items } = await searchGoogle(q, 'qdr:m');
-      let added = 0;
-      for (const item of items) {
-        const ev = await processSearchItem(item, acc.sport, true);
-        if (ev) { discovered.push(ev); added++; }
-      }
-      console.log(`  [IG @${acc.handle} ${provider}] ${items.length} hits -> ${added} verified upcoming`);
-      await sleep(700);
+    // 2. Rotate 1 high-signal organizer/club Instagram handle per run (2/day = full cycle every 10 days)
+    const runSlot = TODAY.getUTCHours() < 14 ? 0 : 1;
+    const acc = HIGH_SIGNAL_IG_HANDLES[(DAY_OF_YEAR * 2 + runSlot) % HIGH_SIGNAL_IG_HANDLES.length];
+    const q = `site:instagram.com/${acc.handle}/ ("meet" OR "greet" OR "signing" OR "autograph" OR "photo op" OR "firma" OR "Autogrammstunde" OR "tickets")`;
+    const { provider, items } = await searchGoogle(q, 'qdr:m');
+    let added = 0;
+    for (const item of items) {
+      const ev = await processSearchItem(item, acc.sport, true, seenLinks);
+      if (ev) { discovered.push(ev); seenLinks.add(ev.link); added++; }
     }
+    console.log(`  [IG @${acc.handle} ${provider}] ${items.length} hits -> ${added} new verified`);
   }
 
   // 3. Always run zero-quota Google News RSS pop-up/signing feed
-  const rssEvents = await fetchNewsPopupRss();
-  console.log(`  [Pop-Up/M&G News RSS] ${rssEvents.length} verified upcoming`);
+  const rssEvents = await fetchNewsPopupRss(seenLinks);
+  console.log(`  [Pop-Up/M&G News RSS] ${rssEvents.length} new verified`);
   discovered.push(...rssEvents);
 
-  if (discovered.length === 0) {
-    console.log('No new Instagram/pop-up events discovered this run.');
+  if (discovered.length === 0 || !live) {
+    console.log('No new Instagram/pop-up events discovered this run — skipping write.');
     return;
   }
 
-  // Merge cleanly into data/live-events.json without dropping anything
-  if (!existsSync(LIVE_FILE)) return;
-  const live = JSON.parse(readFileSync(LIVE_FILE, 'utf8'));
-  const existing = Array.isArray(live.events) ? live.events : [];
-  const seenLinks = new Set(existing.map((e) => normalizeIgLink(e.link || '')));
-
-  let mergedCount = 0;
   for (const ev of discovered) {
-    const key = normalizeIgLink(ev.link);
-    if (!key || seenLinks.has(key)) continue;
-    seenLinks.add(key);
     existing.push(ev);
-    mergedCount++;
     console.log(`  + NEW: [${ev.sport}] ${ev.player} (${ev.date}) ${ev.city} -> ${ev.link}`);
   }
+  existing.sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.link || '').localeCompare(b.link || ''));
 
-  if (mergedCount > 0) {
-    live.generatedAt = new Date().toISOString();
-    live.count = existing.length;
-    live.events = existing;
-    writeFileSync(LIVE_FILE, JSON.stringify(live, null, 2) + '\n');
-    console.log(`Merged ${mergedCount} new Instagram/pop-up events into live-events.json (total: ${existing.length})`);
-  }
+  live.generatedAt = new Date().toISOString();
+  live.count = existing.length;
+  live.events = existing;
+  writeFileSync(LIVE_FILE, JSON.stringify(live, null, 2) + '\n');
+  console.log(`Merged ${discovered.length} new Instagram/pop-up events into live-events.json (total: ${existing.length})`);
 }
 
 main().catch((err) => {

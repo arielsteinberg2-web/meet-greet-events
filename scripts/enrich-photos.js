@@ -17,6 +17,27 @@ import { fileURLToPath } from 'url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const LIVE_FILE = join(__dirname, '../data/live-events.json');
 const SEEDS_FILE = join(__dirname, '../data/seeds.json');
+const CACHE_FILE = join(__dirname, '../data/photo-cache.json');
+const FULL_MODE = process.argv.includes('--full');
+const CACHE_TTL_DAYS = 30;
+const TODAY_ISO = new Date().toISOString().slice(0, 10);
+
+function loadMissCache() {
+  if (FULL_MODE || !existsSync(CACHE_FILE)) return {};
+  try {
+    const raw = JSON.parse(readFileSync(CACHE_FILE, 'utf8'));
+    const cutoff = Date.now() - CACHE_TTL_DAYS * 86400000;
+    const fresh = {};
+    for (const [k, iso] of Object.entries(raw || {})) {
+      if (typeof iso === 'string' && new Date(`${iso}T00:00:00Z`).getTime() >= cutoff) {
+        fresh[k] = iso;
+      }
+    }
+    return fresh;
+  } catch {
+    return {};
+  }
+}
 
 const HEADERS = {
   'User-Agent': 'MeetGreetEventsBot/2.3 (https://meetandgreet.events; hello@meetandgreet.events)',
@@ -258,45 +279,70 @@ async function searchWikiPerson(name, sport) {
   return null;
 }
 
-async function enrichList(events, label) {
-  const eventCandidates = events.map((ev) => ({
+async function enrichList(events, label, missCache) {
+  // In incremental mode (default), skip events that ALREADY have a verified Wikimedia/HTTP portrait!
+  // Use `--full` for a periodic full fame-rank audit.
+  const targetEvents = FULL_MODE
+    ? events
+    : events.filter((ev) => !(ev.img && ev.img.startsWith('http')));
+
+  const eventCandidates = targetEvents.map((ev) => ({
     ev,
     people: extractAllAttendingPeople(ev),
   }));
 
-  // Gather ALL unique attending names across all events (so multi-guest events can compare fame!)
-  const uniqueNames = [...new Set(eventCandidates.flatMap((x) => x.people))];
-  console.log(`[${label}] ${events.length} events | ${uniqueNames.length} unique attending participants`);
+  // Gather unique attending names (excluding recent 30-day cache misses in incremental mode)
+  const uniqueNames = [
+    ...new Set(
+      eventCandidates
+        .flatMap((x) => x.people)
+        .filter((name) => FULL_MODE || !missCache[name.toLowerCase()])
+    ),
+  ];
+
+  console.log(
+    `[${label}] mode=${FULL_MODE ? 'full' : 'incremental'} | ${targetEvents.length}/${events.length} unchecked | ${uniqueNames.length} uncached participants`
+  );
+
+  if (uniqueNames.length === 0) {
+    return { changed: 0, cacheDirty: false };
+  }
 
   // Step 1: Fast batch lookup (thumbnail + 30-day Wikipedia pageviews)
   const wikiMap = await batchWikiLookup(uniqueNames);
   console.log(`  Batch exact hits (with pageviews): ${wikiMap.size}`);
 
-  // Step 2: Search for unmatched names (also handles McHale/O'Neal casing differences in multi-guest lists)
+  // Step 2: Search for unmatched names
   const toSearch = [];
   const seenSearch = new Set();
   for (const { ev, people } of eventCandidates) {
     for (const p of people.slice(0, 3)) {
       const k = p.toLowerCase();
-      if (wikiMap.has(k) || seenSearch.has(k)) continue;
+      if (wikiMap.has(k) || seenSearch.has(k) || (!FULL_MODE && missCache[k])) continue;
       seenSearch.add(k);
       toSearch.push({ name: p, sport: ev.sport || 'other' });
     }
   }
   console.log(`  Searching ${toSearch.length} remaining names...`);
+  let cacheDirty = false;
   for (const item of toSearch) {
     const hit = await searchWikiPerson(item.name, item.sport);
-    if (hit) wikiMap.set(item.name.toLowerCase(), hit);
+    if (hit) {
+      wikiMap.set(item.name.toLowerCase(), hit);
+    } else {
+      missCache[item.name.toLowerCase()] = TODAY_ISO;
+      cacheDirty = true;
+    }
   }
 
-  // Step 3: Assign the MOST FAMOUS attending participant's photo to EVERY event (and clear any non-attending photo!)
+  // Step 3: Assign the MOST FAMOUS attending participant's photo to EVERY target event
   let updated = 0;
   let cleared = 0;
   let multiPicked = 0;
 
   for (const { ev, people } of eventCandidates) {
     if (people.length === 0) {
-      if (ev.img) { delete ev.img; cleared++; }
+      if (FULL_MODE && ev.img) { delete ev.img; cleared++; }
       continue;
     }
 
@@ -305,8 +351,7 @@ async function enrichList(events, label) {
       .filter((x) => Boolean(x.info?.thumb));
 
     if (matched.length === 0) {
-      // Do NOT keep an unverified/mismatched previous fallback photo
-      if (ev.img) {
+      if (FULL_MODE && ev.img) {
         const imgLower = decodeURIComponent(ev.img).toLowerCase();
         const matchesAnyAttending = people.some((p) => {
           const last = p.toLowerCase().split(/\s+/).pop();
@@ -320,7 +365,6 @@ async function enrichList(events, label) {
       continue;
     }
 
-    // Sort descending by 30-day Wikipedia pageviews -> MOST FAMOUS ATTENDING PARTICIPANT WINS!
     matched.sort((a, b) => (b.info.views || 0) - (a.info.views || 0));
     const best = matched[0];
     if (matched.length > 1) multiPicked++;
@@ -333,21 +377,31 @@ async function enrichList(events, label) {
 
   const withImg = events.filter((e) => e.img && e.img.startsWith('http')).length;
   console.log(
-    `[${label}] Updated ${updated} | Cleared ${cleared} non-attending | Fame-ranked ${multiPicked} multi-guest events -> ${withImg}/${events.length} events have verified most-famous participant photo`
+    `[${label}] Updated ${updated} | Cleared ${cleared} | Fame-ranked ${multiPicked} multi-guest -> ${withImg}/${events.length} events have verified photo`
   );
-  return updated + cleared;
+  return { changed: updated + cleared, cacheDirty };
 }
 
 async function main() {
+  const missCache = loadMissCache();
+  let cacheDirty = false;
+
   if (existsSync(LIVE_FILE)) {
     const live = JSON.parse(readFileSync(LIVE_FILE, 'utf8'));
-    const changed = await enrichList(live.events || [], 'live-events.json');
-    if (changed > 0) writeFileSync(LIVE_FILE, JSON.stringify(live, null, 2) + '\n');
+    const res = await enrichList(live.events || [], 'live-events.json', missCache);
+    if (res.cacheDirty) cacheDirty = true;
+    if (res.changed > 0) writeFileSync(LIVE_FILE, JSON.stringify(live, null, 2) + '\n');
   }
   if (existsSync(SEEDS_FILE)) {
     const seeds = JSON.parse(readFileSync(SEEDS_FILE, 'utf8'));
-    const changed = await enrichList(seeds.events || [], 'seeds.json');
-    if (changed > 0) writeFileSync(SEEDS_FILE, JSON.stringify(seeds, null, 2) + '\n');
+    const res = await enrichList(seeds.events || [], 'seeds.json', missCache);
+    if (res.cacheDirty) cacheDirty = true;
+    if (res.changed > 0) writeFileSync(SEEDS_FILE, JSON.stringify(seeds, null, 2) + '\n');
+  }
+  if (cacheDirty) {
+    const sortedCache = Object.fromEntries(Object.entries(missCache).sort(([a], [b]) => a.localeCompare(b)));
+    writeFileSync(CACHE_FILE, JSON.stringify(sortedCache, null, 2) + '\n');
+    console.log(`[photo-cache.json] Saved ${Object.keys(sortedCache).length} 30-day cached misses.`);
   }
 }
 
