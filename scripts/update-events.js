@@ -774,21 +774,31 @@ async function fetchFitermanSports() {
       const date = `${year}-${mo}-${day.padStart(2,'0')}`;
       if (new Date(date + 'T00:00:00') < now) continue;
 
+      // Decode HTML entities (e.g. &#8211; -> –) before parsing player & city
+      const cleanTitle = rawTitle
+        .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+        .replace(/&amp;/gi, '&')
+        .replace(/&ndash;/gi, '–')
+        .replace(/&mdash;/gi, '—')
+        .replace(/&[a-z]+;/gi, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
       // Title: "Shawn Kemp (PUBLIC AUTOGRAPH EVENT) Fiterman Sports – League City, TX"
       // Extract player name = text before first "(" or "–"
-      const playerRaw = rawTitle.replace(/&[a-z]+;/gi, ' ').split(/[\(–]/)[0].trim();
+      const playerRaw = cleanTitle.split(/[\(–—]/)[0].trim();
       if (!playerRaw || playerRaw.split(' ').length < 2) continue;
 
-      // Derive city from the end of title (after last comma or "–")
-      const cityMatch = rawTitle.match(/[–-]\s*([^,(–]+(?:,\s*[A-Z]{2})?)[\s.]*$/);
-      const city = cityMatch ? cityMatch[1].trim().replace(/&[a-z]+;/gi,'') : '';
+      // Derive city from the end of title (after last "–" or "-")
+      const cityMatch = cleanTitle.match(/[–—-]\s*([A-Za-z.\s]+?)(?:,\s*|\s+)([A-Z]{2})[\s.]*$/);
+      const city = cityMatch ? `${cityMatch[1].trim()}, ${cityMatch[2]}` : '';
 
       const slug = link.replace(/.*\/event\//, '').replace(/\/$/, '');
       events.push({
         id:     `fiterman_${slug.replace(/-/g, '_')}`,
         player: playerRaw,
-        title:  deriveEventTitle(rawTitle, playerRaw) || undefined,
-        sport:  await detectSport(playerRaw, rawTitle),
+        title:  deriveEventTitle(cleanTitle, playerRaw) || undefined,
+        sport:  await detectSport(playerRaw, cleanTitle),
         date,
         venue:  'Fiterman Sports',
         city,
@@ -1353,8 +1363,10 @@ async function wikiLookup(name) {
     const desc    = (data.description || '').toLowerCase();
     const extract = (data.extract    || '').slice(0, 400).toLowerCase();
     const isPersonDesc = NOTABLE_RE.test(desc);
-    // Reject non-person articles (places, orgs, media)
-    if (/\b(country|sovereign state|nation|city|town|municipality|village|county|state|province|region|island|ocean|river|mountain|organization|company|corporation|hotel|restaurant|school|university|song|album|film|movie|book|novel|television|tv series|podcast|band|group|duo|trio|franchise|team)\b/i.test(extract)) {
+    // Reject non-person articles (places, orgs, media). Skip this when the short
+    // description already says it's a person ("American football player") —
+    // athlete bios always mention a "team" or "university".
+    if (!isPersonDesc && /\b(country|sovereign state|nation|city|town|municipality|village|county|state|province|region|island|ocean|river|mountain|organization|company|corporation|hotel|restaurant|school|university|song|album|film|movie|book|novel|television|tv series|podcast|band|group|duo|trio|franchise|team)\b/i.test(extract)) {
       console.log(`  [wiki-check] "${name}" — article is a place/org/media, not a person`);
       const v = { known: false, sport: null, img: null }; WIKI_CACHE.set(name, v); return v;
     }
@@ -1654,7 +1666,13 @@ async function parseOrganic(data, lang, forceSport = null) {
     const nameCandidates = extractCandidateNames(res.title, res.snippet);
     let playerName = null;
     if (isAthlete) {
-      playerName = nameCandidates[0] || null;
+      // Still verify it's a real person: without this, phrases like
+      // "Brooklyn December" or "Soccerex Events" were listed as players.
+      for (const candidate of nameCandidates) {
+        if (KNOWN_ATHLETE_SPORTS[candidate.toLowerCase()] || await isKnownPublicFigure(candidate)) {
+          playerName = candidate; break;
+        }
+      }
     } else {
       for (const candidate of nameCandidates) {
         const isKnownPlayer = await isKnownPublicFigure(candidate);
@@ -1756,10 +1774,9 @@ async function fetchEpicEvents() {
         : 'other';
 
       // Step 4 — extract (link, name) talent pairs from rendered HTML
-      // Pattern: anchor matching /{slug}/{year}/{talent-slug}, followed within
-      //   3000 chars by <h2 class="...ProductTitle...">Talent Name</h2>
+      // Scope strictly inside the same <a>...</a> card to prevent off-by-one shifts
       const cardRe = new RegExp(
-        `href="(\\/${slug}\\/${year}\\/([^/"?#]+))"[\\s\\S]{0,3000}?<h2[^>]*ProductTitle[^>]*>([^<]+)<\\/h2>`,
+        `<a[^>]*href="(\\/${slug}\\/${year}\\/([^/"?#]+))"[^>]*>[\\s\\S]{0,2500}?<h2[^>]*ProductTitle[^>]*>([^<]+)<\\/h2>[\\s\\S]{0,500}?<\\/a>`,
         'gi'
       );
       const seen = new Set();
@@ -1770,7 +1787,23 @@ async function fetchEpicEvents() {
         if (seen.has(talentSlug)) continue;
         seen.add(talentSlug);
 
-        const talentName = rawName.trim();
+        let talentName = rawName
+          .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+          .replace(/&amp;/gi, '&')
+          .replace(/&quot;/gi, '"')
+          .trim();
+        // Verify name matches talentSlug to guard against DOM layout changes
+        const slugTokens = talentSlug.toLowerCase().split('-').filter(t => t.length >= 2);
+        const nameNorm = talentName.toLowerCase().replace(/[^a-z0-9]/g, '');
+        const overlap = slugTokens.filter(t => nameNorm.includes(t)).length;
+        if (slugTokens.length > 0 && overlap < Math.ceil(slugTokens.length * 0.5)) {
+          talentName = talentSlug
+            .replace(/^teamup-/i, 'TeamUp - ')
+            .split('-')
+            .filter(Boolean)
+            .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+            .join(' ');
+        }
         if (!talentName || talentName.length < 3) continue;
 
         // Skip non-person product entries and generic TeamUp/merch items

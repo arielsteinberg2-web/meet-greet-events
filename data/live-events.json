@@ -1,40 +1,7 @@
 {
   "generatedAt": "2026-12-05T01:34:55.893Z",
-  "count": 183,
+  "count": 180,
   "events": [
-    {
-      "id": "live_1796433213457_yh7by",
-      "player": "Brooklyn December",
-      "title": "Soccer meet and greet events and things to do in Elmont ...",
-      "sport": "soccer",
-      "date": "2026-12-09",
-      "link": "https://www.eventbrite.com/d/ny--elmont/soccer-meet-and-greet/",
-      "notes": "NY offer fans and players a chance to connect locally. Brooklyn December 2026 Wed, Dec 9 • 4:30 PM Brooklyn · 544 7th Ave … direct access to players, coaches, ...",
-      "source": "https://www.eventbrite.com › ny--elmont › soccer-meet...",
-      "addedAt": "2026-12-05"
-    },
-    {
-      "id": "live_1796433262494_3sh4m",
-      "player": "La Gran Noche",
-      "title": "de la Feria 2027 Manizales Tuboleta",
-      "sport": "soccer",
-      "date": "2027-01-09",
-      "link": "https://web.tuboleta.com/images/Eventos/La-Gran-Noche-de-la-Feria-2027/index.html",
-      "notes": "El sábado 9 de enero de 2027, el Estadio Palogrande recibe a Marc Anthony, la voz más grande de la salsa, junto a Ñejo, Luis Alfonso, Jean Carlos Centeno, Andy Rivera y Brokix. [Spanish]",
-      "source": "https://web.tuboleta.com › images › Eventos",
-      "addedAt": "2026-12-05"
-    },
-    {
-      "id": "live_1796433271747_j4sj5",
-      "player": "Soccerex Events",
-      "title": "Miami 2026 and Beyond",
-      "sport": "soccer",
-      "date": "2027-09-23",
-      "link": "https://soccerex.com/events",
-      "notes": "Soccerex Miami 2026 takes over Nu Stadium, September 23 to 25. See the events ahead and look back at past Soccerex events in Miami, Europe, and the Middle ...",
-      "source": "https://soccerex.com › events",
-      "addedAt": "2026-12-05"
-    },
     {
       "id": "fiterman_terry_bradshaw_autograph_event_fiterman_sports_league_city_tx",
       "player": "Terry Bradshaw",
