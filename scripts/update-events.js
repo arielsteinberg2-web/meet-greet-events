@@ -13,6 +13,25 @@ import { fileURLToPath } from 'url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_FILE  = join(__dirname, '../data/live-events.json');
 
+// ── YEAR HELPERS ─────────────────────────────────────────────────────────────
+// Never hardcode a year: search queries, result filters and date parsing all
+// derive from the current date. From October on, next year is included too,
+// because most upcoming events announced late in the year are for next year.
+const CUR_YEAR     = new Date().getFullYear();
+const NEXT_YEAR    = CUR_YEAR + 1;
+const TARGET_YEARS = new Date().getMonth() >= 9 ? [CUR_YEAR, NEXT_YEAR] : [CUR_YEAR];
+const YEAR_Q       = TARGET_YEARS.length > 1 ? `(${CUR_YEAR} OR ${NEXT_YEAR})` : `${CUR_YEAR}`;
+// Query strings are written with the placeholder year 2026; swap in the live year(s).
+const yq = q => q.replace(/\b2026\b/g, YEAR_Q);
+const mentionsTargetYear = text => TARGET_YEARS.some(y => (text || '').includes(String(y)));
+// For dates written without a year ("Mar 6"): use this year, or next year if
+// that date is already more than 30 days in the past.
+function yearForMonthDay(mo, day) {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const d = new Date(`${CUR_YEAR}-${mo}-${String(day).padStart(2, '0')}T00:00:00`);
+  return (today - d) > 30 * 86400000 ? NEXT_YEAR : CUR_YEAR;
+}
+
 // ── API KEYS (from GitHub Secrets) ───────────────────────────────────────────
 const API_KEY_1     = process.env.SERPAPI_KEY_1;
 const API_KEY_2     = process.env.SERPAPI_KEY_2;
@@ -460,7 +479,7 @@ function parseShortDate(html) {
   if (!m) return null;
   const mo = months[m[1].toLowerCase().slice(0,3)];
   if (!mo) return null;
-  const year = new Date().getFullYear();
+  const year = yearForMonthDay(mo, m[2]);
   return `${year}-${mo}-${m[2].padStart(2,'0')}`;
 }
 
@@ -589,7 +608,7 @@ async function fetchCraveTheAuto() {
       if (seen.has(ctaUrl)) continue;
       seen.add(ctaUrl);
 
-      const year = now.getFullYear();
+      const year = yearForMonthDay(month, day);
       const date = `${year}-${month}-${day}`;
       if (new Date(date + 'T00:00:00') < now) continue;
 
@@ -674,7 +693,7 @@ function guessDateApprox(t) {
   };
   for (const [n, v] of Object.entries(m2)) {
     const x = t.match(new RegExp(n + '\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b'));
-    if (x) return `${new Date().getFullYear()}-${v}-${x[1].padStart(2,'0')}`;
+    if (x) return `${yearForMonthDay(v, x[1])}-${v}-${x[1].padStart(2,'0')}`;
   }
   return null;
 }
@@ -694,6 +713,13 @@ const KNOWN_ATHLETE_SPORTS = {
   'earl campbell': 'football', 'vince young': 'football', 'ricky williams': 'football',
   'christian benford': 'football', 'wayne chrebet': 'football', 'boomer esiason': 'football',
   'jim kelly': 'football', 'thurman thomas': 'football', 'andre reed': 'football',
+  'terry bradshaw': 'football', 'jerry rice': 'football', 'emmitt smith': 'football',
+  'joe montana': 'football', 'barry sanders': 'football', 'deion sanders': 'football',
+  'troy aikman': 'football', 'brett favre': 'football', 'peyton manning': 'football',
+  'tom brady': 'football', 'josh allen': 'football', 'patrick mahomes': 'football',
+  'magic johnson': 'basketball', 'kareem abdul-jabbar': 'basketball', 'scottie pippen': 'basketball',
+  'dennis rodman': 'basketball', 'shaquille o\'neal': 'basketball', 'larry bird': 'basketball',
+  'julius erving': 'basketball', 'dominique wilkins': 'basketball', 'clyde drexler': 'basketball',
   // Wrestling (WWE/AEW)
   'ric flair': 'wrestling', 'hulk hogan': 'wrestling', 'stone cold': 'wrestling',
   'the rock': 'wrestling', 'dwayne johnson': 'wrestling', 'john cena': 'wrestling',
@@ -744,7 +770,7 @@ async function fetchFitermanSports() {
 
       const mo = months[monthAbbr.toLowerCase().slice(0,3)];
       if (!mo) continue;
-      const year = now.getFullYear();
+      const year = yearForMonthDay(mo, day);
       const date = `${year}-${mo}-${day.padStart(2,'0')}`;
       if (new Date(date + 'T00:00:00') < now) continue;
 
@@ -1169,7 +1195,8 @@ const VIPNATION_QUERIES = [
 console.log(`Query rotation: ${CORE_QUERIES.length} core + ${POOL_TODAY.length} pool (group ${poolGroup + 1}/2) + ${PLAYER_QUERIES.length} players + ${INSTAGRAM_QUERIES.length} instagram + ${VIPNATION_QUERIES.length} vipnation`);
 
 // Final query list: core + today's pool slice + today's player queries + today's Instagram accounts + always-run VIP Nation/Live Nation
-const QUERIES = [...CORE_QUERIES, ...POOL_TODAY, ...PLAYER_QUERIES, ...INSTAGRAM_QUERIES, ...VIPNATION_QUERIES];
+const QUERIES = [...CORE_QUERIES, ...POOL_TODAY, ...PLAYER_QUERIES, ...INSTAGRAM_QUERIES, ...VIPNATION_QUERIES]
+  .map(o => ({ ...o, q: yq(o.q) }));
 
 const RELEVANT_WORDS = [
   'meet','sign','greet','autograph','dinner','firma','dédicace','autografi',
@@ -1369,13 +1396,14 @@ function guessDate(t) {
   };
   for (const [n, v] of Object.entries(m)) {
     // "15 März 2026", "15. März 2026", "März 15, 2026", "15 de marzo de 2026"
-    let x = t.match(new RegExp('(\\d{1,2})\\.?\\s+' + n + '\\s+2026', 'i'));
-    if (x) return `2026-${v}-${x[1].padStart(2,'0')}`;
-    x = t.match(new RegExp(n + '\\.?\\s+(\\d{1,2})[,\\s]+2026', 'i'));
-    if (x) return `2026-${v}-${x[1].padStart(2,'0')}`;
+    // Any year 2020–2099 (was hardcoded to 2026, which broke every year rollover)
+    let x = t.match(new RegExp('(\\d{1,2})\\.?\\s+' + n + '\\s+(20\\d\\d)', 'i'));
+    if (x) return `${x[2]}-${v}-${x[1].padStart(2,'0')}`;
+    x = t.match(new RegExp(n + '\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?[,\\s]+(20\\d\\d)', 'i'));
+    if (x) return `${x[2]}-${v}-${x[1].padStart(2,'0')}`;
     // "15 de marzo de 2026"
-    x = t.match(new RegExp('(\\d{1,2})\\s+de\\s+' + n + '\\s+de\\s+2026', 'i'));
-    if (x) return `2026-${v}-${x[1].padStart(2,'0')}`;
+    x = t.match(new RegExp('(\\d{1,2})\\s+de\\s+' + n + '\\s+de\\s+(20\\d\\d)', 'i'));
+    if (x) return `${x[2]}-${v}-${x[1].padStart(2,'0')}`;
   }
   return null;
 }
@@ -1557,8 +1585,8 @@ async function parseOrganic(data, lang, forceSport = null) {
     // When forceSport is set (e.g. soccer player queries), relax the relevant-words check
     // since snippets may not contain M&G keywords explicitly
     if (!forceSport && !RELEVANT_WORDS.some(w => combined.includes(w))) continue;
-    if (forceSport && !combined.includes('2026') && !res.link?.includes('2026')) continue;
-    if (!forceSport && !combined.includes('2026')) continue;
+    if (forceSport && !mentionsTargetYear(combined) && !mentionsTargetYear(res.link)) continue;
+    if (!forceSport && !mentionsTargetYear(combined)) continue;
     if (!res.link) continue;
     if (/mail-?in signing|ship your|private signing/.test(combined)) continue;
 
@@ -1975,7 +2003,7 @@ async function main() {
       const searchName = ev.id === 'manual_corazon_classic_bernabeu_jun13'
         ? '"Corazón Classic Match" VIP meet greet autograph experience 2026'
         : `"${ev.player}" meet greet autograph fan VIP signing 2026`;
-      const q = searchName;
+      const q = yq(searchName);
       const data = SERPER_KEY ? await fetchSerper(q) : null;
       if (!data || !data.organic_results) { await new Promise(r => setTimeout(r, 1000)); continue; }
       const mgHit = data.organic_results.find(r => {
