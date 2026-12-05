@@ -1,9 +1,13 @@
 #!/usr/bin/env node
 /**
  * enrich-photos.js
- * High-coverage portrait enricher using batched Wikipedia PageImages API
- * (zero 429 rate-limiting) + throttled Wikipedia Search fallback.
- * Writes verified portrait URLs into data/live-events.json & data/seeds.json.
+ * STRICT & FAME-RANKED portrait enricher:
+ *   1. Extracts ALL actually-attending named participants from player + notes.
+ *   2. NEVER attaches a photo of anyone who is NOT explicitly named in the event.
+ *   3. Queries Wikipedia's batched PageImages + 30-day Pageviews API
+ *      (prop=pageimages|pageviews|description&pvipdays=30) to rank participants
+ *      objectively by fame and pick the MOST FAMOUS attending participant's photo!
+ *   4. If no individual participant is named, removes `img` so the 3D sport coin displays.
  */
 
 import { readFileSync, writeFileSync, existsSync } from 'fs';
@@ -15,7 +19,7 @@ const LIVE_FILE = join(__dirname, '../data/live-events.json');
 const SEEDS_FILE = join(__dirname, '../data/seeds.json');
 
 const HEADERS = {
-  'User-Agent': 'MeetGreetEventsBot/2.1 (https://meetandgreet.events; hello@meetandgreet.events)',
+  'User-Agent': 'MeetGreetEventsBot/2.3 (https://meetandgreet.events; hello@meetandgreet.events)',
   Accept: 'application/json',
 };
 
@@ -30,96 +34,138 @@ const SPORT_HINTS = {
   other: '',
 };
 
-const FALLBACK_PEOPLE = [
-  [/liverpool legends/i, 'Steven Gerrard'],
-  [/man(?:chester)?\s*utd|manchester united legends/i, 'Bryan Robson'],
-  [/arsenal legends/i, 'Paul Merson'],
-  [/everton legends/i, 'Duncan Ferguson'],
-  [/newcastle legends/i, 'Alan Shearer'],
-  [/aston villa legends/i, 'Dean Saunders'],
-  [/celtic legend/i, 'John Hartson'],
-  [/rangers/i, 'Graeme Souness'],
-  [/leeds legends/i, 'Eddie Gray (footballer)'],
-  [/hocus pocus/i, 'Vinessa Shaw'],
-  [/supernatural/i, 'Mark Sheppard'],
-  [/once upon a time/i, "Colin O'Donoghue"],
-  [/helluva boss|i\.m\.p|moxxie|stolas/i, 'Vivienne Medrano'],
-  [/teenage mutant ninja turtles/i, 'Rob Paulsen'],
-  [/the office duo/i, 'Rainn Wilson'],
-  [/the guild/i, 'Felicia Day'],
-  [/star wars.*maul/i, 'Sam Witwer'],
-  [/jedi masters/i, 'Orli Shoshan'],
-  [/nba all-star/i, "Shaquille O'Neal"],
-  [/basketball hall of famers/i, 'Magic Johnson'],
-  [/national sports collectors|nscc/i, 'Cal Ripken Jr.'],
-  [/colin odonoghue/i, "Colin O'Donoghue"],
-  [/dure fishan/i, 'Dur-e-Fishan Saleem'],
-  [/thomas anders/i, 'Thomas Anders'],
-  [/rupaul/i, 'RuPaul'],
-  [/rob schneider/i, 'Rob Schneider'],
-  [/brandi carlile/i, 'Brandi Carlile'],
-  [/electric callboy/i, 'Electric Callboy'],
-  [/german film.*comic con/i, 'Elijah Wood'],
-  [/bella twins/i, 'Brie Bella'],
-  [/kelani jordan/i, 'Kelani Jordan'],
-  [/izzi dame/i, 'Izzi Dame'],
-  [/pat the patriot/i, 'New England Patriots'],
+// Pure spelling / Wikipedia-title normalization for exact attending names ONLY
+const EXACT_NAME_ALIASES = [
+  [/\bcolin odonoghue\b/i, "Colin O'Donoghue"],
+  [/\bdure fishan\b/i, 'Dur-e-Fishan Saleem'],
+  [/\bthomas anders\b/i, 'Thomas Anders'],
+  [/\bbrandi carlile\b/i, 'Brandi Carlile'],
+  [/\brob schneider\b/i, 'Rob Schneider'],
+  [/\bbella twins\b/i, 'Brie Bella'],
+  [/\bkelani jordan\b/i, 'Kelani Jordan'],
+  [/\bizzi dame\b/i, 'Izzi Dame'],
+  [/\banythony munoz\b/i, 'Anthony Muñoz'],
 ];
 
 const NON_PERSON_DESC = /\b(disambiguation|municipality|sovereign state|county|river|mountain|census-designated|unincorporated community)\b/i;
 
-function extractPersonName(ev) {
-  const full = `${ev.player || ''} ${ev.title || ''}`;
-  // 1. Direct clean person before em-dash/en-dash (e.g. "Steven Gerrard — Liverpool FC Legends")
-  const beforeDash = (ev.player || '').split(/\s*[—–]\s*/)[0].trim();
-  if (
-    beforeDash &&
-    beforeDash.length >= 4 &&
-    beforeDash.split(/\s+/).length >= 2 &&
-    beforeDash.split(/\s+/).length <= 3 &&
-    !/^(teamup|add-on|an evening|an audience|film|nba|nfl|mlb|basketball|multi-sport|liverpool|manchester|man utd|arsenal|everton|newcastle|the hobby|sports card|tcc event|pinstripe|kickz|tampa|mainely|philly|tristar|boston|state fayre)/i.test(beforeDash)
-  ) {
-    return cleanSingleName(beforeDash);
-  }
+const GENERIC_GROUP_RE = /^(teamup|add-?on|an evening|an audience|film|nba|nfl|mlb|basketball hall|multi-sport|active atp|liverpool legends|manchester united legends|man utd legends|arsenal legends|everton legends|newcastle legends|the hobby|sports card|card show|tcc event|pinstripe|kickz|tampa|mainely|philly|tristar|boston|state fayre|mind versus|odin vip|celebrating meat|abbamania|the irish|peggy the dog)/i;
 
-  // 2. Check explicit fallback mapping for team-ups, club legends, spelling variants
-  for (const [re, name] of FALLBACK_PEOPLE) {
-    if (re.test(ev.player || '') || re.test(full)) return name;
-  }
-
-  // 3. Clean prefixes & suffixes
-  let raw = (ev.player || '')
-    .replace(/^(?:Add-?On:\s*|TeamUp\s*[-–—:\s]+|An (?:Evening|Audience) With\s+|Boxing Legend\s+|Meet\s*&\s*Greet\s+with\s+)/i, '')
-    .replace(/\s*\([^)]*\)\s*/g, ' ')
-    .replace(/\s+(?:Released VIP Album Signing and|VIP Album Signing and|VIP Meet And Greet|VIP Meet & Greet|Not A Ticket.*|from\s+The\s+Office.*|from\s+Modern\s+Talking.*|Book|Autograph.*|Public Signing.*|SUNDAY|SATURDAY|FRIDAY|Tour.*|World Tour.*)$/i, '')
-    .trim();
-
-  // Split multi-person strings on &, +, ,, "and", "vs"
-  const first = raw.split(/\s*(?:&|\+|,|\band\b|\bvs\.?\b)\s*/i)[0].replace(/[!?:]+$/, '').trim();
-  const cleaned = cleanSingleName(first);
-  if (cleaned && cleaned.split(/\s+/).length <= 4 && cleaned.length >= 3) {
-    if (/^(the hobby|sports card|card show|tcc event|pinstripe|kickz|tampa|mainely|philly|tristar|boston|state fayre|film|multi-sport|active atp|ugly sweater|mind versus|odin vip|celebrating meat|abbamania|the irish)/i.test(cleaned)) {
-      return null;
-    }
-    return cleaned;
-  }
-  return null;
-}
+const STOP_WORDS = new Set([
+  'an', 'the', 'a', 'with', 'and', 'for', 'from', 'live', 'event', 'evening', 'audience',
+  'legends', 'legend', 'liverpool', 'manchester', 'united', 'arsenal', 'everton', 'newcastle',
+  'aston', 'villa', 'hotel', 'football', 'club', 'special', 'reunion', 'double', 'winners',
+  'premier', 'league', 'cup', 'tour', 'show', 'card', 'sports', 'public', 'autograph',
+  'signing', 'meet', 'greet', 'tickets', 'night', 'unmissable', 'exclusive', 'official',
+  'saturday', 'sunday', 'friday', 'monday', 'tuesday', 'wednesday', 'thursday', 'hosted',
+  'general', 'admission', 'packages', 'photo', 'photos', 'sessions', 'session', 'charity',
+  'match', 'charity', 'foundation', 'hall', 'fame', 'world', 'series', 'super', 'bowl',
+  'great', 'greats', 'former', 'star', 'stars', 'cast', 'more', 'many', 'tba', 'new', 'york',
+  'philadelphia', 'miami', 'boston', 'chicago', 'detroit', 'denver', 'dallas', 'houston',
+  'seattle', 'portland', 'orlando', 'vancouver', 'london', 'mansfield', 'chester', 'belfast',
+  'blackpool', 'northampton', 'nottingham', 'bradford', 'harrogate', 'hull', 'swansea',
+  'cardiff', 'wigan', 'bristol', 'colchester', 'edinburgh', 'january', 'february', 'march',
+  'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december',
+  'jan', 'feb', 'mar', 'apr', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec',
+  'buffalo', 'bills', 'dolphins', 'eagles', 'redskins', 'celtics', 'bulls', 'pistons',
+  'nets', 'nuggets', 'lakers', 'knicks', 'marlins', 'red', 'sox', 'yankees', 'mets',
+  'bruins', 'lightning', 'rangers', 'celtic', 'leeds', 'inter', 'fc', 'sc', 'afc', 'town',
+]);
 
 function cleanSingleName(s) {
   return (s || '')
-    .replace(/\s+(?:Released VIP.*|Book|VIP.*|Signing.*|Meet.*|Upgrade.*|No Event Ticket.*|Not A Ticket.*)$/i, '')
+    .replace(/^(?:Add-?On:\s*|An (?:Evening|Audience) With\s+|Boxing Legend\s+|Meet\s*&\s*Greet\s+with\s+)/i, '')
+    .replace(/\s*\([^)]*\)\s*/g, ' ')
+    .replace(/\s+(?:Released VIP.*|Book|VIP.*|Signing.*|Meet.*|Upgrade.*|No Event Ticket.*|Not A Ticket.*|from\s+The\s+Office.*|from\s+Modern\s+Talking.*|Public Signing.*|Autograph.*|SUNDAY|SATURDAY|FRIDAY)$/i, '')
     .replace(/\s+at\s+[A-Z].*$/, '')
-    .replace(/[!?:]+$/, '')
+    .replace(/[!?:.]+$/, '')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function isLikelyPersonName(cand) {
+  if (!cand || cand.length < 4 || cand.length > 34) return false;
+  if (GENERIC_GROUP_RE.test(cand)) return false;
+  const words = cand.split(/\s+/).filter(Boolean);
+  if (words.length < 2 || words.length > 3) return false;
+  if (!words.every((w) => /^[A-ZÀ-ÿ][A-Za-zÀ-ÿ'’.-]*$/.test(w))) return false;
+  if (words.some((w) => STOP_WORDS.has(w.toLowerCase().replace(/[.'’]/g, '')))) return false;
+  return true;
+}
+
+/**
+ * Extracts ALL explicitly named attending participants from `player` and `notes`.
+ * Never invents or guesses anyone not written in the event.
+ */
+function extractAllAttendingPeople(ev) {
+  const candidates = [];
+  const seen = new Set();
+  const add = (raw) => {
+    let name = cleanSingleName(raw);
+    for (const [re, alias] of EXACT_NAME_ALIASES) {
+      if (re.test(name)) { name = alias; break; }
+    }
+    if (!isLikelyPersonName(name)) return;
+    const k = name.toLowerCase();
+    if (!seen.has(k)) {
+      seen.add(k);
+      candidates.push(name);
+    }
+  };
+
+  const player = (ev.player || '').trim();
+  const notes = (ev.notes || '').trim();
+
+  // 1. Check aliases directly in player
+  for (const [re, alias] of EXACT_NAME_ALIASES) {
+    if (re.test(player)) add(alias);
+  }
+
+  // 2. Split `player` (before dash) on &, +, ,, "and", "vs"
+  const beforeDash = player.split(/\s*[—–]\s*/)[0].trim();
+  if (!GENERIC_GROUP_RE.test(beforeDash)) {
+    // Handle ALL-CAPS player prefix like "MIKE TYSON Professional Boxer"
+    const capsLead = beforeDash.match(/^([A-Z]{2,}(?:\s+[A-Z.'-]{2,}){1,2})(?:\s+[A-Z][a-z]|$)/);
+    if (capsLead) {
+      add(capsLead[1].split(/\s+/).map((w) => w[0] + w.slice(1).toLowerCase()).join(' '));
+    }
+    for (const part of beforeDash.split(/\s*(?:&|\+|,|\band\b|\bvs\.?\b)\s*/i)) {
+      add(part);
+    }
+  }
+
+  // 3. Scan `notes` & `title` for explicitly listed guests (e.g. "with Liverpool Legends John Barnes, Phil Thompson and Bruce Grobbelaar")
+  const textToScan = `${ev.title || ''} . ${notes}`;
+  // Match comma/and separated capitalized names after trigger words or standalone sequences
+  const listRe = /(?:legends?|featuring|starring|guests?:|joined by|including|with|lineup:?|hosted by)\s+([A-ZÀ-ÿ][A-Za-zÀ-ÿ'’.,\s&-]{4,140})/gi;
+  let m;
+  while ((m = listRe.exec(textToScan)) !== null) {
+    const seg = m[1].split(/[.!?;|]/)[0];
+    for (const chunk of seg.split(/\s*(?:,|&|\+|and)\s*/i)) {
+      // Grab up to first 2-3 capitalized words in chunk
+      const nm = chunk.trim().match(/^([A-ZÀ-ÿ][A-Za-zÀ-ÿ'’-]+(?:\s+[A-ZÀ-ÿ][A-Za-zÀ-ÿ'’.-]+){1,2})/);
+      if (nm) add(nm[1]);
+    }
+  }
+
+  // Also extract ALL-CAPS name lists like "MIKE TYSON, FLOYD MAYWEATHER, REGGIE JACKSON, CAL RIPKEN JR"
+  const capsRe = /\b([A-Z]{2,}(?:\s+[A-Z]{2,}){1,2})\b/g;
+  while ((m = capsRe.exec(textToScan)) !== null) {
+    const tc = m[1]
+      .split(/\s+/)
+      .map((w) => (w === 'JR' ? 'Jr.' : w[0] + w.slice(1).toLowerCase()))
+      .join(' ');
+    add(tc);
+  }
+
+  return candidates;
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function fetchJsonWithRetry(url, retries = 2) {
   for (let i = 0; i <= retries; i++) {
-    const res = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(10000) });
+    const res = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(12000) });
     if (res.status === 429) {
       await sleep(1500 * (i + 1));
       continue;
@@ -130,20 +176,23 @@ async function fetchJsonWithRetry(url, retries = 2) {
   return null;
 }
 
+function sumPageviews(pvObj) {
+  if (!pvObj || typeof pvObj !== 'object') return 0;
+  return Object.values(pvObj).reduce((acc, v) => acc + (typeof v === 'number' ? v : 0), 0);
+}
+
 /**
- * Batch lookup up to 35 exact titles at once via Wikipedia PageImages API.
+ * Batch lookup exact Wikipedia titles with BOTH portrait thumbnail AND 30-day pageviews!
  */
-async function batchWikiTitles(names) {
-  const found = new Map(); // lowerName -> thumbUrl
-  const chunkSize = 35;
+async function batchWikiLookup(names) {
+  const results = new Map(); // lowerName -> { thumb, views, title }
+  const chunkSize = 30;
   for (let i = 0; i < names.length; i += chunkSize) {
     const chunk = names.slice(i, i + chunkSize);
-    const titlesParam = chunk.join('|');
-    const url = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(titlesParam)}&redirects=1&prop=pageimages|description&piprop=thumbnail&pithumbsize=330&format=json`;
+    const url = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(chunk.join('|'))}&redirects=1&prop=pageimages|pageviews|description&piprop=thumbnail&pithumbsize=330&pvipdays=30&format=json`;
     const data = await fetchJsonWithRetry(url);
     if (!data?.query) continue;
 
-    // Track normalization & redirects back to original queried name
     const normMap = new Map();
     for (const n of data.query.normalized || []) normMap.set(n.to, n.from);
     const redirMap = new Map();
@@ -152,22 +201,26 @@ async function batchWikiTitles(names) {
     for (const page of Object.values(data.query.pages || {})) {
       if (!page || page.missing !== undefined || !page.thumbnail?.source) continue;
       if (NON_PERSON_DESC.test(page.description || '')) continue;
-      const thumb = page.thumbnail.source;
+      const entry = {
+        thumb: page.thumbnail.source,
+        views: sumPageviews(page.pageviews),
+        title: page.title,
+      };
       const t = page.title;
-      found.set(t.toLowerCase(), thumb);
+      results.set(t.toLowerCase(), entry);
       if (redirMap.has(t)) {
         const orig = redirMap.get(t);
-        found.set(orig.toLowerCase(), thumb);
-        if (normMap.has(orig)) found.set(normMap.get(orig).toLowerCase(), thumb);
+        results.set(orig.toLowerCase(), entry);
+        if (normMap.has(orig)) results.set(normMap.get(orig).toLowerCase(), entry);
       }
-      if (normMap.has(t)) found.set(normMap.get(t).toLowerCase(), thumb);
+      if (normMap.has(t)) results.set(normMap.get(t).toLowerCase(), entry);
     }
     await sleep(250);
   }
-  return found;
+  return results;
 }
 
-async function searchWikiThumb(name, sport) {
+async function searchWikiPerson(name, sport) {
   const hint = SPORT_HINTS[sport] || '';
   const queries = hint ? [`${name} ${hint}`, name] : [name];
   const nameTokens = name
@@ -178,7 +231,7 @@ async function searchWikiThumb(name, sport) {
     .filter((t) => t.length >= 3);
 
   for (const q of queries) {
-    const url = `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=5&prop=pageimages|description&piprop=thumbnail&pithumbsize=330&format=json`;
+    const url = `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=4&prop=pageimages|pageviews|description&piprop=thumbnail&pithumbsize=330&pvipdays=30&format=json`;
     const data = await fetchJsonWithRetry(url);
     await sleep(220);
     if (!data?.query?.pages) continue;
@@ -187,8 +240,13 @@ async function searchWikiThumb(name, sport) {
       if (!p.thumbnail?.source) continue;
       if (NON_PERSON_DESC.test(p.description || '')) continue;
       const pTitle = (p.title || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-      if (nameTokens.some((t) => pTitle.includes(t))) {
-        return p.thumbnail.source;
+      const matchCount = nameTokens.filter((t) => pTitle.includes(t)).length;
+      if (matchCount >= Math.min(2, nameTokens.length)) {
+        return {
+          thumb: p.thumbnail.source,
+          views: sumPageviews(p.pageviews),
+          title: p.title,
+        };
       }
     }
   }
@@ -196,64 +254,95 @@ async function searchWikiThumb(name, sport) {
 }
 
 async function enrichList(events, label) {
-  const targets = [];
-  for (const ev of events) {
-    if (ev.img && ev.img.startsWith('http')) continue;
-    const person = extractPersonName(ev);
-    if (person) targets.push({ ev, person });
-  }
+  const eventCandidates = events.map((ev) => ({
+    ev,
+    people: extractAllAttendingPeople(ev),
+  }));
 
-  const uniqueNames = [...new Set(targets.map((t) => t.person))];
-  console.log(`[${label}] ${events.length} events | ${targets.length} missing photo | ${uniqueNames.length} unique names`);
+  // Gather ALL unique attending names across all events (so multi-guest events can compare fame!)
+  const uniqueNames = [...new Set(eventCandidates.flatMap((x) => x.people))];
+  console.log(`[${label}] ${events.length} events | ${uniqueNames.length} unique attending participants`);
 
-  // Step 1: Fast batched exact-title lookup
-  const photoMap = await batchWikiTitles(uniqueNames);
-  console.log(`  Batch exact-title hits: ${photoMap.size}`);
+  // Step 1: Fast batch lookup (thumbnail + 30-day Wikipedia pageviews)
+  const wikiMap = await batchWikiLookup(uniqueNames);
+  console.log(`  Batch exact hits (with pageviews): ${wikiMap.size}`);
 
-  // Step 2: Throttled search for remaining unmatched names
-  const remaining = [];
-  const seenRem = new Set();
-  for (const { ev, person } of targets) {
-    const k = person.toLowerCase();
-    if (photoMap.has(k) || seenRem.has(k)) continue;
-    seenRem.add(k);
-    remaining.push({ person, sport: ev.sport || 'other' });
-  }
-  console.log(`  Searching remaining ${remaining.length} names via Wikipedia Search...`);
-  let searchHits = 0;
-  for (const item of remaining) {
-    const thumb = await searchWikiThumb(item.person, item.sport);
-    if (thumb) {
-      photoMap.set(item.person.toLowerCase(), thumb);
-      searchHits++;
+  // Step 2: Search for unmatched names (also handles McHale/O'Neal casing differences in multi-guest lists)
+  const toSearch = [];
+  const seenSearch = new Set();
+  for (const { ev, people } of eventCandidates) {
+    for (const p of people.slice(0, 3)) {
+      const k = p.toLowerCase();
+      if (wikiMap.has(k) || seenSearch.has(k)) continue;
+      seenSearch.add(k);
+      toSearch.push({ name: p, sport: ev.sport || 'other' });
     }
   }
-  console.log(`  Search hits: ${searchHits}`);
+  console.log(`  Searching ${toSearch.length} remaining names...`);
+  for (const item of toSearch) {
+    const hit = await searchWikiPerson(item.name, item.sport);
+    if (hit) wikiMap.set(item.name.toLowerCase(), hit);
+  }
 
-  let filled = 0;
-  for (const { ev, person } of targets) {
-    const thumb = photoMap.get(person.toLowerCase());
-    if (thumb) {
-      ev.img = thumb;
-      filled++;
+  // Step 3: Assign the MOST FAMOUS attending participant's photo to EVERY event (and clear any non-attending photo!)
+  let updated = 0;
+  let cleared = 0;
+  let multiPicked = 0;
+
+  for (const { ev, people } of eventCandidates) {
+    if (people.length === 0) {
+      if (ev.img) { delete ev.img; cleared++; }
+      continue;
+    }
+
+    const matched = people
+      .map((name) => ({ name, info: wikiMap.get(name.toLowerCase()) }))
+      .filter((x) => Boolean(x.info?.thumb));
+
+    if (matched.length === 0) {
+      // Do NOT keep an unverified/mismatched previous fallback photo
+      if (ev.img) {
+        const imgLower = decodeURIComponent(ev.img).toLowerCase();
+        const matchesAnyAttending = people.some((p) => {
+          const last = p.toLowerCase().split(/\s+/).pop();
+          return last && last.length >= 3 && imgLower.includes(last);
+        });
+        if (!matchesAnyAttending) {
+          delete ev.img;
+          cleared++;
+        }
+      }
+      continue;
+    }
+
+    // Sort descending by 30-day Wikipedia pageviews -> MOST FAMOUS ATTENDING PARTICIPANT WINS!
+    matched.sort((a, b) => (b.info.views || 0) - (a.info.views || 0));
+    const best = matched[0];
+    if (matched.length > 1) multiPicked++;
+
+    if (ev.img !== best.info.thumb) {
+      ev.img = best.info.thumb;
+      updated++;
     }
   }
 
   const withImg = events.filter((e) => e.img && e.img.startsWith('http')).length;
-  console.log(`[${label}] Filled +${filled} photos -> ${withImg}/${events.length} events have real photos (${Math.round((withImg / Math.max(events.length, 1)) * 100)}%)`);
-  return filled;
+  console.log(
+    `[${label}] Updated ${updated} | Cleared ${cleared} non-attending | Fame-ranked ${multiPicked} multi-guest events -> ${withImg}/${events.length} events have verified most-famous participant photo`
+  );
+  return updated + cleared;
 }
 
 async function main() {
   if (existsSync(LIVE_FILE)) {
     const live = JSON.parse(readFileSync(LIVE_FILE, 'utf8'));
-    const filled = await enrichList(live.events || [], 'live-events.json');
-    if (filled > 0) writeFileSync(LIVE_FILE, JSON.stringify(live, null, 2) + '\n');
+    const changed = await enrichList(live.events || [], 'live-events.json');
+    if (changed > 0) writeFileSync(LIVE_FILE, JSON.stringify(live, null, 2) + '\n');
   }
   if (existsSync(SEEDS_FILE)) {
     const seeds = JSON.parse(readFileSync(SEEDS_FILE, 'utf8'));
-    const filled = await enrichList(seeds.events || [], 'seeds.json');
-    if (filled > 0) writeFileSync(SEEDS_FILE, JSON.stringify(seeds, null, 2) + '\n');
+    const changed = await enrichList(seeds.events || [], 'seeds.json');
+    if (changed > 0) writeFileSync(SEEDS_FILE, JSON.stringify(seeds, null, 2) + '\n');
   }
 }
 

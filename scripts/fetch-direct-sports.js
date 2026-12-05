@@ -211,7 +211,12 @@ async function fetchSuperstarSpeakers() {
         city = parts[parts.length - 2] || parts[0] || '';
       }
       if (!city) {
-        const slugCity = url.match(/-(manchester|liverpool|london|chester|belfast|edinburgh|cardiff|swansea|bristol|nottingham|northampton|hull|bradford|harrogate|blackpool|huddersfield|mansfield|warrington|wigan|wrexham|colchester|doncaster|chesterfield|bournemouth|brentford|burnley|maidstone|shrewsbury|newcastle|wexford|dublin|limerick|runcorn|st-helens|portsmouth|norwich)\b/i);
+        // Strip team names (e.g. "liverpool-legends", "manchester-united-legends") so we extract the actual host city
+        const strippedSlug = url
+          .split('/')
+          .pop()
+          .replace(/(liverpool|manchester-united|man-utd|newcastle|everton|arsenal|aston-villa|leeds)-legends?/gi, '');
+        const slugCity = strippedSlug.match(/(?:^|-)(manchester|liverpool|london|chester|belfast|edinburgh|cardiff|swansea|bristol|nottingham|northampton|hull|bradford|harrogate|blackpool|huddersfield|mansfield|warrington|wigan|wrexham|colchester|doncaster|chesterfield|bournemouth|brentford|burnley|maidstone|shrewsbury|newcastle|wexford|dublin|limerick|runcorn|st-helens|portsmouth|norwich|crewe|haydock|daventry)(?:-|$)/i);
         if (slugCity) city = titleCase(slugCity[1].replace(/-/g, ' '));
       }
       if (city && !/(uk|united kingdom|england|scotland|wales|ireland)/i.test(city)) {
