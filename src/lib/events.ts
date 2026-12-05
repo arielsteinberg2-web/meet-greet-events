@@ -474,7 +474,7 @@ export function getEventsBundle(): EventsBundle {
     const mgConfirmed =
       !raw.noMG &&
       !isMailInOnly &&
-      /\b(meet\s*(?:&|and|\+|\/)\s*greet|m&g|autographs?|photo\s*ops?|photo\s+opportunit(?:y|ies)|posed\s+photo|table\s+selfie|public\s+signing|in-person\s+signing|book\s+signing|author\s+signing|autogrammstunde|signierstunde|firma\s+de\s+aut[oó]grafos|firma\s+de\s+libros|firma\s+copie|d[eé]dicace)\b/i.test(mgText);
+      /\b(meet\s*(?:&|and|\+|\/)\s*greet|m&g|autographs?|photo\s*ops?|photo\s+opportunit(?:y|ies)|posed\s+photo|table\s+selfie|public\s+signing|in-person\s+signing|book\s+signing|author\s+signing|autogrammstunde|signierstunde|firma\s+de\s+aut[oó]grafos|firma\s+de\s+libros|firma\s+de\s+discos|firma\s+especial|firmacopie|firma\s+copie|firma\s+le\s+copie|firmano\s+le\s+copie|d[eé]dicace|rencontre\s+avec)\b/i.test(mgText);
 
     items.push({
       id: raw.id,

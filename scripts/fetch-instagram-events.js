@@ -60,8 +60,12 @@ const IG_DAILY_QUERIES = [
     hintSport: null,
   },
   {
-    q: 'site:instagram.com/p/ ("firma de autógrafos" OR "sesión de firmas" OR "Autogrammstunde" OR "firma autografi" OR "séance de dédicaces") (LaLiga OR Bundesliga OR "Serie A" OR futbol OR football OR calcio)',
-    hintSport: 'soccer',
+    q: 'site:instagram.com/p/ ("firma de autógrafos" OR "firma de discos" OR "firma de libros" OR "sesión de firmas" OR "meet & greet") (Madrid OR Barcelona OR Valencia OR Sevilla OR LaLiga OR España)',
+    hintSport: null,
+  },
+  {
+    q: 'site:instagram.com/p/ ("firmacopie" OR "firma autografi" OR "instore" OR "séance de dédicaces" OR "dédicace" OR "Autogrammstunde") (Milano OR Roma OR Napoli OR Torino OR Paris OR Lyon OR Bundesliga OR "Serie A")',
+    hintSport: null,
   },
   {
     q: 'site:instagram.com/p/ ("book signing" OR "signing tour" OR "comic con" OR "fan expo" OR "guest announcement") ("photo op" OR "autograph" OR tickets OR RSVP)',
@@ -93,6 +97,22 @@ const HIGH_SIGNAL_IG_HANDLES = [
   { handle: 'nbastore',            sport: 'basketball' },
   { handle: 'fanaticsfest',        sport: null },
   { handle: 'cravetheauto',        sport: null },
+  { handle: 'mondadoristore',      sport: 'celeb' },
+  { handle: 'lafeltrinelli',       sport: 'book' },
+  { handle: 'fnac_esp',            sport: 'celeb' },
+  { handle: 'casadellibro',        sport: 'book' },
+  { handle: 'fnac_officiel',       sport: 'celeb' },
+  { handle: 'gibert_officiel',     sport: 'book' },
+  { handle: 'parismanga',          sport: 'celeb' },
+  { handle: 'saloncomicvalencia',  sport: 'celeb' },
+  { handle: 'comiconnapoli',       sport: 'celeb' },
+  { handle: 'psg',                 sport: 'soccer' },
+  { handle: 'olympiquedemarseille', sport: 'soccer' },
+  { handle: 'inter',               sport: 'soccer' },
+  { handle: 'officialsscnapoli',   sport: 'soccer' },
+  { handle: 'officialasroma',      sport: 'soccer' },
+  { handle: 'sevillafc',           sport: 'soccer' },
+  { handle: 'valenciacf',          sport: 'soccer' },
   { handle: 'superstarspeakers_ltd', sport: 'soccer' },
   { handle: 'waterstones',         sport: 'book' },
 ];
@@ -284,7 +304,7 @@ function inferSport(text, wikiDesc, hintSport) {
 // ── NOISE & SPAM FILTERS ─────────────────────────────────────────────────────
 const SPAM_RE = /\b(giveaway|raffle|sweepstake|win a |contest|enter to win|santa claus|santa paws|mrs\.?\s*claus|grinch|easter bunny|disneyland|disney world|avengers campus|bluey|bingo|paw patrol|adoption|puppy|kitten|doggy|fire chief|police chief|city council|school board|superintendent|networking mixer|singles mixer|speed dating|mail-?in only|private signing|send-?in only)\b/i;
 
-const MG_SIGNAL_RE = /\b(meet\s*(?:&|and|\+|\/)\s*greet|m&g|autograph\s+signing|public\s+signing|in-store\s+signing|book\s+signing|photo\s*op|pop-?up|firma\s+de\s+aut[oó]grafos|sesi[oó]n\s+de\s+firmas|autogrammstunde|signierstunde|firma\s+autografi|s[eé]ance\s+de\s+d[eé]dicaces)\b/i;
+const MG_SIGNAL_RE = /\b(meet\s*(?:&|and|\+|\/)\s*greet|m&g|autograph\s+signing|public\s+signing|in-store\s+signing|instore|book\s+signing|photo\s*op|pop-?up|firma\s+de\s+aut[oó]grafos|firma\s+de\s+discos|firma\s+de\s+libros|sesi[oó]n\s+de\s+firmas|autogrammstunde|signierstunde|firmacopie|firma\s+autografi|s[eé]ance\s+de\s+d[eé]dicaces|d[eé]dicace)\b/i;
 
 // ── WIKIPEDIA PUBLIC FIGURE VERIFIER ─────────────────────────────────────────
 const WIKI_CACHE = new Map();

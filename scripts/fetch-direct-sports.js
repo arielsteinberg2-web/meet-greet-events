@@ -827,7 +827,7 @@ function isNamelessGenericEvent(ev) {
   return false;
 }
 
-const EB_KEEP_RE = /\b(an\s+evening\s+with|a\s+night\s+with|legends?\s+(?:evening|night|dinner|event|live)|football\s+legend|soccer\s+legend|rugby\s+legend|boxing\s+legend|autograph\s+signing|public\s+signing|meet\s*(?:&|and)\s*greet|book\s+signing|author\s+signing|german\s+film\s+comic\s+con|autogrammstunde|signierstunde|firma\s+de\s+aut[oó]grafos|firma\s+de\s+libros|firma\s+copie|presentaci[oó]n\s+del\s+libro|d[eé]dicace|s[eé]ance\s+de\s+d[eé]dicace|wrestling\s+meet|fanfest)\b/i;
+const EB_KEEP_RE = /\b(an\s+evening\s+with|a\s+night\s+with|legends?\s+(?:evening|night|dinner|event|live)|football\s+legend|soccer\s+legend|rugby\s+legend|boxing\s+legend|autograph\s+signing|public\s+signing|meet\s*(?:&|and)\s*greet|book\s+signing|author\s+signing|german\s+film\s+comic\s+con|autogrammstunde|signierstunde|firma\s+de\s+aut[oó]grafos|firma\s+de\s+libros|firma\s+de\s+discos|firma\s+especial|firma\s+con\b|presentaci[oó]n\s+(?:del\s+)?libro|encuentro\s+(?:literario|con\s+(?:el\s+|la\s+)?autor)|firmacopie|firma\s+copie|presentazione\s+(?:del\s+)?(?:nuovo\s+)?libro|incontro\s+con\s+(?:l['’]autore|la\s+voce|[A-Z])|dialogo\s+con\s+[A-Z]|d[eé]dicace|s[eé]ance\s+de\s+d[eé]dicace|rencontre\s*(?:&|et|-)?\s*d[eé]dicace|rencontre\s+(?:exceptionnelle\s+)?avec\s+[A-Z]|wrestling\s+meet|fanfest)\b/i;
 
 const EB_QUERIES = [
   // UK & Ireland Soccer & Sports Legends + Book Signings (generic card shows & regional comic-cons removed)
@@ -857,14 +857,22 @@ const EB_QUERIES = [
   { url: 'https://www.eventbrite.de/d/germany/signierstunde/', country: 'Germany', defaultSport: 'book' },
   // Spain
   { url: 'https://www.eventbrite.es/d/spain/firma-de-libros/', country: 'Spain', defaultSport: 'book' },
-  { url: 'https://www.eventbrite.es/d/spain/firma-de-libros/?page=2', country: 'Spain', defaultSport: 'book' },
+  { url: 'https://www.eventbrite.es/d/spain/presentacion-libro/', country: 'Spain', defaultSport: 'book' },
   { url: 'https://www.eventbrite.es/d/spain/firma-de-autografos/', country: 'Spain', defaultSport: 'celeb' },
+  { url: 'https://www.eventbrite.es/d/spain--madrid/libro/', country: 'Spain', defaultSport: 'book' },
+  { url: 'https://www.eventbrite.es/d/spain--barcelona/libro/', country: 'Spain', defaultSport: 'book' },
   // Italy
-  { url: 'https://www.eventbrite.it/d/italy/firma-copie/', country: 'Italy', defaultSport: 'book' },
-  { url: 'https://www.eventbrite.it/d/italy/firma-copie/?page=2', country: 'Italy', defaultSport: 'book' },
+  { url: 'https://www.eventbrite.it/d/italy/firmacopie/', country: 'Italy', defaultSport: 'book' },
+  { url: 'https://www.eventbrite.it/d/italy/presentazione-libro/', country: 'Italy', defaultSport: 'book' },
+  { url: 'https://www.eventbrite.it/d/italy/incontro-con-autore/', country: 'Italy', defaultSport: 'book' },
   // France
   { url: 'https://www.eventbrite.fr/d/france/dedicace/', country: 'France', defaultSport: 'book' },
-  { url: 'https://www.eventbrite.fr/d/france/dedicace/?page=2', country: 'France', defaultSport: 'book' },
+  { url: 'https://www.eventbrite.fr/d/france/rencontre-dedicace/', country: 'France', defaultSport: 'book' },
+  { url: 'https://www.eventbrite.fr/d/france--paris/dedicace/', country: 'France', defaultSport: 'book' },
+  { url: 'https://www.eventbrite.fr/d/france--lyon/dedicace/', country: 'France', defaultSport: 'book' },
+  { url: 'https://www.eventbrite.fr/d/france--bordeaux/dedicace/', country: 'France', defaultSport: 'book' },
+  { url: 'https://www.eventbrite.fr/d/france--toulouse/dedicace/', country: 'France', defaultSport: 'book' },
+  { url: 'https://www.eventbrite.fr/d/france/rencontre-auteur/', country: 'France', defaultSport: 'book' },
   // Canada
   { url: 'https://www.eventbrite.ca/d/canada/book-signing/', country: 'Canada', defaultSport: 'book' },
   { url: 'https://www.eventbrite.ca/d/canada/autograph-signing/', country: 'Canada', defaultSport: 'other' },
@@ -1572,6 +1580,238 @@ function repairEpicEvents(events) {
   return fixed;
 }
 
+// ── 18. SPAIN — TODOSTUSLIBROS NATIONAL BOOKSTORE SIGNINGS (Madrid, Barcelona, Valencia, Sevilla...) ──
+async function fetchSpainTodosTusLibros() {
+  const events = [];
+  const ES_MONTHS = {
+    ene: '01', feb: '02', mar: '03', abr: '04', may: '05', jun: '06',
+    jul: '07', ago: '08', sep: '09', oct: '10', nov: '11', dic: '12',
+  };
+  const SKIP_ES = /\b(cuentacuentos|infantil|niñ[oa]s|beb[eé]s|club de lectura|taller de escritura|taller creativo|lectura compartida|navidad en familia|bingo|mercadillo|juegos de mesa|manualidades)\b/i;
+  const KEEP_ES = /\b(presentaci[oó]n|firma|encuentro|charla|coloquio|conversaci[oó]n|di[aá]logo|autor|autora|con\s+[A-ZÁÉÍÓÚÑ])\b/i;
+
+  try {
+    const html = await fetchText('https://www.todostuslibros.com/actividades', 14000);
+    const cards = html.split('<div class="col-sm-6 col-md-4 activity">').slice(1);
+    const seen = new Set();
+
+    for (const c of cards) {
+      if (events.length >= 45) break;
+      const hrefM = c.match(/href="(https?:\/\/www\.todostuslibros\.com\/actividad\/\d+)"/i);
+      const dayM = c.match(/<span class="day">\s*(\d{1,2})\s*<\/span>/i);
+      const monM = c.match(/<span class="month">\s*([a-záéíóú]{3})\s+(202[6-9])\s*<\/span>/i);
+      const hourM = c.match(/<span class="hour">[\s\S]*?(\d{1,2}:\d{2})\s*<\/span>/i);
+      const venueM = c.match(/<span class="data">\s*<a[^>]*>([\s\S]*?)<\/a>\s*<p>([\s\S]*?)<\/p>/i);
+      const titleM = c.match(/<h3>\s*<a[^>]*>([\s\S]*?)<\/a>/i);
+      const imgM = c.match(/<img[^>]+src="(https?:\/\/[^"]+)"/i);
+
+      if (!hrefM || !dayM || !monM || !titleM) continue;
+      const link = hrefM[1];
+      if (seen.has(link)) continue;
+
+      const mo = ES_MONTHS[monM[1].toLowerCase()];
+      if (!mo) continue;
+      const date = `${monM[2]}-${mo}-${dayM[1].padStart(2, '0')}`;
+      if (date < todayStr) continue;
+
+      const rawTitle = stripHtml(titleM[1]);
+      if (!rawTitle || rawTitle.length < 8 || SKIP_ES.test(rawTitle) || !KEEP_ES.test(rawTitle)) continue;
+      seen.add(link);
+
+      // Extract author/person name when present (e.g. "Presentación literaria: NIEVES CONCOSTRINA, Corona Nostra" or "... con Javier Sierra")
+      let player = rawTitle
+        .replace(/^(?:Presentaci[oó]n(?:\s+literaria|\s+del\s+libro|\s+y\s+firma|\s+de)?|Firma\s+de\s+libros|Encuentro(?:\s+literario)?|Charla|Coloquio)\s*[:–—-]?\s*/i, '')
+        .trim();
+      const conMatch = rawTitle.match(/\bcon\s+(?:el\s+autor\s+|la\s+autora\s+)?([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ-]+){1,2})/);
+      if (conMatch) {
+        player = conMatch[1].trim();
+      } else {
+        const beforeComma = player.split(/[,|–—(]/)[0].trim();
+        if (/^[A-ZÁÉÍÓÚÑ\s.'-]{5,38}$/.test(beforeComma)) {
+          player = beforeComma.split(/\s+/).map((w) => w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
+        } else if (beforeComma.length >= 4 && beforeComma.length <= 48) {
+          player = beforeComma;
+        }
+      }
+
+      const venue = stripHtml(venueM ? venueM[1] : 'Librería en España');
+      const addrText = stripHtml(venueM ? venueM[2] : '');
+      const cityPart = addrText.split(',').pop()?.trim() || '';
+      const city = cityPart && !/^\d+$/.test(cityPart) ? `${cityPart}, Spain` : 'Madrid, Spain';
+      const img = imgM && !/default|placeholder|no-image/i.test(imgM[1]) ? encodeURI(imgM[1]) : undefined;
+
+      const sport = classifyByHeadliner(player, rawTitle, '', 'book');
+      events.push({
+        id: 'ttl_' + link.split('/').pop(),
+        player: player.slice(0, 80),
+        title: rawTitle.slice(0, 120),
+        sport,
+        date,
+        time: hourM ? hourM[1] : undefined,
+        venue: venue.slice(0, 80),
+        city,
+        link,
+        notes: `${rawTitle} at ${venue} (${addrText || city}). Book signing & author appearance in Spain.`,
+        source: 'todostuslibros.com',
+        lang: 'es',
+        addedAt: todayStr,
+        ...(img ? { img } : {}),
+      });
+    }
+  } catch (e) {
+    console.warn('Spain TodosTusLibros failed:', e.message);
+  }
+  return events;
+}
+
+// ── 19. ITALY — MONDADORI STORE (Instore Tours & Firmacopie) + LA FELTRINELLI ──
+async function fetchItalyMondadoriAndFeltrinelli() {
+  const events = [];
+
+  // 19a. Mondadori Store Italy (Music & Book Firmacopie across Milan, Rome, Naples, Turin...)
+  try {
+    const [tourHtml, evHtml1, evHtml2] = await Promise.all([
+      fetchText('https://eventi.mondadoristore.it/it/tour/?type=upcoming', 10000).catch(() => ''),
+      fetchText('https://eventi.mondadoristore.it/it/event/?type=upcoming', 10000).catch(() => ''),
+      fetchText('https://eventi.mondadoristore.it/it/event/?type=upcoming&page=2', 10000).catch(() => ''),
+    ]);
+
+    const eventUrls = new Set();
+    for (const h of [evHtml1, evHtml2]) {
+      for (const m of h.matchAll(/href="(https?:\/\/eventi\.mondadoristore\.it\/it\/event\/(202[6-9])\/(\d{2})\/(\d{2})\/[^"]+)"/gi)) {
+        const iso = `${m[2]}-${m[3]}-${m[4]}`;
+        if (iso >= todayStr && !/secret-santa|capsula-del-tempo|babbo-natale|natale-in-libreria|laboratorio-bambini/i.test(m[1])) {
+          eventUrls.add(m[1]);
+        }
+      }
+    }
+
+    // Expand active artist/author instore tours (e.g. Pinguini Tattici Nucleari, Sal Da Vinci, Mauro Repetto)
+    const tourUrls = [...new Set([...tourHtml.matchAll(/href="(https?:\/\/eventi\.mondadoristore\.it\/it\/tour\/[^"?]+\/\d+\/)"/gi)].map((m) => m[1]))]
+      .filter((u) => !/natale-in-libreria|esordi-un-ciclo/i.test(u));
+
+    await mapConcurrent(tourUrls.slice(0, 8), 4, async (tUrl) => {
+      try {
+        const th = await fetchText(tUrl, 9000);
+        for (const m of th.matchAll(/href="(https?:\/\/eventi\.mondadoristore\.it\/it\/event\/(202[6-9])\/(\d{2})\/(\d{2})\/[^"]+)"/gi)) {
+          const iso = `${m[2]}-${m[3]}-${m[4]}`;
+          if (iso >= todayStr && !m[1].endsWith('/ical/')) eventUrls.add(m[1]);
+        }
+      } catch {}
+    });
+
+    const parsedMondadori = await mapConcurrent([...eventUrls].slice(0, 35), 5, async (eUrl) => {
+      try {
+        const html = await fetchText(eUrl, 9000);
+        const ldM = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+        if (!ldM) return null;
+        const ld = JSON.parse(ldM[1]);
+        const name = stripHtml(ld.name || '');
+        const desc = stripHtml(ld.description || '');
+        if (!name || /babbo natale|secret santa|bambini|laboratorio/i.test(name)) return null;
+
+        const dm = eUrl.match(/\/event\/(202[6-9])\/(\d{2})\/(\d{2})\//);
+        const date = dm ? `${dm[1]}-${dm[2]}-${dm[3]}` : String(ld.startDate || '').slice(0, 10);
+        if (!date || date < todayStr) return null;
+
+        const timeM = desc.match(/\bore\s+(\d{1,2}:\d{2})\b/i);
+        const rawPlayer = name
+          .split(/\s+(?:incontra(?:no)?|firma(?:no)?|presenta(?:no)?)\s+/i)[0]
+          .replace(/^I\s+(?=Pinguini)/i, '')
+          .trim();
+        const player = rawPlayer.length >= 3 && rawPlayer.length <= 70 ? rawPlayer : name.slice(0, 70);
+
+        const cityTitleM = html.match(/<title>[^<]*,\s*([A-ZÀ-Ý][A-ZÀ-Ý\s'-]{2,24}),\s*(?:GEN|FEB|MAR|APR|MAG|GIU|LUG|AGO|SET|OTT|NOV|DIC)/i);
+        const cityRaw = cityTitleM ? titleCase(cityTitleM[1].trim()) : (ld.location?.address?.addressLocality || '');
+        const city = cityRaw ? `${cityRaw}, Italy` : 'Milan, Italy';
+        const venue = stripHtml(ld.location?.name || desc.match(/Mondadori[^-–|]{0,50}/i)?.[0] || 'Mondadori Store');
+        const img = typeof ld.image === 'string' ? ld.image : (ld.image?.url || ld.image?.[0]);
+        const isMusic = ld['@type'] === 'MusicEvent' || /\b(album|disco|cd|vinile|sony music|universal music|warner music|cantante)\b/i.test(`${name} ${desc}`);
+        const sport = classifyByHeadliner(player, `${name} ${desc}`, '', isMusic ? 'celeb' : 'book');
+
+        return {
+          id: 'mond_' + eUrl.split('/').filter(Boolean).pop(),
+          player,
+          title: `${name.slice(0, 115)}`,
+          sport,
+          date,
+          time: timeM ? timeM[1] : undefined,
+          venue: venue.slice(0, 80),
+          city,
+          link: eUrl,
+          notes: `Official Mondadori Store firmacopie / meet & greet in ${city}. ${desc.slice(0, 180)}`,
+          source: 'eventi.mondadoristore.it',
+          lang: 'it',
+          addedAt: todayStr,
+          ...(img && /^https?:\/\//i.test(img) ? { img } : {}),
+        };
+      } catch {
+        return null;
+      }
+    });
+    events.push(...parsedMondadori);
+  } catch (e) {
+    console.warn('Italy Mondadori failed:', e.message);
+  }
+
+  // 19b. La Feltrinelli Italy (Presentazioni Libri & Firmacopie across Rome, Milan, Palermo, Bari...)
+  try {
+    const html = await fetchText('https://www.lafeltrinelli.it/eventi', 12000);
+    const relUrls = [...new Set([...html.matchAll(/href="(\/eventi\/[A-Za-z0-9_-]+\/[a-z0-9_-]+(?:\/[a-z0-9_-]+)?)"/gi)].map((m) => m[1]))];
+
+    const parsedFelt = await mapConcurrent(relUrls.slice(0, 20), 5, async (rel) => {
+      try {
+        const url = `https://www.lafeltrinelli.it${rel}`;
+        const page = await fetchText(url, 9000);
+        if (/\bAnnullato\b/i.test(page.slice(0, 15000))) return null;
+        const ldM = page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+        if (!ldM) return null;
+        const ld = JSON.parse(ldM[1]);
+        if (!ld || ld['@type'] !== 'Event' || !ld.name || !ld.startDate) return null;
+        const date = String(ld.startDate).slice(0, 10);
+        if (date < todayStr) return null;
+        const time = String(ld.startDate).includes('T') ? String(ld.startDate).slice(11, 16) : undefined;
+        const name = stripHtml(ld.name);
+        const desc = stripHtml(ld.description || '');
+        if (/bambini|laboratorio|babbo natale/i.test(name)) return null;
+
+        const conM = name.match(/\bcon\s+([A-ZÀ-Ý][a-zà-ÿ'’-]+(?:\s+[A-ZÀ-Ý][a-zà-ÿ'’-]+){1,2})/);
+        const descM = desc.match(/^([A-ZÀ-Ý][a-zà-ÿ'’-]+(?:\s+[A-ZÀ-Ý][a-zà-ÿ'’-]+){1,2})\s+(?:incontra|presenta|firma)/);
+        const player = (conM?.[1] || descM?.[1] || name.split(/[-–—:|]/)[0]).trim();
+        const cityRaw = stripHtml(ld.location?.address?.addressLocality || '');
+        const city = cityRaw ? `${cityRaw}, Italy` : 'Italy';
+        const venue = stripHtml(ld.location?.name || `laFeltrinelli ${cityRaw || ''}`).trim();
+        const img = Array.isArray(ld.image) ? ld.image[0] : (typeof ld.image === 'string' ? ld.image : ld.image?.url);
+        const sport = classifyByHeadliner(player, `${name} ${desc}`, '', 'book');
+
+        return {
+          id: 'felt_' + rel.replace(/[^a-z0-9]+/gi, '_').slice(0, 54),
+          player: player.slice(0, 80),
+          title: name.slice(0, 120),
+          sport,
+          date,
+          time,
+          venue: venue.slice(0, 80),
+          city,
+          link: url,
+          notes: `${desc || name} — Official laFeltrinelli firmacopie & book signing in ${city}.`.slice(0, 260),
+          source: 'lafeltrinelli.it',
+          lang: 'it',
+          addedAt: todayStr,
+          ...(img && /^https?:\/\//i.test(img) ? { img } : {}),
+        };
+      } catch {
+        return null;
+      }
+    });
+    events.push(...parsedFelt);
+  } catch (e) {
+    console.warn('Italy Feltrinelli failed:', e.message);
+  }
+
+  return events;
+}
+
 async function main() {
   const tierArg = process.argv.find((a) => a.startsWith('--tier='));
   const tier = tierArg ? tierArg.split('=')[1].toLowerCase() : 'all';
@@ -1579,7 +1819,7 @@ async function main() {
 
   console.log(`Fetching direct sources [tier=${tier}]...`);
 
-  // Fast tier (15 high-churn sources — runs twice daily)
+  // Fast tier (17 high-churn sources — runs twice daily, now including Spain & Italy direct calendars!)
   const fastPromise = Promise.all([
     fetchCraveTheAutoJSON(),
     fetchSuperstarSpeakers(),
@@ -1595,6 +1835,8 @@ async function main() {
     fetchMonopolyEventsUK(),
     fetchSeeTicketsAndSixthAndI(),
     fetchEuropeanClubSigningsRSS(),
+    fetchSpainTodosTusLibros(),
+    fetchItalyMondadoriAndFeltrinelli(),
   ]);
 
   // Deep/slow tier (3 named-guest convention/signing sources — runs every 3 days or manual dispatch)
@@ -1609,13 +1851,13 @@ async function main() {
 
   // Run Eventbrite in parallel with other domains (its internal loop stays politely throttled sequentially)
   const [
-    [cta, ss, l7, pba, fhq, pt12, gsc, psm, a1, wf, fane, mon, stS6i, euNews],
+    [cta, ss, l7, pba, fhq, pt12, gsc, psm, a1, wf, fane, mon, stS6i, euNews, esTtl, itMf],
     [epic, cacLfcc, csm],
     eb,
   ] = await Promise.all([
     fastPromise,
     deepPromise,
-    fetchEventbriteDirect(isFast ? 24 : EB_QUERIES.length),
+    fetchEventbriteDirect(isFast ? 28 : EB_QUERIES.length),
   ]);
 
   console.log(`  CraveTheAuto JSON:        ${cta.length}`);
@@ -1626,6 +1868,8 @@ async function main() {
   console.log(`  Monopoly Events (UK CC):  ${mon.length}`);
   console.log(`  SeeTickets & Sixth & I:   ${stS6i.length}`);
   console.log(`  EU Club Signings (GNews): ${euNews.length}`);
+  console.log(`  Spain TodosTusLibros:     ${esTtl.length}`);
+  console.log(`  Italy Mondadori/Feltr.:   ${itMf.length}`);
   console.log(`  Legends 7 (UK):           ${l7.length}`);
   console.log(`  Palm Beach Autographs:    ${pba.length}`);
   console.log(`  Powers Sports (Shopify):  ${psm.length}`);
@@ -1653,7 +1897,7 @@ async function main() {
   if (repaired > 0) console.log(`  Repaired ${repaired} shifted Epic/Leap entries`);
 
   const existingByLink = new Map(existing.map((e) => [e.link, e]));
-  const incoming = [...cta, ...ss, ...a1, ...wf, ...fane, ...mon, ...stS6i, ...euNews, ...l7, ...pba, ...psm, ...fhq, ...pt12, ...gsc, ...epic, ...eb, ...cacLfcc, ...csm];
+  const incoming = [...cta, ...ss, ...a1, ...wf, ...fane, ...mon, ...stS6i, ...euNews, ...esTtl, ...itMf, ...l7, ...pba, ...psm, ...fhq, ...pt12, ...gsc, ...epic, ...eb, ...cacLfcc, ...csm];
 
   const byLink = new Map();
   // Keep valid upcoming existing events first
