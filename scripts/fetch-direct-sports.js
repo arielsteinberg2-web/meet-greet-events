@@ -33,7 +33,11 @@ async function fetchText(url, timeoutMs = 10000) {
 
 function stripHtml(s) {
   return (s || '')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
+    .replace(/#block-[a-z0-9_-]+\s*\{[^}]*\}/gi, ' ')
+    .replace(/Follow us on Social Media!\s*/gi, '')
     .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
     .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
     .replace(/&amp;/gi, '&')
@@ -48,6 +52,60 @@ function stripHtml(s) {
     .replace(/&ldquo;/gi, '“')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function classifyByHeadliner(player, rawTitle, meta = '', fallback = null) {
+  const head = `${player} ${rawTitle}`;
+  // 1. Combat sports: Boxing, UFC, MMA & Pro Wrestling (checked FIRST so Tyson/Mayweather never get tagged basketball)
+  if (/\b(wwe|aew|tna|wrestl(?:er|ing)|pro\s+wrestling|boxing|boxer|heavyweight|ufc|mma|mike\s+tyson|floyd\s+mayweather|joe\s+calzaghe|frank\s+bruno|nigel\s+benn|carl\s+froch|leigh\s+wood|gerry\s+cooney|thiago\s+alves|kane\b.*nitro|demolition|victoria\s+professional\s+wrestler)\b/i.test(head)) {
+    return 'wrestling';
+  }
+  // 2. NHL Hockey (check BEFORE soccer/baseball so "New York Rangers" never matches Rangers FC)
+  if (/\b(nhl|hockey|new\s+york\s+rangers|boston\s+bruins|minnesota\s+wild|detroit\s+red\s+wings|buffalo\s+sabres|tampa\s+bay\s+lightning|washington\s+capitals|new\s+jersey\s+devils|minnesota\s+north\s+stars|stanley\s+cup|henrik\s+lundqvist|andrei\s+vasilevskiy)\b/i.test(head)) {
+    return 'other';
+  }
+  // 3. Soccer
+  if (/\b(soccer|mls|nwsl|premier\s+league|fifa|la\s+liga|serie\s+a|liverpool|manchester\s+united|man\s+utd|arsenal|everton|newcastle|celtic\s+fc|rangers\s+fc|glasgow\s+rangers|aston\s+villa|ryan\s+giggs|bryan\s+robson|tony\s+adams|steven\s+gerrard|david\s+beckham|graeme\s+souness|john\s+hartson)\b/i.test(head)) {
+    return 'soccer';
+  }
+  // 3. Celebrities / Actors / Musicians
+  if (/\b(cuba\s+gooding|brian\s+baumgartner|the\s+office|brian\s+kilmeade|dure\s+fishan|lou\s+gramm|album\s+signing|comic\s+con|fan\s+expo)\b/i.test(head)) {
+    return 'celeb';
+  }
+  // 4. Books & Author Readings
+  if (/\b(book\s+signing|reading\s+conversation|author\s+talk|bestselling\s+author)\b/i.test(head)) {
+    return 'book';
+  }
+  // 5. Basketball (check explicit basketball/NBA headliners & teams)
+  if (/\b(nba|wnba|basketball|bulls|lakers|celtics|knicks|76ers|sixers|nuggets|pistons|nets|heat|warriors|bucks|spurs|slam\s+dunk|wildcats|terrapins|dennis\s+rodman|allen\s+iverson|kevin\s+mchale|robert\s+parish|will\s+perdue|cedric\s+maxwell|dee\s+brown|kenny\s+anderson|derek\s+anderson|joe\s+smith|trevon\s+brazile)\b/i.test(head)) {
+    return 'basketball';
+  }
+  // 6. Baseball (check explicit MLB headliners & teams)
+  if (/\b(mlb|baseball|world\s+series|red\s+sox|white\s+sox|yankees|mets|dodgers|cardinals|orioles|phillies|braves|cubs|twins|marlins|tigers|mariners|brewers|pirates|athletics|indians|guardians|astros|blue\s+jays|sammy\s+sosa|alan\s+ashby|mickey\s+tettleton|tippy\s+martinez|tino\s+martinez|darryl\s+strawberry|dwight\s+gooden|andruw\s+jones|tyler\s+glasnow|jeff\s+conine|keith\s+hernandez|mike\s+devereaux|doug\s+mientkiewicz|willie\s+mcgee|jim\s+edmonds|len\s+barker|julian\s+taverez|payton\s+tolle|roger\s+mcdowell|tim\s+leary|craig\s+monroe|sam\s+antonacci|ron\s+karkovice|terry\s+steinbach|tim\s+mayza|justin\s+morneau|bill\s+madlock|jonny\s+gomes|bob\s+stanley)\b/i.test(head)) {
+    return 'baseball';
+  }
+  // 7. American Football (NFL / NCAA)
+  if (/\b(nfl|football|super\s+bowl|patriots|pat\s+the\s+patriot|bears|eagles|dolphins|bills|ravens|vikings|broncos|seahawks|49ers|raiders|giants|commanders|redskins|packers|cowboys|steelers|chiefs|saints|texans|ucla\s+bruins\s+football|drew\s+bree+s|santana\s+moss|terry\s+bradshaw|adam\s+vinatieri|donovan\s+mcnabb|kam\s+chancellor|jim\s+kelly|thurman\s+thomas|zach\s+thomas|lamar\s+miller|ronnie\s+brown|chuck\s+foreman|ed\s+mcaffrey|bill\s+romanowski|montez\s+sweat|nnamdi\s+madubuike|trent\s+pearman)\b/i.test(head)) {
+    return 'football';
+  }
+  // 8. Hockey / NHL -> other sports
+  if (/\b(nhl|hockey|bruins|rangers|wild|red\s+wings|sabres|lightning|capitals|devils|north\s+stars|stanley\s+cup)\b/i.test(head)) {
+    return 'other';
+  }
+  // 9. Generic multi-sport card shows without a specific single-sport headliner -> other
+  if (/^(fort smith arkansas card show|the boston-dedham show|methuen cardshow|mainely card shows)$/i.test(player.trim())) {
+    return 'other';
+  }
+  // 10. Fall back to metadata tags only when headliner didn't match
+  if (meta) {
+    if (/\b(wrestling|wwe|boxing|ufc|mma)\b/.test(meta)) return 'wrestling';
+    if (/\b(soccer|mls|nwsl|premier league|fifa|la liga|serie a)\b/.test(meta)) return 'soccer';
+    if (/\b(nba|wnba|basketball)\b/.test(meta)) return 'basketball';
+    if (/\b(mlb|baseball)\b/.test(meta)) return 'baseball';
+    if (/\b(nfl|football)\b/.test(meta)) return 'football';
+    if (/\b(nhl|hockey|tennis)\b/.test(meta)) return 'other';
+  }
+  return fallback;
 }
 
 function titleCase(str) {
@@ -96,23 +154,9 @@ async function fetchCraveTheAutoJSON() {
       const tags = (item.tags || []).map((t) => t.toLowerCase());
       const cats = (item.categories || []).map((c) => c.toLowerCase());
       const meta = [...tags, ...cats].join(' ');
-      const rawTitle = stripHtml(item.title);
+      const rawTitle = stripHtml(item.title).replace(/\bDrew Breees\b/gi, 'Drew Brees');
       const bodyText = stripHtml(item.body || item.excerpt || '');
       const loc = item.location || {};
-
-      let sport = null;
-      if (/\b(nba|wnba|basketball)\b/.test(meta) || /\b(nba|wnba|basketball|bulls|lakers|celtics|knicks|76ers|nuggets|pistons|nets|heat|warriors|bucks|spurs|slam dunk)\b/i.test(rawTitle)) {
-        sport = 'basketball';
-      } else if (/\b(soccer|mls|nwsl|premier league|fifa|la liga|serie a)\b/.test(meta)) {
-        sport = 'soccer';
-      } else if (/\b(mlb|baseball)\b/.test(meta)) {
-        sport = 'baseball';
-      } else if (/\b(nfl|football)\b/.test(meta)) {
-        sport = 'football';
-      } else if (/\b(boxing|ufc|mma|nhl|hockey|tennis|wrestling|wwe)\b/.test(meta)) {
-        sport = /\b(wrestling|wwe)\b/.test(meta) ? 'wrestling' : 'other';
-      }
-      if (!sport) continue;
 
       let player = rawTitle;
       let evTitle = 'Public Autograph Signing';
@@ -140,6 +184,9 @@ async function fetchCraveTheAutoJSON() {
           player = titleCase(rawTitle);
         }
       }
+
+      const sport = classifyByHeadliner(player, rawTitle, meta, null);
+      if (!sport) continue;
 
       // Extract city
       let city = '';
@@ -223,8 +270,9 @@ async function fetchSuperstarSpeakers() {
         city += /wexford|dublin|limerick/i.test(city) ? ', Ireland' : ', UK';
       }
 
-      const isOtherSport = /calzaghe|froch|leigh wood|nigel benn|frank bruno|offiah|boxing|rugby/i.test(rawName + ' ' + desc);
-      const sport = isOtherSport ? 'other' : 'soccer';
+      const isCombat = /calzaghe|froch|leigh wood|nigel benn|frank bruno|boxing/i.test(rawName + ' ' + desc);
+      const isOtherSport = /offiah|rugby/i.test(rawName + ' ' + desc);
+      const sport = isCombat ? 'wrestling' : isOtherSport ? 'other' : 'soccer';
 
       const player = rawName
         .replace(/^An (?:Evening|Audience) With\s+/i, '')
@@ -322,13 +370,14 @@ async function fetchPalmBeachAutographs() {
       const date = `${yr}-${mo}-${day}`;
       if (date < todayStr) continue;
 
-      const playerMatch = title.match(/^([A-Z][A-Z.'\-\s]{2,28}?)\s+(?:Buffalo|Tampa|Miami|Florida|Philadelphia|Boxing|UFC|In-Store|In-Person|New|Los|Chicago)/);
+      const playerMatch = title.match(/^([A-Z][A-Z.'\-\s]{2,28}?)\s+(?:Buffalo|Tampa|Miami|Florida|Philadelphia|Washington|Commanders|Boxing|UFC|In-Store|In-Person|New|Los|Chicago)/i);
       const player = playerMatch ? titleCase(playerMatch[1].trim()) : titleCase(title.split(' - ')[0].trim());
 
       const fullText = `${title} ${body}`;
       let sport = 'other';
-      if (/76ers|nba|basketball/i.test(fullText)) sport = 'basketball';
-      else if (/bills|dolphins|nfl|football/i.test(fullText)) sport = 'football';
+      if (/boxing|ufc|mma|mike\s+tyson|gerry\s+cooney|thiago\s+alves/i.test(fullText)) sport = 'wrestling';
+      else if (/76ers|nba|basketball/i.test(fullText)) sport = 'basketball';
+      else if (/bills|dolphins|commanders|redskins|nfl|football/i.test(fullText)) sport = 'football';
       else if (/marlins|mlb|baseball|world series/i.test(fullText)) sport = 'baseball';
       else if (/soccer|mls/i.test(fullText)) sport = 'soccer';
 
@@ -469,7 +518,12 @@ async function main() {
     }
   }
 
-  const finalEvents = [...byLink.values()];
+  const finalEvents = [...byLink.values()].map((ev) => {
+    // Re-verify category on every record so Eventbrite/SerpAPI/direct sources never misclassify
+    const verified = classifyByHeadliner(ev.player || '', ev.title || '', '', ev.sport || 'other');
+    const cleanNotes = ev.notes ? stripHtml(ev.notes) : ev.notes;
+    return { ...ev, sport: verified || ev.sport || 'other', notes: cleanNotes };
+  });
   const bySport = {};
   for (const e of finalEvents) bySport[e.sport] = (bySport[e.sport] || 0) + 1;
 

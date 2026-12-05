@@ -348,6 +348,29 @@ export function getDynamicYearLabel(now = new Date()): string {
 
 let cachedBundle: EventsBundle | null = null;
 
+function verifyEventSport(rawSport: SportKey, player: string, title: string): SportKey {
+  const head = `${player} ${title}`;
+  if (/\b(wwe|aew|tna|wrestl(?:er|ing)|boxing|boxer|ufc|mma|mike\s+tyson|floyd\s+mayweather|joe\s+calzaghe|frank\s+bruno|nigel\s+benn|carl\s+froch|leigh\s+wood|gerry\s+cooney|thiago\s+alves|kane\b.*nitro|demolition)\b/i.test(head)) {
+    return 'wrestling';
+  }
+  if (/\b(cuba\s+gooding|brian\s+baumgartner|the\s+office|brian\s+kilmeade|dure\s+fishan|lou\s+gramm|album\s+signing)\b/i.test(head)) {
+    return 'celeb';
+  }
+  if (/\b(book\s+signing|reading\s+conversation|author\s+talk)\b/i.test(head)) {
+    return 'book';
+  }
+  if (/\b(sammy\s+sosa|alan\s+ashby|mickey\s+tettleton|tippy\s+martinez|tino\s+martinez|darryl\s+strawberry|dwight\s+gooden|andruw\s+jones|tyler\s+glasnow|jeff\s+conine|keith\s+hernandez)\b/i.test(head)) {
+    return 'baseball';
+  }
+  if (/\b(drew\s+bree+s|santana\s+moss|pat\s+the\s+patriot|terry\s+bradshaw|adam\s+vinatieri|donovan\s+mcnabb|kam\s+chancellor|jim\s+kelly|thurman\s+thomas|zach\s+thomas)\b/i.test(head)) {
+    return 'football';
+  }
+  if (/^(fort smith arkansas card show|the boston-dedham show|methuen cardshow|mainely card shows)$/i.test(player.trim())) {
+    return 'other';
+  }
+  return rawSport;
+}
+
 export function getEventsBundle(): EventsBundle {
   if (cachedBundle) return cachedBundle;
 
@@ -394,8 +417,13 @@ export function getEventsBundle(): EventsBundle {
     if (link && seenLinks.has(link)) continue;
     if (link) seenLinks.add(link);
 
-    const { player, title, notes } = cleanPlayerAndTitle(raw);
-    const sport = normalizeSport(raw.sport);
+    const { player, title, notes: rawNotes } = cleanPlayerAndTitle(raw);
+    const notes = rawNotes
+      .replace(/#block-[a-z0-9_-]+\s*\{[^}]*\}/gi, ' ')
+      .replace(/Follow us on Social Media!\s*/gi, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const sport = verifyEventSport(normalizeSport(raw.sport), player, title);
     const cat = CATEGORY_BY_KEY[sport];
     const city = extractCity(raw.city || '', title, notes);
     const venue = decodeEntities(raw.venue) || city || 'Venue TBA';

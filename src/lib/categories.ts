@@ -119,21 +119,21 @@ export const CATEGORIES: CategoryMeta[] = [
   {
     key: 'wrestling',
     slug: 'wrestling',
-    label: 'Wrestling',
+    label: 'Wrestling & Boxing',
     shortLabel: 'Wrestling',
-    headline: 'WWE & Pro Wrestling Meet & Greet Events',
-    seoTitle: 'WWE & Pro Wrestling Meet & Greet Events, Photo Ops & Signings',
+    headline: 'WWE, Wrestling, Boxing & UFC Meet & Greet Events',
+    seoTitle: 'WWE, Wrestling, Boxing & UFC Meet & Greet Events, Photo Ops & Signings',
     seoDescription:
-      'Find upcoming WWE Superstar and pro wrestling meet & greets, photo ops, autograph sessions, and fan conventions.',
+      'Find upcoming WWE Superstar, pro wrestling, boxing and UFC/MMA meet & greets, photo ops, autograph sessions, and fan conventions.',
     intro:
-      'Verified WWE, AEW, and Hall of Fame wrestling superstar photo ops, autograph tables, WrestleMania week fan experiences, and convention appearances.',
+      'Verified WWE, AEW, boxing legends (Mike Tyson, Floyd Mayweather, Joe Calzaghe, Nigel Benn), UFC/MMA fighter signings, and convention photo ops.',
     color: '#ba68c8',
     badgeBg: 'rgba(186, 104, 200, 0.14)',
     schemaType: 'SportsEvent',
     faqs: [
       {
-        q: 'How do WWE and wrestling convention photo ops work?',
-        a: 'Major wrestling signings through Leap/Epic Photo Ops, Fanatics, and WrestleCon sell advance timed tickets for professional photo ops and table autographs. Purchasing in advance is strongly recommended for headliners.',
+        q: 'How do WWE, boxing and combat sports convention photo ops work?',
+        a: 'Major wrestling and boxing signings through Leap/Epic Photo Ops, Fanatics, Crave The Auto, and Superstar Speakers sell advance timed tickets for professional photo ops and table autographs. Purchasing in advance is strongly recommended for headliners.',
       },
     ],
   },
@@ -184,12 +184,12 @@ export const CATEGORIES: CategoryMeta[] = [
     slug: 'other-sports',
     label: 'Other Sports',
     shortLabel: 'Other Sports',
-    headline: 'Multi-Sport, Tennis, Boxing, MMA & F1 Meet & Greets',
-    seoTitle: 'Sports Meet & Greet Events — Tennis, Boxing, MMA, F1 & Card Shows',
+    headline: 'NHL Hockey, Multi-Sport, Tennis & F1 Meet & Greets',
+    seoTitle: 'Sports Meet & Greet Events — NHL Hockey, Tennis, F1 & Card Shows',
     seoDescription:
-      'Explore multi-sport card shows, tennis fan weeks, Formula 1 fan zones, boxing & MMA expos, and music/fan meet & greets.',
+      'Explore NHL hockey signings, multi-sport card shows, tennis fan weeks, Formula 1 fan zones, and specialty athlete meet & greets.',
     intro:
-      'Multi-sport collector shows, tennis tournament autograph booths, boxing & UFC fan expos, Formula 1 driver fan zones, and specialty fan appearances.',
+      'NHL hockey public autograph signings, multi-sport collector shows, tennis tournament autograph booths, Formula 1 driver fan zones, and specialty fan appearances.',
     color: '#00e5ff',
     badgeBg: 'rgba(0, 229, 255, 0.14)',
     schemaType: 'SportsEvent',
