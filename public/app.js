@@ -471,4 +471,39 @@
 
     applyFilters();
   }
+
+  // Lightweight privacy-friendly traffic & action telemetry -> BuildSpec Monitor Telegram Bot
+  (function () {
+    var ENDPOINT = 'https://buildspec-monitor.arielsteinberg2.workers.dev/hit';
+    function sendHit(eventName) {
+      try {
+        fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          keepalive: true,
+          body: JSON.stringify({
+            site: 'meetandgreet',
+            event: eventName || 'pageview',
+            path: location.pathname || '/',
+            ref: document.referrer || '',
+          }),
+        }).catch(function () {});
+      } catch (e) {}
+    }
+
+    if (location.hostname && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+      sendHit('pageview');
+      document.addEventListener('click', function (e) {
+        var t = e.target;
+        if (!t || !t.closest) return;
+        if (t.closest('a.rl, a.cta-primary')) sendHit('ticket_click');
+        else if (t.closest('[data-save-id]')) sendHit('save_event');
+        else if (t.closest('[data-cal-trigger], .cal-option')) sendHit('calendar_add');
+        else if (t.closest('[data-share-url]')) sendHit('share');
+      });
+      if (notifyForm) {
+        notifyForm.addEventListener('submit', function () { sendHit('alert_signup'); });
+      }
+    }
+  })();
 })();
