@@ -340,24 +340,20 @@ select.city-sel { max-width: 210px; }
   display: flex;
   gap: 8px;
   margin-bottom: 22px;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  padding-bottom: 4px;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+  flex-wrap: wrap;
+  overflow: visible;
 }
-.stats::-webkit-scrollbar { display: none; }
 
 .stat {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r);
-  padding: 10px 14px;
+  padding: 9px 13px;
   display: flex;
   align-items: center;
   gap: 8px;
   transition: all 0.18s;
-  flex-shrink: 0;
+  flex: 0 1 auto;
   color: var(--text);
   text-align: left;
 }
