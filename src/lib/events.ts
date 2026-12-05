@@ -424,6 +424,7 @@ export function getEventsBundle(): EventsBundle {
     const notes = rawNotes
       .replace(/#block-[a-z0-9_-]+\s*\{[^}]*\}/gi, ' ')
       .replace(/Follow us on Social Media!\s*/gi, '')
+      .replace(/(?:A\s+)?CRAVETHEAUTO\.COM\s+(?:A\s+CRAVETHEAUTO\.COM\s+)?(?:PREMIER\s+LISTING!?\s*|BONUS\s+LISTING\s*)?(?:Event\s+Verification\s+Link\s*)?/gi, '')
       .replace(/\s+/g, ' ')
       .trim();
     const sport = verifyEventSport(normalizeSport(raw.sport), player, title);
@@ -447,7 +448,11 @@ export function getEventsBundle(): EventsBundle {
     const isNew = nowMs - new Date(`${addedAt}T00:00:00Z`).getTime() < 5 * 86400000;
     const isVerified = Boolean(raw.id && !raw.id.startsWith('live_') && !raw.id.startsWith('evt_'));
     const mgText = `${player} ${title} ${notes}`;
-    const mgConfirmed = !raw.noMG && /\b(meet\s*(?:&|and|\+|\/)\s*greet|m&g)\b/i.test(mgText);
+    const isMailInOnly = /\b(mail-?in|send-?in|private\s+signing|you\s+will\s+not\s+meet)\b/i.test(mgText);
+    const mgConfirmed =
+      !raw.noMG &&
+      !isMailInOnly &&
+      /\b(meet\s*(?:&|and|\+|\/)\s*greet|m&g|autographs?|photo\s*ops?|photo\s+opportunit(?:y|ies)|posed\s+photo|table\s+selfie|public\s+signing|in-person\s+signing|book\s+signing|author\s+signing|autogrammstunde|signierstunde|firma\s+de\s+aut[oó]grafos|firma\s+de\s+libros|firma\s+copie|d[eé]dicace)\b/i.test(mgText);
 
     items.push({
       id: raw.id,
