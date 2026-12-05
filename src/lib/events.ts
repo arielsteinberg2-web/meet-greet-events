@@ -135,7 +135,7 @@ function humanizeSlug(slug: string): string {
     .join(' ');
 }
 
-const JUNK_EVENT_RE = /\b(ugly sweater|40th birthday|birthday party|happy hour|speed dating|singles mixer|trivia night|karaoke|puppy yoga|paint and sip|networking mixer|bar crawl|brunch party|hot flips|top loaders|protective sleeve|acrylic case|authentication sticker)\b/i;
+const JUNK_EVENT_RE = /\b(ugly sweater|40th birthday|birthday party|happy hour|speed dating|singles mixer|trivia night|karaoke|puppy yoga|paint and sip|networking mixer|bar crawl|brunch party|hot flips|top loaders|protective sleeve|acrylic case|authentication sticker|freddie mercury|whitney houston|tribute band|impersonator|santa paws|mrs\.?\s*claus)\b/i;
 
 function isJunkEvent(raw: RawEvent): boolean {
   const combined = `${raw.player || ''} ${raw.title || ''} ${raw.notes || ''}`;
@@ -350,8 +350,11 @@ let cachedBundle: EventsBundle | null = null;
 
 function verifyEventSport(rawSport: SportKey, player: string, title: string): SportKey {
   const head = `${player} ${title}`;
-  if (/\b(wwe|aew|tna|wrestl(?:er|ing)|boxing|boxer|ufc|mma|mike\s+tyson|floyd\s+mayweather|joe\s+calzaghe|frank\s+bruno|nigel\s+benn|carl\s+froch|leigh\s+wood|gerry\s+cooney|thiago\s+alves|kane\b.*nitro|demolition)\b/i.test(head)) {
+  if (/\b(wwe|aew|tna|wrestl(?:er|ing)|boxing|boxer|ufc|mma|mike\s+tyson|floyd\s+mayweather|joe\s+calzaghe|frank\s+bruno|nigel\s+benn|carl\s+froch|leigh\s+wood|gerry\s+cooney|thiago\s+alves|bill\s+goldberg|ted\s+dibiase|kane\b.*nitro|demolition)\b/i.test(head)) {
     return 'wrestling';
+  }
+  if (/\b(nhl|hockey|rugby|\brfc\b|shane\s+williams|james\s+hook|lee\s+byrne|new\s+york\s+rangers)\b/i.test(head)) {
+    return 'other';
   }
   if (/\b(cuba\s+gooding|brian\s+baumgartner|the\s+office|brian\s+kilmeade|dure\s+fishan|lou\s+gramm|album\s+signing)\b/i.test(head)) {
     return 'celeb';

@@ -100,6 +100,14 @@ function isLikelyPersonName(cand) {
 function extractAllAttendingPeople(ev) {
   const candidates = [];
   const seen = new Set();
+  const player = (ev.player || '').trim();
+  const notes = (ev.notes || '').trim();
+  // Never try to extract random person photos for generic card shows / expos / comic-cons without a named headliner
+  if (ev.source === 'sportscollectorsdigest.com' || ev.source === 'frontrowcardshow.com') return [];
+  if (ev.source === 'cardshopmap.com' && ev.noMG) return [];
+  if (/\b(card\s*show|sportscards?|collectibles?\s+show|collect-a-con|comic\s*con|memorabilia\s+show|trading\s+card|pop-?up)\b/i.test(player)) {
+    return [];
+  }
   const add = (raw) => {
     let name = cleanSingleName(raw);
     for (const [re, alias] of EXACT_NAME_ALIASES) {
@@ -112,9 +120,6 @@ function extractAllAttendingPeople(ev) {
       candidates.push(name);
     }
   };
-
-  const player = (ev.player || '').trim();
-  const notes = (ev.notes || '').trim();
 
   // 1. Check aliases directly in player
   for (const [re, alias] of EXACT_NAME_ALIASES) {

@@ -153,6 +153,8 @@ export function getStarProfiles(): StarProfile[] {
 
   // 2. Group all upcoming live events by primary star
   for (const ev of bundle.events) {
+    if (ev.source === 'sportscollectorsdigest.com' || ev.source === 'frontrowcardshow.com' || ev.source === 'cardshopmap.com') continue;
+    if (/\b(card\s*show|sportscards?|collectibles?|collect-a-con|comic\s*con|memorabilia|trading\s+card|pop-?up|expo|festival|convention|legends?\s+(?:evening|night|dinner|day))\b/i.test(ev.player)) continue;
     const name = extractPrimaryStarName(ev.player);
     if (!name) continue;
     const slug = slugify(name);
