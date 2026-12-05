@@ -24,7 +24,7 @@ const cls = SPORT_CLS[star.sport] || 'oth';
 const sportSvg = COIN_SVGS[star.sport] || COIN_SVGS.other;
 const canonicalUrl = `https://meetandgreet.events/star/${star.slug}/`;
 const shareText = encodeURIComponent(`Track upcoming ${star.name} meet & greet & autograph signings:`);
-const shareUrlEnc = encodeURIComponent(canonicalUrl);
+const shareUrlEnc = encodeURIComponent(`${canonicalUrl}?utm_source=share&utm_medium=social&utm_campaign=star_share`);
 
 const relatedStars = getStarProfiles()
   .filter((s) => s.slug !== star.slug && s.sport === star.sport)

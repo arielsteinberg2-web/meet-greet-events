@@ -48,7 +48,10 @@ const updatedFormatted = new Date(bundle.generatedAt).toLocaleDateString('en-GB'
     content={noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'}
   />
   <link rel="canonical" href={canonicalUrl} />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
   <link rel="alternate" type="application/rss+xml" title="Meet & Greet Events RSS Feed" href="/rss.xml" />
+  <link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -62,6 +65,13 @@ const updatedFormatted = new Date(bundle.generatedAt).toLocaleDateString('en-GB'
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonicalUrl} />
   <meta property="og:image" content={ogImage} />
+  <meta property="og:image:alt" content={title} />
+  {ogImage === 'https://meetandgreet.events/og-image.png' && (
+    <>
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+    </>
+  )}
   <meta property="og:locale" content="en_US" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -140,7 +150,7 @@ const updatedFormatted = new Date(bundle.generatedAt).toLocaleDateString('en-GB'
 
   <header class="site-header">
     <a href="/" class="header-brand">
-      <img src="/logo.png" alt="Meet & Greet Events logo" />
+      <img src="/logo.png" alt="Meet & Greet Events logo" width="44" height="44" fetchpriority="high" decoding="async" />
       <div>
         <div class="header-title">
           Meet &amp; Greet Events Finder<span class="h1-tag">{bundle.yearLabel}</span>
@@ -232,6 +242,7 @@ const updatedFormatted = new Date(bundle.generatedAt).toLocaleDateString('en-GB'
         <h3>Directory &amp; Guides</h3>
         <ul>
           <li><a href="/this-week/">Events This Week</a></li>
+          <li><a href="/this-month/">Events This Month</a></li>
           <li><a href="/stars/">Athletes &amp; Celebrities A–Z</a></li>
           <li><a href="/guides/how-to-meet-athletes/">How to Meet Athletes Guide</a></li>
           <li><a href="/guides/meet-and-greet-prices/">Meet &amp; Greet Price Guide</a></li>

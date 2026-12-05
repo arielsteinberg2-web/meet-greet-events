@@ -17,6 +17,7 @@ export const GET: APIRoute = () => {
   const entries: { loc: string; lastmod: string; changefreq: string; priority: string }[] = [
     { loc: `${SITE}/`, lastmod: lastMod, changefreq: 'daily', priority: '1.0' },
     { loc: `${SITE}/this-week/`, lastmod: lastMod, changefreq: 'daily', priority: '0.9' },
+    { loc: `${SITE}/this-month/`, lastmod: lastMod, changefreq: 'daily', priority: '0.9' },
     { loc: `${SITE}/stars/`, lastmod: lastMod, changefreq: 'daily', priority: '0.85' },
     { loc: `${SITE}/cities/`, lastmod: lastMod, changefreq: 'daily', priority: '0.8' },
     { loc: `${SITE}/guides/how-to-meet-athletes/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.8' },
@@ -27,6 +28,7 @@ export const GET: APIRoute = () => {
   ];
 
   for (const cat of CATEGORIES) {
+    if (bundle.byCategory[cat.key].length === 0) continue;
     entries.push({
       loc: `${SITE}/category/${cat.slug}/`,
       lastmod: lastMod,

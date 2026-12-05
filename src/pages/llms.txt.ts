@@ -17,16 +17,18 @@ export const GET: APIRoute = () => {
     '## Key Pages & Guides',
     `- [All Upcoming Events](${SITE}/)`,
     `- [Meet & Greet Events This Week](${SITE}/this-week/)`,
+    `- [Meet & Greet Events This Month](${SITE}/this-month/)`,
     `- [Athletes & Celebrities A–Z (${stars.length} permanent trackers)](${SITE}/stars/)`,
     `- [Browse by City (${bundle.cities.length} active cities)](${SITE}/cities/)`,
     `- [How to Meet Athletes & Get Autographs Guide](${SITE}/guides/how-to-meet-athletes/)`,
     `- [How Much Does a Meet & Greet Cost? (Price Guide)](${SITE}/guides/meet-and-greet-prices/)`,
     `- [Trusted Organizers & Promoters](${SITE}/sources/)`,
+    `- [Live Events JSON Feed](${SITE}/data/events.json)`,
     `- [RSS Feed](${SITE}/rss.xml)`,
     `- [XML Sitemap](${SITE}/sitemap.xml)`,
     '',
     '## Categories',
-    ...CATEGORIES.map(
+    ...CATEGORIES.filter((c) => bundle.byCategory[c.key].length > 0).map(
       (c) => `- [${c.headline}](${SITE}/category/${c.slug}/): ${bundle.byCategory[c.key].length} upcoming events`
     ),
     '',

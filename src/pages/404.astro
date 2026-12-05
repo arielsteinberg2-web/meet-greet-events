@@ -23,7 +23,7 @@ const bundle = getEventsBundle();
         <a href="/cities/" class="btn btn-secondary">Browse by City</a>
       </div>
       <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-        {CATEGORIES.map((c) => (
+        {CATEGORIES.filter((c) => bundle.byCategory[c.key].length > 0).map((c) => (
           <a href={`/category/${c.slug}/`} class="cat-badge" style={`--cat-color:${c.color};--cat-bg:${c.badgeBg}`}>
             {c.label}
           </a>

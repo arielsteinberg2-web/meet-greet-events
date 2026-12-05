@@ -22,13 +22,14 @@ export const GET: APIRoute = () => {
 
   const items = feedEvents
     .map((e) => {
-      const link = `${SITE}/events/${e.slug}/`;
+      const canonical = `${SITE}/events/${e.slug}/`;
+      const link = `${canonical}?utm_source=rss&utm_medium=feed&utm_campaign=rss_new_events`;
       const pubDate = new Date(`${e.addedAt || e.date}T12:00:00Z`).toUTCString();
       const desc = `${e.player} — ${e.title} on ${formatEventDate(e.date, e.time)} at ${e.venue}${e.city ? `, ${e.city}` : ''}. ${e.notes}`;
       return `    <item>
       <title>${xmlEsc(`${e.player} — ${e.title}${e.city ? ` (${e.city})` : ''}`)}</title>
       <link>${xmlEsc(link)}</link>
-      <guid isPermaLink="true">${xmlEsc(link)}</guid>
+      <guid isPermaLink="true">${xmlEsc(canonical)}</guid>
       <pubDate>${pubDate}</pubDate>
       <category>${xmlEsc(e.categoryLabel)}</category>
       <description>${xmlEsc(desc)}</description>

@@ -374,7 +374,11 @@
 
     function syncURL() {
       if (location.pathname !== '/') return;
+      var cur = new URLSearchParams(location.search);
       var p = new URLSearchParams();
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'msclkid'].forEach(function (k) {
+        if (cur.get(k)) p.set(k, cur.get(k));
+      });
       if (searchIn && searchIn.value.trim()) p.set('q', searchIn.value.trim());
       if (cityIn && cityIn.value) p.set('city', cityIn.value);
       if (activeSport && activeSport !== 'all' && !activeSpecial) p.set('sport', activeSport);
@@ -472,9 +476,25 @@
     applyFilters();
   }
 
-  // Lightweight privacy-friendly traffic & action telemetry -> BuildSpec Monitor Telegram Bot
+  // Lightweight privacy-friendly traffic, UTM & GA4 action telemetry -> BuildSpec Monitor Telegram Bot + GA4
   (function () {
     var ENDPOINT = 'https://buildspec-monitor.arielsteinberg2.workers.dev/hit';
+    var urlParams = new URLSearchParams(location.search);
+    var utmSource = urlParams.get('utm_source') || '';
+    var utmMedium = urlParams.get('utm_medium') || '';
+    var utmCampaign = urlParams.get('utm_campaign') || '';
+    var refWithUtm = utmSource
+      ? 'https://utm.' + utmSource.replace(/[^a-z0-9._-]/gi, '') + (utmMedium ? '/' + utmMedium : '') + (utmCampaign ? '/' + utmCampaign : '')
+      : (document.referrer || '');
+
+    function sendGA(name, params) {
+      try {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', name, Object.assign({ transport_type: 'beacon' }, params || {}));
+        }
+      } catch (e) {}
+    }
+
     function sendHit(eventName) {
       try {
         fetch(ENDPOINT, {
@@ -485,7 +505,7 @@
             site: 'meetandgreet',
             event: eventName || 'pageview',
             path: location.pathname || '/',
-            ref: document.referrer || '',
+            ref: refWithUtm,
           }),
         }).catch(function () {});
       } catch (e) {}
@@ -496,13 +516,33 @@
       document.addEventListener('click', function (e) {
         var t = e.target;
         if (!t || !t.closest) return;
-        if (t.closest('a.rl, a.cta-primary')) sendHit('ticket_click');
-        else if (t.closest('[data-save-id]')) sendHit('save_event');
-        else if (t.closest('[data-cal-trigger], .cal-option')) sendHit('calendar_add');
-        else if (t.closest('[data-share-url]')) sendHit('share');
+        var ticketLink = t.closest('a.rl, a.cta-primary');
+        if (ticketLink) {
+          var card = ticketLink.closest('.card');
+          var destHost = '';
+          try { destHost = new URL(ticketLink.href).hostname.replace(/^www\./, ''); } catch (err) {}
+          sendHit('ticket_click');
+          sendGA('outbound_ticket_click', {
+            event_category: card ? (card.getAttribute('data-sport') || 'event') : 'event',
+            event_label: card ? (card.getAttribute('data-player') || location.pathname) : location.pathname,
+            destination_host: destHost,
+          });
+        } else if (t.closest('[data-save-id]')) {
+          sendHit('save_event');
+          sendGA('save_event', { page_path: location.pathname });
+        } else if (t.closest('[data-cal-trigger], .cal-option')) {
+          sendHit('calendar_add');
+          sendGA('calendar_add', { page_path: location.pathname });
+        } else if (t.closest('[data-share-url]')) {
+          sendHit('share');
+          sendGA('share_event', { page_path: location.pathname });
+        }
       });
       if (notifyForm) {
-        notifyForm.addEventListener('submit', function () { sendHit('alert_signup'); });
+        notifyForm.addEventListener('submit', function () {
+          sendHit('alert_signup');
+          sendGA('generate_lead', { lead_type: 'event_alert', page_path: location.pathname });
+        });
       }
     }
   })();

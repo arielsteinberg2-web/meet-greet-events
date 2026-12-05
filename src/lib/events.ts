@@ -594,12 +594,66 @@ export function formatMonthHeading(dateStr: string): string {
   return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 
-export function addUTM(url: string, player?: string): string {
+export function addUTM(url: string, player?: string, campaign = 'event_listing'): string {
   if (!url || !url.startsWith('http')) return url;
   if (/(instagram\.com|twitter\.com|x\.com|facebook\.com|tiktok\.com)/i.test(url)) return url;
-  const sep = url.includes('?') ? '&' : '?';
-  const content = player ? `&utm_content=${encodeURIComponent(player.slice(0, 60))}` : '';
-  return `${url}${sep}utm_source=meetandgreet.events&utm_medium=referral&utm_campaign=event_listing${content}`;
+  try {
+    const u = new URL(url);
+    u.searchParams.set('utm_source', 'meetandgreet.events');
+    u.searchParams.set('utm_medium', 'referral');
+    u.searchParams.set('utm_campaign', campaign);
+    if (player) u.searchParams.set('utm_content', slugify(player).slice(0, 60) || player.slice(0, 60));
+    return u.toString();
+  } catch {
+    return url;
+  }
+}
+
+export function toIsoCountry(country: string): string {
+  const map: Record<string, string> = {
+    'USA': 'US',
+    'United Kingdom': 'GB',
+    'Ireland': 'IE',
+    'Canada': 'CA',
+    'Germany': 'DE',
+    'Spain': 'ES',
+    'Italy': 'IT',
+    'France': 'FR',
+    'Netherlands': 'NL',
+    'Austria': 'AT',
+    'Australia': 'AU',
+    'Mexico': 'MX',
+    'Poland': 'PL',
+    'Portugal': 'PT',
+    'Brazil': 'BR',
+    'Argentina': 'AR',
+  };
+  return map[country] || country || 'US';
+}
+
+export function parseOfferPrice(priceStr?: string, country?: string): { price: string; priceCurrency: string } | null {
+  if (!priceStr) return null;
+  const currencyByCountry: Record<string, string> = {
+    'United Kingdom': 'GBP',
+    'Ireland': 'EUR',
+    'Germany': 'EUR',
+    'Spain': 'EUR',
+    'Italy': 'EUR',
+    'France': 'EUR',
+    'Netherlands': 'EUR',
+    'Austria': 'EUR',
+    'Canada': 'CAD',
+    'Australia': 'AUD',
+    'USA': 'USD',
+  };
+  const fallbackCurr = currencyByCountry[country || ''] || 'USD';
+  if (/\bfree\b/i.test(priceStr) && !/[£$€]\s*\d/.test(priceStr)) {
+    return { price: '0', priceCurrency: fallbackCurr };
+  }
+  const m = priceStr.match(/([£$€])\s*(\d+(?:\.\d{1,2})?)/);
+  if (!m) return null;
+  const symMap: Record<string, string> = { '£': 'GBP', '$': fallbackCurr === 'CAD' || fallbackCurr === 'AUD' ? fallbackCurr : 'USD', '€': 'EUR' };
+  return { price: m[2], priceCurrency: symMap[m[1]] || fallbackCurr };
 }
 
 export function getInitials(name: string): string {

@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EventCard from '../components/EventCard.astro';
+import { getEventsBundle } from '../lib/events';
+
+const bundle = getEventsBundle();
+const today = new Date();
+today.setUTCHours(0, 0, 0, 0);
+const next31 = new Date(today);
+next31.setUTCDate(next31.getUTCDate() + 31);
+
+const monthLabel = today.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const monthEvents = bundle.events.filter((e) => {
+  const d = new Date(`${e.date}T12:00:00Z`);
+  return d >= today && d <= next31;
+});
+
+const canonicalUrl = 'https://meetandgreet.events/this-month/';
+const pageTitle = `Meet & Greet Events This Month (${monthLabel}) — Autograph Signings & Photo Ops`;
+const pageDesc = `${monthEvents.length} verified upcoming athlete autograph signings, soccer legends dinners, WWE photo ops, book signings, and celebrity meet & greets happening in ${monthLabel} & the next 30 days.`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `Meet & Greet Events This Month (${monthLabel})`,
+    url: canonicalUrl,
+    description: pageDesc,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: monthEvents.length,
+      itemListElement: monthEvents.slice(0, 30).map((e, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `https://meetandgreet.events/events/${e.slug}/`,
+        name: `${e.player} — ${e.title}`,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://meetandgreet.events/' },
+      { '@type': 'ListItem', position: 2, name: `This Month (${monthLabel})`, item: canonicalUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDesc} canonical={canonicalUrl} jsonLd={jsonLd}>
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <span aria-current="page">This Month ({monthLabel})</span>
+    </nav>
+
+    <section class="hero" style="padding-top:14px">
+      <div class="hero-top">
+        <div>
+          <div class="hero-eyebrow"><span>📅 Next 30 Days · Auto-Updated Daily</span></div>
+          <h1>Meet &amp; Greet Events in <span class="accent">{monthLabel}</span></h1>
+          <p class="hero-desc">
+            {monthEvents.length} verified public autograph signings, celebrity photo ops, soccer legends evenings, and book tours scheduled over the next 30 days with official ticket links.
+          </p>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric-pill">
+            <div class="metric-val">{monthEvents.length}</div>
+            <div class="metric-lbl">Next 30 Days</div>
+          </div>
+          <a href="/this-week/" class="btn btn-s" style="align-self:stretch">This Week →</a>
+          <a href="/" class="btn btn-g" style="align-self:stretch">All {bundle.events.length} Events →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" style="margin-top:10px">
+      {monthEvents.length > 0 ? (
+        <div class="grid">
+          {monthEvents.map((ev) => <EventCard event={ev} />)}
+        </div>
+      ) : (
+        <div class="empty-state">
+          <h3>Check all upcoming dates on the main calendar</h3>
+          <a href="/" class="btn btn-g" style="margin-top:12px">Browse Full Calendar</a>
+        </div>
+      )}
+    </section>
+  </main>
+</BaseLayout>

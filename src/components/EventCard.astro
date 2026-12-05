@@ -14,7 +14,7 @@ const sportSvg = COIN_SVGS[event.sport] || COIN_SVGS.other;
 
 const hasLink = event.link.startsWith('http');
 const isSocial = hasLink && /(instagram\.com|twitter\.com|x\.com|facebook\.com|tiktok\.com)/i.test(event.link);
-const ticketHref = hasLink ? addUTM(event.link, event.player) : '';
+const ticketHref = hasLink ? addUTM(event.link, event.player, 'event_card') : '';
 const linkCls = !hasLink ? 'broken-lnk' : event.linkBroken ? 'broken-lnk' : cls;
 const linkTxt = !hasLink
   ? 'Registration link TBA'
@@ -34,7 +34,7 @@ const searchBlob = [event.player, event.title, event.venue, event.city, event.co
   .join(' ')
   .toLowerCase();
 
-const eventUrl = `https://meetandgreet.events/events/${event.slug}/`;
+const eventUrl = `https://meetandgreet.events/events/${event.slug}/?utm_source=share&utm_medium=referral&utm_campaign=card_share`;
 ---
 
 <article
@@ -57,6 +57,8 @@ const eventUrl = `https://meetandgreet.events/events/${event.slug}/`;
           class="av-img"
           src={event.img}
           alt={event.player}
+          width="56"
+          height="56"
           loading="lazy"
           decoding="async"
           referrerpolicy="no-referrer"

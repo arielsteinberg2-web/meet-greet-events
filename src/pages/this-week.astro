@@ -18,23 +18,33 @@ const canonicalUrl = 'https://meetandgreet.events/this-week/';
 const pageTitle = `Meet & Greet Events This Week & This Weekend (${bundle.yearLabel}) | Meet & Greet Events`;
 const pageDesc = `${soonEvents.length} verified athlete autograph signings, WWE photo ops, book signings, and celebrity meet & greets happening in the next 14 days.`;
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'CollectionPage',
-  name: `Meet & Greet Events This Week (${bundle.yearLabel})`,
-  url: canonicalUrl,
-  description: pageDesc,
-  mainEntity: {
-    '@type': 'ItemList',
-    numberOfItems: soonEvents.length,
-    itemListElement: soonEvents.slice(0, 30).map((e, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      url: `https://meetandgreet.events/events/${e.slug}/`,
-      name: `${e.player} — ${e.title}`,
-    })),
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `Meet & Greet Events This Week (${bundle.yearLabel})`,
+    url: canonicalUrl,
+    description: pageDesc,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: soonEvents.length,
+      itemListElement: soonEvents.slice(0, 30).map((e, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `https://meetandgreet.events/events/${e.slug}/`,
+        name: `${e.player} — ${e.title}`,
+      })),
+    },
   },
-};
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://meetandgreet.events/' },
+      { '@type': 'ListItem', position: 2, name: 'This Week', item: canonicalUrl },
+    ],
+  },
+];
 ---
 
 <BaseLayout title={pageTitle} description={pageDesc} canonical={canonicalUrl} jsonLd={jsonLd}>
@@ -59,6 +69,7 @@ const jsonLd = {
             <div class="metric-val">{soonEvents.length}</div>
             <div class="metric-lbl">Next 14 Days</div>
           </div>
+          <a href="/this-month/" class="btn btn-s" style="align-self:stretch">This Month →</a>
           <a href="/" class="btn btn-g" style="align-self:stretch">All {bundle.events.length} Events →</a>
         </div>
       </div>
