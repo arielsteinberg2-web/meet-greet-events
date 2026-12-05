@@ -113,8 +113,12 @@ function classifyByHeadliner(player, rawTitle, meta = '', fallback = null) {
   if (/\b(wwe|aew|tna|wrestl(?:er|ing)|pro\s+wrestling|boxing|boxer|heavyweight|ufc|mma|mike\s+tyson|floyd\s+mayweather|joe\s+calzaghe|frank\s+bruno|nigel\s+benn|carl\s+froch|leigh\s+wood|gerry\s+cooney|thiago\s+alves|bill\s+goldberg|ted\s+dibiase|kane\b.*nitro|demolition|victoria\s+professional\s+wrestler)\b/i.test(head)) {
     return 'wrestling';
   }
-  // 2. NHL Hockey & Rugby (check BEFORE soccer so "New York Rangers" / "Barry RFC" never match Soccer)
-  if (/\b(nhl|hockey|rugby|\brfc\b|shane\s+williams|james\s+hook|lee\s+byrne|new\s+york\s+rangers|boston\s+bruins|minnesota\s+wild|detroit\s+red\s+wings|buffalo\s+sabres|tampa\s+bay\s+lightning|washington\s+capitals|new\s+jersey\s+devils|minnesota\s+north\s+stars|stanley\s+cup|henrik\s+lundqvist|andrei\s+vasilevskiy|billy\s+smith|dino\s+ciccarelli|grace\s+zumwinkle|jesper\s+wallstedt)\b/i.test(head)) {
+  // 2. NHL Hockey (check BEFORE soccer so "New York Rangers" never matches Rangers FC)
+  if (/\b(nhl|hockey|new\s+york\s+rangers|boston\s+bruins|minnesota\s+wild|detroit\s+red\s+wings|buffalo\s+sabres|tampa\s+bay\s+lightning|washington\s+capitals|new\s+jersey\s+devils|minnesota\s+north\s+stars|stanley\s+cup|henrik\s+lundqvist|andrei\s+vasilevskiy|billy\s+smith|dino\s+ciccarelli|grace\s+zumwinkle|jesper\s+wallstedt|joel\s+eriksson\s+ek|ilya\s+mikheyev|moritz\s+seider|tage\s+thompson|gerry\s+cheevers|terry\s+o'reilly)\b/i.test(head)) {
+    return 'hockey';
+  }
+  // 2b. Rugby / Motorsports -> other sports
+  if (/\b(rugby|\brfc\b|shane\s+williams|james\s+hook|lee\s+byrne|nascar|richard\s+petty)\b/i.test(head)) {
     return 'other';
   }
   // 3. Soccer / Football (Europe & MLS)
@@ -141,9 +145,9 @@ function classifyByHeadliner(player, rawTitle, meta = '', fallback = null) {
   if (/\b(nfl|super\s+bowl|patriots|pat\s+the\s+patriot|chicago\s+bears|eagles|dolphins|bills|ravens|vikings|broncos|seahawks|49ers|raiders|new\s+york\s+giants|commanders|redskins|packers|cowboys|steelers|chiefs|saints|texans|browns|bengals|ucla\s+bruins\s+football|drew\s+bree+s|santana\s+moss|terry\s+bradshaw|adam\s+vinatieri|donovan\s+mcnabb|kam\s+chancellor|jim\s+kelly|thurman\s+thomas|zach\s+thomas|lamar\s+miller|ronnie\s+brown|chuck\s+foreman|ed\s+mcaffrey|bill\s+romanowski|montez\s+sweat|nnamdi\s+madubuike|trent\s+pearman|adrian\s+peterson|brett\s+favre|dallas\s+turner|will\s+reichard|antoine\s+winfield|clay\s+matthews|braylon\s+edwards|carson\s+schwesinger|chris\s+henry|devin\s+bush|barry\s+sanders|andre\s+johnson|terrell\s+davis|neil\s+smith|michael\s+turner|manti\s+te'o|mike\s+rozier|trinidad\s+chambliss)\b/i.test(head)) {
     return 'football';
   }
-  // 9. Generic multi-sport card shows -> other
-  if (/\b(card\s*show|sportscards?\s+(?:and|&)?\s*memorabilia|collectibles?\s+show|trading\s+card\s+show)\b/i.test(head)) {
-    return 'other';
+  // 9. Generic multi-sport card shows -> cardshows
+  if (/\b(card\s*show|sportscards?\s+(?:and|&)?\s*memorabilia|collectibles?\s+show|trading\s+card\s+show|front\s+row\s+card\s+show|boston-dedham\s+show|methuen\s+cardshow|mainely\s+card)\b/i.test(head)) {
+    return 'cardshows';
   }
   // 10. Fall back to metadata tags
   if (meta) {
@@ -152,7 +156,8 @@ function classifyByHeadliner(player, rawTitle, meta = '', fallback = null) {
     if (/\b(nba|wnba|basketball)\b/.test(meta)) return 'basketball';
     if (/\b(mlb|baseball)\b/.test(meta)) return 'baseball';
     if (/\b(nfl|football)\b/.test(meta)) return 'football';
-    if (/\b(nhl|hockey|tennis|rugby)\b/.test(meta)) return 'other';
+    if (/\b(nhl|hockey)\b/.test(meta)) return 'hockey';
+    if (/\b(tennis|rugby)\b/.test(meta)) return 'other';
   }
   return fallback;
 }

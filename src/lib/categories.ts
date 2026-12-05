@@ -3,9 +3,11 @@ export type SportKey =
   | 'basketball'
   | 'baseball'
   | 'football'
+  | 'hockey'
   | 'wrestling'
   | 'celeb'
   | 'book'
+  | 'cardshows'
   | 'other';
 
 export interface CategoryMeta {
@@ -117,6 +119,27 @@ export const CATEGORIES: CategoryMeta[] = [
     ],
   },
   {
+    key: 'hockey',
+    slug: 'hockey',
+    label: 'Hockey',
+    shortLabel: 'NHL / Hockey',
+    headline: 'NHL & Hockey Autograph Signings & Meet & Greets',
+    seoTitle: 'NHL & Hockey Player Autograph Signings & Meet & Greet Events',
+    seoDescription:
+      'Find upcoming NHL Hall of Famer and active hockey player public autograph signings, card shop appearances, and fan meet & greets.',
+    intro:
+      'Discover confirmed NHL player public autograph signings, Stanley Cup champion appearances, and hockey collector meet & greet events across North America.',
+    color: '#38bdf8',
+    badgeBg: 'rgba(56, 189, 248, 0.14)',
+    schemaType: 'SportsEvent',
+    faqs: [
+      {
+        q: 'Where do NHL players hold public autograph signings?',
+        a: 'Public NHL signings regularly take place through sports memorabilia shops like Fan HQ, Palm Beach Autographs, Crave The Auto promoters, and major regional hockey card shows.',
+      },
+    ],
+  },
+  {
     key: 'wrestling',
     slug: 'wrestling',
     label: 'Wrestling & Boxing',
@@ -180,23 +203,44 @@ export const CATEGORIES: CategoryMeta[] = [
     ],
   },
   {
+    key: 'cardshows',
+    slug: 'card-shows',
+    label: 'Card Shows',
+    shortLabel: 'Card Shows',
+    headline: 'Sports Card Shows & Memorabilia Expos',
+    seoTitle: 'Upcoming Sports Card Shows & Autograph Expos Near You',
+    seoDescription:
+      'Browse hundreds of upcoming sports card shows, memorabilia expos, and collector conventions across all 50 US states and the UK.',
+    intro:
+      'Every upcoming regional and national sports card show, trading card expo, and memorabilia convention where collectors buy, trade, grade, and meet special athlete guests.',
+    color: '#10b981',
+    badgeBg: 'rgba(16, 185, 129, 0.14)',
+    schemaType: 'SportsEvent',
+    faqs: [
+      {
+        q: 'Do sports card shows include athlete autograph signings?',
+        a: 'Major shows (like Front Row Card Show, The Philly Show, Dallas Card Show, and NSCC) frequently host paid and free athlete autograph guests, while smaller regional shows focus on dealers and trading tables — always check the official event listing for guest announcements.',
+      },
+    ],
+  },
+  {
     key: 'other',
     slug: 'other-sports',
     label: 'Other Sports',
     shortLabel: 'Other Sports',
-    headline: 'NHL Hockey, Multi-Sport, Tennis & F1 Meet & Greets',
-    seoTitle: 'Sports Meet & Greet Events — NHL Hockey, Tennis, F1 & Card Shows',
+    headline: 'Rugby, Tennis, Motorsports & Multi-Sport Meet & Greets',
+    seoTitle: 'Sports Meet & Greet Events — Rugby, Tennis, Motorsports & More',
     seoDescription:
-      'Explore NHL hockey signings, multi-sport card shows, tennis fan weeks, Formula 1 fan zones, and specialty athlete meet & greets.',
+      'Explore rugby legends evenings, tennis fan weeks, NASCAR & Formula 1 driver appearances, and specialty athlete meet & greets.',
     intro:
-      'NHL hockey public autograph signings, multi-sport collector shows, tennis tournament autograph booths, Formula 1 driver fan zones, and specialty fan appearances.',
+      'Rugby legends dinners, tennis tournament autograph booths, NASCAR & Formula 1 driver fan zones, and specialty athlete appearances.',
     color: '#00e5ff',
     badgeBg: 'rgba(0, 229, 255, 0.14)',
     schemaType: 'SportsEvent',
     faqs: [
       {
         q: 'Which sports events offer free athlete autographs?',
-        a: 'Many tennis tournament fan weeks (such as US Open Fan Week and Swiss Open Gstaad), F1 circuit fan zones, and select retail store activations offer free public autograph access.',
+        a: 'Many tennis tournament fan weeks (such as US Open Fan Week), F1 & NASCAR fan zones, and select retail store activations offer free public autograph access.',
       },
     ],
   },

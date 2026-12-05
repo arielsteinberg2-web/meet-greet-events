@@ -348,15 +348,18 @@ export function getDynamicYearLabel(now = new Date()): string {
 
 let cachedBundle: EventsBundle | null = null;
 
-function verifyEventSport(rawSport: SportKey, player: string, title: string): SportKey {
+function verifyEventSport(rawSport: SportKey, player: string, title: string, notes = '', source = ''): SportKey {
   const head = `${player} ${title}`;
   if (/\b(wwe|aew|tna|wrestl(?:er|ing)|boxing|boxer|ufc|mma|mike\s+tyson|floyd\s+mayweather|joe\s+calzaghe|frank\s+bruno|nigel\s+benn|carl\s+froch|leigh\s+wood|gerry\s+cooney|thiago\s+alves|bill\s+goldberg|ted\s+dibiase|kane\b.*nitro|demolition)\b/i.test(head)) {
     return 'wrestling';
   }
-  if (/\b(nhl|hockey|rugby|\brfc\b|shane\s+williams|james\s+hook|lee\s+byrne|new\s+york\s+rangers)\b/i.test(head)) {
+  if (/\b(nhl|hockey|new\s+york\s+rangers|boston\s+bruins|minnesota\s+wild|detroit\s+red\s+wings|buffalo\s+sabres|tampa\s+bay\s+lightning|washington\s+capitals|new\s+jersey\s+devils|minnesota\s+north\s+stars|stanley\s+cup|henrik\s+lundqvist|andrei\s+vasilevskiy|billy\s+smith|dino\s+ciccarelli|grace\s+zumwinkle|jesper\s+wallstedt|joel\s+eriksson\s+ek|ilya\s+mikheyev|moritz\s+seider|tage\s+thompson|gerry\s+cheevers|terry\s+o'reilly|alex\s+tuch|will\s+cuylle|noah\s+laba|dylan\s+garand|tye\s+kartye|braden\s+schneider|mark\s+johnson|nick\s+fotiu|john\s+wensink|michael\s+mccarron|yakov\s+trenin)\b/i.test(head)) {
+    return 'hockey';
+  }
+  if (/\b(rugby|\brfc\b|shane\s+williams|james\s+hook|lee\s+byrne|nascar|richard\s+petty|formula\s*1|\bf1\b)\b/i.test(head)) {
     return 'other';
   }
-  if (/\b(cuba\s+gooding|brian\s+baumgartner|the\s+office|brian\s+kilmeade|dure\s+fishan|lou\s+gramm|album\s+signing)\b/i.test(head)) {
+  if (/\b(cuba\s+gooding|brian\s+baumgartner|the\s+office|brian\s+kilmeade|dure\s+fishan|lou\s+gramm|album\s+signing|melanie\s+kohn|jeremy\s+miller|mama\s+ruby|odin\s+vip|tam\s+cowan)\b/i.test(head)) {
     return 'celeb';
   }
   if (/\b(book\s+signing|reading\s+conversation|author\s+talk)\b/i.test(head)) {
@@ -365,11 +368,16 @@ function verifyEventSport(rawSport: SportKey, player: string, title: string): Sp
   if (/\b(sammy\s+sosa|alan\s+ashby|mickey\s+tettleton|tippy\s+martinez|tino\s+martinez|darryl\s+strawberry|dwight\s+gooden|andruw\s+jones|tyler\s+glasnow|jeff\s+conine|keith\s+hernandez)\b/i.test(head)) {
     return 'baseball';
   }
-  if (/\b(drew\s+bree+s|santana\s+moss|pat\s+the\s+patriot|terry\s+bradshaw|adam\s+vinatieri|donovan\s+mcnabb|kam\s+chancellor|jim\s+kelly|thurman\s+thomas|zach\s+thomas)\b/i.test(head)) {
+  if (/\b(drew\s+bree+s|santana\s+moss|pat\s+the\s+patriot|terry\s+bradshaw|adam\s+vinatieri|donovan\s+mcnabb|kam\s+chancellor|jim\s+kelly|thurman\s+thomas|zach\s+thomas|troy\s+fautanu)\b/i.test(head)) {
     return 'football';
   }
-  if (/^(fort smith arkansas card show|the boston-dedham show|methuen cardshow|mainely card shows)$/i.test(player.trim())) {
-    return 'other';
+  if (
+    source === 'sportscollectorsdigest.com' ||
+    source === 'frontrowcardshow.com' ||
+    (source === 'cardshopmap.com' && rawSport === 'other') ||
+    (rawSport === 'other' && /\b(card\s*show|sportscards?|collectibles?\s+show|memorabilia\s+show|trading\s+card|boston-dedham\s+show|methuen\s+cardshow|mainely\s+card|tcg\s+show|hobby\s+show|card\s+expo|card\s+fest)\b/i.test(`${head} ${notes}`))
+  ) {
+    return 'cardshows';
   }
   return rawSport;
 }
@@ -427,7 +435,7 @@ export function getEventsBundle(): EventsBundle {
       .replace(/(?:A\s+)?CRAVETHEAUTO\.COM\s+(?:A\s+CRAVETHEAUTO\.COM\s+)?(?:PREMIER\s+LISTING!?\s*|BONUS\s+LISTING\s*)?(?:Event\s+Verification\s+Link\s*)?/gi, '')
       .replace(/\s+/g, ' ')
       .trim();
-    const sport = verifyEventSport(normalizeSport(raw.sport), player, title);
+    const sport = verifyEventSport(normalizeSport(raw.sport), player, title, notes, raw.source || '');
     const cat = CATEGORY_BY_KEY[sport];
     const city = extractCity(raw.city || '', title, notes);
     const venue = decodeEntities(raw.venue) || city || 'Venue TBA';
@@ -494,9 +502,11 @@ export function getEventsBundle(): EventsBundle {
     basketball: [],
     baseball: [],
     football: [],
+    hockey: [],
     wrestling: [],
     celeb: [],
     book: [],
+    cardshows: [],
     other: [],
   };
   for (const e of items) {

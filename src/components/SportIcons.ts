@@ -8,10 +8,12 @@ export const SPORT_CLS: Record<SportKey, string> = {
   basketball: 'bsk',
   baseball: 'bbl',
   football: 'nfl',
-  other: 'oth',
+  hockey: 'hky',
   wrestling: 'wre',
   celeb: 'cel',
   book: 'bok',
+  cardshows: 'crd',
+  other: 'oth',
 };
 
 export const COIN_SVGS: Record<SportKey | 'calendar' | 'pin' | 'info' | 'link' | 'price' | 'fire' | 'share' | 'addCal' | 'star', string> = {
@@ -22,6 +24,10 @@ export const COIN_SVGS: Record<SportKey | 'calendar' | 'pin' | 'info' | 'link' |
   baseball: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="13.4" fill="url(#bbl-g)"/><g clip-path="url(#coin-clip)"><circle cx="14" cy="14" r="9" fill="none" stroke="#4a0000" stroke-width="1.5" opacity="0.7"/><path d="M8 7 C10 10 10 14 8 17" stroke="#4a0000" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85"/><path d="M20 7 C18 10 18 14 20 17" stroke="#4a0000" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85"/><line x1="8.5" y1="8.5" x2="10.5" y2="9" stroke="#4a0000" stroke-width="1" opacity="0.7"/><line x1="8" y1="11" x2="10" y2="11.5" stroke="#4a0000" stroke-width="1" opacity="0.7"/><line x1="8" y1="13.5" x2="10" y2="14" stroke="#4a0000" stroke-width="1" opacity="0.7"/><line x1="8.5" y1="16" x2="10.5" y2="15.5" stroke="#4a0000" stroke-width="1" opacity="0.7"/><line x1="19.5" y1="8.5" x2="17.5" y2="9" stroke="#4a0000" stroke-width="1" opacity="0.7"/><line x1="20" y1="11" x2="18" y2="11.5" stroke="#4a0000" stroke-width="1" opacity="0.7"/><line x1="20" y1="13.5" x2="18" y2="14" stroke="#4a0000" stroke-width="1" opacity="0.7"/><line x1="19.5" y1="16" x2="17.5" y2="15.5" stroke="#4a0000" stroke-width="1" opacity="0.7"/></g>${RIM}</svg>`,
 
   football: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="13.4" fill="url(#nfl-g)"/><g clip-path="url(#coin-clip)"><ellipse cx="14" cy="14" rx="9.5" ry="6" fill="#1a3a00" opacity="0.75"/><line x1="14" y1="8" x2="14" y2="20" stroke="#0d2200" stroke-width="1.6" opacity="0.9"/><line x1="11" y1="10.5" x2="17" y2="10.5" stroke="#0d2200" stroke-width="1.2" opacity="0.8"/><line x1="10" y1="13" x2="18" y2="13" stroke="#0d2200" stroke-width="1.2" opacity="0.8"/><line x1="11" y1="15.5" x2="17" y2="15.5" stroke="#0d2200" stroke-width="1.2" opacity="0.8"/></g>${RIM}</svg>`,
+
+  hockey: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="13.4" fill="url(#hky-g)"/><g clip-path="url(#coin-clip)"><path d="M6.5 6.5 L18.5 19.5 L22.5 18.2" stroke="#041c38" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 6.5 L9.5 19.5 L5.5 18.2" stroke="#041c38" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="14" cy="21.5" rx="3.4" ry="1.6" fill="#041c38" opacity="0.92"/></g>${RIM}</svg>`,
+
+  cardshows: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="13.4" fill="url(#crd-g)"/><g clip-path="url(#coin-clip)"><rect x="6.5" y="7" width="10.5" height="14" rx="1.6" transform="rotate(-8 11.75 14)" fill="#03281d" opacity="0.55"/><rect x="10" y="6.8" width="11" height="14.6" rx="1.7" transform="rotate(6 15.5 14.1)" fill="#03281d" opacity="0.88"/><polygon points="15.5,10.5 16.5,12.8 19,13 17.1,14.6 17.7,17 15.5,15.7 13.3,17 13.9,14.6 12,13 14.5,12.8" fill="#6ee7b7" opacity="0.92"/></g>${RIM}</svg>`,
 
   other: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="13.4" fill="url(#oth-g)"/><rect x="11.5" y="2.5" width="2.3" height="8" rx="1.15" fill="#002020" opacity="0.75"/><rect x="14.2" y="2.5" width="2.3" height="8" rx="1.15" fill="#002020" opacity="0.5"/><circle cx="14" cy="18.5" r="7" fill="url(#oth-g)" stroke="#002020" stroke-width="1.8"/><circle cx="14" cy="18.5" r="4.5" fill="none" stroke="#002020" stroke-width="1" opacity="0.5"/><text x="14" y="22.5" text-anchor="middle" font-size="9" font-weight="900" font-family="Arial,sans-serif" fill="#002020">1</text>${RIM}</svg>`,
 
