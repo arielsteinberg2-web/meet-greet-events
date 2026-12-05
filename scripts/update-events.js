@@ -1582,6 +1582,9 @@ async function fetchTicketmasterMG() {
         if (!link) continue;
         // Extract artist name from event name (strip " VIP Meet and Greet Upgrade" suffix)
         const player = name.replace(/\s*[-–—]?\s*(vip\s*)?(meet\s*(&|and)\s*greet|meet\s*greet)\s*(upgrade|experience|ticket)?/gi, '').trim() || name;
+        const tmImg = Array.isArray(ev.images)
+          ? (ev.images.find(i => i.url && i.width >= 300 && i.width <= 1200 && !i.fallback)?.url || ev.images[0]?.url)
+          : undefined;
         out.push({
           id:      `tm_${ev.id}`,
           player,
@@ -1594,6 +1597,7 @@ async function fetchTicketmasterMG() {
           notes:   `Ticketmaster VIP M&G upgrade. Concert ticket sold separately.`,
           source:  'ticketmaster.com (Discovery API)',
           addedAt: new Date().toISOString().slice(0, 10),
+          ...(tmImg ? { img: tmImg } : {}),
         });
       }
     } catch (e) { console.warn('TM fetch error:', e.message); }

@@ -767,6 +767,8 @@ async function fetchEpicDirect() {
         const endA = snippet.indexOf('</a>');
         const card = endA > 0 ? snippet.slice(0, endA) : snippet.slice(0, 1200);
         const titleM = card.match(/<h2[^>]*ProductTitle[^>]*>([^<]+)<\/h2>/i);
+        const cardImgM = card.match(/<img[^>]+src="(https?:\/\/[^"]+)"/i);
+        const cardImg = cardImgM && !/logo|icon|placeholder|\.svg/i.test(cardImgM[1]) ? cardImgM[1] : undefined;
         let name = titleM ? stripHtml(titleM[1]) : '';
 
         // Guard against any off-by-one mismatch
@@ -797,6 +799,7 @@ async function fetchEpicDirect() {
           notes: `${convTitle} — official meet & greet, photo op & autograph signing`,
           source: 'store.epic.leapevent.tech',
           addedAt: todayStr,
+          ...(cardImg ? { img: cardImg } : {}),
         });
       }
     }
@@ -944,6 +947,8 @@ async function fetchEventbriteDirect(maxQueries = EB_QUERIES.length) {
           const sport = classifyByHeadliner(player, `${name} ${desc}`, '', q.defaultSport);
           const host = new URL(cleanUrl).hostname.replace(/^www\./, '');
           const idMatch = cleanUrl.match(/(\d{8,})$/);
+          const rawImg = typeof it.image === 'string' ? it.image : (Array.isArray(it.image) ? it.image[0] : it.image?.url);
+          const img = rawImg && /^https?:\/\//i.test(rawImg) ? rawImg : undefined;
 
           events.push({
             id: 'eb_' + (idMatch ? idMatch[1] : cleanUrl.replace(/[^a-z0-9]/gi, '').slice(-14)),
@@ -957,6 +962,7 @@ async function fetchEventbriteDirect(maxQueries = EB_QUERIES.length) {
             notes: (desc || name).slice(0, 260),
             source: host,
             addedAt: todayStr,
+            ...(img ? { img } : {}),
           });
         }
       }
@@ -1189,6 +1195,7 @@ async function fetchWaterfrontAndUlsterHall() {
         notes: (desc || `${rawName} live at ${venue}, Belfast.`).slice(0, 260),
         source: url.includes('ulsterhall') ? 'ulsterhall.co.uk' : 'waterfront.co.uk',
         addedAt: todayStr,
+        ...(typeof evObj.image === 'string' && /^https?:\/\//i.test(evObj.image) ? { img: evObj.image } : Array.isArray(evObj.image) && /^https?:\/\//i.test(evObj.image[0] || '') ? { img: evObj.image[0] } : {}),
       };
     } catch {
       return null;
@@ -1203,6 +1210,12 @@ async function fetchFaneUK() {
   const events = [];
   try {
     const html = await fetchText('https://www.fane.co.uk/whats-on', 12000);
+    const cardImgBySlug = new Map();
+    for (const cm of html.matchAll(/<div class="cardv2--img">\s*<a href="(\/[^"]+)"[^>]*>[\s\S]{0,450}?<img[^>]+src="([^"]+)"/gi)) {
+      if (cm[2] && !/no-image|placeholder/i.test(cm[2])) {
+        cardImgBySlug.set(cm[1], cm[2].startsWith('http') ? cm[2] : `https://www.fane.co.uk${cm[2]}`);
+      }
+    }
     const slugs = [...new Set([...html.matchAll(/<div class="cardv2--img">\s*<a href="(\/[^"]+)"/gi)].map((m) => m[1]))];
     const SKIP_FANE = /bayeux-tapestry|candlelight|podcast|quiz/i;
 
@@ -1260,6 +1273,7 @@ async function fetchFaneUK() {
         notes: desc.slice(0, 260),
         source: 'fane.co.uk',
         addedAt: todayStr,
+        ...(cardImgBySlug.get(slug) ? { img: cardImgBySlug.get(slug) } : {}),
       };
     });
     events.push(...results);
@@ -1382,6 +1396,7 @@ async function fetchSeeTicketsAndSixthAndI() {
         if (!player || player.length < 4) continue;
 
         const sport = classifyByHeadliner(player, title, '', /rugby|cricket|ben cohen|michael vaughan/i.test(title) ? 'other' : 'book');
+        const stImgM = b.match(/https:\/\/c\.ststat\.net\/content\/entimg\/[^"'\s)]+/i);
         events.push({
           id: 'st_' + hrefM[1].replace(/[^a-z0-9]+/gi, '_').slice(0, 56),
           player,
@@ -1394,6 +1409,7 @@ async function fetchSeeTicketsAndSixthAndI() {
           notes: `${title} live at ${venueFull || venue}. Official tickets via SeeTickets UK.`,
           source: 'seetickets.com',
           addedAt: todayStr,
+          ...(stImgM ? { img: stImgM[0] } : {}),
         });
       }
     } catch {}
@@ -1429,6 +1445,7 @@ async function fetchSeeTicketsAndSixthAndI() {
           notes: desc.slice(0, 260),
           source: 'sixthandi.org',
           addedAt: todayStr,
+          ...(typeof ev.image === 'string' && /^https?:\/\//i.test(ev.image) ? { img: ev.image } : Array.isArray(ev.image) && /^https?:\/\//i.test(ev.image[0] || '') ? { img: ev.image[0] } : {}),
         });
       }
     }
