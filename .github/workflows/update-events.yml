@@ -30,7 +30,7 @@ jobs:
       - name: Validate seed dates
         run: node scripts/validate-seeds.js
 
-      - name: Run update script
+      - name: Run search & API event updater
         run: node scripts/update-events.js
         env:
           SERPAPI_KEY_1: ${{ secrets.SERPAPI_KEY_1 }}
@@ -42,6 +42,12 @@ jobs:
           SEARCHAPI_KEY:  ${{ secrets.SEARCHAPI_KEY }}
           SCRAPERAPI_KEY: ${{ secrets.SCRAPERAPI_KEY }}
           TM_API_KEY:     ${{ secrets.TM_API_KEY }}
+
+      - name: Fetch direct sports organizers (CraveTheAuto, Superstar Speakers, Legends 7, Palm Beach)
+        run: node scripts/fetch-direct-sports.js
+
+      - name: Enrich missing portrait photos from Wikipedia
+        run: node scripts/enrich-photos.js
 
       - name: Build Astro site (verify & generate sitemap for IndexNow)
         run: npm run build

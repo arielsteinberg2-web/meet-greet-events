@@ -28,6 +28,12 @@ const bundle = getEventsBundle();
 const topCities = bundle.cities.slice(0, 8);
 const ldItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const currentPath = Astro.url.pathname;
+const updatedFormatted = new Date(bundle.generatedAt).toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
 ---
 
 <!DOCTYPE html>
@@ -44,13 +50,11 @@ const currentPath = Astro.url.pathname;
   <link rel="canonical" href={canonicalUrl} />
   <link rel="alternate" type="application/rss+xml" title="Meet & Greet Events RSS Feed" href="/rss.xml" />
 
-  <!-- Icons -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
-  <meta name="theme-color" content="#060e10" />
+  <meta name="theme-color" content="#07100f" />
 
-  <!-- Open Graph -->
   <meta property="og:type" content={ogType} />
   <meta property="og:site_name" content="Meet & Greet Events" />
   <meta property="og:title" content={title} />
@@ -59,22 +63,12 @@ const currentPath = Astro.url.pathname;
   <meta property="og:image" content={ogImage} />
   <meta property="og:locale" content="en_US" />
 
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@meetgreetevents" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImage} />
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
-
-  <!-- Zero-FOUC Theme Init -->
   <script is:inline>
     (function () {
       try {
@@ -84,7 +78,6 @@ const currentPath = Astro.url.pathname;
     })();
   </script>
 
-  <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-G1Y0G960J3"></script>
   <script is:inline>
     window.dataLayer = window.dataLayer || [];
@@ -93,145 +86,155 @@ const currentPath = Astro.url.pathname;
     gtag('config', 'G-G1Y0G960J3');
   </script>
 
-  <!-- Structured Data (JSON-LD) -->
   {ldItems.map((schema) => (
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   ))}
 </head>
 <body>
+  <!-- ORIGINAL SVG RADIAL GRADIENTS FOR 3D GLOWING SPORT COINS -->
   <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
-    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-    </symbol>
-    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-      <line x1="16" y1="2" x2="16" y2="6"></line>
-      <line x1="8" y1="2" x2="8" y2="6"></line>
-      <line x1="3" y1="10" x2="21" y2="10"></line>
-    </symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-      <circle cx="12" cy="10" r="3"></circle>
-    </symbol>
-    <symbol id="i-price" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <line x1="12" y1="1" x2="12" y2="23"></line>
-      <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-    </symbol>
+    <defs>
+      <clipPath id="coin-clip"><circle cx="14" cy="14" r="13.4"/></clipPath>
+      <radialGradient id="soc-g" cx="36%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#e1f5fe"/><stop offset="45%" stop-color="#29b6f6"/><stop offset="100%" stop-color="#01579b"/>
+      </radialGradient>
+      <radialGradient id="bsk-g" cx="36%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#fff3e0"/><stop offset="45%" stop-color="#ff6d00"/><stop offset="100%" stop-color="#bf360c"/>
+      </radialGradient>
+      <radialGradient id="oth-g" cx="36%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#e0f7fa"/><stop offset="45%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#006064"/>
+      </radialGradient>
+      <radialGradient id="cel-g" cx="36%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#fce4ec"/><stop offset="45%" stop-color="#e91e8c"/><stop offset="100%" stop-color="#880e4f"/>
+      </radialGradient>
+      <radialGradient id="bok-g" cx="36%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#fff8e1"/><stop offset="45%" stop-color="#ffb300"/><stop offset="100%" stop-color="#7c5200"/>
+      </radialGradient>
+      <radialGradient id="bbl-g" cx="36%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#ffebee"/><stop offset="45%" stop-color="#e53935"/><stop offset="100%" stop-color="#7f0000"/>
+      </radialGradient>
+      <radialGradient id="nfl-g" cx="36%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#f1f8e9"/><stop offset="45%" stop-color="#7cb342"/><stop offset="100%" stop-color="#33691e"/>
+      </radialGradient>
+      <radialGradient id="wre-g" cx="36%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#f3e5f5"/><stop offset="45%" stop-color="#ab47bc"/><stop offset="100%" stop-color="#4a148c"/>
+      </radialGradient>
+      <radialGradient id="ui-g" cx="36%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#90f8f0"/><stop offset="45%" stop-color="#00bfb8"/><stop offset="100%" stop-color="#005050"/>
+      </radialGradient>
+      <linearGradient id="coin-recess" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.72"/>
+        <stop offset="25%" stop-color="#000000" stop-opacity="0.38"/>
+        <stop offset="55%" stop-color="#000000" stop-opacity="0.05"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0.18"/>
+      </linearGradient>
+    </defs>
   </svg>
+
   <header class="site-header">
-    <div class="container header-inner">
-      <a href="/" class="brand">
-        <img src="/logo.png" alt="Meet & Greet Events logo" width="40" height="40" />
-        <div class="brand-text">
-          <span class="brand-name">Meet &amp; Greet Events</span>
-          <span class="brand-sub">Global Sports &amp; Celebrity Directory</span>
+    <a href="/" class="header-brand">
+      <img src="/logo.png" alt="Meet & Greet Events logo" />
+      <div>
+        <div class="header-title">
+          Meet &amp; Greet Events Finder<span class="h1-tag">{bundle.yearLabel}</span>
         </div>
-      </a>
-
-      <nav class="main-nav" aria-label="Primary">
-        <a href="/" class="nav-link" aria-current={currentPath === '/' ? 'page' : undefined}>Events</a>
-        <div class="nav-dropdown">
-          <button type="button" class="nav-link" style="background:none;border:none;cursor:pointer">
-            Categories ▾
-          </button>
-          <div class="nav-dropdown-menu">
-            {CATEGORIES.map((cat) => (
-              <a href={`/category/${cat.slug}/`} class="dropdown-item">
-                <span class="dropdown-dot" style={`background:${cat.color}`}></span>
-                <span>{cat.label}</span>
-                <span class="dropdown-count">{bundle.byCategory[cat.key].length}</span>
-              </a>
-            ))}
-          </div>
+        <div class="ts-chip">
+          <span class="ts-dot"></span>
+          <span>Updated {updatedFormatted} · {bundle.events.length} verified events</span>
         </div>
-        <a href="/cities/" class="nav-link" aria-current={currentPath.startsWith('/cit') ? 'page' : undefined}>Cities</a>
-        <a href="/sources/" class="nav-link" aria-current={currentPath.startsWith('/sources') ? 'page' : undefined}>Organizers</a>
-        <a href="/advertise/" class="nav-link" aria-current={currentPath.startsWith('/advertise') ? 'page' : undefined}>Advertise</a>
-      </nav>
-
-      <div class="header-actions">
-        <button type="button" class="btn-icon" id="themeToggle" aria-label="Toggle color theme" title="Toggle light/dark mode">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-        </button>
-        <button type="button" class="btn btn-secondary" data-open-modal="notifyModal">
-          Alerts
-        </button>
-        <button type="button" class="btn btn-primary" data-open-modal="submitModal">
-          <span>+</span>
-          <span class="btn-submit-label">Submit Event</span>
-        </button>
       </div>
+    </a>
+
+    <nav class="main-nav" aria-label="Primary">
+      <a href="/" class="nav-link" aria-current={currentPath === '/' ? 'page' : undefined}>Events</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-link" style="background:none;border:none;cursor:pointer">Categories ▾</button>
+        <div class="nav-dropdown-menu">
+          {CATEGORIES.map((cat) => (
+            <a href={`/category/${cat.slug}/`} class="dropdown-item">
+              <span class="dropdown-dot" style={`background:${cat.color}`}></span>
+              <span>{cat.label}</span>
+              <span class="dropdown-count">{bundle.byCategory[cat.key].length}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+      <a href="/cities/" class="nav-link" aria-current={currentPath.startsWith('/cit') ? 'page' : undefined}>Cities</a>
+      <a href="/sources/" class="nav-link" aria-current={currentPath.startsWith('/sources') ? 'page' : undefined}>Organizers</a>
+      <a href="/advertise/" class="nav-link" aria-current={currentPath.startsWith('/advertise') ? 'page' : undefined}>Advertise</a>
+    </nav>
+
+    <div class="hbtns">
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle light/dark mode" title="Toggle light/dark mode">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="8" y1="1" x2="8" y2="2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="8" y1="13.5" x2="8" y2="15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="1" y1="8" x2="2.5" y2="8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="13.5" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button type="button" class="btn btn-s" data-open-modal="notifyModal">
+        <span>🔔</span><span class="btn-lbl"> Alerts</span>
+      </button>
+      <button type="button" class="btn btn-s" data-open-modal="submitModal">
+        <span>📨</span><span class="btn-lbl"> Submit Event</span>
+      </button>
+      <button type="button" class="btn btn-s" data-open-modal="feedbackModal">
+        <span>💬</span><span class="btn-lbl"> Feedback</span>
+      </button>
     </div>
   </header>
 
-  <main>
-    <slot />
-  </main>
+  <slot />
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <a href="/" class="brand">
-            <img src="/logo.png" alt="Meet & Greet Events" width="36" height="36" loading="lazy" />
-            <div class="brand-text">
-              <span class="brand-name">Meet &amp; Greet Events</span>
-              <span class="brand-sub">meetandgreet.events</span>
-            </div>
-          </a>
-          <p class="footer-desc">
-            The independent global directory of verified athlete autograph signings, WWE &amp; celebrity conventions, photo ops, and live talks.
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h3>Categories</h3>
-          <ul>
-            {CATEGORIES.map((cat) => (
-              <li><a href={`/category/${cat.slug}/`}>{cat.label} Meet &amp; Greets</a></li>
-            ))}
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h3>Popular Cities</h3>
-          <ul>
-            {topCities.map((c) => (
-              <li><a href={`/city/${c.slug}/`}>{c.name} ({c.events.length})</a></li>
-            ))}
-            <li><a href="/cities/">Browse all cities →</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h3>Directory</h3>
-          <ul>
-            <li><a href="/about/">About &amp; Verification</a></li>
-            <li><a href="/sources/">Trusted Organizers</a></li>
-            <li><a href="/advertise/">Advertise / Media Kit</a></li>
-            <li><a href="/rss.xml">RSS Feed</a></li>
-            <li><a href="/sitemap.xml">XML Sitemap</a></li>
-            <li><button type="button" class="reset-btn" style="padding:0;color:var(--text-muted);font-weight:500" data-open-modal="feedbackModal">Send Feedback</button></li>
-          </ul>
-        </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="/" style="display:flex;align-items:center;gap:10px">
+          <img src="/logo.png" alt="Meet & Greet Events" style="height:40px;width:auto;border-radius:6px" loading="lazy" />
+          <strong style="font-size:0.95rem">meetandgreet.events</strong>
+        </a>
+        <p class="footer-desc">
+          The global directory of verified athlete autograph signings, soccer &amp; NBA legends appearances, WWE photo ops, celebrity conventions, and book talks.
+        </p>
       </div>
 
-      <div class="footer-bottom">
-        <span>© {bundle.currentYear} meetandgreet.events · Updated automatically from verified organizers</span>
-        <span>
-          <a href="mailto:hello@meetandgreet.events" style="color:var(--text-muted)">hello@meetandgreet.events</a>
-        </span>
+      <div class="footer-col">
+        <h3>Categories</h3>
+        <ul>
+          {CATEGORIES.map((cat) => (
+            <li><a href={`/category/${cat.slug}/`}>{cat.label} ({bundle.byCategory[cat.key].length})</a></li>
+          ))}
+        </ul>
       </div>
+
+      <div class="footer-col">
+        <h3>Top Cities</h3>
+        <ul>
+          {topCities.map((c) => (
+            <li><a href={`/city/${c.slug}/`}>{c.name} ({c.events.length})</a></li>
+          ))}
+          <li><a href="/cities/" style="color:#00e5cc">Browse all {bundle.cities.length} cities →</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Directory</h3>
+        <ul>
+          <li><a href="/about/">About &amp; Verification</a></li>
+          <li><a href="/sources/">Trusted Organizers</a></li>
+          <li><a href="/advertise/">Advertise / Media Kit</a></li>
+          <li><a href="/rss.xml">RSS Feed</a></li>
+          <li><a href="/sitemap.xml">XML Sitemap</a></li>
+          <li><a href="mailto:hello@meetandgreet.events">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {bundle.currentYear} meetandgreet.events</span>
+      <span>Updated automatically from verified organizers worldwide</span>
     </div>
   </footer>
 
@@ -239,17 +242,17 @@ const currentPath = Astro.url.pathname;
   <div class="modal-backdrop" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
     <div class="modal-box">
       <div class="modal-head">
-        <h2 id="submitModalTitle">Submit a Meet &amp; Greet Event</h2>
+        <h2 id="submitModalTitle">📨 Submit an Event</h2>
         <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
       </div>
-      <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:14px">
-        Know an upcoming signing, fan expo, or celebrity appearance? Send it over and we’ll verify and list it.
+      <p style="font-size:0.82rem;color:var(--dim);margin-bottom:14px">
+        Know about a meet &amp; greet that's not listed? Submit it and we'll review and add it within 24 hours.
       </p>
       <form id="submitForm">
         <div class="form-grid">
           <div class="form-group">
             <label for="sub-player">Player / Guest *</label>
-            <input id="sub-player" class="field" required placeholder="e.g. Terry Bradshaw" />
+            <input id="sub-player" class="field" required placeholder="e.g. Paolo Maldini" />
           </div>
           <div class="form-group">
             <label for="sub-sport">Category *</label>
@@ -265,21 +268,21 @@ const currentPath = Astro.url.pathname;
           </div>
           <div class="form-group">
             <label for="sub-venue">Venue *</label>
-            <input id="sub-venue" class="field" required placeholder="Arena / convention center" />
+            <input id="sub-venue" class="field" required placeholder="Arena / venue name" />
           </div>
         </div>
         <div class="form-grid">
           <div class="form-group">
-            <label for="sub-city">City, State / Country</label>
-            <input id="sub-city" class="field" placeholder="e.g. Orlando, FL" />
+            <label for="sub-city">City, Country</label>
+            <input id="sub-city" class="field" placeholder="e.g. London, UK" />
           </div>
           <div class="form-group">
             <label for="sub-price">Price</label>
-            <input id="sub-price" class="field" placeholder="e.g. Free, $60" />
+            <input id="sub-price" class="field" placeholder="e.g. Free, $50, £120 VIP" />
           </div>
         </div>
         <div class="form-group">
-          <label for="sub-link">Official Ticket / Source URL</label>
+          <label for="sub-link">Link / Source</label>
           <input id="sub-link" type="url" class="field" placeholder="https://…" />
         </div>
         <div class="form-group">
@@ -288,8 +291,8 @@ const currentPath = Astro.url.pathname;
         </div>
         <div class="form-status" id="subStatus"></div>
         <div class="modal-actions">
-          <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
-          <button type="submit" class="btn btn-primary">Submit for Review</button>
+          <button type="button" class="btn btn-s" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-g">Submit for Review</button>
         </div>
       </form>
     </div>
@@ -297,17 +300,17 @@ const currentPath = Astro.url.pathname;
 
   <!-- NOTIFY ME MODAL -->
   <div class="modal-backdrop" id="notifyModal" role="dialog" aria-modal="true" aria-labelledby="notifyModalTitle">
-    <div class="modal-box" style="max-width:420px">
+    <div class="modal-box" style="max-width:400px">
       <div class="modal-head">
-        <h2 id="notifyModalTitle">Get Event Alerts</h2>
+        <h2 id="notifyModalTitle">🔔 Notify Me</h2>
         <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
       </div>
-      <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:14px">
-        Enter an athlete, celebrity, city, or sport and we’ll email you when matching meet &amp; greets are added.
+      <p style="font-size:0.82rem;color:var(--dim);margin-bottom:14px">
+        We'll email you when a new matching athlete, celebrity, or city event is added.
       </p>
       <form id="notifyForm">
         <div class="form-group">
-          <label for="not-topic">Who or what are you tracking? *</label>
+          <label for="not-topic">Player, sport, or city *</label>
           <input id="not-topic" class="field" required placeholder="e.g. Messi, NBA New York, WWE" />
         </div>
         <div class="form-group">
@@ -316,8 +319,8 @@ const currentPath = Astro.url.pathname;
         </div>
         <div class="form-status" id="notStatus"></div>
         <div class="modal-actions">
-          <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
-          <button type="submit" class="btn btn-primary">Subscribe to Alerts</button>
+          <button type="button" class="btn btn-s" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-g">Notify me</button>
         </div>
       </form>
     </div>
@@ -325,15 +328,15 @@ const currentPath = Astro.url.pathname;
 
   <!-- FEEDBACK MODAL -->
   <div class="modal-backdrop" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle">
-    <div class="modal-box" style="max-width:430px">
+    <div class="modal-box" style="max-width:420px">
       <div class="modal-head">
-        <h2 id="feedbackModalTitle">Share Feedback</h2>
+        <h2 id="feedbackModalTitle">💬 Share Feedback</h2>
         <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
       </div>
       <form id="feedbackForm">
         <div class="form-group">
-          <label for="fb-msg">Message *</label>
-          <textarea id="fb-msg" class="field" required placeholder="Report a broken link, suggest an organizer, or share an idea…"></textarea>
+          <label for="fb-msg">Your message *</label>
+          <textarea id="fb-msg" class="field" required placeholder="Suggest an event, report a problem, or share an idea…"></textarea>
         </div>
         <div class="form-group">
           <label for="fb-from">Your name or email (optional)</label>
@@ -341,14 +344,13 @@ const currentPath = Astro.url.pathname;
         </div>
         <div class="form-status" id="fbStatus"></div>
         <div class="modal-actions">
-          <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
-          <button type="submit" class="btn btn-primary">Send Feedback</button>
+          <button type="button" class="btn btn-s" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-g">Send</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- TOAST -->
   <div class="toast" id="toast" role="status" aria-live="polite">
     <div class="toast-title" id="toastTitle"></div>
     <div class="toast-body" id="toastBody"></div>

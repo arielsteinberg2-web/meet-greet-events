@@ -1,0 +1,51 @@
+import type { SportKey } from '../lib/categories';
+
+const RIM = `<circle cx="14" cy="14" r="13.4" fill="url(#coin-recess)"/><circle cx="14" cy="14" r="13.4" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="0.8"/><circle cx="14" cy="14" r="12.2" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="1.2"/>`;
+const RIM_SM = `<circle cx="10" cy="10" r="9.5" fill="url(#coin-recess)"/><circle cx="10" cy="10" r="9.5" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="0.7"/>`;
+
+export const SPORT_CLS: Record<SportKey, string> = {
+  soccer: 'soc',
+  basketball: 'bsk',
+  baseball: 'bbl',
+  football: 'nfl',
+  other: 'oth',
+  wrestling: 'wre',
+  celeb: 'cel',
+  book: 'bok',
+};
+
+export const COIN_SVGS: Record<SportKey | 'calendar' | 'pin' | 'info' | 'link' | 'price' | 'fire' | 'share' | 'addCal' | 'star', string> = {
+  soccer: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="13.4" fill="url(#soc-g)"/><g clip-path="url(#coin-clip)" fill="#003520" opacity="0.88"><polygon points="14,9 18.8,12.5 17,18 11,18 9.2,12.5"/><polygon points="14,-1 18,3 16.5,8.5 11.5,8.5 10,3"/><polygon points="21,6.5 27,9 27,15 22,15.5 19,12.5"/><polygon points="23,22 20,27.4 14,27.4 12.5,22 17,18.5"/><polygon points="5,22 8,27.4 14,27.4 15.5,22 11,18.5"/><polygon points="7,6.5 1,9 1,15 6,15.5 9,12.5"/></g>${RIM}</svg>`,
+
+  basketball: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="13.4" fill="url(#bsk-g)"/><g clip-path="url(#coin-clip)"><line x1="14" y1="0.6" x2="14" y2="27.4" stroke="#001830" stroke-width="2" stroke-linecap="round"/><line x1="0.6" y1="14" x2="27.4" y2="14" stroke="#001830" stroke-width="2" stroke-linecap="round"/><path d="M4.5 4.5 C10 10 10 18 4.5 23.5" stroke="#001830" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M23.5 4.5 C18 10 18 18 23.5 23.5" stroke="#001830" stroke-width="2" stroke-linecap="round" fill="none"/></g>${RIM}</svg>`,
+
+  baseball: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="13.4" fill="url(#bbl-g)"/><g clip-path="url(#coin-clip)"><circle cx="14" cy="14" r="9" fill="none" stroke="#4a0000" stroke-width="1.5" opacity="0.7"/><path d="M8 7 C10 10 10 14 8 17" stroke="#4a0000" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85"/><path d="M20 7 C18 10 18 14 20 17" stroke="#4a0000" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85"/><line x1="8.5" y1="8.5" x2="10.5" y2="9" stroke="#4a0000" stroke-width="1" opacity="0.7"/><line x1="8" y1="11" x2="10" y2="11.5" stroke="#4a0000" stroke-width="1" opacity="0.7"/><line x1="8" y1="13.5" x2="10" y2="14" stroke="#4a0000" stroke-width="1" opacity="0.7"/><line x1="8.5" y1="16" x2="10.5" y2="15.5" stroke="#4a0000" stroke-width="1" opacity="0.7"/><line x1="19.5" y1="8.5" x2="17.5" y2="9" stroke="#4a0000" stroke-width="1" opacity="0.7"/><line x1="20" y1="11" x2="18" y2="11.5" stroke="#4a0000" stroke-width="1" opacity="0.7"/><line x1="20" y1="13.5" x2="18" y2="14" stroke="#4a0000" stroke-width="1" opacity="0.7"/><line x1="19.5" y1="16" x2="17.5" y2="15.5" stroke="#4a0000" stroke-width="1" opacity="0.7"/></g>${RIM}</svg>`,
+
+  football: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="13.4" fill="url(#nfl-g)"/><g clip-path="url(#coin-clip)"><ellipse cx="14" cy="14" rx="9.5" ry="6" fill="#1a3a00" opacity="0.75"/><line x1="14" y1="8" x2="14" y2="20" stroke="#0d2200" stroke-width="1.6" opacity="0.9"/><line x1="11" y1="10.5" x2="17" y2="10.5" stroke="#0d2200" stroke-width="1.2" opacity="0.8"/><line x1="10" y1="13" x2="18" y2="13" stroke="#0d2200" stroke-width="1.2" opacity="0.8"/><line x1="11" y1="15.5" x2="17" y2="15.5" stroke="#0d2200" stroke-width="1.2" opacity="0.8"/></g>${RIM}</svg>`,
+
+  other: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="13.4" fill="url(#oth-g)"/><rect x="11.5" y="2.5" width="2.3" height="8" rx="1.15" fill="#002020" opacity="0.75"/><rect x="14.2" y="2.5" width="2.3" height="8" rx="1.15" fill="#002020" opacity="0.5"/><circle cx="14" cy="18.5" r="7" fill="url(#oth-g)" stroke="#002020" stroke-width="1.8"/><circle cx="14" cy="18.5" r="4.5" fill="none" stroke="#002020" stroke-width="1" opacity="0.5"/><text x="14" y="22.5" text-anchor="middle" font-size="9" font-weight="900" font-family="Arial,sans-serif" fill="#002020">1</text>${RIM}</svg>`,
+
+  wrestling: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="13.4" fill="url(#wre-g)"/><g clip-path="url(#coin-clip)"><rect x="0.6" y="12.2" width="7" height="3.6" rx="0.8" fill="#200040" opacity="0.6"/><rect x="20.4" y="12.2" width="7" height="3.6" rx="0.8" fill="#200040" opacity="0.6"/><rect x="7.5" y="9" width="13" height="10" rx="2" fill="#200040" opacity="0.82"/><rect x="9" y="10.5" width="10" height="7" rx="1" fill="none" stroke="#200040" stroke-width="0.9" opacity="0.55"/><polygon points="14,10.8 15.3,13.1 18,13.5 16,15.4 16.5,18 14,16.8 11.5,18 12,15.4 10,13.5 12.7,13.1" fill="#200040" opacity="0.75"/></g>${RIM}</svg>`,
+
+  celeb: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="13.4" fill="url(#cel-g)"/><polygon points="14,4.5 16.6,11 23.5,11 18,15.2 20.2,22 14,17.8 7.8,22 10,15.2 4.5,11 11.4,11" fill="#001028" opacity="0.85"/>${RIM}</svg>`,
+
+  book: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="13.4" fill="url(#bok-g)"/><path d="M7 9.5 C7 9 7.4 8.5 8 8.5 L13.5 8.5 L13.5 20.5 L8 20.5 C7.4 20.5 7 20 7 19.5 Z" fill="#001028" opacity="0.8"/><path d="M21 9.5 C21 9 20.6 8.5 20 8.5 L14.5 8.5 L14.5 20.5 L20 20.5 C20.6 20.5 21 20 21 19.5 Z" fill="#001028" opacity="0.65"/><line x1="13.5" y1="8.5" x2="14.5" y2="8.5" stroke="#7c5200" stroke-width="1"/><line x1="13.5" y1="20.5" x2="14.5" y2="20.5" stroke="#7c5200" stroke-width="1"/>${RIM}</svg>`,
+
+  calendar: `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="9.5" fill="url(#ui-g)"/>${RIM_SM}<rect x="4.2" y="6.2" width="11.6" height="9.6" rx="1.3" fill="none" stroke="#001818" stroke-width="1.3"/><line x1="4.2" y1="9" x2="15.8" y2="9" stroke="#001818" stroke-width="1.1"/><line x1="7" y1="4.5" x2="7" y2="7" stroke="#001818" stroke-width="1.5" stroke-linecap="round"/><line x1="13" y1="4.5" x2="13" y2="7" stroke="#001818" stroke-width="1.5" stroke-linecap="round"/><rect x="6" y="10.5" width="2.2" height="2" rx="0.5" fill="#001818" opacity="0.8"/><rect x="10.5" y="10.5" width="2.2" height="2" rx="0.5" fill="#001818" opacity="0.8"/></svg>`,
+
+  pin: `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="9.5" fill="url(#ui-g)"/>${RIM_SM}<path d="M10 3C7 3 4.5 5.5 4.5 8.5C4.5 12.5 10 18 10 18C10 18 15.5 12.5 15.5 8.5C15.5 5.5 13 3 10 3Z" fill="#001818" opacity="0.85"/><circle cx="10" cy="8.5" r="2.5" fill="url(#ui-g)" opacity="0.95"/></svg>`,
+
+  info: `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="9.5" fill="url(#ui-g)"/>${RIM_SM}<circle cx="10" cy="6" r="1.4" fill="#001818" opacity="0.88"/><rect x="8.6" y="9" width="2.8" height="6.8" rx="1.3" fill="#001818" opacity="0.88"/></svg>`,
+
+  link: `<svg width="14" height="14" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="9.5" fill="url(#ui-g)"/>${RIM_SM}<path d="M8.8 11.2L11.2 8.8" stroke="#001818" stroke-width="1.4" stroke-linecap="round"/><path d="M9 8.5H7C5.9 8.5 5 9.4 5 10.5C5 11.6 5.9 12.5 7 12.5H9" stroke="#001818" stroke-width="1.5" stroke-linecap="round"/><path d="M11 11.5H13C14.1 11.5 15 10.6 15 9.5C15 8.4 14.1 7.5 13 7.5H11" stroke="#001818" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+
+  price: `<svg width="16" height="16" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="7" r="6" stroke="#00c8b0" stroke-width="1.3"/><path d="M7 3.5V10.5M5 5.5C5 4.7 5.9 4 7 4C8.1 4 9 4.7 9 5.5C9 6.3 8.1 7 7 7C5.9 7 5 7.7 5 8.5C5 9.3 5.9 10 7 10C8.1 10 9 9.3 9 8.5" stroke="#00c8b0" stroke-width="1.3" stroke-linecap="round"/></svg>`,
+
+  fire: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 1.5C8 1.5 10.5 5 10 7.5C10 7.5 12.5 5.5 11.5 3C14 5 15 7.5 15 10C15 13 11.9 15.5 8 15.5C4.1 15.5 1 13 1 10C1 7 3 4.5 5 3C5 5 6 6.5 6 6.5C6 4 6.5 2.5 8 1.5Z" fill="#00e8b8" opacity="0.9"/></svg>`,
+
+  addCal: `<svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="2.5" width="12" height="10.5" rx="1.4" stroke="#00c8b0" stroke-width="1.4"/><line x1="1" y1="6" x2="13" y2="6" stroke="#00c8b0" stroke-width="1.1"/><line x1="4.5" y1="0.8" x2="4.5" y2="3.8" stroke="#00c8b0" stroke-width="1.4" stroke-linecap="round"/><line x1="9.5" y1="0.8" x2="9.5" y2="3.8" stroke="#00c8b0" stroke-width="1.4" stroke-linecap="round"/><line x1="7" y1="8" x2="7" y2="11.5" stroke="#00c8b0" stroke-width="1.4" stroke-linecap="round"/><line x1="5.2" y1="9.8" x2="8.8" y2="9.8" stroke="#00c8b0" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+
+  share: `<svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 1.5L7 9.5" stroke="#00c8b0" stroke-width="1.4" stroke-linecap="round"/><path d="M4 4.5L7 1.5L10 4.5" stroke="#00c8b0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 9V11.5C2.5 11.8 2.7 12 3 12H11C11.3 12 11.5 11.8 11.5 11.5V9" stroke="#00c8b0" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+
+  star: `<svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><polygon points="7,1.2 8.9,5.2 13.2,5.8 10.1,8.8 10.9,13.1 7,10.8 3.1,13.1 3.9,8.8 0.8,5.8 5.1,5.2" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linejoin="round"/></svg>`,
+};

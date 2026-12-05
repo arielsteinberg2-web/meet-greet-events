@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EventCard from '../../components/EventCard.astro';
+import { COIN_SVGS, SPORT_CLS } from '../../components/SportIcons';
 import { CATEGORY_BY_KEY } from '../../lib/categories';
-import { addUTM, formatEventDate, getEventsBundle, getInitials, type EventItem } from '../../lib/events';
+import { addUTM, formatEventDate, getEventsBundle, type EventItem } from '../../lib/events';
 
 export function getStaticPaths() {
   const bundle = getEventsBundle();
@@ -19,12 +20,14 @@ interface Props {
 const { event } = Astro.props;
 const bundle = getEventsBundle();
 const cat = CATEGORY_BY_KEY[event.sport];
+const cls = SPORT_CLS[event.sport] || 'oth';
+const sportSvg = COIN_SVGS[event.sport] || COIN_SVGS.other;
+
 const hasLink = event.link.startsWith('http');
 const ticketHref = hasLink ? addUTM(event.link, event.player) : '';
 const canonicalUrl = `https://meetandgreet.events/events/${event.slug}/`;
 const formattedDate = formatEventDate(event.date, event.time);
 
-// Related events: same city first, then same category
 const sameCity = event.citySlug
   ? bundle.events.filter((e) => e.id !== event.id && e.citySlug === event.citySlug).slice(0, 6)
   : [];
@@ -46,10 +49,7 @@ const eventSchema: Record<string, unknown> = {
   image: [event.img || 'https://meetandgreet.events/og-image.png'],
   description: event.notes || pageDesc,
   url: canonicalUrl,
-  performer: {
-    '@type': 'Person',
-    name: event.player,
-  },
+  performer: { '@type': 'Person', name: event.player },
   location: {
     '@type': 'Place',
     name: event.venue,
@@ -96,7 +96,7 @@ const breadcrumbSchema = {
   ogType="article"
   jsonLd={[eventSchema, breadcrumbSchema]}
 >
-  <div class="container">
+  <main class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="/">Home</a>
       <span class="sep">/</span>
@@ -112,29 +112,37 @@ const breadcrumbSchema = {
     </nav>
 
     <div class="event-hero">
-      <article class="event-main-card" style={`border-top:3px solid ${cat.color}`}>
+      <article class={`event-main-card card ${cls}`} style="backdrop-filter:blur(8px)">
         <div class="event-main-head">
-          <div class="avatar" style={`--cat-color:${cat.color}`}>
+          <div class={`av ${cls}`}>
             {event.img ? (
               <img
+                class="av-img"
                 src={event.img}
                 alt={event.player}
                 referrerpolicy="no-referrer"
-                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+                onerror="this.style.display='none'"
               />
-            ) : null}
-            <span class="avatar-initials" style={event.img ? 'display:none' : 'display:flex'}>
-              {getInitials(event.player)}
-            </span>
+            ) : (
+              <img
+                class="av-img"
+                data-wiki-player={event.player}
+                alt={event.player}
+                style="display:none"
+                referrerpolicy="no-referrer"
+              />
+            )}
+            <span class="av-fb" aria-hidden="true" set:html={sportSvg} />
           </div>
 
           <div>
-            <div class="card-badges" style="margin-top:0;margin-bottom:8px">
-              <a href={`/category/${cat.slug}/`} class="cat-badge" style={`--cat-color:${cat.color};--cat-bg:${cat.badgeBg}`}>
-                {cat.label}
+            <div class="badge-row" style="margin-top:0;margin-bottom:8px">
+              <a href={`/category/${cat.slug}/`} class={`badge ${cls}`}>
+                <span set:html={sportSvg} />
+                <span>{cat.label}</span>
               </a>
-              {event.isNew && <span class="badge-new">NEW</span>}
-              {event.isVerified && <span class="badge-verified">✓ Verified Organizer</span>}
+              {event.isNew && <span class="new-badge">✨ NEW</span>}
+              {event.isVerified && <span class="verified-badge">✓ Verified Organizer</span>}
             </div>
             <h1>{event.player}</h1>
             <p class="event-subtitle-lg">{event.title}</p>
@@ -152,7 +160,7 @@ const breadcrumbSchema = {
             <div class="info-box-lbl">Venue</div>
             <div class="info-box-val">{event.venue}</div>
             {event.city && (
-              <span class="detail-sub">
+              <span class="dd">
                 {event.citySlug ? <a href={`/city/${event.citySlug}/`}>{event.city}</a> : event.city}
               </span>
             )}
@@ -161,25 +169,22 @@ const breadcrumbSchema = {
           <div class="info-box">
             <div class="info-box-lbl">Organizer / Source</div>
             <div class="info-box-val">{event.source}</div>
-            <span class="detail-sub">{event.country}</span>
+            <span class="dd">{event.country}</span>
           </div>
 
           {event.price && (
             <div class="info-box">
               <div class="info-box-lbl">Pricing</div>
-              <div class="info-box-val" style="color:var(--accent)">{event.price}</div>
+              <div class="info-box-val" style="color:var(--green)">{event.price}</div>
             </div>
           )}
         </div>
 
-        <h2 style="font-size:1.05rem;font-weight:800;margin-top:8px">Event Overview</h2>
+        <h2 style="font-size:1rem;font-weight:700;margin-top:6px">Event Overview</h2>
+        <p class="event-prose">{event.notes}</p>
         <p class="event-prose">
-          {event.notes}
-        </p>
-        <p class="event-prose">
-          This {cat.label.toLowerCase()} appearance is scheduled for <strong>{formattedDate}</strong> at{' '}
-          <strong>{event.venue}</strong>{event.city ? ` in ${event.city}` : ''}. Always confirm final session times,
-          autograph item pricing, and photo op rules directly on the organizer’s official ticket page before traveling.
+          Scheduled for <strong>{formattedDate}</strong> at <strong>{event.venue}</strong>
+          {event.city ? ` in ${event.city}` : ''}. Always confirm final session times, autograph pricing, and photo op rules on the official organizer ticket page before attending.
         </p>
       </article>
 
@@ -191,20 +196,20 @@ const breadcrumbSchema = {
               href={ticketHref}
               target="_blank"
               rel="noopener noreferrer nofollow"
-              class="btn btn-primary"
-              style="width:100%;padding:12px 16px;font-size:0.92rem"
+              class="btn btn-g"
+              style="width:100%;padding:12px 16px;font-size:0.9rem"
             >
-              Register / Get Tickets →
+              🎟 Register / Get Tickets →
             </a>
           ) : (
-            <button type="button" class="btn btn-secondary" disabled style="width:100%">
-              {event.linkBroken ? 'Ticket Link Unavailable' : 'Ticket Link TBA'}
+            <button type="button" class="btn btn-s" disabled style="width:100%">
+              {event.linkBroken ? '⚠️ Ticket Link Unavailable' : 'Ticket Link TBA'}
             </button>
           )}
 
           <button
             type="button"
-            class="btn btn-secondary"
+            class="btn btn-s"
             style="width:100%"
             data-cal-player={event.player}
             data-cal-date={event.date}
@@ -214,19 +219,19 @@ const breadcrumbSchema = {
             data-cal-notes={event.notes}
             data-cal-url={canonicalUrl}
           >
-            + Add to Calendar
+            📅 Add to Calendar
           </button>
 
           <button
             type="button"
-            class="btn btn-secondary"
+            class="btn btn-s"
             style="width:100%"
             data-share-title={`${event.player} — ${event.title}`}
             data-share-url={canonicalUrl}
             data-share-date={formattedDate}
             data-share-loc={[event.venue, event.city].filter(Boolean).join(', ')}
           >
-            Copy / Share Event Link
+            🔗 Copy / Share Event Link
           </button>
 
           <button
@@ -236,13 +241,13 @@ const breadcrumbSchema = {
             data-open-modal="notifyModal"
             data-notify-topic={event.player}
           >
-            Get Alerts for {event.player}
+            🔔 Get Alerts for {event.player}
           </button>
 
           <button
             type="button"
             class="reset-btn"
-            style="margin-top:4px;color:var(--text-faint);font-weight:600;text-align:center"
+            style="margin-top:4px;color:var(--dim);font-weight:600;text-align:center"
             data-report-event={`${event.player} (${event.date})`}
           >
             Report outdated or incorrect info
@@ -260,11 +265,10 @@ const breadcrumbSchema = {
         <div class="section-head">
           <div>
             <h2>More Meet &amp; Greets in {event.city}</h2>
-            <p>Other upcoming signings and appearances happening in the same city.</p>
           </div>
           <a href={`/city/${event.citySlug}/`} class="section-link">All {event.city} events →</a>
         </div>
-        <div class="events-grid">
+        <div class="grid">
           {sameCity.map((ev) => <EventCard event={ev} />)}
         </div>
       </section>
@@ -275,14 +279,13 @@ const breadcrumbSchema = {
         <div class="section-head">
           <div>
             <h2>More {cat.label} Meet &amp; Greet Events</h2>
-            <p>Explore other verified upcoming appearances in {cat.label}.</p>
           </div>
           <a href={`/category/${cat.slug}/`} class="section-link">All {cat.label} events →</a>
         </div>
-        <div class="events-grid">
+        <div class="grid">
           {sameCategory.map((ev) => <EventCard event={ev} />)}
         </div>
       </section>
     )}
-  </div>
+  </main>
 </BaseLayout>

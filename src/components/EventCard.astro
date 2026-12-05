@@ -1,6 +1,7 @@
 ---
 import { CATEGORY_BY_KEY } from '../lib/categories';
-import { addUTM, formatEventDate, getInitials, type EventItem } from '../lib/events';
+import { addUTM, formatEventDate, type EventItem } from '../lib/events';
+import { COIN_SVGS, SPORT_CLS } from './SportIcons';
 
 interface Props {
   event: EventItem;
@@ -8,16 +9,20 @@ interface Props {
 
 const { event } = Astro.props;
 const cat = CATEGORY_BY_KEY[event.sport];
+const cls = SPORT_CLS[event.sport] || 'oth';
+const sportSvg = COIN_SVGS[event.sport] || COIN_SVGS.other;
+
 const hasLink = event.link.startsWith('http');
 const isSocial = hasLink && /(instagram\.com|twitter\.com|x\.com|facebook\.com|tiktok\.com)/i.test(event.link);
 const ticketHref = hasLink ? addUTM(event.link, event.player) : '';
-const ticketLabel = !hasLink
-  ? 'Tickets TBA'
+const linkCls = !hasLink ? 'broken-lnk' : event.linkBroken ? 'broken-lnk' : cls;
+const linkTxt = !hasLink
+  ? 'Registration link TBA'
   : event.linkBroken
-    ? 'Link Unavailable'
+    ? '⚠️ Link may be unavailable'
     : isSocial
-      ? 'View Post'
-      : 'Get Tickets';
+      ? '📱 View Post →'
+      : '🎟 Register / Get Tickets →';
 
 const showNotes =
   event.notes &&
@@ -33,8 +38,7 @@ const eventUrl = `https://meetandgreet.events/events/${event.slug}/`;
 ---
 
 <article
-  class="event-card"
-  style={`--cat-color:${cat.color};--cat-bg:${cat.badgeBg};`}
+  class={`card ${cls}`}
   data-id={event.id}
   data-sport={event.sport}
   data-city={event.citySlug}
@@ -44,132 +48,141 @@ const eventUrl = `https://meetandgreet.events/events/${event.slug}/`;
   data-new={event.isNew ? '1' : '0'}
   data-search={searchBlob}
 >
-  <div class="card-head">
-    <a href={`/events/${event.slug}/`} class="avatar" aria-label={event.player}>
+  {event.isNew && <span class="new-badge">✨ NEW</span>}
+
+  <div class="ch">
+    <a href={`/events/${event.slug}/`} class={`av ${cls}`} aria-label={event.player}>
       {event.img ? (
         <img
+          class="av-img"
           src={event.img}
           alt={event.player}
           loading="lazy"
           decoding="async"
           referrerpolicy="no-referrer"
-          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+          onerror="this.style.display='none'"
         />
-      ) : null}
-      <span
-        class="avatar-initials"
-        style={event.img ? 'display:none' : 'display:flex'}
-        aria-hidden="true"
-      >
-        {getInitials(event.player)}
-      </span>
+      ) : (
+        <img
+          class="av-img"
+          data-wiki-player={event.player}
+          alt={event.player}
+          style="display:none"
+          loading="lazy"
+          decoding="async"
+          referrerpolicy="no-referrer"
+        />
+      )}
+      <span class="av-fb" aria-hidden="true" set:html={sportSvg} />
     </a>
 
-    <div class="card-title-col">
-      <h3 class="card-player">
+    <div style="flex:1;min-width:0">
+      <div class="pname">
         <a href={`/events/${event.slug}/`}>{event.player}</a>
-      </h3>
-      {event.title && <div class="card-subtitle">{event.title}</div>}
-      <div class="card-badges">
-        <a href={`/category/${event.categorySlug}/`} class="cat-badge">{cat.label}</a>
-        {event.isNew && <span class="badge-new">NEW</span>}
-        {event.isVerified && <span class="badge-verified">✓ Verified</span>}
+      </div>
+      {event.title && <div class="ev-title">{event.title}</div>}
+      <div class="badge-row">
+        <a href={`/category/${event.categorySlug}/`} class={`badge ${cls}`}>
+          <span set:html={sportSvg} />
+          <span>{cat.label}</span>
+        </a>
+        {event.isVerified && <span class="verified-badge">✓ Verified</span>}
       </div>
     </div>
 
     <button
       type="button"
-      class="save-btn"
+      class="ibtn"
       data-save-id={event.id}
       aria-label={`Bookmark ${event.player}`}
       title="Save event"
     >
-      <svg width="15" height="15"><use href="#i-star" /></svg>
+      <span set:html={COIN_SVGS.star} />
     </button>
   </div>
 
-  <div class="card-details">
-    <div class="detail-row">
-      <svg width="16" height="16"><use href="#i-cal" /></svg>
+  <div class="dets">
+    <div class="dr">
+      <span class="di" aria-hidden="true" set:html={COIN_SVGS.calendar} />
       <div>
-        <span class="detail-main">{formatEventDate(event.date, event.time)}</span>
+        <span class="dt">{formatEventDate(event.date, event.time)}</span><br />
         <span class="countdown-pill" data-countdown={event.date}>Upcoming</span>
       </div>
     </div>
 
-    <div class="detail-row">
-      <svg width="16" height="16"><use href="#i-pin" /></svg>
+    <div class="dr">
+      <span class="di" aria-hidden="true" set:html={COIN_SVGS.pin} />
       <div>
-        <span class="detail-main">{event.venue}</span>
+        <span class="dt">{event.venue}</span>
         {event.city && (
-          <span class="detail-sub">
-            {event.citySlug ? (
-              <a href={`/city/${event.citySlug}/`}>{event.city}</a>
-            ) : (
-              event.city
-            )}
-          </span>
+          <>
+            <br />
+            <span class="dd">
+              {event.citySlug ? <a href={`/city/${event.citySlug}/`}>{event.city}</a> : event.city}
+            </span>
+          </>
         )}
       </div>
     </div>
 
     {event.price && (
-      <div class="detail-row">
-        <svg width="16" height="16"><use href="#i-price" /></svg>
-        <span class="detail-main">{event.price}</span>
+      <div class="dr">
+        <span class="di" aria-hidden="true" set:html={COIN_SVGS.price} />
+        <span class="price-row">{event.price}</span>
       </div>
     )}
 
-    {showNotes && <p class="card-notes">{event.notes}</p>}
+    {showNotes && (
+      <div class="dr">
+        <span class="di" aria-hidden="true" set:html={COIN_SVGS.info} />
+        <span class="card-notes-clamp">{event.notes}</span>
+      </div>
+    )}
   </div>
 
-  <div class="card-footer">
-    <div class="card-cta-row">
-      {hasLink ? (
-        <a
-          href={ticketHref}
-          target="_blank"
-          rel="noopener noreferrer nofollow"
-          class={`ticket-btn${event.linkBroken ? ' broken' : ''}`}
-        >
-          {ticketLabel}
-          {!event.linkBroken && <span aria-hidden="true">→</span>}
-        </a>
-      ) : (
-        <span class="ticket-btn broken">{ticketLabel}</span>
-      )}
-      <a href={`/events/${event.slug}/`} class="details-link">Details</a>
-    </div>
+  <div class="cf">
+    {hasLink ? (
+      <a href={ticketHref} target="_blank" rel="noopener noreferrer nofollow" class={`rl ${linkCls}`}>
+        {linkTxt}
+      </a>
+    ) : (
+      <span class="rl broken-lnk">{linkTxt}</span>
+    )}
 
-    <div class="card-tools">
-      <span class="card-source">{event.source}</span>
-      <div class="tool-btns">
-        <button
-          type="button"
-          class="mini-btn"
-          data-cal-player={event.player}
-          data-cal-date={event.date}
-          data-cal-time={event.time || ''}
-          data-cal-venue={event.venue}
-          data-cal-city={event.city}
-          data-cal-notes={event.notes}
-          data-cal-url={eventUrl}
-          title="Add to calendar"
-        >
-          + Calendar
-        </button>
-        <button
-          type="button"
-          class="mini-btn"
-          data-share-title={`${event.player} — ${event.title}`}
-          data-share-url={eventUrl}
-          data-share-date={formatEventDate(event.date, event.time)}
-          data-share-loc={[event.venue, event.city].filter(Boolean).join(', ')}
-          title="Share event link"
-        >
-          Share
-        </button>
+    {event.source && (
+      <div class="src">
+        <span set:html={COIN_SVGS.link} />
+        <span>{event.source}</span>
       </div>
+    )}
+
+    <div class="card-acts">
+      <button
+        type="button"
+        class="act-btn"
+        data-cal-player={event.player}
+        data-cal-date={event.date}
+        data-cal-time={event.time || ''}
+        data-cal-venue={event.venue}
+        data-cal-city={event.city}
+        data-cal-notes={event.notes}
+        data-cal-url={eventUrl}
+      >
+        <span set:html={COIN_SVGS.addCal} />
+        <span>Calendar</span>
+      </button>
+      <button
+        type="button"
+        class="act-btn"
+        data-share-title={`${event.player} — ${event.title}`}
+        data-share-url={eventUrl}
+        data-share-date={formatEventDate(event.date, event.time)}
+        data-share-loc={[event.venue, event.city].filter(Boolean).join(', ')}
+      >
+        <span set:html={COIN_SVGS.share} />
+        <span>Share</span>
+      </button>
+      <a href={`/events/${event.slug}/`} class="act-btn">Details →</a>
     </div>
   </div>
 </article>

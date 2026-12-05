@@ -1,24 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EventCard from '../components/EventCard.astro';
+import { COIN_SVGS, SPORT_CLS } from '../components/SportIcons';
 import { CATEGORIES } from '../lib/categories';
 import { formatMonthHeading, getEventsBundle, type EventItem } from '../lib/events';
 
 const bundle = getEventsBundle();
-const { events, cities, byCategory, yearLabel, generatedAt } = bundle;
+const { events, cities, byCategory, yearLabel } = bundle;
 
-const updatedFormatted = new Date(generatedAt).toLocaleDateString('en-US', {
-  month: 'short',
-  day: 'numeric',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
-
-// Group events into "This Week" + monthly buckets
 const todayUtc = new Date();
 todayUtc.setUTCHours(0, 0, 0, 0);
 const weekEnd = new Date(todayUtc);
 weekEnd.setUTCDate(weekEnd.getUTCDate() + 7);
+const curMo = todayUtc.getUTCMonth();
+const curYr = todayUtc.getUTCFullYear();
+const thisMonthCount = events.filter((e) => {
+  const d = new Date(`${e.date}T12:00:00Z`);
+  return d.getUTCMonth() === curMo && d.getUTCFullYear() === curYr;
+}).length;
 
 interface TimelineGroup {
   key: string;
@@ -55,7 +54,7 @@ if (thisWeek.length > 0) {
   timelineGroups.push({
     key: 'this-week',
     order: '0000-00',
-    label: 'Happening This Week',
+    label: 'This Week',
     spotlight: true,
     events: thisWeek,
   });
@@ -75,19 +74,19 @@ const newCount = events.filter((e) => e.isNew).length;
 const HOME_FAQS = [
   {
     q: `How do I find upcoming sports & celebrity meet and greet events in ${yearLabel}?`,
-    a: `Meet & Greet Events aggregates verified public autograph signings, WWE & celebrity photo ops, Fan Expo appearances, and live book talks from official organizers worldwide. Use the search bar, filter by sport or city, or browse dedicated category and city pages.`,
+    a: `Meet & Greet Events aggregates verified public autograph signings, soccer & NBA legends appearances, WWE & celebrity photo ops, and live book talks from official organizers worldwide. Use the sport coins, search bar, or city filter above.`,
   },
   {
     q: 'Are the ticket links on meetandgreet.events official?',
-    a: 'Yes. Every listing links directly to the event’s official organizer, promoter, or ticketing page (such as Fiterman Sports, Leap/Epic Photo Ops, Eventbrite, Ticketmaster, or club websites), and links are automatically checked every week.',
+    a: 'Yes. Every listing links directly to the official organizer, promoter, or ticketing platform (Crave The Auto, Fiterman Sports, Superstar Speakers, Palm Beach Autographs, Leap/Epic Photo Ops, Eventbrite, Ticketmaster) and links are checked weekly.',
   },
   {
     q: 'How much do autograph signings and photo ops usually cost?',
-    a: 'Prices depend on the event and guest. Community store appearances and select tennis/F1 fan zones are free, convention photo ops and autographs typically range from $40 to $200, and VIP hospitality dinners or Hall of Fame signings range from $150 to $500+.',
+    a: 'In-store signings and fan zones can be free, convention photo ops and autographs typically run $40–$200, and UK football legends dinners or VIP Hall of Fame packages range from £95–£499 / $150–$500+.',
   },
   {
     q: 'Can I get alerted when a specific athlete or celebrity announces an event?',
-    a: 'Yes! Click the Alerts button in the header (or on any category or event page) to subscribe for notifications when new signings matching your favorite athlete, celebrity, or city are added.',
+    a: 'Yes! Click the Alerts button in the header (or on any event/category page) to get emailed when matching signings are added.',
   },
 ];
 
@@ -97,7 +96,7 @@ const jsonLd = [
     '@type': 'WebSite',
     name: 'Meet & Greet Events',
     url: 'https://meetandgreet.events/',
-    description: `Global directory of verified athlete autograph signings, celebrity conventions, WWE photo ops, and live talks for ${yearLabel}.`,
+    description: `Global directory of verified soccer, NBA, NFL, MLB, WWE & celebrity meet & greet events and autograph signings for ${yearLabel}.`,
     potentialAction: {
       '@type': 'SearchAction',
       target: {
@@ -138,212 +137,193 @@ const jsonLd = [
   },
 ];
 
-const pageTitle = `Meet & Greet Events ${yearLabel} — Sports Autograph Signings, WWE, Celebrity & Talks | meetandgreet.events`;
-const pageDesc = `Discover ${events.length}+ verified upcoming meet & greet events across ${cities.length} cities: NFL, NBA, soccer & MLB autograph signings, WWE photo ops, celebrity conventions & book talks.`;
+const pageTitle = `Top Meet & Greet Events ${yearLabel} — Soccer, NBA, NFL, Baseball, WWE & Celebrity | meetandgreet.events`;
+const pageDesc = `Find ${events.length}+ verified meet & greet events in ${yearLabel}: soccer legends dinners, NBA, NFL & MLB autograph signings, WWE photo ops & celebrity conventions across ${cities.length} cities.`;
 ---
 
 <BaseLayout title={pageTitle} description={pageDesc} canonical="https://meetandgreet.events/" jsonLd={jsonLd}>
-  <section class="hero">
-    <div class="container">
-      <div class="hero-top">
-        <div>
-          <div class="hero-eyebrow">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span>Updated {updatedFormatted} · Free Global Directory</span>
-          </div>
-          <h1>
-            Find Verified <span class="accent">Meet &amp; Greet</span> &amp; Autograph Events ({yearLabel})
-          </h1>
-          <p class="hero-desc">
-            Every upcoming athlete signing, WWE photo op, celebrity comic-con appearance, and live book talk — with direct official ticket links and weekly link verification.
-          </p>
-        </div>
+  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">
+    Top Meet &amp; Greet Events {yearLabel} — Soccer, NBA, NFL, Baseball, WWE &amp; Celebrity Autograph Signings
+  </h1>
 
-        <div class="hero-metrics" aria-label="Directory summary">
-          <div class="metric-pill">
-            <div class="metric-val">{events.length}</div>
-            <div class="metric-lbl">Upcoming Events</div>
-          </div>
-          <div class="metric-pill">
-            <div class="metric-val">{cities.length}</div>
-            <div class="metric-lbl">Active Cities</div>
-          </div>
-          <div class="metric-pill">
-            <div class="metric-val">{newCount}</div>
-            <div class="metric-lbl">Added Recently</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="container" id="directoryRoot">
-    <!-- INTERACTIVE FILTER BAR -->
-    <div class="filter-bar" role="search" aria-label="Filter meet and greet events">
-      <div class="filter-row">
-        <div class="input-wrap">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input
-            id="dirSearch"
-            type="search"
-            class="field"
-            placeholder="Search athlete, celebrity, venue, city…"
-            aria-label="Search events"
-          />
-        </div>
-
-        <select id="dirCity" class="field" aria-label="Filter by city">
-          <option value="">All Cities ({cities.length})</option>
+  <div id="directoryRoot">
+    <!-- ORIGINAL STICKY CONTROLS BAR -->
+    <div class="sticky-header">
+      <div class="controls" role="search" aria-label="Search meet and greet events">
+        <select id="dirCity" class="city-sel" aria-label="Filter by city">
+          <option value="">🌍 All Cities ({cities.length})</option>
           {cities.map((c) => (
             <option value={c.slug}>{c.name} ({c.events.length})</option>
           ))}
         </select>
 
-        <select id="dirSort" class="field" aria-label="Sort events">
-          <option value="date-asc">Soonest First</option>
-          <option value="date-desc">Latest First</option>
-          <option value="player">Name A–Z</option>
+        <div class="sbox">
+          <input
+            id="dirSearch"
+            type="search"
+            placeholder="Search player, celebrity, venue, city…"
+            aria-label="Search by player name, venue or city"
+          />
+        </div>
+
+        <select class="sort" id="dirSort" aria-label="Sort events">
+          <option value="date-asc">Date ↑ Soonest</option>
+          <option value="date-desc">Date ↓ Latest</option>
+          <option value="player">Player A–Z</option>
         </select>
 
-        <div class="view-switch" role="group" aria-label="Layout view">
-          <button type="button" class="view-btn active" data-view-mode="grid" title="Grid view" aria-label="Grid view">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="3" width="7" height="7"></rect>
-              <rect x="14" y="3" width="7" height="7"></rect>
-              <rect x="14" y="14" width="7" height="7"></rect>
-              <rect x="3" y="14" width="7" height="7"></rect>
-            </svg>
-          </button>
-          <button type="button" class="view-btn" data-view-mode="list" title="List view" aria-label="List view">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="8" y1="6" x2="21" y2="6"></line>
-              <line x1="8" y1="12" x2="21" y2="12"></line>
-              <line x1="8" y1="18" x2="21" y2="18"></line>
-              <line x1="3" y1="6" x2="3.01" y2="6"></line>
-              <line x1="3" y1="12" x2="3.01" y2="12"></line>
-              <line x1="3" y1="18" x2="3.01" y2="18"></line>
-            </svg>
-          </button>
+        <div class="view-toggle">
+          <button type="button" class="vt-btn active" data-view-mode="grid" title="Grid view">⊞</button>
+          <button type="button" class="vt-btn" data-view-mode="list" title="List view">☰</button>
         </div>
       </div>
+    </div>
 
-      <div class="chip-strip" role="group" aria-label="Filter by category">
-        <button type="button" class="chip active" data-filter-chip="all">
-          <span>All Events</span>
-          <span class="chip-count">{events.length}</span>
+    <main class="main">
+      <!-- ORIGINAL 3D GLOWING SPORT COIN STATS STRIP -->
+      <div class="stats" role="group" aria-label="Filter by sport category">
+        <button type="button" class="stat filterable active-all" data-filter-chip="all" data-active-cls="active-all">
+          <span class="stat-coin"><span class="ci" set:html={COIN_SVGS.calendar} /></span>
+          <div>
+            <div class="stat-n">{events.length}</div>
+            <div class="stat-l">
+              Total Events<br />
+              <span style="font-size:0.67rem;font-weight:700;color:var(--green)">({thisMonthCount} this month)</span>
+            </div>
+          </div>
         </button>
+
         {newCount > 0 && (
-          <button type="button" class="chip" data-filter-chip="new">
-            <span>New</span>
-            <span class="chip-count">{newCount}</span>
+          <button type="button" class="stat filterable" data-filter-chip="new" data-active-cls="active-soc">
+            <span class="stat-coin">✨</span>
+            <div>
+              <div class="stat-n">{newCount}</div>
+              <div class="stat-l">Recently Added</div>
+            </div>
           </button>
         )}
-        <button type="button" class="chip" data-filter-chip="saved">
-          <span>Saved</span>
-          <span class="chip-count" id="savedCount">0</span>
-        </button>
-        {CATEGORIES.map((cat) => (
-          <button type="button" class="chip" data-filter-chip={cat.key}>
-            <span class="chip-dot" style={`background:${cat.color}`}></span>
-            <span>{cat.label}</span>
-            <span class="chip-count">{byCategory[cat.key].length}</span>
-          </button>
-        ))}
-      </div>
-    </div>
 
-    <div class="results-meta">
-      <div>
-        Showing <strong id="dirVisibleCount">{events.length}</strong> <span id="dirVisibleUnit">upcoming events</span>
-      </div>
-      <button type="button" class="reset-btn" id="dirReset" style="display:none">
-        Clear all filters
-      </button>
-    </div>
-
-    <!-- SSR TIMELINE GROUPS -->
-    <div id="timelineGroups">
-      {timelineGroups.map((group) => (
-        <section class="timeline-group" data-group-order={group.order}>
-          <h2 class={`timeline-heading${group.spotlight ? ' spotlight' : ''}`}>
-            <span>{group.label}</span>
-            <span class="count-pill">{group.events.length}</span>
-          </h2>
-          <div class="events-grid">
-            {group.events.map((ev) => <EventCard event={ev} />)}
+        <button type="button" class="stat filterable" data-filter-chip="saved" data-active-cls="active-sav">
+          <span class="stat-coin">⭐</span>
+          <div>
+            <div class="stat-n" id="savedCount">0</div>
+            <div class="stat-l">Saved</div>
           </div>
-        </section>
-      ))}
-    </div>
+        </button>
 
-    <div id="dirEmpty" class="empty-state" style="display:none">
-      <h3>No matching events found</h3>
-      <p style="margin-bottom:16px">Try clearing your search or subscribe to alerts so we notify you when new signings drop.</p>
-      <button type="button" class="btn btn-primary" data-open-modal="notifyModal">Set Up Event Alert</button>
-    </div>
-
-    <!-- BROWSE BY CATEGORY HUB (Internal SEO Links) -->
-    <section class="section-block" aria-labelledby="catHubHeading">
-      <div class="section-head">
-        <div>
-          <h2 id="catHubHeading">Browse by Category</h2>
-          <p>Dedicated schedules, organizer guides, and live signings for every sport and entertainment vertical.</p>
-        </div>
+        {CATEGORIES.map((cat) => {
+          const cls = SPORT_CLS[cat.key];
+          return (
+            <button
+              type="button"
+              class="stat filterable"
+              data-filter-chip={cat.key}
+              data-active-cls={`active-${cls}`}
+              title={`Filter ${cat.label} events`}
+            >
+              <span class="stat-coin">
+                <span class="ci" set:html={COIN_SVGS[cat.key]} />
+              </span>
+              <div>
+                <div class="stat-n">{byCategory[cat.key].length}</div>
+                <div class="stat-l">{cat.label}</div>
+              </div>
+            </button>
+          );
+        })}
       </div>
-      <div class="hub-grid">
-        {CATEGORIES.map((cat) => (
-          <a href={`/category/${cat.slug}/`} class="hub-card" style={`border-top:2px solid ${cat.color}`}>
-            <div class="hub-card-top">
-              <span class="hub-title">{cat.label}</span>
-              <span class="hub-count">{byCategory[cat.key].length} live</span>
+
+      <div class="results-meta">
+        <div>
+          Showing <strong id="dirVisibleCount">{events.length}</strong>{' '}
+          <span id="dirVisibleUnit">upcoming events</span>
+        </div>
+        <button type="button" class="reset-btn" id="dirReset" style="display:none">
+          Clear filters
+        </button>
+      </div>
+
+      <!-- TIMELINE GROUPS -->
+      <div id="timelineGroups">
+        {timelineGroups.map((group) => (
+          <section class={`tgroup${group.spotlight ? ' spotlight' : ''}`} data-group-order={group.order}>
+            <h2 class="tgroup-header">
+              <span set:html={group.spotlight ? COIN_SVGS.fire : COIN_SVGS.calendar} />
+              <span>{group.label}</span>
+              <span class="tc">{group.events.length}</span>
+            </h2>
+            <div class="grid">
+              {group.events.map((ev) => <EventCard event={ev} />)}
             </div>
-            <span class="hub-sub">{cat.headline}</span>
-          </a>
+          </section>
         ))}
       </div>
-    </section>
 
-    <!-- BROWSE BY CITY HUB (Local SEO Links) -->
-    <section class="section-block" aria-labelledby="cityHubHeading">
-      <div class="section-head">
-        <div>
-          <h2 id="cityHubHeading">Explore Events by City</h2>
-          <p>Find autograph signings, comic-cons, and athlete appearances happening near you.</p>
-        </div>
-        <a href="/cities/" class="section-link">View all {cities.length} cities →</a>
+      <div id="dirEmpty" class="empty-state" style="display:none">
+        <h3>No events found</h3>
+        <p style="margin-bottom:14px">Try adjusting your filters or subscribe to alerts for upcoming signings.</p>
+        <button type="button" class="btn btn-g" data-open-modal="notifyModal">🔔 Set Up Alert</button>
       </div>
-      <div class="hub-grid">
-        {cities.slice(0, 12).map((city) => (
-          <a href={`/city/${city.slug}/`} class="hub-card">
-            <div class="hub-card-top">
-              <span class="hub-title">{city.name}</span>
-              <span class="hub-count">{city.events.length}</span>
-            </div>
-            <span class="hub-sub">{city.country} · {city.region}</span>
-          </a>
-        ))}
-      </div>
-    </section>
 
-    <!-- FAQ SECTION -->
-    <section class="section-block" aria-labelledby="faqHeading">
-      <div class="section-head">
-        <div>
-          <h2 id="faqHeading">Frequently Asked Questions</h2>
-          <p>Everything you need to know about attending athlete and celebrity meet &amp; greet events.</p>
+      <!-- BROWSE BY CATEGORY HUB (SEO internal links) -->
+      <section class="section-block" aria-labelledby="catHubHeading">
+        <div class="section-head">
+          <div>
+            <h2 id="catHubHeading">Browse by Category</h2>
+            <p>Dedicated schedules and organizer guides for every sport &amp; entertainment vertical.</p>
+          </div>
         </div>
-      </div>
-      <div class="faq-list">
-        {HOME_FAQS.map((item) => (
-          <details class="faq-item">
-            <summary>{item.q}</summary>
-            <div class="faq-body">{item.a}</div>
-          </details>
-        ))}
-      </div>
-    </section>
-  </section>
+        <div class="hub-grid">
+          {CATEGORIES.map((cat) => (
+            <a href={`/category/${cat.slug}/`} class="hub-card" style={`border-left:3px solid ${cat.color}`}>
+              <div class="hub-card-top">
+                <span class="hub-title">{cat.label}</span>
+                <span class="hub-count">{byCategory[cat.key].length}</span>
+              </div>
+              <span class="hub-sub">{cat.headline}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- BROWSE BY CITY HUB (Local SEO internal links) -->
+      <section class="section-block" aria-labelledby="cityHubHeading">
+        <div class="section-head">
+          <div>
+            <h2 id="cityHubHeading">Explore Events by City</h2>
+            <p>Autograph signings, legends evenings, and fan conventions worldwide.</p>
+          </div>
+          <a href="/cities/" class="section-link">View all {cities.length} cities →</a>
+        </div>
+        <div class="hub-grid">
+          {cities.slice(0, 12).map((city) => (
+            <a href={`/city/${city.slug}/`} class="hub-card">
+              <div class="hub-card-top">
+                <span class="hub-title">{city.name}</span>
+                <span class="hub-count">{city.events.length}</span>
+              </div>
+              <span class="hub-sub">{city.country} · {city.region}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section-block" aria-labelledby="faqHeading">
+        <div class="section-head">
+          <div>
+            <h2 id="faqHeading">Frequently Asked Questions</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          {HOME_FAQS.map((item) => (
+            <details class="faq-item">
+              <summary>{item.q}</summary>
+              <div class="faq-body">{item.a}</div>
+            </details>
+          ))}
+        </div>
+      </section>
+    </main>
+  </div>
 </BaseLayout>
