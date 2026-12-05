@@ -214,6 +214,7 @@ const pageDesc = `Find ${events.length}+ verified meet & greet events in ${yearL
         </button>
 
         {CATEGORIES.map((cat) => {
+          if (byCategory[cat.key].length === 0) return null;
           const cls = SPORT_CLS[cat.key];
           return (
             <button

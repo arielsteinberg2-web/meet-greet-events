@@ -807,12 +807,27 @@ async function fetchEpicDirect() {
 }
 
 // ── 9. EVENTBRITE MULTI-COUNTRY JSON-LD (UK, Ireland, Spain, Italy, Germany, France, Canada & USA) ──
-const EB_SPAM_RE = /\b(santa\s*paws|mrs\.?\s*claus|breakfast\s+with\s+santa|mediumship|wreath|pub\s*crawl|speed\s*dating|singles|mixer|rave|tribute|impersonator|freddie\s+mercury|whitney\s+houston|tina\s+turner|elvis|michael\s+jackson|abba\b|elton\s+john|david\s+bowie|madonna\s+party|karaoke|pilates|yoga|brunch|networking|bible|parent[s']?\s+evening|philosophy\s+evening|bedazzling|nutcracker|holiday\s+classic|cocktail|wine\s+tasting|comedy\s+night|stand\s*up\s+comedy|paint\s*(?:&|and)\s*sip|trivia|drag\s+brunch|silent\s+disco|bingo|church|worship|gospel|sound\s+bath|reiki|tarot|psychic|candlelight|christmas\s+breakfast|christmas\s+party|christmas\s+market|new\s+year|nye\s+party|bar\s+crawl|club\s+night|afterwork|shakeout\s+run|winter\s+village|vintage\s+fair|tardeo|fiesta|discoteca|aperitif|aperitivo|canto\s+di\s+natale|concerto\s+lirico|laboratorio|befana|embodied\s+connection|deep\s+dating|fotografie|photography\s+workshop|40th\s+birthday|ugly\s+sweater|watch\s+party|toy\s+drive|craft\s+fair|flea\s+market|blood\s+drive|career\s+fair|job\s+fair|real\s+estate)\b/i;
+const EB_SPAM_RE = /\b(santa\s*paws|mrs\.?\s*claus|breakfast\s+with\s+santa|\bsanta\b|\bgrinch\b|elf\s+on\s+the\s+shelf|bluey|mediumship|wreath|pub\s*crawl|speed\s*dating|singles|mixer|rave|tribute|impersonator|freddie\s+mercury|whitney\s+houston|tina\s+turner|elvis|michael\s+jackson|abba\b|elton\s+john|david\s+bowie|madonna\s+party|karaoke|pilates|yoga|brunch|networking|bible|parent[s']?\s+evening|philosophy\s+evening|bedazzling|nutcracker|holiday\s+classic|cocktail|wine\s+tasting|comedy\s+night|stand\s*up\s+comedy|paint\s*(?:&|and)\s*sip|trivia|drag\s+brunch|silent\s+disco|bingo|church|worship|gospel|sound\s+bath|reiki|tarot|psychic|candlelight|christmas\s+breakfast|christmas\s+party|christmas\s+market|new\s+year|nye\s+party|bar\s+crawl|club\s+night|afterwork|shakeout\s+run|winter\s+village|vintage\s+fair|tardeo|fiesta|discoteca|aperitif|aperitivo|canto\s+di\s+natale|concerto\s+lirico|laboratorio|befana|embodied\s+connection|deep\s+dating|fotografie|photography\s+workshop|40th\s+birthday|ugly\s+sweater|watch\s+party|toy\s+drive|craft\s+fair|flea\s+market|blood\s+drive|career\s+fair|job\s+fair|real\s+estate|admission\s*\/\s*eintrittstickets|duo\s*&\s*groups?\s*shoots?)\b/i;
 
-const EB_KEEP_RE = /\b(an\s+evening\s+with|a\s+night\s+with|legends?\s+(?:evening|night|dinner|event|live)|football\s+legend|soccer\s+legend|rugby\s+legend|boxing\s+legend|autograph\s+signing|public\s+signing|meet\s*(?:&|and)\s*greet|book\s+signing|author\s+signing|sports\s+card\s+show|baseball\s+card\s+show|basketball\s+card\s+show|hockey\s+card\s+show|trading\s+card\s+show|baseball\s+convention|comic\s*con|anime\s*con|fan\s+expo|german\s+film\s+comic\s+con|autogrammstunde|signierstunde|firma\s+de\s+aut[oó]grafos|firma\s+de\s+libros|firma\s+copie|presentaci[oó]n\s+del\s+libro|d[eé]dicace|s[eé]ance\s+de\s+d[eé]dicace|wrestling\s+meet|fanfest)\b/i;
+// Reject generic nameless card shows / regional comic-cons / unnamed tickets that don't name specific people
+const NAMELESS_GENERIC_SHOW_RE = /(?:^\s*(?:vip\s+)?meet\s*(?:&|and)\s*greet\s*(?:\(|$)|^\s*book\s+signing\s*$|^\s*autograph\s+signing\s*$|\b(?:sports?\s*card\s*shows?|trading\s+card\s+shows?|collectibles?\s+(?:shows?|expo)|card\s*shows?\b|tcg\s+(?:expo|shows?)|gaming\s+festival|collect-a-con|boston-dedham\s+show|retro\s+show)\b|^(?:[A-Z][a-z]+(?:\s+[A-Z&][a-z]+){0,3}\s+)?(?:comic\s*con|anime\s*con)(?:\s+[-–—\dA-Za-z]+)*$)/i;
+const BLOCKED_GENERIC_SOURCES = new Set(['sportscollectorsdigest.com', 'frontrowcardshow.com', 'collectaconusa.com']);
+
+function isNamelessGenericEvent(ev) {
+  const src = (ev.source || '').toLowerCase();
+  if (BLOCKED_GENERIC_SOURCES.has(src)) return true;
+  if (src === 'cardshopmap.com' && ev.noMG) return true;
+  const player = (ev.player || '').trim();
+  const combined = `${player} ${ev.title || ''}`;
+  if (EB_SPAM_RE.test(combined)) return true;
+  if (NAMELESS_GENERIC_SHOW_RE.test(player)) return true;
+  return false;
+}
+
+const EB_KEEP_RE = /\b(an\s+evening\s+with|a\s+night\s+with|legends?\s+(?:evening|night|dinner|event|live)|football\s+legend|soccer\s+legend|rugby\s+legend|boxing\s+legend|autograph\s+signing|public\s+signing|meet\s*(?:&|and)\s*greet|book\s+signing|author\s+signing|german\s+film\s+comic\s+con|autogrammstunde|signierstunde|firma\s+de\s+aut[oó]grafos|firma\s+de\s+libros|firma\s+copie|presentaci[oó]n\s+del\s+libro|d[eé]dicace|s[eé]ance\s+de\s+d[eé]dicace|wrestling\s+meet|fanfest)\b/i;
 
 const EB_QUERIES = [
-  // UK & Ireland Soccer & Sports Legends + Comic Cons + Book Signings
+  // UK & Ireland Soccer & Sports Legends + Book Signings (generic card shows & regional comic-cons removed)
   { url: 'https://www.eventbrite.co.uk/d/united-kingdom/football-legends/', country: 'UK', defaultSport: 'soccer' },
   { url: 'https://www.eventbrite.co.uk/d/united-kingdom/evening-with-legend/', country: 'UK', defaultSport: 'soccer' },
   { url: 'https://www.eventbrite.co.uk/d/united-kingdom/evening-with-legend/?page=2', country: 'UK', defaultSport: 'soccer' },
@@ -827,16 +842,11 @@ const EB_QUERIES = [
   { url: 'https://www.eventbrite.co.uk/d/united-kingdom/leeds-legends/', country: 'UK', defaultSport: 'soccer' },
   { url: 'https://www.eventbrite.co.uk/d/united-kingdom/rugby-legends/', country: 'UK', defaultSport: 'other' },
   { url: 'https://www.eventbrite.co.uk/d/united-kingdom/boxing-legends/', country: 'UK', defaultSport: 'wrestling' },
-  { url: 'https://www.eventbrite.co.uk/d/united-kingdom/comic-con/', country: 'UK', defaultSport: 'celeb' },
-  { url: 'https://www.eventbrite.co.uk/d/united-kingdom/comic-con/?page=2', country: 'UK', defaultSport: 'celeb' },
-  { url: 'https://www.eventbrite.co.uk/d/united-kingdom/comic-con/?page=3', country: 'UK', defaultSport: 'celeb' },
   { url: 'https://www.eventbrite.co.uk/d/united-kingdom/book-signing/', country: 'UK', defaultSport: 'book' },
   { url: 'https://www.eventbrite.co.uk/d/united-kingdom/book-signing/?page=2', country: 'UK', defaultSport: 'book' },
-  { url: 'https://www.eventbrite.co.uk/d/united-kingdom/sports-card-show/', country: 'UK', defaultSport: 'other' },
   { url: 'https://www.eventbrite.ie/d/ireland/football-legends/', country: 'Ireland', defaultSport: 'soccer' },
-  { url: 'https://www.eventbrite.ie/d/ireland/comic-con/', country: 'Ireland', defaultSport: 'celeb' },
   { url: 'https://www.eventbrite.ie/d/ireland/book-signing/', country: 'Ireland', defaultSport: 'book' },
-  // Germany
+  // Germany (German Film Comic Con lists individual named guest photo-op/autograph tickets!)
   { url: 'https://www.eventbrite.de/d/germany/comic-con/', country: 'Germany', defaultSport: 'celeb' },
   { url: 'https://www.eventbrite.de/d/germany/comic-con/?page=2', country: 'Germany', defaultSport: 'celeb' },
   { url: 'https://www.eventbrite.de/d/germany/comic-con/?page=3', country: 'Germany', defaultSport: 'celeb' },
@@ -846,40 +856,22 @@ const EB_QUERIES = [
   { url: 'https://www.eventbrite.es/d/spain/firma-de-libros/', country: 'Spain', defaultSport: 'book' },
   { url: 'https://www.eventbrite.es/d/spain/firma-de-libros/?page=2', country: 'Spain', defaultSport: 'book' },
   { url: 'https://www.eventbrite.es/d/spain/firma-de-autografos/', country: 'Spain', defaultSport: 'celeb' },
-  { url: 'https://www.eventbrite.es/d/spain/comic-con/', country: 'Spain', defaultSport: 'celeb' },
   // Italy
   { url: 'https://www.eventbrite.it/d/italy/firma-copie/', country: 'Italy', defaultSport: 'book' },
   { url: 'https://www.eventbrite.it/d/italy/firma-copie/?page=2', country: 'Italy', defaultSport: 'book' },
-  { url: 'https://www.eventbrite.it/d/italy/fumetti/', country: 'Italy', defaultSport: 'celeb' },
   // France
   { url: 'https://www.eventbrite.fr/d/france/dedicace/', country: 'France', defaultSport: 'book' },
   { url: 'https://www.eventbrite.fr/d/france/dedicace/?page=2', country: 'France', defaultSport: 'book' },
-  { url: 'https://www.eventbrite.fr/d/france/comic-con/', country: 'France', defaultSport: 'celeb' },
   // Canada
-  { url: 'https://www.eventbrite.ca/d/canada/sports-card-show/', country: 'Canada', defaultSport: 'other' },
-  { url: 'https://www.eventbrite.ca/d/canada/comic-con/', country: 'Canada', defaultSport: 'celeb' },
   { url: 'https://www.eventbrite.ca/d/canada/book-signing/', country: 'Canada', defaultSport: 'book' },
   { url: 'https://www.eventbrite.ca/d/canada/autograph-signing/', country: 'Canada', defaultSport: 'other' },
-  // USA Sports Signings, Card Shows, Comic-Cons, Wrestling & Book Signings
+  // USA Named Autograph Signings, Wrestling, Celebrity & Book Signings
   { url: 'https://www.eventbrite.com/d/united-states/autograph-signing/', country: 'USA', defaultSport: 'other' },
   { url: 'https://www.eventbrite.com/d/united-states/autograph-signing/?page=2', country: 'USA', defaultSport: 'other' },
   { url: 'https://www.eventbrite.com/d/united-states/autograph-signing/?page=3', country: 'USA', defaultSport: 'other' },
-  { url: 'https://www.eventbrite.com/d/united-states/sports-card-show/', country: 'USA', defaultSport: 'other' },
-  { url: 'https://www.eventbrite.com/d/united-states/sports-card-show/?page=2', country: 'USA', defaultSport: 'other' },
-  { url: 'https://www.eventbrite.com/d/united-states/sports-card-show/?page=3', country: 'USA', defaultSport: 'other' },
-  { url: 'https://www.eventbrite.com/d/united-states/sports-card-show/?page=4', country: 'USA', defaultSport: 'other' },
-  { url: 'https://www.eventbrite.com/d/united-states/baseball-card-show/', country: 'USA', defaultSport: 'baseball' },
-  { url: 'https://www.eventbrite.com/d/united-states/baseball-card-show/?page=2', country: 'USA', defaultSport: 'baseball' },
   { url: 'https://www.eventbrite.com/d/united-states/basketball-autograph/', country: 'USA', defaultSport: 'basketball' },
-  { url: 'https://www.eventbrite.com/d/united-states/basketball-card-show/', country: 'USA', defaultSport: 'basketball' },
   { url: 'https://www.eventbrite.com/d/united-states/football-autograph/', country: 'USA', defaultSport: 'football' },
   { url: 'https://www.eventbrite.com/d/united-states/wrestling-meet-and-greet/', country: 'USA', defaultSport: 'wrestling' },
-  { url: 'https://www.eventbrite.com/d/united-states/comic-con/', country: 'USA', defaultSport: 'celeb' },
-  { url: 'https://www.eventbrite.com/d/united-states/comic-con/?page=2', country: 'USA', defaultSport: 'celeb' },
-  { url: 'https://www.eventbrite.com/d/united-states/comic-con/?page=3', country: 'USA', defaultSport: 'celeb' },
-  { url: 'https://www.eventbrite.com/d/united-states/comic-con/?page=4', country: 'USA', defaultSport: 'celeb' },
-  { url: 'https://www.eventbrite.com/d/united-states/anime-con/', country: 'USA', defaultSport: 'celeb' },
-  { url: 'https://www.eventbrite.com/d/united-states/anime-con/?page=2', country: 'USA', defaultSport: 'celeb' },
   { url: 'https://www.eventbrite.com/d/united-states/book-signing/', country: 'USA', defaultSport: 'book' },
   { url: 'https://www.eventbrite.com/d/united-states/book-signing/?page=2', country: 'USA', defaultSport: 'book' },
   { url: 'https://www.eventbrite.com/d/united-states/book-signing/?page=3', country: 'USA', defaultSport: 'book' },
@@ -979,53 +971,11 @@ async function fetchEventbriteDirect(maxQueries = EB_QUERIES.length) {
   return events;
 }
 
-// ── 10. COLLECT-A-CON 2027 & LONDON FILM & COMIC CON UK ──────────────────────
+// ── 10. LONDON FILM & COMIC CON UK (Individual Named Guests Only — generic Collect-A-Con placeholders removed) ──
 async function fetchCollectAConAndLFCC() {
   const events = [];
 
-  // 10a. Collect-A-Con 2027 US stops
-  try {
-    const pages = JSON.parse(await fetchText('https://collectaconusa.com/wp-json/wp/v2/pages?per_page=50&_fields=slug,title,link,content', 12000));
-    for (const p of Array.isArray(pages) ? pages : []) {
-      const title = stripHtml(p.title?.rendered || '');
-      if (!/2027/.test(title) || /recap/i.test(title + ' ' + p.slug)) continue;
-      const body = stripHtml(p.content?.rendered || '');
-      const date = parseMonthDayYear(body);
-      if (!date || date < todayStr) continue;
-
-      const cityName = title.replace(/\s+[12]?\s*2027.*$/i, '').trim();
-      const STATE_MAP = {
-        'Tampa': 'Tampa, FL', 'Detroit': 'Detroit, MI', 'New Orleans': 'New Orleans, LA',
-        'Minneapolis': 'Minneapolis, MN', 'San Francisco': 'San Francisco, CA',
-        'Orlando': 'Orlando, FL', 'Dallas': 'Dallas, TX', 'Houston': 'Houston, TX',
-        'Chicago': 'Chicago, IL', 'Atlanta': 'Atlanta, GA', 'Los Angeles': 'Los Angeles, CA',
-        'Miami': 'Miami, FL', 'Las Vegas': 'Las Vegas, NV', 'Charlotte': 'Charlotte, NC',
-        'Kansas City': 'Kansas City, MO', 'Richmond': 'Richmond, VA', 'New Jersey': 'Edison, NJ',
-        'Phoenix': 'Phoenix, AZ', 'Cleveland': 'Cleveland, OH', 'San Antonio': 'San Antonio, TX',
-      };
-      const city = STATE_MAP[cityName] || cityName;
-      const venueM = body.match(/([A-Z][A-Za-z0-9\s.'&-]{4,45}?(?:Convention Center|Expo Center|Fairgrounds|Arena|Hall|Center))/);
-      const venue = venueM ? venueM[1].trim() : `${cityName} Convention Center`;
-
-      events.push({
-        id: 'cac_' + p.slug.replace(/[^a-z0-9]+/g, '_'),
-        player: `Collect-A-Con ${title}`,
-        title: `Collect-A-Con ${title} — Celebrity & Sports Autograph Expo`,
-        sport: 'celeb',
-        date,
-        venue,
-        city,
-        link: p.link,
-        notes: `Major trading card, sports & pop-culture expo with celebrity autograph signings & meet & greets in ${city}.`,
-        source: 'collectaconusa.com',
-        addedAt: todayStr,
-      });
-    }
-  } catch (e) {
-    console.warn('Collect-A-Con failed:', e.message);
-  }
-
-  // 10b. London Film & Comic Con UK (Olympia London — July 2027) across Film/TV, Comic Creators & Trading Cards
+  // London Film & Comic Con UK (Olympia London — July 2027) across Film/TV, Comic Creators & Trading Cards
   for (const subPath of ['guests-film-tv', 'guests-comic-creators', 'guests-trading-cards']) {
     try {
       const html = await fetchText(`https://londonfilmandcomiccon.com/guests-main/${subPath}/`, 10000);
@@ -1132,8 +1082,8 @@ async function fetchCardShopMap() {
     while ((m = objRe.exec(unescaped)) !== null) {
       const [, rawId, nameRaw, kind, pathSlug, date, endDate, cityRaw, stateCode, venueRaw] = m;
       if (date < todayStr) continue;
-      // Keep ONLY autograph signings & sports card shows (skip TCG tournaments, league nights, breaks, grading nights)
-      if (kind !== 'signing' && kind !== 'card_show') continue;
+      // Keep ONLY actual named autograph signings (skip generic nameless card_show listings)
+      if (kind !== 'signing') continue;
       const name = stripHtml(nameRaw);
       if (/\b(pok[eé]mon|yu-?gi-?oh|lorcana|one piece|magic the gathering|mtg|tcg only|warhammer|digimon|flesh and blood|star wars unlimited)\b/i.test(name)) continue;
       const link = `https://cardshopmap.com${pathSlug}`;
@@ -1379,23 +1329,7 @@ async function fetchMonopolyEventsUK() {
         guestCount++;
       }
 
-      // Always include the main show entry if no individual guests are posted yet
-      if (guestCount === 0) {
-        events.push({
-          id: `mon_${show.name.toLowerCase().replace(/[^a-z0-9]+/g, '_')}_${date}`,
-          player: `${show.name} ${dm[4]}`,
-          title: `${show.name} ${dm[4]} — Celebrity Autographs & Photo Ops`,
-          sport: show.sport,
-          date,
-          endDate,
-          venue: show.venue,
-          city: show.city,
-          link: `${show.domain}/guests`,
-          notes: `Official Monopoly Events UK convention featuring celebrity autographs, photo ops & meet & greets at ${show.venue}.`,
-          source: new URL(show.domain).hostname.replace(/^www\./, ''),
-          addedAt: todayStr,
-        });
-      }
+      // Skip generic fallback show cards when no individual guests are announced yet
     } catch {}
   });
 
@@ -1646,21 +1580,20 @@ async function main() {
     fetchEuropeanClubSigningsRSS(),
   ]);
 
-  // Deep/slow tier (5 quarterly/heavy bulk sources — runs every 3 days or manual dispatch)
+  // Deep/slow tier (3 named-guest convention/signing sources — runs every 3 days or manual dispatch)
+  // Generic nameless card-show calendars (Sports Collectors Digest & Front Row Card Show) permanently removed!
   const deepPromise = isFast
-    ? Promise.resolve([[], [], [], [], []])
+    ? Promise.resolve([[], [], []])
     : Promise.all([
-        fetchFrontRowCardShow(),
         fetchEpicDirect(),
         fetchCollectAConAndLFCC(),
-        fetchSportsCollectorsDigest(),
         fetchCardShopMap(),
       ]);
 
   // Run Eventbrite in parallel with other domains (its internal loop stays politely throttled sequentially)
   const [
     [cta, ss, l7, pba, fhq, pt12, gsc, psm, a1, wf, fane, mon, stS6i, euNews],
-    [frcs, epic, cacLfcc, scd, csm],
+    [epic, cacLfcc, csm],
     eb,
   ] = await Promise.all([
     fastPromise,
@@ -1684,13 +1617,11 @@ async function main() {
   console.log(`  Grand Slam (Shopify):     ${gsc.length}`);
   console.log(`  Eventbrite (UK/EU/US):    ${eb.length}`);
   if (!isFast) {
-    console.log(`  Front Row Card Show:      ${frcs.length}`);
     console.log(`  Epic/Leap Direct SSR:     ${epic.length}`);
-    console.log(`  Collect-A-Con & LFCC UK:  ${cacLfcc.length}`);
-    console.log(`  Sports Collectors Digest: ${scd.length}`);
-    console.log(`  CardShopMap (US Shows):   ${csm.length}`);
+    console.log(`  LFCC UK (Named Guests):   ${cacLfcc.length}`);
+    console.log(`  CardShopMap (Signings):   ${csm.length}`);
   } else {
-    console.log('  [Skipped 5 slow/bulk sources in --tier=fast mode]');
+    console.log('  [Skipped 3 slow/deep sources in --tier=fast mode]');
   }
 
   let existing = [];
@@ -1705,7 +1636,7 @@ async function main() {
   if (repaired > 0) console.log(`  Repaired ${repaired} shifted Epic/Leap entries`);
 
   const existingByLink = new Map(existing.map((e) => [e.link, e]));
-  const incoming = [...cta, ...ss, ...a1, ...wf, ...fane, ...mon, ...stS6i, ...euNews, ...l7, ...pba, ...psm, ...frcs, ...fhq, ...pt12, ...gsc, ...epic, ...eb, ...cacLfcc, ...scd, ...csm];
+  const incoming = [...cta, ...ss, ...a1, ...wf, ...fane, ...mon, ...stS6i, ...euNews, ...l7, ...pba, ...psm, ...fhq, ...pt12, ...gsc, ...epic, ...eb, ...cacLfcc, ...csm];
 
   const byLink = new Map();
   // Keep valid upcoming existing events first
@@ -1732,7 +1663,7 @@ async function main() {
   }
 
   const finalEvents = [...byLink.values()]
-    .filter((ev) => !EB_SPAM_RE.test(`${ev.player || ''} ${ev.title || ''}`))
+    .filter((ev) => !isNamelessGenericEvent(ev))
     .map((ev) => {
       const src = ev.source || '';
       const verified = /fortheloveofwrestling\.co\.uk/i.test(src)

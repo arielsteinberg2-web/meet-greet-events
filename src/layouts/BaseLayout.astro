@@ -157,7 +157,7 @@ const updatedFormatted = new Date(bundle.generatedAt).toLocaleDateString('en-GB'
       <div class="nav-dropdown">
         <button type="button" class="nav-link" style="background:none;border:none;cursor:pointer">Categories ▾</button>
         <div class="nav-dropdown-menu">
-          {CATEGORIES.map((cat) => (
+          {CATEGORIES.filter((cat) => bundle.byCategory[cat.key].length > 0).map((cat) => (
             <a href={`/category/${cat.slug}/`} class="dropdown-item">
               <span class="dropdown-dot" style={`background:${cat.color}`}></span>
               <span>{cat.label}</span>
@@ -212,7 +212,7 @@ const updatedFormatted = new Date(bundle.generatedAt).toLocaleDateString('en-GB'
       <div class="footer-col">
         <h3>Categories</h3>
         <ul>
-          {CATEGORIES.map((cat) => (
+          {CATEGORIES.filter((cat) => bundle.byCategory[cat.key].length > 0).map((cat) => (
             <li><a href={`/category/${cat.slug}/`}>{cat.label} ({bundle.byCategory[cat.key].length})</a></li>
           ))}
         </ul>

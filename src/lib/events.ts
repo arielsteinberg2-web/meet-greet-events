@@ -135,12 +135,21 @@ function humanizeSlug(slug: string): string {
     .join(' ');
 }
 
-const JUNK_EVENT_RE = /\b(ugly sweater|40th birthday|birthday party|happy hour|speed dating|singles mixer|trivia night|karaoke|puppy yoga|paint and sip|networking mixer|bar crawl|brunch party|hot flips|top loaders|protective sleeve|acrylic case|authentication sticker|freddie mercury|whitney houston|tribute band|impersonator|santa paws|mrs\.?\s*claus)\b/i;
+const JUNK_EVENT_RE = /\b(ugly sweater|40th birthday|birthday party|happy hour|speed dating|singles mixer|trivia night|karaoke|puppy yoga|paint and sip|networking mixer|bar crawl|brunch party|hot flips|top loaders|protective sleeve|acrylic case|authentication sticker|freddie mercury|whitney houston|tribute band|impersonator|santa paws|mrs\.?\s*claus|\bsanta\b|\bgrinch\b|bluey|admission\s*\/\s*eintrittstickets|duo\s*&\s*groups?\s*shoots?)\b/i;
+
+const NAMELESS_SHOW_PLAYER_RE = /(?:^\s*(?:vip\s+)?meet\s*(?:&|and)\s*greet\s*(?:\(|$)|^\s*book\s+signing\s*$|^\s*autograph\s+signing\s*$|\b(?:sports?\s*card\s*shows?|trading\s+card\s+shows?|collectibles?\s+(?:shows?|expo)|card\s*shows?\b|tcg\s+(?:expo|shows?)|gaming\s+festival|collect-a-con|boston-dedham\s+show|retro\s+show)\b|^(?:[A-Z][a-z]+(?:\s+[A-Z&][a-z]+){0,3}\s+)?(?:comic\s*con|anime\s*con)(?:\s+[-–—\dA-Za-z]+)*$)/i;
+
+const BLOCKED_NAMELESS_SOURCES = new Set(['sportscollectorsdigest.com', 'frontrowcardshow.com', 'collectaconusa.com']);
 
 function isJunkEvent(raw: RawEvent): boolean {
-  const combined = `${raw.player || ''} ${raw.title || ''} ${raw.notes || ''}`;
+  const src = (raw.source || '').toLowerCase();
+  if (BLOCKED_NAMELESS_SOURCES.has(src)) return true;
+  if (src === 'cardshopmap.com' && raw.noMG) return true;
+  const player = (raw.player || '').trim();
+  if (!player || player.length < 2) return true;
+  if (NAMELESS_SHOW_PLAYER_RE.test(player)) return true;
+  const combined = `${player} ${raw.title || ''} ${raw.notes || ''}`;
   if (JUNK_EVENT_RE.test(combined)) return true;
-  if (!raw.player || raw.player.trim().length < 2) return true;
   return false;
 }
 
