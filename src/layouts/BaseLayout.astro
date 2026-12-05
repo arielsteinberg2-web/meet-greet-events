@@ -53,6 +53,7 @@ const updatedFormatted = new Date(bundle.generatedAt).toLocaleDateString('en-GB'
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="theme-color" content="#07100f" />
 
   <meta property="og:type" content={ogType} />
@@ -159,6 +160,8 @@ const updatedFormatted = new Date(bundle.generatedAt).toLocaleDateString('en-GB'
           ))}
         </div>
       </div>
+      <a href="/this-week/" class="nav-link" aria-current={currentPath.startsWith('/this-week') ? 'page' : undefined}>This Week</a>
+      <a href="/stars/" class="nav-link" aria-current={currentPath.startsWith('/star') ? 'page' : undefined}>Stars</a>
       <a href="/cities/" class="nav-link" aria-current={currentPath.startsWith('/cit') ? 'page' : undefined}>Cities</a>
       <a href="/sources/" class="nav-link" aria-current={currentPath.startsWith('/sources') ? 'page' : undefined}>Organizers</a>
       <a href="/advertise/" class="nav-link" aria-current={currentPath.startsWith('/advertise') ? 'page' : undefined}>Advertise</a>
@@ -220,14 +223,16 @@ const updatedFormatted = new Date(bundle.generatedAt).toLocaleDateString('en-GB'
       </div>
 
       <div class="footer-col">
-        <h3>Directory</h3>
+        <h3>Directory &amp; Guides</h3>
         <ul>
-          <li><a href="/about/">About &amp; Verification</a></li>
+          <li><a href="/this-week/">Events This Week</a></li>
+          <li><a href="/stars/">Athletes &amp; Celebrities A–Z</a></li>
+          <li><a href="/guides/how-to-meet-athletes/">How to Meet Athletes Guide</a></li>
+          <li><a href="/guides/meet-and-greet-prices/">Meet &amp; Greet Price Guide</a></li>
           <li><a href="/sources/">Trusted Organizers</a></li>
           <li><a href="/advertise/">Advertise / Media Kit</a></li>
-          <li><a href="/rss.xml">RSS Feed</a></li>
-          <li><a href="/sitemap.xml">XML Sitemap</a></li>
-          <li><a href="mailto:hello@meetandgreet.events">Contact</a></li>
+          <li><a href="/about/">About &amp; Verification</a></li>
+          <li><a href="/rss.xml">RSS Feed</a> · <a href="/sitemap.xml">Sitemap</a></li>
         </ul>
       </div>
     </div>

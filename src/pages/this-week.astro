@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EventCard from '../components/EventCard.astro';
+import { getEventsBundle } from '../lib/events';
+
+const bundle = getEventsBundle();
+const today = new Date();
+today.setUTCHours(0, 0, 0, 0);
+const next14 = new Date(today);
+next14.setUTCDate(next14.getUTCDate() + 14);
+
+const soonEvents = bundle.events.filter((e) => {
+  const d = new Date(`${e.date}T12:00:00Z`);
+  return d >= today && d <= next14;
+});
+
+const canonicalUrl = 'https://meetandgreet.events/this-week/';
+const pageTitle = `Meet & Greet Events This Week & This Weekend (${bundle.yearLabel}) | Meet & Greet Events`;
+const pageDesc = `${soonEvents.length} verified athlete autograph signings, WWE photo ops, book signings, and celebrity meet & greets happening in the next 14 days.`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `Meet & Greet Events This Week (${bundle.yearLabel})`,
+  url: canonicalUrl,
+  description: pageDesc,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: soonEvents.length,
+    itemListElement: soonEvents.slice(0, 30).map((e, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `https://meetandgreet.events/events/${e.slug}/`,
+      name: `${e.player} — ${e.title}`,
+    })),
+  },
+};
+---
+
+<BaseLayout title={pageTitle} description={pageDesc} canonical={canonicalUrl} jsonLd={jsonLd}>
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <span aria-current="page">This Week &amp; Next 14 Days</span>
+    </nav>
+
+    <section class="hero" style="padding-top:14px">
+      <div class="hero-top">
+        <div>
+          <div class="hero-eyebrow"><span>🔥 Happening Soon · Auto-Updated</span></div>
+          <h1>Meet &amp; Greet Events <span class="accent">This Week &amp; Weekend</span></h1>
+          <p class="hero-desc">
+            {soonEvents.length} confirmed public autograph signings, WWE photo ops, and fan appearances happening over the next 14 days with direct official ticket links.
+          </p>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric-pill">
+            <div class="metric-val">{soonEvents.length}</div>
+            <div class="metric-lbl">Next 14 Days</div>
+          </div>
+          <a href="/" class="btn btn-g" style="align-self:stretch">All {bundle.events.length} Events →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" style="margin-top:10px">
+      {soonEvents.length > 0 ? (
+        <div class="grid">
+          {soonEvents.map((ev) => <EventCard event={ev} />)}
+        </div>
+      ) : (
+        <div class="empty-state">
+          <h3>Check all upcoming dates on the main calendar</h3>
+          <a href="/" class="btn btn-g" style="margin-top:12px">Browse Full Calendar</a>
+        </div>
+      )}
+    </section>
+  </main>
+</BaseLayout>

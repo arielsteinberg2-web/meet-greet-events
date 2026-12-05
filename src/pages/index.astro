@@ -4,8 +4,10 @@ import EventCard from '../components/EventCard.astro';
 import { COIN_SVGS, SPORT_CLS } from '../components/SportIcons';
 import { CATEGORIES } from '../lib/categories';
 import { formatMonthHeading, getEventsBundle, type EventItem } from '../lib/events';
+import { getStarProfiles } from '../lib/stars';
 
 const bundle = getEventsBundle();
+const topStars = getStarProfiles().slice(0, 12);
 const { events, cities, byCategory, yearLabel } = bundle;
 
 const todayUtc = new Date();
@@ -264,6 +266,45 @@ const pageDesc = `Find ${events.length}+ verified meet & greet events in ${yearL
         <p style="margin-bottom:14px">Try adjusting your filters or subscribe to alerts for upcoming signings.</p>
         <button type="button" class="btn btn-g" data-open-modal="notifyModal">🔔 Set Up Alert</button>
       </div>
+
+      <!-- WEEKLY ALERT BANNER (Retention + Email Capture) -->
+      <section class="section-block">
+        <div class="event-main-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;border-left:3px solid #00e5cc">
+          <div style="flex:1;min-width:240px">
+            <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:4px">🔔 Never Miss a Signing Near You</h2>
+            <p style="font-size:0.84rem;color:var(--dim)">
+              Get free alerts when new Soccer legends, NBA, NFL, MLB, WWE or celebrity autograph signings drop in your city.
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-g" data-open-modal="notifyModal">Set Free Alert</button>
+            <a href="/this-week/" class="btn btn-s">🔥 Events This Week</a>
+            <a href="/guides/how-to-meet-athletes/" class="btn btn-s">📖 Collector Guide</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- POPULAR STARS HUB (Permanent Evergreen SEO Pages) -->
+      <section class="section-block" aria-labelledby="starsHubHeading">
+        <div class="section-head">
+          <div>
+            <h2 id="starsHubHeading">Popular Athletes &amp; Celebrities</h2>
+            <p>Permanent star trackers with upcoming signing schedules and instant email alerts.</p>
+          </div>
+          <a href="/stars/" class="section-link">View all stars →</a>
+        </div>
+        <div class="hub-grid">
+          {topStars.map((s) => (
+            <a href={`/star/${s.slug}/`} class="hub-card">
+              <div class="hub-card-top">
+                <span class="hub-title">{s.name}</span>
+                <span class="hub-count">{s.events.length > 0 ? `${s.events.length} live` : 'Alerts'}</span>
+              </div>
+              <span class="hub-sub">{s.categoryLabel}</span>
+            </a>
+          ))}
+        </div>
+      </section>
 
       <!-- BROWSE BY CATEGORY HUB (SEO internal links) -->
       <section class="section-block" aria-labelledby="catHubHeading">

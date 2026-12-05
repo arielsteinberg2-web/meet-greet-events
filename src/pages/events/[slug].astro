@@ -4,6 +4,7 @@ import EventCard from '../../components/EventCard.astro';
 import { COIN_SVGS, SPORT_CLS } from '../../components/SportIcons';
 import { CATEGORY_BY_KEY } from '../../lib/categories';
 import { addUTM, formatEventDate, getEventsBundle, type EventItem } from '../../lib/events';
+import { getStarProfiles } from '../../lib/stars';
 
 export function getStaticPaths() {
   const bundle = getEventsBundle();
@@ -27,6 +28,9 @@ const hasLink = event.link.startsWith('http');
 const ticketHref = hasLink ? addUTM(event.link, event.player) : '';
 const canonicalUrl = `https://meetandgreet.events/events/${event.slug}/`;
 const formattedDate = formatEventDate(event.date, event.time);
+const matchingStar = getStarProfiles().find((s) => s.events.some((e) => e.id === event.id));
+const shareTxtEnc = encodeURIComponent(`${event.player} — ${event.title} (${formattedDate}${event.city ? ', ' + event.city : ''})`);
+const shareUrlEnc = encodeURIComponent(canonicalUrl);
 
 const sameCity = event.citySlug
   ? bundle.events.filter((e) => e.id !== event.id && e.citySlug === event.citySlug).slice(0, 6)
@@ -233,6 +237,18 @@ const breadcrumbSchema = {
           >
             🔗 Copy / Share Event Link
           </button>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
+            <a href={`https://wa.me/?text=${shareTxtEnc}%20${shareUrlEnc}`} target="_blank" rel="noopener noreferrer" class="act-btn">WhatsApp</a>
+            <a href={`https://x.com/intent/tweet?text=${shareTxtEnc}&url=${shareUrlEnc}`} target="_blank" rel="noopener noreferrer" class="act-btn">Post on X</a>
+            <a href={`https://www.reddit.com/submit?url=${shareUrlEnc}&title=${shareTxtEnc}`} target="_blank" rel="noopener noreferrer" class="act-btn">Reddit</a>
+          </div>
+
+          {matchingStar && (
+            <a href={`/star/${matchingStar.slug}/`} class="btn btn-s" style="width:100%">
+              ⭐ All {matchingStar.name} Events →
+            </a>
+          )}
 
           <button
             type="button"

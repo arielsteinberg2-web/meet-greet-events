@@ -1,0 +1,13 @@
+{
+  "name": "Meet & Greet Events",
+  "short_name": "Meet & Greet",
+  "description": "Global directory of verified soccer, NBA, NFL, MLB, WWE & celebrity meet & greet events and autograph signings.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07100f",
+  "theme_color": "#00e5cc",
+  "icons": [
+    { "src": "/favicon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

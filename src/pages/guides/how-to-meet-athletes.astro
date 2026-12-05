@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CATEGORIES } from '../../lib/categories';
+import { getEventsBundle } from '../../lib/events';
+
+const bundle = getEventsBundle();
+const canonicalUrl = 'https://meetandgreet.events/guides/how-to-meet-athletes/';
+
+const faqs = [
+  {
+    q: 'What is the easiest way to meet an NBA, NFL, or soccer player in person?',
+    a: 'Public card shop signings, regional sports collector conventions (like NSCC, The Philly Show, and Fanatics Fest), and UK football legends dinner evenings offer guaranteed face-to-face autographs and photos with advance tickets.',
+  },
+  {
+    q: 'What pen should I bring to an athlete autograph signing?',
+    a: 'For photos and jerseys use a fine-to-medium Sharpie or paint pen (DecoColor oil-based silver/gold on dark jerseys); for baseballs always use a blue ballpoint pen (like a Bic Cristal) on an official leather baseball so the ink does not bleed.',
+  },
+  {
+    q: 'Should I get JSA or Beckett authentication at a signing?',
+    a: 'If you are having a high-value jersey, helmet, or vintage card signed, paying the $10–$20 on-site witness authentication fee from JSA, Beckett, or PSA/DNA protects its resale value permanently.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: `How to Meet Athletes & Get Autographs in Person (${bundle.yearLabel} Complete Guide)`,
+    url: canonicalUrl,
+    dateModified: bundle.generatedAt,
+    author: { '@type': 'Organization', name: 'Meet & Greet Events' },
+    publisher: { '@type': 'Organization', name: 'Meet & Greet Events', logo: { '@type': 'ImageObject', url: 'https://meetandgreet.events/logo.png' } },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={`How to Meet Athletes & Get Autographs (${bundle.yearLabel} Guide) | Meet & Greet Events`}
+  description={`Step-by-step guide to meeting NBA, soccer, NFL, MLB & WWE stars in person: public card shows, UK legends dinners, pen & authentication tips, and avoiding scams.`}
+  canonical={canonicalUrl}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <main class="container" style="max-width:900px">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <span aria-current="page">How to Meet Athletes Guide</span>
+    </nav>
+
+    <section class="hero" style="padding-top:14px">
+      <div class="hero-eyebrow"><span>Complete Fan &amp; Collector Guide · {bundle.yearLabel}</span></div>
+      <h1>How to Meet Athletes &amp; Get Autographs <span class="accent">In Person</span></h1>
+      <p class="hero-desc">
+        Everything fans and collectors need to know to attend public signings, soccer legends dinners, sports card conventions, and celebrity photo ops without overpaying or missing announcements.
+      </p>
+    </section>
+
+    <article class="event-main-card" style="display:flex;flex-direction:column;gap:20px;margin-bottom:40px">
+      <section>
+        <h2 style="font-size:1.12rem;margin-bottom:6px">1. The 5 Best Ways to Meet Athletes Face-to-Face</h2>
+        <p class="event-prose">
+          <strong>Public Memorabilia &amp; Card Shop Signings:</strong> Promoters like Fiterman Sports, Palm Beach Autographs, and Crave The Auto schedule weekly in-store signings with NBA, NFL, MLB, and NHL stars. You buy an autograph ticket (and optional photo op) in advance and walk right up to the signing table.
+        </p>
+        <p class="event-prose">
+          <strong>Sports Card Mega-Shows &amp; Fan Festivals:</strong> Events like the National Sports Collectors Convention (NSCC), The Philly Show, TRISTAR Houston, and Fanatics Fest host 30 to 100+ Hall of Famers under one roof.
+        </p>
+        <p class="event-prose">
+          <strong>UK &amp; European Football Legends Evenings:</strong> Organizers such as Superstar Speakers and Legends 7 host intimate dinner-and-Q&amp;A nights with Manchester United, Liverpool, Arsenal, and England legends including professional photo ops and signed shirts.
+        </p>
+        <p class="event-prose">
+          <strong>Pop-Culture &amp; Wrestling Conventions:</strong> FAN EXPO, Comic-Con, GalaxyCon, and WWE fan experiences use timed photo-op tickets (via Leap / Epic Photo Ops) for WWE Superstars and film/TV actors.
+        </p>
+        <p class="event-prose">
+          <strong>Book Signings &amp; Brand Store Activations:</strong> Bookstores (Barnes &amp; Noble, Waterstones, 92NY) and flagship sneaker stores host intimate, often free or low-cost meet &amp; greets when athletes launch memoirs or signature shoes.
+        </p>
+      </section>
+
+      <section>
+        <h2 style="font-size:1.12rem;margin-bottom:6px">2. Preparation Checklist Before You Go</h2>
+        <p class="event-prose">
+          • <strong>Buy tickets directly from the organizer:</strong> Check our <a href="/sources/" style="color:#00e5cc;text-decoration:underline">verified organizers directory</a> and avoid sketchy social-media resellers.<br />
+          • <strong>Understand item tiers:</strong> Promoters typically split pricing into Flats (8×10 photos, cards, magazines) vs. Premium/Bulky items (jerseys, helmets, basketballs, bats) plus optional inscriptions (“HOF 2009”, “MVP”).<br />
+          • <strong>Bring the right marker &amp; sleeves:</strong> Blue ballpoint pen for baseballs; oil-based paint pens (prepped beforehand) for dark jerseys and helmets; rigid top-loaders for signed photos.<br />
+          • <strong>On-site witness authentication:</strong> Most major shows have a JSA or Beckett booth right beside the signing table ($10–$20 witnessed sticker + COA).
+        </p>
+      </section>
+
+      <section>
+        <h2 style="font-size:1.12rem;margin-bottom:10px">3. Jump Straight Into Live Upcoming Events</h2>
+        <div class="hub-grid">
+          {CATEGORIES.map((c) => (
+            <a href={`/category/${c.slug}/`} class="hub-card" style={`border-left:3px solid ${c.color}`}>
+              <div class="hub-card-top">
+                <span class="hub-title">{c.label}</span>
+                <span class="hub-count">{bundle.byCategory[c.key].length} live</span>
+              </div>
+              <span class="hub-sub">Browse {c.label} schedule →</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:8px">
+        <a href="/this-week/" class="btn btn-g">🔥 See Events This Week</a>
+        <a href="/guides/meet-and-greet-prices/" class="btn btn-s">💵 Meet &amp; Greet Price Guide</a>
+        <a href="/stars/" class="btn btn-s">⭐ Browse All Athletes &amp; Stars</a>
+      </div>
+    </article>
+
+    <section class="section-block">
+      <div class="section-head"><h2>Common Collector Questions</h2></div>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="faq-item" open>
+            <summary>{f.q}</summary>
+            <div class="faq-body">{f.a}</div>
+          </details>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

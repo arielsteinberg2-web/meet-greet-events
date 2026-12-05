@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { CATEGORIES } from '../lib/categories';
 import { getEventsBundle } from '../lib/events';
+import { getStarProfiles } from '../lib/stars';
 
 const SITE = 'https://meetandgreet.events';
 
@@ -10,11 +11,16 @@ function xmlEsc(s: string): string {
 
 export const GET: APIRoute = () => {
   const bundle = getEventsBundle();
+  const stars = getStarProfiles();
   const lastMod = bundle.generatedAt.slice(0, 10);
 
   const entries: { loc: string; lastmod: string; changefreq: string; priority: string }[] = [
     { loc: `${SITE}/`, lastmod: lastMod, changefreq: 'daily', priority: '1.0' },
+    { loc: `${SITE}/this-week/`, lastmod: lastMod, changefreq: 'daily', priority: '0.9' },
+    { loc: `${SITE}/stars/`, lastmod: lastMod, changefreq: 'daily', priority: '0.85' },
     { loc: `${SITE}/cities/`, lastmod: lastMod, changefreq: 'daily', priority: '0.8' },
+    { loc: `${SITE}/guides/how-to-meet-athletes/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${SITE}/guides/meet-and-greet-prices/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE}/sources/`, lastmod: lastMod, changefreq: 'weekly', priority: '0.6' },
     { loc: `${SITE}/advertise/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.5' },
     { loc: `${SITE}/about/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.5' },
@@ -29,12 +35,21 @@ export const GET: APIRoute = () => {
     });
   }
 
+  for (const star of stars) {
+    entries.push({
+      loc: `${SITE}/star/${star.slug}/`,
+      lastmod: lastMod,
+      changefreq: 'weekly',
+      priority: star.events.length > 0 || star.isEvergreenIcon ? '0.8' : '0.7',
+    });
+  }
+
   for (const city of bundle.cities) {
     entries.push({
       loc: `${SITE}/city/${city.slug}/`,
       lastmod: lastMod,
       changefreq: 'daily',
-      priority: '0.8',
+      priority: '0.75',
     });
   }
 

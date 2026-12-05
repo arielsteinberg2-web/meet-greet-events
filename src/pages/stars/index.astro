@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getEventsBundle } from '../../lib/events';
+import { getStarProfiles } from '../../lib/stars';
+
+const bundle = getEventsBundle();
+const stars = getStarProfiles();
+const canonicalUrl = 'https://meetandgreet.events/stars/';
+---
+
+<BaseLayout
+  title={`Athletes & Celebrities A–Z — Meet & Greet Tracker (${bundle.yearLabel}) | Meet & Greet Events`}
+  description={`Track ${stars.length}+ athletes, soccer & NBA legends, WWE superstars, and film/TV celebrities with upcoming autograph signings and free email alerts.`}
+  canonical={canonicalUrl}
+>
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <span aria-current="page">Athletes &amp; Celebrities</span>
+    </nav>
+
+    <section class="hero" style="padding-top:14px">
+      <h1>Athletes &amp; Celebrities <span class="accent">Meet &amp; Greet Tracker</span></h1>
+      <p class="hero-desc">
+        {stars.length} permanent star pages — follow your favorite soccer legends, NBA/NFL/MLB Hall of Famers, WWE superstars, and actors for upcoming signing dates and instant alerts.
+      </p>
+    </section>
+
+    <div class="hub-grid" style="margin-bottom:48px">
+      {stars.map((s) => (
+        <a href={`/star/${s.slug}/`} class="hub-card">
+          <div class="hub-card-top">
+            <span class="hub-title">{s.name}</span>
+            <span class="hub-count">{s.events.length > 0 ? `${s.events.length} live` : 'Alerts'}</span>
+          </div>
+          <span class="hub-sub">{s.categoryLabel}</span>
+        </a>
+      ))}
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getEventsBundle } from '../../lib/events';
+
+const bundle = getEventsBundle();
+const canonicalUrl = 'https://meetandgreet.events/guides/meet-and-greet-prices/';
+
+const priceTiers = [
+  { type: 'Bookstore & Brand Store Signings', range: 'Free – $35', includes: 'Book purchase or free RSVP; quick autograph + selfie' },
+  { type: 'Active Role Player / Card Shop Signing', range: '$30 – $85', includes: '1 signed card or 8×10 photo; photo ops ~$30–$50 extra' },
+  { type: 'Comic-Con / FAN EXPO Celebrity Photo Op', range: '$50 – $180', includes: 'Professional 8×10 print + digital download (separate from admission badge)' },
+  { type: 'WWE Superstar Photo Op / Autograph', range: '$60 – $200', includes: 'Timed photo op or autograph table session at WWE World / Fanatics / conventions' },
+  { type: 'NBA / NFL / MLB Hall of Famer Signing', range: '$100 – $399', includes: 'Tiered by item (flats vs. jerseys/helmets); inscriptions $30–$100 extra' },
+  { type: 'UK Football Legends Dinner (Silver → Platinum)', range: '£45 – £499', includes: 'Live Q&A interview; Gold adds pro photo; Platinum adds signed shirt + front seating' },
+  { type: 'A-List Icon / Super Bowl / All-Star VIP', range: '$400 – $1,500+', includes: 'Small-group VIP reception, photo op, and premium signed memorabilia' },
+];
+
+const faqs = [
+  {
+    q: `How much does a sports meet and greet cost in ${bundle.yearLabel}?`,
+    a: 'Most local public autograph signings cost $35–$120, celebrity convention photo ops cost $50–$180, Hall of Fame athletes typically range from $100–$400, and UK football legends dinners run £45–£499 depending on Silver, Gold, or Platinum tier.',
+  },
+  {
+    q: 'Are there free athlete meet and greets?',
+    a: 'Yes — select tennis tournament fan weeks (US Open Fan Week, Swiss Open Gstaad), F1 circuit fan zones, team open training days, and sneaker/retail store activations offer free public autographs.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: `How Much Does a Meet & Greet Cost? (${bundle.yearLabel} Price Guide)`,
+    url: canonicalUrl,
+    dateModified: bundle.generatedAt,
+    author: { '@type': 'Organization', name: 'Meet & Greet Events' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={`How Much Does a Meet & Greet Cost? (${bundle.yearLabel} Price Breakdown) | Meet & Greet Events`}
+  description={`Real ${bundle.yearLabel} pricing guide for NBA, NFL, MLB, soccer legends dinners, WWE photo ops, and Comic-Con celebrity meet & greet tickets.`}
+  canonical={canonicalUrl}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <main class="container" style="max-width:900px">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <a href="/guides/how-to-meet-athletes/">Guides</a>
+      <span class="sep">/</span>
+      <span aria-current="page">Meet &amp; Greet Prices</span>
+    </nav>
+
+    <section class="hero" style="padding-top:14px">
+      <div class="hero-eyebrow"><span>Pricing Benchmark · {bundle.yearLabel}</span></div>
+      <h1>How Much Does a <span class="accent">Meet &amp; Greet</span> Cost?</h1>
+      <p class="hero-desc">
+        A realistic breakdown of what fans actually pay for public athlete autograph signings, UK soccer legends evenings, WWE photo ops, and Comic-Con celebrity tickets.
+      </p>
+    </section>
+
+    <article class="event-main-card" style="margin-bottom:36px">
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:0.86rem">
+          <thead>
+            <tr style="border-bottom:1px solid var(--border);text-align:left;color:var(--dim)">
+              <th style="padding:10px 8px">Event Type</th>
+              <th style="padding:10px 8px">Typical Price</th>
+              <th style="padding:10px 8px">What’s Included</th>
+            </tr>
+          </thead>
+          <tbody>
+            {priceTiers.map((row) => (
+              <tr style="border-bottom:1px solid var(--border)">
+                <td style="padding:11px 8px;font-weight:700">{row.type}</td>
+                <td style="padding:11px 8px;font-weight:800;color:#00e5cc;white-space:nowrap">{row.range}</td>
+                <td style="padding:11px 8px;color:var(--dim)">{row.includes}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+        <a href="/" class="btn btn-g">Browse {bundle.events.length} Live Events →</a>
+        <a href="/this-week/" class="btn btn-s">🔥 Events This Week</a>
+        <a href="/guides/how-to-meet-athletes/" class="btn btn-s">📖 Collector’s Guide</a>
+      </div>
+    </article>
+
+    <section class="section-block">
+      <div class="section-head"><h2>Pricing FAQ</h2></div>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="faq-item" open>
+            <summary>{f.q}</summary>
+            <div class="faq-body">{f.a}</div>
+          </details>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

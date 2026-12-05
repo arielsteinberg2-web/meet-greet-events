@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EventCard from '../../components/EventCard.astro';
+import { COIN_SVGS, SPORT_CLS } from '../../components/SportIcons';
+import { CATEGORY_BY_KEY } from '../../lib/categories';
+import { getEventsBundle } from '../../lib/events';
+import { getStarProfiles, type StarProfile } from '../../lib/stars';
+
+export function getStaticPaths() {
+  return getStarProfiles().map((star) => ({
+    params: { slug: star.slug },
+    props: { star },
+  }));
+}
+
+interface Props {
+  star: StarProfile;
+}
+
+const { star } = Astro.props;
+const bundle = getEventsBundle();
+const cat = CATEGORY_BY_KEY[star.sport];
+const cls = SPORT_CLS[star.sport] || 'oth';
+const sportSvg = COIN_SVGS[star.sport] || COIN_SVGS.other;
+const canonicalUrl = `https://meetandgreet.events/star/${star.slug}/`;
+const shareText = encodeURIComponent(`Track upcoming ${star.name} meet & greet & autograph signings:`);
+const shareUrlEnc = encodeURIComponent(canonicalUrl);
+
+const relatedStars = getStarProfiles()
+  .filter((s) => s.slug !== star.slug && s.sport === star.sport)
+  .slice(0, 8);
+
+const pageTitle = `${star.name} Meet & Greet & Autograph Signings (${bundle.yearLabel}) | Meet & Greet Events`;
+const pageDesc =
+  star.events.length > 0
+    ? `Find ${star.events.length} verified upcoming ${star.name} meet & greet and autograph signing event${star.events.length === 1 ? '' : 's'} in ${bundle.yearLabel}. Direct official tickets, dates, and instant alerts.`
+    : `How to meet ${star.name} in ${bundle.yearLabel}: track upcoming public autograph signings, photo ops, and VIP meet & greet announcements. Set a free email alert.`;
+
+const faqs = [
+  {
+    q: `Does ${star.name} have any upcoming meet & greet or autograph signings in ${bundle.yearLabel}?`,
+    a:
+      star.events.length > 0
+        ? `Yes — there ${star.events.length === 1 ? 'is 1 confirmed upcoming appearance' : `are ${star.events.length} confirmed upcoming appearances`} for ${star.name} listed above, starting ${star.events[0].date}${star.events[0].city ? ` in ${star.events[0].city}` : ''}.`
+        : `No confirmed public ${star.name} signing dates are on sale this week. Subscribe to free alerts on this page and we will email you as soon as a verified organizer announces a new appearance.`,
+  },
+  {
+    q: `How do I get official ${star.name} autograph or photo op tickets?`,
+    a: `Always buy directly through verified organizers or primary ticketing partners listed on meetandgreet.events. Avoid unverified social media resellers.`,
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: star.name,
+    url: canonicalUrl,
+    ...(star.img ? { image: star.img } : {}),
+    description: star.bio,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://meetandgreet.events/' },
+      { '@type': 'ListItem', position: 2, name: 'Athletes & Celebrities', item: 'https://meetandgreet.events/stars/' },
+      { '@type': 'ListItem', position: 3, name: star.name, item: canonicalUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDesc}
+  canonical={canonicalUrl}
+  ogImage={star.img || 'https://meetandgreet.events/og-image.png'}
+  jsonLd={jsonLd}
+>
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <a href="/stars/">Stars</a>
+      <span class="sep">/</span>
+      <a href={`/category/${cat.slug}/`}>{cat.label}</a>
+      <span class="sep">/</span>
+      <span aria-current="page">{star.name}</span>
+    </nav>
+
+    <section class="hero" style="padding-top:14px">
+      <div class={`event-main-card card ${cls}`} style="display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
+        <div style="display:flex;align-items:center;gap:18px;flex:1;min-width:260px">
+          <div class={`av ${cls}`} style="width:82px;height:82px">
+            {star.img ? (
+              <img class="av-img" src={star.img} alt={star.name} referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+            ) : (
+              <img class="av-img" data-wiki-player={star.name} alt={star.name} style="display:none" referrerpolicy="no-referrer" />
+            )}
+            <span class="av-fb" aria-hidden="true" set:html={sportSvg} />
+          </div>
+          <div>
+            <div class="badge-row" style="margin-top:0;margin-bottom:6px">
+              <a href={`/category/${cat.slug}/`} class={`badge ${cls}`}>
+                <span set:html={sportSvg} />
+                <span>{cat.label}</span>
+              </a>
+              <span class="verified-badge">{star.events.length} Upcoming</span>
+            </div>
+            <h1 style="font-size:clamp(1.45rem,3vw,2.1rem)">{star.name} Meet &amp; Greet Events ({bundle.yearLabel})</h1>
+            <p class="hero-desc" style="margin-top:6px">{star.bio}</p>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:220px">
+          <button
+            type="button"
+            class="btn btn-g"
+            style="width:100%;padding:11px 16px"
+            data-open-modal="notifyModal"
+            data-notify-topic={star.name}
+          >
+            🔔 Alert Me for {star.name}
+          </button>
+          <div style="display:flex;gap:6px">
+            <a href={`https://wa.me/?text=${shareText}%20${shareUrlEnc}`} target="_blank" rel="noopener noreferrer" class="act-btn">WhatsApp</a>
+            <a href={`https://x.com/intent/tweet?text=${shareText}&url=${shareUrlEnc}`} target="_blank" rel="noopener noreferrer" class="act-btn">Share on X</a>
+            <button type="button" class="act-btn" data-share-title={`${star.name} Meet & Greet`} data-share-url={canonicalUrl}>Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" style="margin-top:12px">
+      <div class="section-head">
+        <div>
+          <h2>Upcoming {star.name} Appearances &amp; Signings</h2>
+        </div>
+      </div>
+
+      {star.events.length > 0 ? (
+        <div class="grid">
+          {star.events.map((ev) => <EventCard event={ev} />)}
+        </div>
+      ) : (
+        <div class="empty-state">
+          <h3>No confirmed public {star.name} dates listed yet</h3>
+          <p style="max-width:520px;margin:0 auto 16px">
+            We monitor official signing organizers, conventions, and sports promoters automatically. Leave your email and we’ll alert you the moment a verified {star.name} event drops.
+          </p>
+          <button
+            type="button"
+            class="btn btn-g"
+            data-open-modal="notifyModal"
+            data-notify-topic={star.name}
+          >
+            🔔 Notify Me When {star.name} Announces an Event
+          </button>
+        </div>
+      )}
+    </section>
+
+    <section class="section-block">
+      <div class="section-head">
+        <h2>{star.name} Meet &amp; Greet FAQ</h2>
+      </div>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="faq-item" open>
+            <summary>{f.q}</summary>
+            <div class="faq-body">{f.a}</div>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    {relatedStars.length > 0 && (
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>More {cat.label} Stars</h2>
+          </div>
+          <a href="/stars/" class="section-link">All athletes &amp; celebrities →</a>
+        </div>
+        <div class="hub-grid">
+          {relatedStars.map((s) => (
+            <a href={`/star/${s.slug}/`} class="hub-card">
+              <div class="hub-card-top">
+                <span class="hub-title">{s.name}</span>
+                <span class="hub-count">{s.events.length}</span>
+              </div>
+              <span class="hub-sub">{s.categoryLabel}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </main>
+</BaseLayout>
