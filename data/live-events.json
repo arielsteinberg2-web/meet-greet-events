@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T06:25:06.212Z",
+  "generatedAt": "2026-12-05T17:01:06.076Z",
   "count": 834,
   "events": [
     {
@@ -1407,22 +1407,6 @@
       "img": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1196810806%2F286605637408%2F1%2Foriginal.20261028-215834?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.461&fp-y=0.049&s=e5b78476c1ed81ce66803f0802f99fce"
     },
     {
-      "id": "fane__bear_grylls",
-      "player": "Bear Grylls",
-      "title": "Bear Grylls — Live UK Tour (Fane)",
-      "sport": "book",
-      "date": "2026-12-05",
-      "endDate": "2027-03-14",
-      "venue": "UK Theatre Tour (Multiple Venues)",
-      "city": "London, UK",
-      "price": "from &pound;41.50 - &pound;77.00",
-      "link": "https://www.fane.co.uk/bear-grylls",
-      "notes": "Buy face value Bear Grylls tickets from Fane, a primary ticket agent for Bear Grylls. View tour dates, event details and more.",
-      "source": "fane.co.uk",
-      "addedAt": "2026-12-05",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Coventry_Scouts_groups_have_a_visit_from_Bear_Grylls.jpg/330px-Coventry_Scouts_groups_have_a_visit_from_Bear_Grylls.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
       "id": "st__event_an_evening_with_barbara_229_3636287",
       "player": "BARBARA",
       "title": "AN EVENING WITH BARBARA",
@@ -2095,6 +2079,22 @@
       "source": "eventbrite.de",
       "addedAt": "2026-12-05",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Ewan_McGregor_-_Los_Angeles_Comic_Con_2024.jpg/330px-Ewan_McGregor_-_Los_Angeles_Comic_Con_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "fane__bear_grylls",
+      "player": "Bear Grylls",
+      "title": "Bear Grylls — Live UK Tour (Fane)",
+      "sport": "book",
+      "date": "2026-12-06",
+      "endDate": "2027-03-14",
+      "venue": "UK Theatre Tour (Multiple Venues)",
+      "city": "London, UK",
+      "price": "from &pound;42.00 - &pound;77.00",
+      "link": "https://www.fane.co.uk/bear-grylls",
+      "notes": "Buy face value Bear Grylls tickets from Fane, a primary ticket agent for Bear Grylls. View tour dates, event details and more.",
+      "source": "fane.co.uk",
+      "addedAt": "2026-12-05",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Coventry_Scouts_groups_have_a_visit_from_Bear_Grylls.jpg/330px-Coventry_Scouts_groups_have_a_visit_from_Bear_Grylls.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "id": "fane__judi_dench",
