@@ -1260,8 +1260,15 @@ function extractCandidateNames(title, snippet) {
     text = text.replace(/^[^:]+\bPresents?:?\s*/i, '');
     // Strip trailing venue context like "... at Harvard Book Store" / "... in Las Vegas"
     text = text.replace(/\s+(at|in|@)\s+.+$/i, '');
-    const matches = text.match(/\b([A-Z][a-zÀ-ÿ'\-]+(?:\s+[A-Z][a-zÀ-ÿ'\-]+){1,2})\b/g) || [];
-    for (const m of matches) {
+    // Name word: "Rice", "O'Neal", "Abdul-Jabbar", "McGrady"
+    const W = "[A-Z][a-zÀ-ÿ]*(?:['’\\-]?[A-Z]?[a-zÀ-ÿ]+)*";
+    const matches = text.match(new RegExp(`\\b(${W}(?:\\s+${W}){1,2})\\b`, 'g')) || [];
+    // A 3-word match like "Joe Montana Fan" fails the checks below — also try its first two words.
+    const expanded = matches.flatMap(m => {
+      const ws = m.split(/\s+/);
+      return ws.length === 3 ? [m, ws.slice(0, 2).join(' ')] : [m];
+    });
+    for (const m of expanded) {
       if (/\d/.test(m)) continue;
       if (/[-–—,;:!?]$/.test(m)) continue;
       const words = m.split(/\s+/);
@@ -1405,6 +1412,29 @@ function guessDate(t) {
     x = t.match(new RegExp('(\\d{1,2})\\s+de\\s+' + n + '\\s+de\\s+(20\\d\\d)', 'i'));
     if (x) return `${x[2]}-${v}-${x[1].padStart(2,'0')}`;
   }
+  // English abbreviations, as Google snippets usually write them:
+  // "Dec 13, 2026", "Dec. 13th 2026", "13 Dec 2026"
+  for (const [n, v] of Object.entries(MONTH_ABBR)) {
+    let x = t.match(new RegExp('\\b' + n + '\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(20\\d\\d)\\b', 'i'));
+    if (x) return `${x[2]}-${v}-${x[1].padStart(2,'0')}`;
+    x = t.match(new RegExp('\\b(\\d{1,2})\\s+' + n + '\\.?,?\\s+(20\\d\\d)\\b', 'i'));
+    if (x) return `${x[2]}-${v}-${x[1].padStart(2,'0')}`;
+  }
+  return null;
+}
+
+const MONTH_ABBR = { jan:'01', feb:'02', mar:'03', apr:'04', jun:'06', jul:'07', aug:'08',
+                     sept:'09', sep:'09', oct:'10', nov:'11', dec:'12' };
+
+// Month + day with no year next to it ("Saturday, Dec 13" / "January 9th").
+// Used only when the text already mentions a target year somewhere.
+function guessMonthDay(t) {
+  const full = { january:'01', february:'02', march:'03', april:'04', may:'05', june:'06',
+                 july:'07', august:'08', september:'09', october:'10', november:'11', december:'12' };
+  for (const [n, v] of Object.entries({ ...full, ...MONTH_ABBR })) {
+    const x = t.match(new RegExp('\\b' + n + '\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b(?!\\s*(?:am|pm|:))', 'i'));
+    if (x && +x[1] >= 1 && +x[1] <= 31) return `${yearForMonthDay(v, x[1])}-${v}-${x[1].padStart(2,'0')}`;
+  }
   return null;
 }
 
@@ -1525,6 +1555,7 @@ async function fetchSerperImage(name) {
 async function fetchTicketmasterMG() {
   if (!TM_API_KEY) return [];
   const out = [];
+  const today = new Date(); today.setHours(0, 0, 0, 0);
   // Tested keywords — "meet and greet" and "vip upgrade" are the two that return results.
   // Countries tested — only US, CA, GB, NL, ES, MX, CZ return results; others consistently 0.
   const keywords = ['meet and greet', 'vip upgrade', 'meet & greet'];
@@ -1635,7 +1666,7 @@ async function parseOrganic(data, lang, forceSport = null) {
 
     // Try date from title+snippet first; fall back to ISO date embedded in the URL
     const urlIsoMatch = (res.link || '').match(/\b(20\d\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\b/);
-    const eventDate = guessDate(combined) || (urlIsoMatch ? urlIsoMatch[0] : null);
+    const eventDate = guessDate(combined) || (urlIsoMatch ? urlIsoMatch[0] : null) || guessMonthDay(combined);
     if (!eventDate) continue; // skip events with no guessable date
 
     // Skip generic CraveTheAuto listing pages — seeds already cover these with deep links
