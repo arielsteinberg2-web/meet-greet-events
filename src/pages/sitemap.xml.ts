@@ -1,0 +1,68 @@
+import type { APIRoute } from 'astro';
+import { CATEGORIES } from '../lib/categories';
+import { getEventsBundle } from '../lib/events';
+
+const SITE = 'https://meetandgreet.events';
+
+function xmlEsc(s: string): string {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+export const GET: APIRoute = () => {
+  const bundle = getEventsBundle();
+  const lastMod = bundle.generatedAt.slice(0, 10);
+
+  const entries: { loc: string; lastmod: string; changefreq: string; priority: string }[] = [
+    { loc: `${SITE}/`, lastmod: lastMod, changefreq: 'daily', priority: '1.0' },
+    { loc: `${SITE}/cities/`, lastmod: lastMod, changefreq: 'daily', priority: '0.8' },
+    { loc: `${SITE}/sources/`, lastmod: lastMod, changefreq: 'weekly', priority: '0.6' },
+    { loc: `${SITE}/advertise/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.5' },
+    { loc: `${SITE}/about/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.5' },
+  ];
+
+  for (const cat of CATEGORIES) {
+    entries.push({
+      loc: `${SITE}/category/${cat.slug}/`,
+      lastmod: lastMod,
+      changefreq: 'daily',
+      priority: '0.85',
+    });
+  }
+
+  for (const city of bundle.cities) {
+    entries.push({
+      loc: `${SITE}/city/${city.slug}/`,
+      lastmod: lastMod,
+      changefreq: 'daily',
+      priority: '0.8',
+    });
+  }
+
+  for (const ev of bundle.events) {
+    entries.push({
+      loc: `${SITE}/events/${ev.slug}/`,
+      lastmod: ev.addedAt || lastMod,
+      changefreq: 'weekly',
+      priority: '0.75',
+    });
+  }
+
+  const body = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries
+  .map(
+    (u) => `  <url>
+    <loc>${xmlEsc(u.loc)}</loc>
+    <lastmod>${xmlEsc(u.lastmod)}</lastmod>
+    <changefreq>${u.changefreq}</changefreq>
+    <priority>${u.priority}</priority>
+  </url>`
+  )
+  .join('\n')}
+</urlset>
+`;
+
+  return new Response(body, {
+    headers: { 'Content-Type': 'application/xml; charset=utf-8' },
+  });
+};

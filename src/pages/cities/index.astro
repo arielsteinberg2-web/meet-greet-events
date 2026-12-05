@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getEventsBundle } from '../../lib/events';
+
+const bundle = getEventsBundle();
+const canonicalUrl = 'https://meetandgreet.events/cities/';
+
+// Group cities by region
+const byRegion = new Map<string, typeof bundle.cities>();
+for (const c of bundle.cities) {
+  const arr = byRegion.get(c.region) || [];
+  arr.push(c);
+  byRegion.set(c.region, arr);
+}
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `Meet & Greet Events by City (${bundle.yearLabel})`,
+  url: canonicalUrl,
+  description: `Browse verified athlete autograph signings, celebrity conventions, and fan meet & greet events across ${bundle.cities.length} cities.`,
+};
+---
+
+<BaseLayout
+  title={`Meet & Greet Events by City (${bundle.yearLabel}) | Meet & Greet Events`}
+  description={`Explore upcoming athlete autograph signings, WWE photo ops, and celebrity meet & greet events across ${bundle.cities.length} active cities worldwide.`}
+  canonical={canonicalUrl}
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <span aria-current="page">Cities</span>
+    </nav>
+
+    <section class="hero" style="padding-top:16px">
+      <h1>Meet &amp; Greet Events <span class="accent">by City</span></h1>
+      <p class="hero-desc">
+        {bundle.events.length} verified upcoming signings and fan appearances across {bundle.cities.length} active cities.
+      </p>
+    </section>
+
+    {[...byRegion.entries()].map(([region, cities]) => (
+      <section class="section-block" style="margin-top:20px">
+        <div class="section-head">
+          <h2>{region}</h2>
+        </div>
+        <div class="hub-grid">
+          {cities.map((c) => (
+            <a href={`/city/${c.slug}/`} class="hub-card">
+              <div class="hub-card-top">
+                <span class="hub-title">{c.name}</span>
+                <span class="hub-count">{c.events.length}</span>
+              </div>
+              <span class="hub-sub">{c.country}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

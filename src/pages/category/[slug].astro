@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EventCard from '../../components/EventCard.astro';
+import { CATEGORIES, type CategoryMeta } from '../../lib/categories';
+import { getEventsBundle } from '../../lib/events';
+import { ORGANIZER_SOURCES } from '../../lib/sources';
+
+export function getStaticPaths() {
+  return CATEGORIES.map((category) => ({
+    params: { slug: category.slug },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: CategoryMeta;
+}
+
+const { category } = Astro.props;
+const bundle = getEventsBundle();
+const events = bundle.byCategory[category.key];
+const sources = ORGANIZER_SOURCES.filter((s) => s.categories.includes(category.key));
+const canonicalUrl = `https://meetandgreet.events/category/${category.slug}/`;
+
+const pageTitle = `${category.seoTitle} (${bundle.yearLabel}) | Meet & Greet Events`;
+const pageDesc = `${category.seoDescription} ${events.length > 0 ? `${events.length} verified upcoming listings with direct ticket links.` : 'Get instant alerts as new signings are announced.'}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `${category.headline} (${bundle.yearLabel})`,
+    url: canonicalUrl,
+    description: pageDesc,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: events.length,
+      itemListElement: events.slice(0, 30).map((e, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `https://meetandgreet.events/events/${e.slug}/`,
+        name: `${e.player} — ${e.title}`,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://meetandgreet.events/' },
+      { '@type': 'ListItem', position: 2, name: category.label, item: canonicalUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: category.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDesc} canonical={canonicalUrl} jsonLd={jsonLd}>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <span aria-current="page">{category.label}</span>
+    </nav>
+
+    <section class="hero" style="padding-top:16px">
+      <div class="hero-top">
+        <div>
+          <div class="hero-eyebrow" style={`border-color:${category.color};color:${category.color};background:${category.badgeBg}`}>
+            <span>{category.label} Directory · {bundle.yearLabel}</span>
+          </div>
+          <h1>{category.headline}</h1>
+          <p class="hero-desc">{category.intro}</p>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric-pill">
+            <div class="metric-val">{events.length}</div>
+            <div class="metric-lbl">Live Events</div>
+          </div>
+          <button
+            type="button"
+            class="btn btn-primary"
+            style="align-self:stretch"
+            data-open-modal="notifyModal"
+            data-notify-topic={`${category.label} Meet & Greet Events`}
+          >
+            Get {category.label} Alerts
+          </button>
+        </div>
+      </div>
+    </section>
+
+    {events.length > 0 ? (
+      <section class="section-block" style="margin-top:8px">
+        <div class="events-grid">
+          {events.map((ev) => <EventCard event={ev} />)}
+        </div>
+      </section>
+    ) : (
+      <div class="empty-state" style="margin-bottom:36px">
+        <h3>No confirmed {category.label.toLowerCase()} events scheduled this week</h3>
+        <p style="max-width:520px;margin:0 auto 18px">
+          New {category.label.toLowerCase()} autograph signings and fan events are added automatically as organizers announce dates. Subscribe below and we’ll email you as soon as one goes live.
+        </p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button
+            type="button"
+            class="btn btn-primary"
+            data-open-modal="notifyModal"
+            data-notify-topic={`${category.label} Meet & Greet Events`}
+          >
+            Notify Me of {category.label} Events
+          </button>
+          <button type="button" class="btn btn-secondary" data-open-modal="submitModal">
+            Submit a {category.label} Event
+          </button>
+        </div>
+      </div>
+    )}
+
+    {sources.length > 0 && (
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>Trusted {category.label} Organizers &amp; Promoters</h2>
+            <p>Official sites we monitor for upcoming {category.label.toLowerCase()} appearances.</p>
+          </div>
+          <a href="/sources/" class="section-link">All organizers →</a>
+        </div>
+        <div class="hub-grid">
+          {sources.map((src) => (
+            <a href={src.url} target="_blank" rel="noopener noreferrer" class="hub-card">
+              <div class="hub-card-top">
+                <span class="hub-title">{src.name}</span>
+                <span class="hub-count">{src.region}</span>
+              </div>
+              <span class="hub-sub">{src.description}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="section-block">
+      <div class="section-head">
+        <div>
+          <h2>{category.label} Meet &amp; Greet FAQ</h2>
+        </div>
+      </div>
+      <div class="faq-list">
+        {category.faqs.map((f) => (
+          <details class="faq-item" open>
+            <summary>{f.q}</summary>
+            <div class="faq-body">{f.a}</div>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-head">
+        <div>
+          <h2>Other Categories</h2>
+        </div>
+      </div>
+      <div class="hub-grid">
+        {CATEGORIES.filter((c) => c.key !== category.key).map((c) => (
+          <a href={`/category/${c.slug}/`} class="hub-card" style={`border-top:2px solid ${c.color}`}>
+            <div class="hub-card-top">
+              <span class="hub-title">{c.label}</span>
+              <span class="hub-count">{bundle.byCategory[c.key].length}</span>
+            </div>
+            <span class="hub-sub">{c.headline}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

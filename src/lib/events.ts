@@ -1,0 +1,550 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { CATEGORY_BY_KEY, normalizeSport, type SportKey } from './categories';
+
+export interface RawEvent {
+  id: string;
+  player: string;
+  title?: string;
+  sport?: string;
+  date: string;
+  endDate?: string;
+  time?: string;
+  venue?: string;
+  city?: string;
+  price?: string;
+  link?: string;
+  notes?: string;
+  source?: string;
+  addedAt?: string;
+  img?: string;
+  lang?: string;
+  linkBroken?: boolean;
+  noMG?: boolean;
+}
+
+export interface EventItem {
+  id: string;
+  slug: string;
+  player: string;
+  title: string;
+  sport: SportKey;
+  categorySlug: string;
+  categoryLabel: string;
+  date: string;
+  endDate?: string;
+  time?: string;
+  venue: string;
+  city: string;
+  citySlug: string;
+  country: string;
+  region: string;
+  price?: string;
+  link: string;
+  notes: string;
+  source: string;
+  addedAt: string;
+  img?: string;
+  lang?: string;
+  linkBroken: boolean;
+  noMG: boolean;
+  isNew: boolean;
+  isVerified: boolean;
+}
+
+export interface CityGroup {
+  name: string;
+  slug: string;
+  country: string;
+  region: string;
+  events: EventItem[];
+}
+
+export interface EventsBundle {
+  generatedAt: string;
+  yearLabel: string;
+  currentYear: number;
+  events: EventItem[];
+  cities: CityGroup[];
+  byCategory: Record<SportKey, EventItem[]>;
+}
+
+const NAMED_ENTITIES: Record<string, string> = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
+  ndash: '–',
+  mdash: '—',
+  rsquo: '’',
+  lsquo: '‘',
+  rdquo: '”',
+  ldquo: '“',
+  hellip: '…',
+};
+
+export function decodeEntities(input?: string): string {
+  if (!input) return '';
+  return input
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+      const code = parseInt(hex, 16);
+      return Number.isFinite(code) ? String.fromCodePoint(code) : '';
+    })
+    .replace(/&#(\d+);/g, (_, dec) => {
+      const code = parseInt(dec, 10);
+      return Number.isFinite(code) ? String.fromCodePoint(code) : '';
+    })
+    .replace(/&([a-z]+);/gi, (match, name) => NAMED_ENTITIES[name.toLowerCase()] ?? match)
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function slugify(str: string): string {
+  return decodeEntities(str)
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 72);
+}
+
+function normAlphaNum(str: string): string {
+  return str
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
+}
+
+function humanizeSlug(slug: string): string {
+  const UPPER_WORDS = new Set(['wwe', 'nba', 'nfl', 'mlb', 'nhl', 'ufc', 'mma', 'vip', 'nyc', 'la', 'uk', 'us', 'aj', 'cm', 'jey', 'dj', 'mc', 'imp']);
+  return slug
+    .replace(/^teamup-/i, 'TeamUp — ')
+    .split('-')
+    .filter(Boolean)
+    .map((w) => {
+      const lw = w.toLowerCase();
+      if (UPPER_WORDS.has(lw)) return lw.toUpperCase();
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    })
+    .join(' ');
+}
+
+const JUNK_EVENT_RE = /\b(ugly sweater|40th birthday|birthday party|happy hour|speed dating|singles mixer|trivia night|karaoke|puppy yoga|paint and sip|networking mixer|bar crawl|brunch party|hot flips|top loaders|protective sleeve|acrylic case|authentication sticker)\b/i;
+
+function isJunkEvent(raw: RawEvent): boolean {
+  const combined = `${raw.player || ''} ${raw.title || ''} ${raw.notes || ''}`;
+  if (JUNK_EVENT_RE.test(combined)) return true;
+  if (!raw.player || raw.player.trim().length < 2) return true;
+  return false;
+}
+
+const US_STATES = new Set([
+  'AL','AK','AZ','AR','CA','CO','CT','DE','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA','ME','MD',
+  'MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC',
+  'SD','TN','TX','UT','VT','VA','WA','WV','WI','WY','DC',
+]);
+
+const CA_PROVINCES = new Set(['AB','BC','MB','NB','NL','NS','NT','NU','ON','PE','QC','SK','YT']);
+
+const CITY_COUNTRY_HINTS: Record<string, { country: string; region: string }> = {
+  'new york': { country: 'USA', region: 'North America' },
+  'boston': { country: 'USA', region: 'North America' },
+  'dallas': { country: 'USA', region: 'North America' },
+  'san francisco': { country: 'USA', region: 'North America' },
+  'west hollywood': { country: 'USA', region: 'North America' },
+  'fort wayne': { country: 'USA', region: 'North America' },
+  'mount dora': { country: 'USA', region: 'North America' },
+  'cranberry twp': { country: 'USA', region: 'North America' },
+  'westminster': { country: 'USA', region: 'North America' },
+  'columbia': { country: 'USA', region: 'North America' },
+  'easton': { country: 'USA', region: 'North America' },
+  'brookfield': { country: 'USA', region: 'North America' },
+  'sevierville': { country: 'USA', region: 'North America' },
+  'greenville': { country: 'USA', region: 'North America' },
+  'chicago': { country: 'USA', region: 'North America' },
+  'las vegas': { country: 'USA', region: 'North America' },
+  'los angeles': { country: 'USA', region: 'North America' },
+  'miami': { country: 'USA', region: 'North America' },
+  'philadelphia': { country: 'USA', region: 'North America' },
+  'london': { country: 'United Kingdom', region: 'UK & Ireland' },
+  'manchester': { country: 'United Kingdom', region: 'UK & Ireland' },
+  'liverpool': { country: 'United Kingdom', region: 'UK & Ireland' },
+  'birmingham': { country: 'United Kingdom', region: 'UK & Ireland' },
+  'belfast': { country: 'United Kingdom', region: 'UK & Ireland' },
+  'dublin': { country: 'Ireland', region: 'UK & Ireland' },
+  'paris': { country: 'France', region: 'Europe' },
+  'rome': { country: 'Italy', region: 'Europe' },
+  'milan': { country: 'Italy', region: 'Europe' },
+  'turin': { country: 'Italy', region: 'Europe' },
+  'madrid': { country: 'Spain', region: 'Europe' },
+  'barcelona': { country: 'Spain', region: 'Europe' },
+  'dortmund': { country: 'Germany', region: 'Europe' },
+  'berlin': { country: 'Germany', region: 'Europe' },
+  'munich': { country: 'Germany', region: 'Europe' },
+  'amsterdam': { country: 'Netherlands', region: 'Europe' },
+  'vienna': { country: 'Austria', region: 'Europe' },
+  'sydney': { country: 'Australia', region: 'Australia & NZ' },
+  'melbourne': { country: 'Australia', region: 'Australia & NZ' },
+  'brisbane': { country: 'Australia', region: 'Australia & NZ' },
+  'toronto': { country: 'Canada', region: 'North America' },
+  'vancouver': { country: 'Canada', region: 'North America' },
+  'calgary': { country: 'Canada', region: 'North America' },
+  'montreal': { country: 'Canada', region: 'North America' },
+};
+
+function stripFlags(str: string): string {
+  return str.replace(/[\u{1F1E6}-\u{1F1FF}]/gu, '').replace(/\s+/g, ' ').trim();
+}
+
+function extractCity(rawCity: string, title: string, notes: string): string {
+  const cleaned = stripFlags(decodeEntities(rawCity));
+  if (cleaned) return cleaned;
+
+  const haystack = `${title} ${notes}`;
+  // Match patterns like "– League City, TX" or "– League City TX"
+  const m = haystack.match(/[–—-]\s*([A-Z][a-zA-Z.]+(?:\s+[A-Z][a-zA-Z.]+){0,2})[,\s]+([A-Z]{2})\b/);
+  if (m && (US_STATES.has(m[2]) || CA_PROVINCES.has(m[2]))) {
+    return `${m[1].trim()}, ${m[2]}`;
+  }
+  return '';
+}
+
+function inferCountryAndRegion(city: string): { country: string; region: string } {
+  if (!city) return { country: 'International', region: 'Global' };
+  const c = city.trim();
+  const stateMatch = c.match(/,\s*([A-Z]{2})$/);
+  if (stateMatch) {
+    if (US_STATES.has(stateMatch[1])) return { country: 'USA', region: 'North America' };
+    if (CA_PROVINCES.has(stateMatch[1])) return { country: 'Canada', region: 'North America' };
+  }
+  const lower = c.toLowerCase();
+  if (/\b(uk|united kingdom|england|scotland|wales|northern ireland)\b/.test(lower)) {
+    return { country: 'United Kingdom', region: 'UK & Ireland' };
+  }
+  if (/\b(germany|deutschland)\b/.test(lower)) return { country: 'Germany', region: 'Europe' };
+  if (/\b(italy|italia)\b/.test(lower)) return { country: 'Italy', region: 'Europe' };
+  if (/\b(france)\b/.test(lower)) return { country: 'France', region: 'Europe' };
+  if (/\b(spain|españa)\b/.test(lower)) return { country: 'Spain', region: 'Europe' };
+  if (/\b(canada)\b/.test(lower)) return { country: 'Canada', region: 'North America' };
+  if (/\b(australia)\b/.test(lower)) return { country: 'Australia', region: 'Australia & NZ' };
+  if (/\b(mexico|brazil|argentina|chile|colombia|peru)\b/.test(lower)) {
+    return { country: 'Latin America', region: 'Latin America' };
+  }
+  if (/\b(usa|united states)\b/.test(lower)) return { country: 'USA', region: 'North America' };
+
+  const cityBase = lower.split(',')[0].trim();
+  if (CITY_COUNTRY_HINTS[cityBase]) return CITY_COUNTRY_HINTS[cityBase];
+  return { country: 'USA', region: 'North America' };
+}
+
+/**
+ * Repairs the off-by-one scraper bug on store.epic.leapevent.tech events
+ * where card N's URL was paired with card N+1's <h2> name.
+ */
+function repairEpicOffByOne(rawEvents: RawEvent[]): RawEvent[] {
+  const epicRe = /^https?:\/\/store\.epic\.leapevent\.tech\/([^/]+)\/(\d{4})\/([^/?#]+)/i;
+
+  // Group Epic events by convention key (slug/year)
+  const convGroups = new Map<string, { idx: number; talentSlug: string; ev: RawEvent }[]>();
+  rawEvents.forEach((ev, idx) => {
+    const m = (ev.link || '').match(epicRe);
+    if (!m) return;
+    const convKey = `${m[1].toLowerCase()}/${m[2]}`;
+    const talentSlug = m[3].toLowerCase();
+    const arr = convGroups.get(convKey) || [];
+    arr.push({ idx, talentSlug, ev });
+    convGroups.set(convKey, arr);
+  });
+
+  const cloned = rawEvents.map((e) => ({ ...e }));
+
+  for (const [, items] of convGroups) {
+    // Build a lookup from normalized player name -> { player, img } within this convention
+    const namePool = new Map<string, { player: string; img?: string }>();
+    for (const { ev } of items) {
+      const cleanName = decodeEntities(ev.player);
+      const norm = normAlphaNum(cleanName);
+      if (norm) namePool.set(norm, { player: cleanName, img: ev.img });
+    }
+
+    for (const { idx, talentSlug, ev } of items) {
+      const slugNorm = normAlphaNum(talentSlug);
+      const playerNorm = normAlphaNum(decodeEntities(ev.player));
+      if (playerNorm === slugNorm) {
+        continue; // Exact alignment!
+      }
+
+      // Mismatched (off-by-one shift): recover exact player + img from pool or humanize slug
+      const exact = namePool.get(slugNorm);
+      if (exact) {
+        cloned[idx].player = exact.player;
+        cloned[idx].img = exact.img;
+      } else {
+        cloned[idx].player = humanizeSlug(talentSlug);
+        delete cloned[idx].img;
+      }
+    }
+  }
+
+  return cloned;
+}
+
+/**
+ * Cleans awkward Eventbrite / scraped player & title splits.
+ */
+function cleanPlayerAndTitle(raw: RawEvent): { player: string; title: string; notes: string } {
+  let player = decodeEntities(raw.player);
+  let title = decodeEntities(raw.title);
+  const notes = decodeEntities(raw.notes);
+
+  // Case: player is generic ("Talk and", etc.) while title has "... with Author Name"
+  if (/^(talk and|meet & greet|book signing|autograph)$/i.test(player) && title) {
+    const withMatch = title.match(/\bwith\s+(?:bestselling author\s+)?(.+)$/i);
+    if (withMatch) {
+      player = withMatch[1].trim();
+      title = title.replace(/\s+with\s+.+$/i, '').trim() || 'Book Signing & Talk';
+    }
+  }
+
+  // Case: player has trailing "Released VIP Album Signing and" / "Book" / "at Venue"
+  const atMatch = player.match(/^(.+?)\s+at\s+([A-Z].+)$/);
+  if (atMatch && /^book signing with$/i.test(title)) {
+    player = atMatch[1].trim();
+    title = `Book Signing at ${atMatch[2].trim()}`;
+  }
+  const releasedMatch = player.match(/^(.+?)\s+(Released VIP Album Signing and|VIP Album Signing and)$/i);
+  if (releasedMatch) {
+    player = releasedMatch[1].trim();
+    title = 'VIP Album Signing & Meet & Greet';
+  }
+  if (/\s+Book$/i.test(player) && /^Signing Event$/i.test(title)) {
+    player = player.replace(/\s+Book$/i, '').trim();
+    title = 'Book Signing Event';
+  }
+
+  // Case: title ends with dangling "with" or "with !"
+  if (/^(meet\s*&\s*greet|reading and book signing|book signing)\s+with\s*!*$/i.test(title)) {
+    title = title.replace(/\s+with\s*!*$/i, '').trim();
+  }
+
+  // Fallback title if empty
+  if (!title) {
+    title = 'Meet & Greet / Autograph Signing';
+  }
+
+  return { player, title, notes };
+}
+
+export function getDynamicYearLabel(now = new Date()): string {
+  const y = now.getFullYear();
+  return now.getMonth() >= 9 ? `${y}–${y + 1}` : `${y}`;
+}
+
+let cachedBundle: EventsBundle | null = null;
+
+export function getEventsBundle(): EventsBundle {
+  if (cachedBundle) return cachedBundle;
+
+  const root = process.cwd();
+  const livePath = path.join(root, 'data', 'live-events.json');
+  const seedsPath = path.join(root, 'data', 'seeds.json');
+
+  let generatedAt = new Date().toISOString();
+  let liveRaw: RawEvent[] = [];
+  let seedRaw: RawEvent[] = [];
+
+  if (fs.existsSync(livePath)) {
+    const parsed = JSON.parse(fs.readFileSync(livePath, 'utf8'));
+    generatedAt = parsed.generatedAt || generatedAt;
+    liveRaw = Array.isArray(parsed.events) ? parsed.events : [];
+  }
+  if (fs.existsSync(seedsPath)) {
+    const parsed = JSON.parse(fs.readFileSync(seedsPath, 'utf8'));
+    seedRaw = Array.isArray(parsed.events) ? parsed.events : [];
+  }
+
+  // Repair Epic off-by-one alignment on live events
+  const repairedLive = repairEpicOffByOne(liveRaw);
+
+  // Merge seeds + live (dedup by link or id)
+  const combinedRaw = [...seedRaw, ...repairedLive];
+
+  // Cutoff: allow 1 day buffer for global timezones
+  const cutoff = new Date();
+  cutoff.setUTCHours(0, 0, 0, 0);
+  cutoff.setUTCDate(cutoff.getUTCDate() - 1);
+
+  const nowMs = Date.now();
+  const seenLinks = new Set<string>();
+  const seenSlugs = new Set<string>();
+  const items: EventItem[] = [];
+
+  for (const raw of combinedRaw) {
+    if (!raw || !raw.date || isJunkEvent(raw)) continue;
+    const d = new Date(`${raw.date}T12:00:00Z`);
+    if (isNaN(d.getTime()) || d < cutoff) continue;
+
+    const link = (raw.link || '').trim();
+    if (link && seenLinks.has(link)) continue;
+    if (link) seenLinks.add(link);
+
+    const { player, title, notes } = cleanPlayerAndTitle(raw);
+    const sport = normalizeSport(raw.sport);
+    const cat = CATEGORY_BY_KEY[sport];
+    const city = extractCity(raw.city || '', title, notes);
+    const venue = decodeEntities(raw.venue) || city || 'Venue TBA';
+    const { country, region } = inferCountryAndRegion(city);
+
+    // Build clean, descriptive, unique slug
+    const cityShort = city ? city.split(',')[0].trim() : '';
+    const baseSlug = slugify(`${player} ${cityShort} ${raw.date}`) || slugify(raw.id);
+    let slug = baseSlug;
+    let counter = 2;
+    while (seenSlugs.has(slug)) {
+      slug = `${baseSlug}-${counter++}`;
+    }
+    seenSlugs.add(slug);
+
+    const citySlug = city ? slugify(city.split(',')[0].trim()) : '';
+    const addedAt = raw.addedAt || generatedAt.slice(0, 10);
+    const isNew = nowMs - new Date(`${addedAt}T00:00:00Z`).getTime() < 5 * 86400000;
+    const isVerified = Boolean(raw.id && !raw.id.startsWith('live_') && !raw.id.startsWith('evt_'));
+
+    items.push({
+      id: raw.id,
+      slug,
+      player,
+      title,
+      sport,
+      categorySlug: cat.slug,
+      categoryLabel: cat.label,
+      date: raw.date,
+      endDate: raw.endDate,
+      time: raw.time,
+      venue,
+      city,
+      citySlug,
+      country,
+      region,
+      price: raw.price ? decodeEntities(raw.price) : undefined,
+      link,
+      notes: notes || `${player} — ${title}`,
+      source: decodeEntities(raw.source) || (link ? safeHost(link) : 'Verified Organizer'),
+      addedAt,
+      img: raw.img,
+      lang: raw.lang,
+      linkBroken: Boolean(raw.linkBroken),
+      noMG: Boolean(raw.noMG),
+      isNew,
+      isVerified,
+    });
+  }
+
+  // Sort chronologically by date asc, then player asc
+  items.sort((a, b) => a.date.localeCompare(b.date) || a.player.localeCompare(b.player));
+
+  // Group by category
+  const byCategory: Record<SportKey, EventItem[]> = {
+    soccer: [],
+    basketball: [],
+    baseball: [],
+    football: [],
+    wrestling: [],
+    celeb: [],
+    book: [],
+    other: [],
+  };
+  for (const e of items) {
+    byCategory[e.sport].push(e);
+  }
+
+  // Group by city (only valid cities)
+  const cityMap = new Map<string, CityGroup>();
+  for (const e of items) {
+    if (!e.city || !e.citySlug) continue;
+    const existing = cityMap.get(e.citySlug);
+    if (existing) {
+      existing.events.push(e);
+    } else {
+      cityMap.set(e.citySlug, {
+        name: e.city,
+        slug: e.citySlug,
+        country: e.country,
+        region: e.region,
+        events: [e],
+      });
+    }
+  }
+  const cities = [...cityMap.values()].sort(
+    (a, b) => b.events.length - a.events.length || a.name.localeCompare(b.name)
+  );
+
+  cachedBundle = {
+    generatedAt,
+    yearLabel: getDynamicYearLabel(),
+    currentYear: new Date().getFullYear(),
+    events: items,
+    cities,
+    byCategory,
+  };
+
+  return cachedBundle;
+}
+
+function safeHost(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return 'Verified Source';
+  }
+}
+
+export function formatEventDate(dateStr: string, timeStr?: string): string {
+  const d = new Date(`${dateStr}T12:00:00Z`);
+  if (isNaN(d.getTime())) return dateStr;
+  const formatted = d.toLocaleDateString('en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+  if (!timeStr) return formatted;
+  const [h, m] = timeStr.split(':').map(Number);
+  if (Number.isFinite(h) && Number.isFinite(m)) {
+    const period = h >= 12 ? 'PM' : 'AM';
+    const hr12 = h % 12 || 12;
+    return `${formatted} · ${hr12}:${String(m).padStart(2, '0')} ${period}`;
+  }
+  return formatted;
+}
+
+export function formatMonthHeading(dateStr: string): string {
+  const d = new Date(`${dateStr}T12:00:00Z`);
+  if (isNaN(d.getTime())) return 'Upcoming';
+  return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+}
+
+export function addUTM(url: string, player?: string): string {
+  if (!url || !url.startsWith('http')) return url;
+  if (/(instagram\.com|twitter\.com|x\.com|facebook\.com|tiktok\.com)/i.test(url)) return url;
+  const sep = url.includes('?') ? '&' : '?';
+  const content = player ? `&utm_content=${encodeURIComponent(player.slice(0, 60))}` : '';
+  return `${url}${sep}utm_source=meetandgreet.events&utm_medium=referral&utm_campaign=event_listing${content}`;
+}
+
+export function getInitials(name: string): string {
+  const parts = name
+    .replace(/[^a-zA-Z0-9\s]/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (parts.length === 0) return 'MG';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}

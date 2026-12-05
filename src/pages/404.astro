@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CATEGORIES } from '../lib/categories';
+import { getEventsBundle } from '../lib/events';
+
+const bundle = getEventsBundle();
+---
+
+<BaseLayout
+  title="Page Not Found | Meet & Greet Events"
+  description="This event may have already passed or moved. Browse upcoming sports and celebrity meet & greet events."
+  noindex={true}
+>
+  <div class="container" style="padding:64px 24px">
+    <div class="empty-state" style="max-width:640px;margin:0 auto">
+      <div style="font-size:2.4rem;font-weight:800;color:var(--accent);margin-bottom:8px">404</div>
+      <h1 style="font-size:1.5rem;margin-bottom:10px">Event or page not found</h1>
+      <p style="margin-bottom:24px">
+        Past events are automatically retired once their date passes. Browse {bundle.events.length} upcoming verified meet &amp; greets instead.
+      </p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:28px">
+        <a href="/" class="btn btn-primary">Browse All Upcoming Events</a>
+        <a href="/cities/" class="btn btn-secondary">Browse by City</a>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        {CATEGORIES.map((c) => (
+          <a href={`/category/${c.slug}/`} class="cat-badge" style={`--cat-color:${c.color};--cat-bg:${c.badgeBg}`}>
+            {c.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>

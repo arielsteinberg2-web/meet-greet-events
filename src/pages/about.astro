@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getEventsBundle } from '../lib/events';
+
+const bundle = getEventsBundle();
+const canonicalUrl = 'https://meetandgreet.events/about/';
+---
+
+<BaseLayout
+  title="About & Event Verification Process | Meet & Greet Events"
+  description="Learn how meetandgreet.events discovers, verifies, and updates athlete autograph signings, celebrity conventions, and fan meet & greet events worldwide."
+  canonical={canonicalUrl}
+>
+  <div class="container" style="max-width:860px">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <span aria-current="page">About</span>
+    </nav>
+
+    <section class="hero" style="padding-top:16px">
+      <h1>About <span class="accent">Meet &amp; Greet Events</span></h1>
+      <p class="hero-desc">
+        An independent, free-to-use directory built to help fans and collectors discover genuine in-person signings and appearances without sifting through dozens of fragmented promoter sites.
+      </p>
+    </section>
+
+    <article class="event-main-card" style="display:flex;flex-direction:column;gap:18px;margin-bottom:48px">
+      <div>
+        <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:6px">How We Source &amp; Verify Events</h2>
+        <p class="event-prose" style="margin-top:0">
+          Our automated discovery pipeline monitors official signing promoters, convention ticket stores, club websites, bookstores, and major ticketing APIs across North America, the UK, Europe, and Australia. Every listing must include a named guest or convention lineup, a confirmed date, and a direct link to the organizer’s page.
+        </p>
+      </div>
+
+      <div>
+        <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:6px">Weekly Link Health Checks</h2>
+        <p class="event-prose" style="margin-top:0">
+          Every week our automated link checker verifies every ticket URL in the database. Past events are automatically retired so you never waste time clicking expired listings.
+        </p>
+      </div>
+
+      <div>
+        <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:6px">Zero Middleman Fees</h2>
+        <p class="event-prose" style="margin-top:0">
+          We never resell tickets or add markups. Clicking “Get Tickets” takes you directly to the official organizer or authorized ticketing partner.
+        </p>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:8px">
+        <a href="/" class="btn btn-primary">Browse {bundle.events.length} Upcoming Events →</a>
+        <a href="/sources/" class="btn btn-secondary">View Monitored Organizers</a>
+        <button type="button" class="btn btn-ghost" data-open-modal="submitModal">Submit an Event</button>
+      </div>
+    </article>
+  </div>
+</BaseLayout>

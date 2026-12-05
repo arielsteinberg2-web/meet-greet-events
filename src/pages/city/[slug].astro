@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EventCard from '../../components/EventCard.astro';
+import { getEventsBundle, type CityGroup } from '../../lib/events';
+
+export function getStaticPaths() {
+  const bundle = getEventsBundle();
+  return bundle.cities.map((city) => ({
+    params: { slug: city.slug },
+    props: { city },
+  }));
+}
+
+interface Props {
+  city: CityGroup;
+}
+
+const { city } = Astro.props;
+const bundle = getEventsBundle();
+const canonicalUrl = `https://meetandgreet.events/city/${city.slug}/`;
+const otherCities = bundle.cities.filter((c) => c.slug !== city.slug).slice(0, 8);
+
+const pageTitle = `Meet & Greet Events in ${city.name} (${bundle.yearLabel}) — Autograph Signings & Photo Ops | meetandgreet.events`;
+const pageDesc = `Find ${city.events.length} verified upcoming athlete, WWE & celebrity meet and greet events, autograph signings, and fan conventions in ${city.name}.`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `Meet & Greet Events in ${city.name} (${bundle.yearLabel})`,
+    url: canonicalUrl,
+    description: pageDesc,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: city.events.length,
+      itemListElement: city.events.slice(0, 30).map((e, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `https://meetandgreet.events/events/${e.slug}/`,
+        name: `${e.player} — ${e.title}`,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://meetandgreet.events/' },
+      { '@type': 'ListItem', position: 2, name: 'Cities', item: 'https://meetandgreet.events/cities/' },
+      { '@type': 'ListItem', position: 3, name: city.name, item: canonicalUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDesc} canonical={canonicalUrl} jsonLd={jsonLd}>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <a href="/cities/">Cities</a>
+      <span class="sep">/</span>
+      <span aria-current="page">{city.name}</span>
+    </nav>
+
+    <section class="hero" style="padding-top:16px">
+      <div class="hero-top">
+        <div>
+          <div class="hero-eyebrow">
+            <span>{city.country} · {city.region}</span>
+          </div>
+          <h1>Meet &amp; Greet Events in <span class="accent">{city.name}</span></h1>
+          <p class="hero-desc">
+            {city.events.length} verified upcoming autograph signings, fan expos, and celebrity appearances scheduled in {city.name} for {bundle.yearLabel}.
+          </p>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric-pill">
+            <div class="metric-val">{city.events.length}</div>
+            <div class="metric-lbl">Upcoming in {city.name.split(',')[0]}</div>
+          </div>
+          <button
+            type="button"
+            class="btn btn-primary"
+            style="align-self:stretch"
+            data-open-modal="notifyModal"
+            data-notify-topic={`Events in ${city.name}`}
+          >
+            {city.name.split(',')[0]} Alerts
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" style="margin-top:8px">
+      <div class="events-grid">
+        {city.events.map((ev) => <EventCard event={ev} />)}
+      </div>
+    </section>
+
+    {otherCities.length > 0 && (
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>Explore Other Cities</h2>
+            <p>More active cities hosting upcoming meet &amp; greet events.</p>
+          </div>
+          <a href="/cities/" class="section-link">All cities →</a>
+        </div>
+        <div class="hub-grid">
+          {otherCities.map((c) => (
+            <a href={`/city/${c.slug}/`} class="hub-card">
+              <div class="hub-card-top">
+                <span class="hub-title">{c.name}</span>
+                <span class="hub-count">{c.events.length}</span>
+              </div>
+              <span class="hub-sub">{c.country} · {c.region}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>

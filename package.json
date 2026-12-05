@@ -1,9 +1,17 @@
 {
   "name": "meet-greet-events",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "private": true,
   "scripts": {
-    "update": "node scripts/update-events.js"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "update": "node scripts/update-events.js",
+    "check:links": "node scripts/check-links.js",
+    "ping:indexnow": "node scripts/ping-indexnow.js"
+  },
+  "dependencies": {
+    "astro": "^5.7.0"
   }
 }

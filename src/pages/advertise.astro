@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CATEGORIES } from '../lib/categories';
+import { getEventsBundle } from '../lib/events';
+
+const bundle = getEventsBundle();
+const canonicalUrl = 'https://meetandgreet.events/advertise/';
+---
+
+<BaseLayout
+  title="Advertise & Sponsorships — Meet & Greet Events Media Kit"
+  description="Reach high-intent sports fans, autograph collectors, and convention attendees. Sponsor featured listings, category pages, or event alerts on meetandgreet.events."
+  canonical={canonicalUrl}
+>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <span aria-current="page">Advertise</span>
+    </nav>
+
+    <section class="hero" style="padding-top:16px">
+      <div class="hero-top">
+        <div>
+          <div class="hero-eyebrow"><span>Media Kit &amp; Partnerships</span></div>
+          <h1>Reach Sports &amp; Pop-Culture Fans <span class="accent">Who Show Up</span></h1>
+          <p class="hero-desc">
+            Visitors to meetandgreet.events are actively researching real upcoming signings, photo ops, and VIP experiences — high intent and ready to buy tickets.
+          </p>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric-pill">
+            <div class="metric-val">{bundle.events.length}+</div>
+            <div class="metric-lbl">Live Listings</div>
+          </div>
+          <div class="metric-pill">
+            <div class="metric-val">{CATEGORIES.length}</div>
+            <div class="metric-lbl">Verticals</div>
+          </div>
+          <div class="metric-pill">
+            <div class="metric-val">{bundle.cities.length}+</div>
+            <div class="metric-lbl">Active Cities</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" style="margin-top:12px">
+      <div class="section-head">
+        <div>
+          <h2>Sponsorship &amp; Placement Options</h2>
+          <p>Clean, high-visibility native placements built for promoters, card shops, ticketing platforms, and memorabilia brands.</p>
+        </div>
+      </div>
+
+      <div class="hub-grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">
+        <div class="hub-card" style="padding:22px;gap:8px">
+          <span class="badge-new" style="align-self:flex-start">FEATURED</span>
+          <h3 class="hub-title" style="font-size:1.05rem">Featured Event Spotlight</h3>
+          <p class="hub-sub" style="line-height:1.55">
+            Pin your autograph signing, fan expo, or legends dinner at the top of the homepage and its category &amp; city pages with direct ticket tracking.
+          </p>
+          <div style="margin-top:auto;padding-top:10px;font-weight:800;color:var(--accent)">From $200 / month</div>
+        </div>
+
+        <div class="hub-card" style="padding:22px;gap:8px">
+          <span class="badge-new" style="align-self:flex-start">CATEGORY</span>
+          <h3 class="hub-title" style="font-size:1.05rem">Category Sponsor</h3>
+          <p class="hub-sub" style="line-height:1.55">
+            Exclusive sponsorship across a dedicated vertical (Soccer, NBA, NFL, Baseball, Wrestling, or Celebrity) with branded header and call-to-action.
+          </p>
+          <div style="margin-top:auto;padding-top:10px;font-weight:800;color:var(--accent)">From $300 / month</div>
+        </div>
+
+        <div class="hub-card" style="padding:22px;gap:8px">
+          <span class="badge-new" style="align-self:flex-start">CUSTOM</span>
+          <h3 class="hub-title" style="font-size:1.05rem">Affiliate &amp; Organizer Feed</h3>
+          <p class="hub-sub" style="line-height:1.55">
+            Automated direct feed ingestion for your entire signing calendar plus dedicated event landing pages indexed on Google &amp; Bing.
+          </p>
+          <div style="margin-top:auto;padding-top:10px;font-weight:800;color:var(--accent)">Custom partnership</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="contact" style="max-width:600px">
+      <div class="event-main-card">
+        <h2 style="font-size:1.2rem;font-weight:800;margin-bottom:6px">Get in Touch</h2>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:18px">
+          Tell us about your event or brand and we’ll respond within 24 hours.
+        </p>
+        <form id="adForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="ad-name">Your Name *</label>
+              <input id="ad-name" class="field" required placeholder="Jane Smith" />
+            </div>
+            <div class="form-group">
+              <label for="ad-company">Company / Brand *</label>
+              <input id="ad-company" class="field" required placeholder="e.g. Fanatics, Fiterman Sports" />
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="ad-email">Email *</label>
+              <input id="ad-email" type="email" class="field" required placeholder="jane@company.com" />
+            </div>
+            <div class="form-group">
+              <label for="ad-format">Placement</label>
+              <select id="ad-format" class="field">
+                <option value="Featured Event Spotlight">Featured Event Spotlight</option>
+                <option value="Category Sponsor">Category Sponsor</option>
+                <option value="Affiliate & Organizer Feed">Affiliate &amp; Organizer Feed</option>
+                <option value="Custom Partnership">Custom Partnership</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="ad-msg">Message</label>
+            <textarea id="ad-msg" class="field" placeholder="Tell us about your upcoming events or goals…"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;padding:12px">Send Inquiry</button>
+          <div class="form-status" id="adStatus"></div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('adForm');
+      if (!form) return;
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var status = document.getElementById('adStatus');
+        var btn = form.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        status.textContent = 'Sending…';
+        try {
+          await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              access_key: '709e5197-368c-4e11-8de9-efd273a85b18',
+              subject: '[meetandgreet.events] Ad Inquiry from ' + document.getElementById('ad-company').value.trim(),
+              message:
+                'Name: ' + document.getElementById('ad-name').value.trim() +
+                '\nCompany: ' + document.getElementById('ad-company').value.trim() +
+                '\nEmail: ' + document.getElementById('ad-email').value.trim() +
+                '\nPlacement: ' + document.getElementById('ad-format').value +
+                '\n\n' + document.getElementById('ad-msg').value.trim(),
+            }),
+          });
+          status.textContent = 'Received! We will reply within 24 hours.';
+          form.reset();
+        } catch (err) {
+          status.textContent = 'Error sending inquiry — please email hello@meetandgreet.events.';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</BaseLayout>

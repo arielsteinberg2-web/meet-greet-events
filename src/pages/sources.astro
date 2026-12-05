@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ORGANIZER_SOURCES } from '../lib/sources';
+import { CATEGORY_BY_KEY } from '../lib/categories';
+
+const canonicalUrl = 'https://meetandgreet.events/sources/';
+---
+
+<BaseLayout
+  title="Trusted Meet & Greet Organizers & Autograph Promoters | Meet & Greet Events"
+  description="Directory of verified sports autograph signing promoters, celebrity convention organizers, and official ticketing platforms monitored by meetandgreet.events."
+  canonical={canonicalUrl}
+>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <span aria-current="page">Organizers &amp; Sources</span>
+    </nav>
+
+    <section class="hero" style="padding-top:16px">
+      <h1>Trusted <span class="accent">Organizers &amp; Promoters</span></h1>
+      <p class="hero-desc">
+        We continuously monitor these official sports promoters, celebrity conventions, bookstores, and ticketing platforms to surface confirmed public meet &amp; greets.
+      </p>
+    </section>
+
+    <div class="hub-grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:48px">
+      {ORGANIZER_SOURCES.map((src) => (
+        <a href={src.url} target="_blank" rel="noopener noreferrer" class="hub-card" style="gap:8px;padding:18px">
+          <div class="hub-card-top">
+            <span class="hub-title">{src.name}</span>
+            <span class="hub-count">{src.region}</span>
+          </div>
+          <p class="hub-sub" style="line-height:1.55">{src.description}</p>
+          <div class="card-badges" style="margin-top:auto">
+            {src.categories.map((k) => (
+              <span class="cat-badge" style={`--cat-color:${CATEGORY_BY_KEY[k].color};--cat-bg:${CATEGORY_BY_KEY[k].badgeBg}`}>
+                {CATEGORY_BY_KEY[k].label}
+              </span>
+            ))}
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

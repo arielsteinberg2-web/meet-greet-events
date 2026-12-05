@@ -1,0 +1,18 @@
+{
+  "events": [
+    {
+      "id": "gfcc1",
+      "sport": "celeb",
+      "player": "Film & TV Celebrities — German Film & Comic Con Dortmund",
+      "title": "German Film & Comic Con Dortmund",
+      "date": "2026-12-05",
+      "time": "10:00",
+      "venue": "Messe Dortmund",
+      "city": "Dortmund, Germany",
+      "link": "https://germanfilmcomiccon.com/en/home/",
+      "notes": "Dec 5–6 2026 (Sat 10am–6pm, Sun 10am–5pm). Celebrity guests appear both days for autographs, selfies/photos, and Q&A panels. Autographs and photo ops are paid add-ons on site.",
+      "source": "germanfilmcomiccon.com",
+      "addedAt": "2026-11-15"
+    }
+  ]
+}

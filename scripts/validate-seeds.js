@@ -1,40 +1,39 @@
 #!/usr/bin/env node
 /**
  * validate-seeds.js
- * Scans index.html SEEDS for events with past dates and warns loudly.
- * Runs in GitHub Actions before update-events.js so stale seeds are caught early.
+ * Scans data/seeds.json for events with past dates and fails if any exist.
  */
 
-import { readFileSync } from 'fs';
+import { readFileSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const html = readFileSync(join(__dirname, '../index.html'), 'utf8');
+const seedsPath = join(__dirname, '../data/seeds.json');
+
+if (!existsSync(seedsPath)) {
+  console.log('No data/seeds.json found — skipping.');
+  process.exit(0);
+}
+
+const data = JSON.parse(readFileSync(seedsPath, 'utf8'));
+const events = Array.isArray(data.events) ? data.events : [];
 
 const today = new Date();
 today.setHours(0, 0, 0, 0);
 
-// Extract all id + date pairs from SEEDS
-const seedPattern = /id:'([^']+)'[^}]*?date:'(\d{4}-\d{2}-\d{2})'/gs;
-const past = [];
-let match;
-
-while ((match = seedPattern.exec(html)) !== null) {
-  const [, id, date] = match;
-  const d = new Date(date + 'T00:00:00');
-  if (!isNaN(d) && d < today) {
-    past.push({ id, date });
-  }
-}
+const past = events.filter((e) => {
+  const d = new Date(`${e.date}T00:00:00`);
+  return !isNaN(d.getTime()) && d < today;
+});
 
 if (past.length === 0) {
-  console.log('✅ All seed events are present or future.');
+  console.log('All seed events are present or future.');
 } else {
-  console.warn(`\n⚠️  ${past.length} SEED EVENT(S) WITH PAST DATES DETECTED:\n`);
-  for (const { id, date } of past) {
-    console.warn(`   id:'${id}'  date:'${date}'`);
+  console.warn(`\n${past.length} SEED EVENT(S) WITH PAST DATES DETECTED:\n`);
+  for (const e of past) {
+    console.warn(`   id:'${e.id}' date:'${e.date}' (${e.player})`);
   }
-  console.warn('\n   → Remove or update these seeds in index.html\n');
-  process.exit(1); // Fail the workflow so it gets noticed
+  console.warn('\n   -> Remove or update these seeds in data/seeds.json\n');
+  process.exit(1);
 }

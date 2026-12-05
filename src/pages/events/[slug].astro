@@ -1,0 +1,288 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EventCard from '../../components/EventCard.astro';
+import { CATEGORY_BY_KEY } from '../../lib/categories';
+import { addUTM, formatEventDate, getEventsBundle, getInitials, type EventItem } from '../../lib/events';
+
+export function getStaticPaths() {
+  const bundle = getEventsBundle();
+  return bundle.events.map((event) => ({
+    params: { slug: event.slug },
+    props: { event },
+  }));
+}
+
+interface Props {
+  event: EventItem;
+}
+
+const { event } = Astro.props;
+const bundle = getEventsBundle();
+const cat = CATEGORY_BY_KEY[event.sport];
+const hasLink = event.link.startsWith('http');
+const ticketHref = hasLink ? addUTM(event.link, event.player) : '';
+const canonicalUrl = `https://meetandgreet.events/events/${event.slug}/`;
+const formattedDate = formatEventDate(event.date, event.time);
+
+// Related events: same city first, then same category
+const sameCity = event.citySlug
+  ? bundle.events.filter((e) => e.id !== event.id && e.citySlug === event.citySlug).slice(0, 6)
+  : [];
+const sameCategory = bundle.events
+  .filter((e) => e.id !== event.id && e.sport === event.sport && !sameCity.some((c) => c.id === e.id))
+  .slice(0, 6);
+
+const pageTitle = `${event.player} Meet & Greet${event.city ? ` in ${event.city}` : ''} (${formattedDate}) | Meet & Greet Events`;
+const pageDesc = `Official details for ${event.player} — ${event.title} on ${formattedDate} at ${event.venue}${event.city ? `, ${event.city}` : ''}. Get tickets, venue info, and add to calendar.`;
+
+const eventSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': cat.schemaType,
+  name: `${event.player} — ${event.title}`,
+  startDate: event.time ? `${event.date}T${event.time}:00` : event.date,
+  ...(event.endDate ? { endDate: event.endDate } : {}),
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  image: [event.img || 'https://meetandgreet.events/og-image.png'],
+  description: event.notes || pageDesc,
+  url: canonicalUrl,
+  performer: {
+    '@type': 'Person',
+    name: event.player,
+  },
+  location: {
+    '@type': 'Place',
+    name: event.venue,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: event.city || event.venue,
+      addressCountry: event.country,
+    },
+  },
+  organizer: {
+    '@type': 'Organization',
+    name: event.source,
+    ...(hasLink ? { url: event.link } : {}),
+  },
+};
+
+if (hasLink) {
+  eventSchema.offers = {
+    '@type': 'Offer',
+    url: event.link,
+    availability: event.linkBroken ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+  };
+}
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://meetandgreet.events/' },
+    { '@type': 'ListItem', position: 2, name: cat.label, item: `https://meetandgreet.events/category/${cat.slug}/` },
+    ...(event.citySlug
+      ? [{ '@type': 'ListItem', position: 3, name: event.city, item: `https://meetandgreet.events/city/${event.citySlug}/` }]
+      : []),
+    { '@type': 'ListItem', position: event.citySlug ? 4 : 3, name: event.player, item: canonicalUrl },
+  ],
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDesc}
+  canonical={canonicalUrl}
+  ogImage={event.img || 'https://meetandgreet.events/og-image.png'}
+  ogType="article"
+  jsonLd={[eventSchema, breadcrumbSchema]}
+>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <a href={`/category/${cat.slug}/`}>{cat.label}</a>
+      {event.citySlug && (
+        <>
+          <span class="sep">/</span>
+          <a href={`/city/${event.citySlug}/`}>{event.city}</a>
+        </>
+      )}
+      <span class="sep">/</span>
+      <span aria-current="page">{event.player}</span>
+    </nav>
+
+    <div class="event-hero">
+      <article class="event-main-card" style={`border-top:3px solid ${cat.color}`}>
+        <div class="event-main-head">
+          <div class="avatar" style={`--cat-color:${cat.color}`}>
+            {event.img ? (
+              <img
+                src={event.img}
+                alt={event.player}
+                referrerpolicy="no-referrer"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+              />
+            ) : null}
+            <span class="avatar-initials" style={event.img ? 'display:none' : 'display:flex'}>
+              {getInitials(event.player)}
+            </span>
+          </div>
+
+          <div>
+            <div class="card-badges" style="margin-top:0;margin-bottom:8px">
+              <a href={`/category/${cat.slug}/`} class="cat-badge" style={`--cat-color:${cat.color};--cat-bg:${cat.badgeBg}`}>
+                {cat.label}
+              </a>
+              {event.isNew && <span class="badge-new">NEW</span>}
+              {event.isVerified && <span class="badge-verified">✓ Verified Organizer</span>}
+            </div>
+            <h1>{event.player}</h1>
+            <p class="event-subtitle-lg">{event.title}</p>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="info-box-lbl">Date &amp; Time</div>
+            <div class="info-box-val">{formattedDate}</div>
+            <span class="countdown-pill" data-countdown={event.date}>Upcoming</span>
+          </div>
+
+          <div class="info-box">
+            <div class="info-box-lbl">Venue</div>
+            <div class="info-box-val">{event.venue}</div>
+            {event.city && (
+              <span class="detail-sub">
+                {event.citySlug ? <a href={`/city/${event.citySlug}/`}>{event.city}</a> : event.city}
+              </span>
+            )}
+          </div>
+
+          <div class="info-box">
+            <div class="info-box-lbl">Organizer / Source</div>
+            <div class="info-box-val">{event.source}</div>
+            <span class="detail-sub">{event.country}</span>
+          </div>
+
+          {event.price && (
+            <div class="info-box">
+              <div class="info-box-lbl">Pricing</div>
+              <div class="info-box-val" style="color:var(--accent)">{event.price}</div>
+            </div>
+          )}
+        </div>
+
+        <h2 style="font-size:1.05rem;font-weight:800;margin-top:8px">Event Overview</h2>
+        <p class="event-prose">
+          {event.notes}
+        </p>
+        <p class="event-prose">
+          This {cat.label.toLowerCase()} appearance is scheduled for <strong>{formattedDate}</strong> at{' '}
+          <strong>{event.venue}</strong>{event.city ? ` in ${event.city}` : ''}. Always confirm final session times,
+          autograph item pricing, and photo op rules directly on the organizer’s official ticket page before traveling.
+        </p>
+      </article>
+
+      <aside class="event-side-card">
+        <h2>Tickets &amp; Actions</h2>
+        <div class="side-stack">
+          {hasLink && !event.linkBroken ? (
+            <a
+              href={ticketHref}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              class="btn btn-primary"
+              style="width:100%;padding:12px 16px;font-size:0.92rem"
+            >
+              Register / Get Tickets →
+            </a>
+          ) : (
+            <button type="button" class="btn btn-secondary" disabled style="width:100%">
+              {event.linkBroken ? 'Ticket Link Unavailable' : 'Ticket Link TBA'}
+            </button>
+          )}
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            style="width:100%"
+            data-cal-player={event.player}
+            data-cal-date={event.date}
+            data-cal-time={event.time || ''}
+            data-cal-venue={event.venue}
+            data-cal-city={event.city}
+            data-cal-notes={event.notes}
+            data-cal-url={canonicalUrl}
+          >
+            + Add to Calendar
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            style="width:100%"
+            data-share-title={`${event.player} — ${event.title}`}
+            data-share-url={canonicalUrl}
+            data-share-date={formattedDate}
+            data-share-loc={[event.venue, event.city].filter(Boolean).join(', ')}
+          >
+            Copy / Share Event Link
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-ghost"
+            style="width:100%"
+            data-open-modal="notifyModal"
+            data-notify-topic={event.player}
+          >
+            Get Alerts for {event.player}
+          </button>
+
+          <button
+            type="button"
+            class="reset-btn"
+            style="margin-top:4px;color:var(--text-faint);font-weight:600;text-align:center"
+            data-report-event={`${event.player} (${event.date})`}
+          >
+            Report outdated or incorrect info
+          </button>
+        </div>
+
+        <p class="side-note">
+          Meet &amp; Greet Events is an independent directory. Tickets are sold directly by {event.source}; we do not charge booking fees.
+        </p>
+      </aside>
+    </div>
+
+    {sameCity.length > 0 && (
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>More Meet &amp; Greets in {event.city}</h2>
+            <p>Other upcoming signings and appearances happening in the same city.</p>
+          </div>
+          <a href={`/city/${event.citySlug}/`} class="section-link">All {event.city} events →</a>
+        </div>
+        <div class="events-grid">
+          {sameCity.map((ev) => <EventCard event={ev} />)}
+        </div>
+      </section>
+    )}
+
+    {sameCategory.length > 0 && (
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>More {cat.label} Meet &amp; Greet Events</h2>
+            <p>Explore other verified upcoming appearances in {cat.label}.</p>
+          </div>
+          <a href={`/category/${cat.slug}/`} class="section-link">All {cat.label} events →</a>
+        </div>
+        <div class="events-grid">
+          {sameCategory.map((ev) => <EventCard event={ev} />)}
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>

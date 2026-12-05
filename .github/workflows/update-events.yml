@@ -2,14 +2,14 @@ name: Auto-update meet and greet events
 
 on:
   schedule:
-    - cron: '0 10 5,10,15,20,25,30 * *'   # days 5,10,15,20,25,30 — ~6 runs/month, ~79 SerpAPI queries/key (budget: 4 keys x 100/month)
-  workflow_dispatch:          # also allows manual trigger from GitHub Actions tab
+    - cron: '0 10 5,10,15,20,25,30 * *'   # days 5,10,15,20,25,30 — ~6 runs/month
+  workflow_dispatch:
 
 jobs:
   update:
     runs-on: ubuntu-latest
     permissions:
-      contents: write         # needed to push the updated JSON
+      contents: write
 
     steps:
       - name: Checkout repo
@@ -19,11 +19,15 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci || npm install
 
       - name: Auto-remove past seeds
         run: node scripts/clean-seeds.js
 
-      - name: Validate seed dates (fail if any seeds are in the past)
+      - name: Validate seed dates
         run: node scripts/validate-seeds.js
 
       - name: Run update script
@@ -39,22 +43,21 @@ jobs:
           SCRAPERAPI_KEY: ${{ secrets.SCRAPERAPI_KEY }}
           TM_API_KEY:     ${{ secrets.TM_API_KEY }}
 
-      - name: Inject static HTML + update sitemap lastmod
-        run: node scripts/inject-static-html.js
+      - name: Build Astro site (verify & generate sitemap for IndexNow)
+        run: npm run build
 
-      - name: Ping IndexNow (Bing, Yandex, DuckDuckGo)
-        run: |
-          curl -s "https://api.indexnow.org/indexnow?url=https%3A%2F%2Fmeetandgreet.events%2F&key=0933d461e362695c1ee02c77b16a950a" && echo "IndexNow pinged"
-
-      - name: Commit and push if changed
+      - name: Commit and push updated data
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/live-events.json index.html sitemap.xml
+          git add data/live-events.json data/seeds.json
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore: auto-update live events + static HTML $(date -u +%Y-%m-%dT%H:%MZ)"
+            git commit -m "chore: auto-update live events $(date -u +%Y-%m-%dT%H:%MZ)"
             git pull --rebase
             git push
           fi
+
+      - name: Ping IndexNow with all sitemap URLs
+        run: node scripts/ping-indexnow.js
