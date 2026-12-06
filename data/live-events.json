@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T01:36:57.502Z",
+  "generatedAt": "2026-12-06T16:58:25.889Z",
   "count": 746,
   "events": [
     {
@@ -555,38 +555,6 @@
       "source": "eventbrite.de",
       "addedAt": "2026-12-05",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Ewan_McGregor_-_Los_Angeles_Comic_Con_2024.jpg/330px-Ewan_McGregor_-_Los_Angeles_Comic_Con_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "id": "fane__bear_grylls",
-      "player": "Bear Grylls",
-      "title": "Bear Grylls — Live UK Tour (Fane)",
-      "sport": "book",
-      "date": "2026-12-06",
-      "endDate": "2027-03-14",
-      "venue": "UK Theatre Tour (Multiple Venues)",
-      "city": "London, UK",
-      "price": "from &pound;42.00 - &pound;77.00",
-      "link": "https://www.fane.co.uk/bear-grylls",
-      "notes": "Buy face value Bear Grylls tickets from Fane, a primary ticket agent for Bear Grylls. View tour dates, event details and more.",
-      "source": "fane.co.uk",
-      "addedAt": "2026-12-05",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Coventry_Scouts_groups_have_a_visit_from_Bear_Grylls.jpg/330px-Coventry_Scouts_groups_have_a_visit_from_Bear_Grylls.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "id": "fane__judi_dench",
-      "player": "Judi Dench: Is It Too Late to Make a Run for It?",
-      "title": "Judi Dench: Is It Too Late to Make a Run for It? — Live UK Tour (Fane)",
-      "sport": "book",
-      "date": "2026-12-06",
-      "endDate": "2027-01-23",
-      "venue": "UK Theatre Tour (Multiple Venues)",
-      "city": "London, UK",
-      "price": "from &pound;47.00 - &pound;174.00",
-      "link": "https://www.fane.co.uk/judi-dench",
-      "notes": "In this intimate, joyful, and utterly disarming evening, Judi Dench joins her friend and writing partner Brendan O'Hea in conversation about her extraordinary new memoir—over ninety years in the making, and unlike anything she has shared before.",
-      "source": "fane.co.uk",
-      "addedAt": "2026-12-05",
-      "img": "https://fane-9a2.kxcdn.com/static_fane/images/campaign/820x500/judi_dench_is_it_too_late_to_make_a_run_for_it_-7775540433.jpg"
     },
     {
       "id": "fane__kermode_and_mayo",
@@ -5747,6 +5715,21 @@
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Tom_Kenny_by_Gage_Skidmore_2.jpg/330px-Tom_Kenny_by_Gage_Skidmore_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
+      "id": "fane__judi_dench",
+      "player": "Judi Dench: Is It Too Late to Make a Run for It?",
+      "title": "Judi Dench: Is It Too Late to Make a Run for It? — Live UK Tour (Fane)",
+      "sport": "book",
+      "date": "2027-01-23",
+      "venue": "UK Theatre Tour (Multiple Venues)",
+      "city": "London, UK",
+      "price": "from &pound;81.55 - &pound;109.50",
+      "link": "https://www.fane.co.uk/judi-dench",
+      "notes": "In this intimate, joyful, and utterly disarming evening, Judi Dench joins her friend and writing partner Brendan O'Hea in conversation about her extraordinary new memoir—over ninety years in the making, and unlike anything she has shared before.",
+      "source": "fane.co.uk",
+      "addedAt": "2026-12-05",
+      "img": "https://fane-9a2.kxcdn.com/static_fane/images/campaign/820x500/judi_dench_is_it_too_late_to_make_a_run_for_it_-7775540433.jpg"
+    },
+    {
       "id": "ss_an_evening_with_manchester_united_legends_95_96_double_w",
       "player": "Manchester United Legends",
       "title": "An Evening with Manchester United Legends - 95/96 Double Winners Reunion - 23rd Jan 2027 - Hull",
@@ -8587,6 +8570,21 @@
       "source": "ticketmaster.com (Discovery API)",
       "addedAt": "2026-12-05",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/JIAYOU.png/330px-JIAYOU.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "fane__bear_grylls",
+      "player": "Bear Grylls",
+      "title": "Bear Grylls — Live UK Tour (Fane)",
+      "sport": "book",
+      "date": "2027-03-14",
+      "venue": "UK Theatre Tour (Multiple Venues)",
+      "city": "London, UK",
+      "price": "from &pound;43.00 - &pound;77.00",
+      "link": "https://www.fane.co.uk/bear-grylls",
+      "notes": "Buy face value Bear Grylls tickets from Fane, a primary ticket agent for Bear Grylls. View tour dates, event details and more.",
+      "source": "fane.co.uk",
+      "addedAt": "2026-12-05",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Coventry_Scouts_groups_have_a_visit_from_Bear_Grylls.jpg/330px-Coventry_Scouts_groups_have_a_visit_from_Bear_Grylls.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "id": "fane__beau_miles",
