@@ -56,23 +56,27 @@ export const CATEGORIES: CategoryMeta[] = [
     slug: 'basketball',
     label: 'Basketball',
     shortLabel: 'Basketball',
-    headline: 'NBA & Basketball Meet & Greet Events',
-    seoTitle: 'NBA & Basketball Player Autograph Signings & Meet & Greets',
+    headline: 'NBA Meet & Greets & Basketball Player Signings',
+    seoTitle: 'NBA Meet & Greets — Meet NBA Players & Autograph Signings',
     seoDescription:
-      'Browse upcoming NBA and basketball player autograph signings, card shows, store appearances, and VIP meet & greet experiences.',
+      'Find upcoming NBA meet and greets, NBA player autograph signings, WNBA appearances, NBA Experiences VIP packages, and basketball fan fests across the US.',
     intro:
-      'Track confirmed NBA and WNBA public autograph signings, major collector expos like Fanatics Fest and NSCC, flagship sneaker-store appearances, and regional card shows.',
+      'Track verified NBA meet and greets, public NBA player autograph signings, WNBA appearances, official NBA Experiences VIP packages, Chicago Sports Spectacular, Fanatics Fest, and sneaker-store pop-ups.',
     color: '#ff6d00',
     badgeBg: 'rgba(255, 109, 0, 0.14)',
     schemaType: 'SportsEvent',
     faqs: [
       {
-        q: 'Where do NBA players host public autograph signings?',
-        a: 'Major public NBA signings happen through promoters like Fiterman Sports, Crave The Auto, Big Horn Autographs, Fanatics Fest, and sports card expos across the US.',
+        q: 'How can I meet NBA players in person?',
+        a: 'Fans can meet NBA players through official NBA Experiences VIP packages (All-Star Weekend, NBA Cup, Draft, Global Games), major US collector expos (Chicago Sports Spectacular, Fanatics Fest, NSCC), regional sports memorabilia shops, and sneaker-store pop-ups.',
       },
       {
-        q: 'How much is an NBA autograph signing ticket?',
-        a: 'Autograph tickets generally range from $40–$120 for active role players and rising stars to $150–$400+ for Hall of Famers and All-Stars, with photo ops and inscriptions available as add-ons.',
+        q: 'Where do NBA players host public autograph signings?',
+        a: 'Public NBA player autograph signings happen regularly through Chicago Sports Spectacular, Fiterman Sports, Crave The Auto, TSE Buffalo, Fanatics Fest, and local hobby shops across the US.',
+      },
+      {
+        q: 'How much is an NBA player meet and greet or autograph ticket?',
+        a: 'NBA autograph tickets generally range from $40–$120 for active players and rising stars to $150–$400+ for Hall of Famers and All-Stars, with photo ops and inscriptions available as add-ons.',
       },
     ],
   },

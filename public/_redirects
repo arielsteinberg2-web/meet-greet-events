@@ -4,3 +4,7 @@
 /logo-v3.png /logo.png 301
 /favicon-32v4.png /favicon-32.png 301
 /favicon-180v4.png /favicon-180.png 301
+/nba-meet-and-greets /category/basketball/ 301
+/nba-meet-and-greets/ /category/basketball/ 301
+/nba /category/basketball/ 301
+/nba/ /category/basketball/ 301

@@ -52,7 +52,11 @@ const IG_DAILY_QUERIES = [
     hintSport: 'celeb',
   },
   {
-    q: 'site:instagram.com/p/ ("meet & greet" OR "autograph signing" OR "photo op") (NBA OR NFL OR MLB OR NHL OR WWE OR UFC OR boxing)',
+    q: 'site:instagram.com/p/ ("meet & greet" OR "autograph signing" OR "in-store" OR "photo op") (NBA OR WNBA OR Lakers OR Celtics OR Knicks OR Bulls OR Warriors OR Heat OR "NBA Store")',
+    hintSport: 'basketball',
+  },
+  {
+    q: 'site:instagram.com/p/ ("meet & greet" OR "autograph signing" OR "photo op") (NFL OR MLB OR NHL OR WWE OR UFC OR boxing)',
     hintSport: null,
   },
   {
@@ -95,6 +99,9 @@ const HIGH_SIGNAL_IG_HANDLES = [
   { handle: 'complexcon',          sport: 'celeb' },
   { handle: 'vipnation',           sport: 'celeb' },
   { handle: 'nbastore',            sport: 'basketball' },
+  { handle: 'nbaexperiences',      sport: 'basketball' },
+  { handle: 'wnba',                sport: 'basketball' },
+  { handle: 'chicagosportsspectacular', sport: 'basketball' },
   { handle: 'fanaticsfest',        sport: null },
   { handle: 'cravetheauto',        sport: null },
   { handle: 'mondadoristore',      sport: 'celeb' },

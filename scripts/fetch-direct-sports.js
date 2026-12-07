@@ -110,11 +110,11 @@ function parseMonthDayYear(text) {
 function classifyByHeadliner(player, rawTitle, meta = '', fallback = null) {
   const head = `${player} ${rawTitle}`;
   // 1. Combat sports: Boxing, UFC, MMA & Pro Wrestling
-  if (/\b(wwe|aew|tna|wrestl(?:er|ing)|pro\s+wrestling|boxing|boxer|heavyweight|ufc|mma|mike\s+tyson|floyd\s+mayweather|joe\s+calzaghe|frank\s+bruno|nigel\s+benn|carl\s+froch|carl\s+frampton|leigh\s+wood|gerry\s+cooney|thiago\s+alves|bill\s+goldberg|ted\s+dibiase|kane\b.*nitro|demolition|victoria\s+professional\s+wrestler)\b/i.test(head)) {
+  if (/\b(wwe|aew|tna|wrestl(?:er|ing)|pro\s+wrestling|boxing|boxer|heavyweight|ufc|mma|mike\s+tyson|floyd\s+mayweather|joe\s+calzaghe|frank\s+bruno|nigel\s+benn|carl\s+froch|carl\s+frampton|leigh\s+wood|gerry\s+cooney|thiago\s+alves|bill\s+goldberg|ted\s+dibiase|jerry\s+lawler|kane\b.*nitro|demolition|victoria\s+professional\s+wrestler)\b/i.test(head)) {
     return 'wrestling';
   }
   // 2. NHL Hockey (check BEFORE soccer so "New York Rangers" never matches Rangers FC)
-  if (/\b(nhl|hockey|new\s+york\s+rangers|boston\s+bruins|minnesota\s+wild|detroit\s+red\s+wings|buffalo\s+sabres|tampa\s+bay\s+lightning|washington\s+capitals|new\s+jersey\s+devils|minnesota\s+north\s+stars|stanley\s+cup|henrik\s+lundqvist|andrei\s+vasilevskiy|billy\s+smith|dino\s+ciccarelli|grace\s+zumwinkle|jesper\s+wallstedt|joel\s+eriksson\s+ek|ilya\s+mikheyev|moritz\s+seider|tage\s+thompson|gerry\s+cheevers|terry\s+o'reilly)\b/i.test(head)) {
+  if (/\b(nhl|hockey|new\s+york\s+rangers|boston\s+bruins|minnesota\s+wild|detroit\s+red\s+wings|buffalo\s+sabres|tampa\s+bay\s+lightning|washington\s+capitals|new\s+jersey\s+devils|minnesota\s+north\s+stars|stanley\s+cup|henrik\s+lundqvist|andrei\s+vasilevskiy|billy\s+smith|dino\s+ciccarelli|grace\s+zumwinkle|jesper\s+wallstedt|joel\s+eriksson\s+ek|ilya\s+mikheyev|moritz\s+seider|tage\s+thompson|gerry\s+cheevers|terry\s+o'reilly|theo\s+fleury|jeremy\s+roenick|ed\s+belfour|chris\s+chelios|bobby\s+hull)\b/i.test(head)) {
     return 'hockey';
   }
   // 2b. Rugby / Motorsports -> other sports
@@ -134,15 +134,15 @@ function classifyByHeadliner(player, rawTitle, meta = '', fallback = null) {
     return 'book';
   }
   // 6. Basketball (NBA / WNBA / NCAA)
-  if (/\b(nba|wnba|basketball|baloncesto|basket\b|bulls|lakers|celtics|knicks|76ers|sixers|nuggets|pistons|nets|heat|warriors|bucks|spurs|cavaliers|timberwolves|slam\s+dunk|wildcats|terrapins|dennis\s+rodman|allen\s+iverson|kevin\s+mchale|robert\s+parish|will\s+perdue|cedric\s+maxwell|dee\s+brown|kenny\s+anderson|derek\s+anderson|joe\s+smith|trevon\s+brazile|evan\s+mobley|larry\s+bird|austin\s+reaves|ralph\s+sampson|rick\s+barry|rudy\s+tomjanovich|kiki\s+vandeweghe|mike\s+newlin|allen\s+leavell|nate\s+archibald)\b/i.test(head)) {
+  if (/\b(nba|wnba|basketball|baloncesto|basket\b|bulls|lakers|celtics|knicks|76ers|sixers|nuggets|pistons|nets|heat|warriors|bucks|spurs|cavaliers|timberwolves|slam\s+dunk|wildcats|terrapins|dennis\s+rodman|dwight\s+howard|muggsy\s+bogues|matas\s+buzelis|michael\s+cooper|randy\s+brown|sophie\s+cunningham|scottie\s+pippen|toni\s+kukoc|horace\s+grant|dominique\s+wilkins|shawn\s+kemp|gary\s+payton|clyde\s+drexler|julius\s+erving|isiah\s+thomas|ben\s+wallace|vince\s+carter|tracy\s+mcgrady|paul\s+pierce|kevin\s+garnett|ray\s+allen|dirk\s+nowitzki|dwyane\s+wade|caitlin\s+clark|angel\s+reese|paige\s+bueckers|allen\s+iverson|kevin\s+mchale|robert\s+parish|will\s+perdue|cedric\s+maxwell|dee\s+brown|kenny\s+anderson|derek\s+anderson|joe\s+smith|trevon\s+brazile|evan\s+mobley|larry\s+bird|austin\s+reaves|ralph\s+sampson|rick\s+barry|rudy\s+tomjanovich|kiki\s+vandeweghe|mike\s+newlin|allen\s+leavell|nate\s+archibald)\b/i.test(head)) {
     return 'basketball';
   }
   // 7. Baseball (MLB)
-  if (/\b(mlb|baseball|world\s+series|red\s+sox|white\s+sox|yankees|mets|dodgers|cardinals|orioles|phillies|braves|cubs|twins|marlins|tigers|mariners|brewers|pirates|athletics|indians|guardians|astros|blue\s+jays|sammy\s+sosa|alan\s+ashby|mickey\s+tettleton|tippy\s+martinez|tino\s+martinez|darryl\s+strawberry|dwight\s+gooden|andruw\s+jones|tyler\s+glasnow|jeff\s+conine|keith\s+hernandez|mike\s+devereaux|doug\s+mientkiewicz|willie\s+mcgee|jim\s+edmonds|len\s+barker|julian\s+taverez|payton\s+tolle|roger\s+mcdowell|tim\s+leary|craig\s+monroe|sam\s+antonacci|ron\s+karkovice|terry\s+steinbach|tim\s+mayza|justin\s+morneau|bill\s+madlock|jonny\s+gomes|bob\s+stanley|mariano\s+rivera|carlos\s+baerga|wade\s+boggs|joe\s+mauer|carlos\s+beltran)\b/i.test(head)) {
+  if (/\b(mlb|baseball|world\s+series|red\s+sox|white\s+sox|yankees|mets|dodgers|cardinals|orioles|phillies|braves|cubs|twins|marlins|tigers|mariners|brewers|pirates|athletics|indians|guardians|astros|blue\s+jays|sammy\s+sosa|alan\s+ashby|mickey\s+tettleton|tippy\s+martinez|tino\s+martinez|darryl\s+strawberry|dwight\s+gooden|andruw\s+jones|tyler\s+glasnow|jeff\s+conine|keith\s+hernandez|mike\s+devereaux|doug\s+mientkiewicz|willie\s+mcgee|jim\s+edmonds|len\s+barker|julian\s+taverez|payton\s+tolle|roger\s+mcdowell|tim\s+leary|craig\s+monroe|sam\s+antonacci|ron\s+karkovice|terry\s+steinbach|tim\s+mayza|justin\s+morneau|bill\s+madlock|jonny\s+gomes|bob\s+stanley|mariano\s+rivera|carlos\s+baerga|wade\s+boggs|joe\s+mauer|carlos\s+beltran|andre\s+dawson|nelson\s+cruz|george\s+bell|shawon\s+dunston|george\s+foster|steve\s+garvey|denny\s+mclain|ryne\s+sandberg|fergie\s+jenkins|ozzie\s+guillen|frank\s+thomas|paul\s+konerko)\b/i.test(head)) {
     return 'baseball';
   }
   // 8. American Football (NFL / NCAA)
-  if (/\b(nfl|super\s+bowl|patriots|pat\s+the\s+patriot|chicago\s+bears|eagles|dolphins|bills|ravens|vikings|broncos|seahawks|49ers|raiders|new\s+york\s+giants|commanders|redskins|packers|cowboys|steelers|chiefs|saints|texans|browns|bengals|ucla\s+bruins\s+football|drew\s+bree+s|santana\s+moss|terry\s+bradshaw|adam\s+vinatieri|donovan\s+mcnabb|kam\s+chancellor|jim\s+kelly|thurman\s+thomas|zach\s+thomas|lamar\s+miller|ronnie\s+brown|chuck\s+foreman|ed\s+mcaffrey|bill\s+romanowski|montez\s+sweat|nnamdi\s+madubuike|trent\s+pearman|adrian\s+peterson|brett\s+favre|dallas\s+turner|will\s+reichard|antoine\s+winfield|clay\s+matthews|braylon\s+edwards|carson\s+schwesinger|chris\s+henry|devin\s+bush|barry\s+sanders|andre\s+johnson|terrell\s+davis|neil\s+smith|michael\s+turner|manti\s+te'o|mike\s+rozier|trinidad\s+chambliss)\b/i.test(head)) {
+  if (/\b(nfl|super\s+bowl|patriots|pat\s+the\s+patriot|chicago\s+bears|eagles|dolphins|bills|ravens|vikings|broncos|seahawks|49ers|raiders|new\s+york\s+giants|commanders|redskins|packers|cowboys|steelers|chiefs|saints|texans|browns|bengals|ucla\s+bruins\s+football|drew\s+bree+s|santana\s+moss|terry\s+bradshaw|adam\s+vinatieri|donovan\s+mcnabb|kam\s+chancellor|jim\s+kelly|thurman\s+thomas|zach\s+thomas|lamar\s+miller|ronnie\s+brown|chuck\s+foreman|ed\s+mcaffrey|bill\s+romanowski|montez\s+sweat|nnamdi\s+madubuike|trent\s+pearman|adrian\s+peterson|brett\s+favre|dallas\s+turner|will\s+reichard|antoine\s+winfield|clay\s+matthews|braylon\s+edwards|carson\s+schwesinger|chris\s+henry|devin\s+bush|barry\s+sanders|andre\s+johnson|terrell\s+davis|neil\s+smith|michael\s+turner|manti\s+te'o|mike\s+rozier|trinidad\s+chambliss|mike\s+alstott|ronde\s+barber|bobby\s+bell|jim\s+covert|eric\s+dickerson|wayne\s+chrebet|antonio\s+freeman|steve\s+fuller|mike\s+brown|luther\s+burden|greg\s+rousseau|brian\s+urlacher|devin\s+hester|dan\s+hampton|richard\s+dent|jim\s+mcmahon)\b/i.test(head)) {
     return 'football';
   }
   // 9. Generic multi-sport card shows -> cardshows
@@ -827,7 +827,7 @@ function isNamelessGenericEvent(ev) {
   return false;
 }
 
-const EB_KEEP_RE = /\b(an\s+evening\s+with|a\s+night\s+with|legends?\s+(?:evening|night|dinner|event|live)|football\s+legend|soccer\s+legend|rugby\s+legend|boxing\s+legend|autograph\s+signing|public\s+signing|meet\s*(?:&|and)\s*greet|book\s+signing|author\s+signing|german\s+film\s+comic\s+con|autogrammstunde|signierstunde|firma\s+de\s+aut[oó]grafos|firma\s+de\s+libros|firma\s+de\s+discos|firma\s+especial|firma\s+con\b|presentaci[oó]n\s+(?:del\s+)?libro|encuentro\s+(?:literario|con\s+(?:el\s+|la\s+)?autor)|firmacopie|firma\s+copie|presentazione\s+(?:del\s+)?(?:nuovo\s+)?libro|incontro\s+con\s+(?:l['’]autore|la\s+voce|[A-Z])|dialogo\s+con\s+[A-Z]|d[eé]dicace|s[eé]ance\s+de\s+d[eé]dicace|rencontre\s*(?:&|et|-)?\s*d[eé]dicace|rencontre\s+(?:exceptionnelle\s+)?avec\s+[A-Z]|wrestling\s+meet|fanfest)\b/i;
+const EB_KEEP_RE = /\b(an\s+evening\s+with|a\s+night\s+with|legends?\s+(?:evening|night|dinner|event|live|party)|nba\s+legends|football\s+legend|soccer\s+legend|rugby\s+legend|boxing\s+legend|autograph\s+(?:signing|session)|autographs?\s*&\s*photo\s*ops?|public\s+signing|meet\s*(?:&|and)\s*greet|book\s+signing|author\s+signing|german\s+film\s+comic\s+con|autogrammstunde|signierstunde|firma\s+de\s+aut[oó]grafos|firma\s+de\s+libros|firma\s+de\s+discos|firma\s+especial|firma\s+con\b|presentaci[oó]n\s+(?:del\s+)?libro|encuentro\s+(?:literario|con\s+(?:el\s+|la\s+)?autor)|firmacopie|firma\s+copie|presentazione\s+(?:del\s+)?(?:nuovo\s+)?libro|incontro\s+con\s+(?:l['’]autore|la\s+voce|[A-Z])|dialogo\s+con\s+[A-Z]|d[eé]dicace|s[eé]ance\s+de\s+d[eé]dicace|rencontre\s*(?:&|et|-)?\s*d[eé]dicace|rencontre\s+(?:exceptionnelle\s+)?avec\s+[A-Z]|wrestling\s+meet|fanfest)\b/i;
 
 const EB_QUERIES = [
   // UK & Ireland Soccer & Sports Legends + Book Signings (generic card shows & regional comic-cons removed)
@@ -876,11 +876,12 @@ const EB_QUERIES = [
   // Canada
   { url: 'https://www.eventbrite.ca/d/canada/book-signing/', country: 'Canada', defaultSport: 'book' },
   { url: 'https://www.eventbrite.ca/d/canada/autograph-signing/', country: 'Canada', defaultSport: 'other' },
-  // USA Named Autograph Signings, Wrestling, Celebrity & Book Signings
+  // USA Named Autograph Signings, NBA, Wrestling, Celebrity & Book Signings
+  { url: 'https://www.eventbrite.com/d/united-states/nba-autograph/', country: 'USA', defaultSport: 'basketball' },
+  { url: 'https://www.eventbrite.com/d/united-states/basketball-autograph/', country: 'USA', defaultSport: 'basketball' },
   { url: 'https://www.eventbrite.com/d/united-states/autograph-signing/', country: 'USA', defaultSport: 'other' },
   { url: 'https://www.eventbrite.com/d/united-states/autograph-signing/?page=2', country: 'USA', defaultSport: 'other' },
   { url: 'https://www.eventbrite.com/d/united-states/autograph-signing/?page=3', country: 'USA', defaultSport: 'other' },
-  { url: 'https://www.eventbrite.com/d/united-states/basketball-autograph/', country: 'USA', defaultSport: 'basketball' },
   { url: 'https://www.eventbrite.com/d/united-states/football-autograph/', country: 'USA', defaultSport: 'football' },
   { url: 'https://www.eventbrite.com/d/united-states/wrestling-meet-and-greet/', country: 'USA', defaultSport: 'wrestling' },
   { url: 'https://www.eventbrite.com/d/united-states/book-signing/', country: 'USA', defaultSport: 'book' },
@@ -1812,6 +1813,144 @@ async function fetchItalyMondadoriAndFeltrinelli() {
   return events;
 }
 
+// ── 20. CHICAGO SPORTS SPECTACULAR (100+ Named NBA, WNBA, NFL, MLB, NHL, WWE & Celeb Guests) ──
+async function fetchChicagoSportsSpectacular() {
+  const events = [];
+  try {
+    const [homeHtml, guestsHtml] = await Promise.all([
+      fetchText('https://www.chicagosportsspectacular.com/', 12000),
+      fetchText('https://www.chicagosportsspectacular.com/pages/all-guests', 12000),
+    ]);
+    const dateM = homeHtml.match(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})[-–](\d{1,2}),?\s+(202[6-9])\b/i);
+    if (!dateM) return events;
+    const mo = MONTHS[dateM[1].toLowerCase().slice(0, 3)];
+    const date = `${dateM[4]}-${mo}-${dateM[2].padStart(2, '0')}`;
+    const endDate = `${dateM[4]}-${mo}-${dateM[3].padStart(2, '0')}`;
+    if (date < todayStr) return events;
+
+    const cards = guestsHtml.split('<li\n').length > 5
+      ? guestsHtml.split('class="multicolumn-list__item').slice(1)
+      : guestsHtml.split('multicolumn-card content-container').slice(1);
+    const seen = new Set();
+
+    for (const c of cards) {
+      const h3M = c.match(/<h3[^>]*>([\s\S]*?)<\/h3>/i);
+      if (!h3M) continue;
+      // Join <p>First</p><p>Last</p> with space
+      const rawName = h3M[1].replace(/<\/p>\s*<p[^>]*>/gi, ' ').replace(/<[^>]+>/g, ' ');
+      const name = stripHtml(rawName).replace(/\s+/g, ' ').trim();
+      if (!name || name.length < 4 || name.length > 42 || /subscribe|country|region|email list/i.test(name)) continue;
+      const key = name.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+
+      const imgM = c.match(/<img[^>]+src="((?:https?:)?\/\/[^"]+)"/i);
+      let img;
+      if (imgM) {
+        img = imgM[1].startsWith('//') ? `https:${imgM[1]}` : imgM[1];
+        img = img.replace(/width=\d+/i, 'width=400');
+      }
+
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const sport = classifyByHeadliner(name, `${name} Chicago Sports Spectacular`, '', 'celeb');
+      events.push({
+        id: `css_${date}_${slug}`.slice(0, 60),
+        player: name,
+        title: `Chicago Sports Spectacular — Public Autograph Signing & Photo Op`,
+        sport,
+        date,
+        endDate,
+        venue: 'Donald E. Stephens Convention Center',
+        city: 'Rosemont, IL',
+        link: `https://www.chicagosportsspectacular.com/pages/all-guests#${slug}`,
+        notes: `${name} appearing in person for autographs & photo ops at Chicago Sports Spectacular (${dateM[0]}), Rosemont / Chicago, IL.`,
+        source: 'chicagosportsspectacular.com',
+        addedAt: todayStr,
+        ...(img ? { img } : {}),
+      });
+    }
+  } catch (e) {
+    console.warn('Chicago Sports Spectacular failed:', e.message);
+  }
+  return events;
+}
+
+// ── 21. NBA EXPERIENCES OFFICIAL VIP MEET & GREET PACKAGES (US, Paris, Manchester, Mexico) ──
+async function fetchNBAExperiences() {
+  const events = [];
+  const CATALOG = [
+    { slug: '/nba-cup-2026', title: 'Emirates NBA Cup 2026 — Official NBA Legends VIP Meet & Greet', date: '2026-12-12', endDate: '2026-12-15', venue: 'T-Mobile Arena', city: 'Las Vegas, NV' },
+    { slug: '/nba-paris-game-2027', title: 'NBA Paris Game 2027 — Official NBA Legends VIP Meet & Greet', date: '2027-01-21', endDate: '2027-01-23', venue: 'Accor Arena', city: 'Paris, France' },
+    { slug: '/nba-manchester-game-2027', title: 'NBA Manchester Game 2027 — Official NBA Legends VIP Meet & Greet', date: '2027-01-14', endDate: '2027-01-16', venue: 'Co-op Live', city: 'Manchester, UK' },
+    { slug: '/nba-all-star-2027', title: 'NBA All-Star 2027 — Official NBA Legends VIP Meet & Greet Packages', date: '2027-02-19', endDate: '2027-02-21', venue: 'Footprint Center', city: 'Phoenix, AZ' },
+    { slug: '/nba-draft-2027', title: 'NBA Draft 2027 — Official VIP Prospect & Legends Meet & Greet', date: '2027-06-24', endDate: '2027-06-25', venue: 'Barclays Center', city: 'Brooklyn, NY' },
+    { slug: '/nba-summer-league-2027', title: 'NBA Summer League 2027 — Official NBA Player & Legend VIP Experience', date: '2027-07-09', endDate: '2027-07-19', venue: 'Thomas & Mack Center', city: 'Las Vegas, NV' },
+    { slug: '/nba-mexico-city-game-2027', title: 'NBA Mexico City Game 2027 — Official NBA Legends VIP Meet & Greet', date: '2027-11-06', endDate: '2027-11-06', venue: 'Arena CDMX', city: 'Mexico City, Mexico' },
+  ];
+  try {
+    const home = await fetchText('https://nbaexperiences.com/', 10000);
+    for (const item of CATALOG) {
+      if (item.date < todayStr) continue;
+      if (!home.includes(item.slug)) continue;
+      events.push({
+        id: 'nbaexp_' + item.slug.replace(/[^a-z0-9]+/g, '_').replace(/^_/, ''),
+        player: `NBA Legends — ${item.title.split('—')[0].trim()}`,
+        title: item.title,
+        sport: 'basketball',
+        date: item.date,
+        endDate: item.endDate !== item.date ? item.endDate : undefined,
+        venue: item.venue,
+        city: item.city,
+        link: `https://nbaexperiences.com${item.slug}`,
+        notes: `Official NBA Experiences VIP package featuring NBA Legend meet & greets, photo opportunities, pre-game hospitality, and courtside access at ${item.venue}.`,
+        source: 'nbaexperiences.com',
+        addedAt: todayStr,
+      });
+    }
+  } catch (e) {
+    console.warn('NBA Experiences failed:', e.message);
+  }
+  return events;
+}
+
+// ── 22. TSE BUFFALO DIRECT SHOPIFY (In-Person Public Autograph Tickets) ──
+async function fetchTSEBuffaloDirect() {
+  const events = [];
+  try {
+    const data = JSON.parse(await fetchText('https://tsebuffalo.com/collections/upcoming-buffalo-signings/products.json?limit=50', 10000));
+    for (const p of data.products || []) {
+      const title = stripHtml(p.title || '');
+      if (!/autograph ticket|in person|public signing|photo op/i.test(title) || /mail-?in|send-?in/i.test(title)) continue;
+      const body = stripHtml(p.body_html || '');
+      const date = parseMonthDayYear(`${title} ${body}`);
+      if (!date || date < todayStr) continue;
+      const byM = title.match(/\bby\s+([A-Z][a-zA-Z.'-]+(?:\s+[A-Z][a-zA-Z.'-]+){1,2})/);
+      const player = byM ? byM[1].trim() : title.replace(/^(?:AUTOGRAPH TICKET:?|PRE-?SALE:?)\s*/i, '').slice(0, 60);
+      const price = p.variants?.[0]?.price ? `From $${Math.round(Number(p.variants[0].price))}` : undefined;
+      const img = p.images?.[0]?.src;
+      const sport = classifyByHeadliner(player, `${title} ${body}`, '', 'football');
+      events.push({
+        id: `tse_${p.handle}`.slice(0, 60),
+        player,
+        title: `${player} — Public Autograph Signing (TSE Buffalo)`,
+        sport,
+        date,
+        venue: 'TSE Retail Store / Buffalo Area',
+        city: 'Buffalo, NY',
+        price,
+        link: `https://tsebuffalo.com/products/${p.handle}`,
+        notes: body.slice(0, 240) || title,
+        source: 'tsebuffalo.com',
+        addedAt: todayStr,
+        ...(img ? { img } : {}),
+      });
+    }
+  } catch (e) {
+    console.warn('TSE Buffalo direct failed:', e.message);
+  }
+  return events;
+}
+
 async function main() {
   const tierArg = process.argv.find((a) => a.startsWith('--tier='));
   const tier = tierArg ? tierArg.split('=')[1].toLowerCase() : 'all';
@@ -1819,7 +1958,7 @@ async function main() {
 
   console.log(`Fetching direct sources [tier=${tier}]...`);
 
-  // Fast tier (17 high-churn sources — runs twice daily, now including Spain & Italy direct calendars!)
+  // Fast tier (19 high-churn sources — runs twice daily, including NBA Experiences, TSE Buffalo, Spain & Italy!)
   const fastPromise = Promise.all([
     fetchCraveTheAutoJSON(),
     fetchSuperstarSpeakers(),
@@ -1837,22 +1976,24 @@ async function main() {
     fetchEuropeanClubSigningsRSS(),
     fetchSpainTodosTusLibros(),
     fetchItalyMondadoriAndFeltrinelli(),
+    fetchNBAExperiences(),
+    fetchTSEBuffaloDirect(),
   ]);
 
-  // Deep/slow tier (3 named-guest convention/signing sources — runs every 3 days or manual dispatch)
-  // Generic nameless card-show calendars (Sports Collectors Digest & Front Row Card Show) permanently removed!
+  // Deep/slow tier (4 named-guest convention/signing sources — runs every 3 days or manual dispatch)
   const deepPromise = isFast
-    ? Promise.resolve([[], [], []])
+    ? Promise.resolve([[], [], [], []])
     : Promise.all([
         fetchEpicDirect(),
         fetchCollectAConAndLFCC(),
         fetchCardShopMap(),
+        fetchChicagoSportsSpectacular(),
       ]);
 
   // Run Eventbrite in parallel with other domains (its internal loop stays politely throttled sequentially)
   const [
-    [cta, ss, l7, pba, fhq, pt12, gsc, psm, a1, wf, fane, mon, stS6i, euNews, esTtl, itMf],
-    [epic, cacLfcc, csm],
+    [cta, ss, l7, pba, fhq, pt12, gsc, psm, a1, wf, fane, mon, stS6i, euNews, esTtl, itMf, nbaExp, tse],
+    [epic, cacLfcc, csm, css],
     eb,
   ] = await Promise.all([
     fastPromise,
@@ -1870,6 +2011,8 @@ async function main() {
   console.log(`  EU Club Signings (GNews): ${euNews.length}`);
   console.log(`  Spain TodosTusLibros:     ${esTtl.length}`);
   console.log(`  Italy Mondadori/Feltr.:   ${itMf.length}`);
+  console.log(`  NBA Experiences VIP:      ${nbaExp.length}`);
+  console.log(`  TSE Buffalo (Shopify):    ${tse.length}`);
   console.log(`  Legends 7 (UK):           ${l7.length}`);
   console.log(`  Palm Beach Autographs:    ${pba.length}`);
   console.log(`  Powers Sports (Shopify):  ${psm.length}`);
@@ -1881,8 +2024,9 @@ async function main() {
     console.log(`  Epic/Leap Direct SSR:     ${epic.length}`);
     console.log(`  LFCC UK (Named Guests):   ${cacLfcc.length}`);
     console.log(`  CardShopMap (Signings):   ${csm.length}`);
+    console.log(`  Chicago Sports Spec.:     ${css.length}`);
   } else {
-    console.log('  [Skipped 3 slow/deep sources in --tier=fast mode]');
+    console.log('  [Skipped 4 slow/deep sources in --tier=fast mode]');
   }
 
   let existing = [];
@@ -1897,7 +2041,7 @@ async function main() {
   if (repaired > 0) console.log(`  Repaired ${repaired} shifted Epic/Leap entries`);
 
   const existingByLink = new Map(existing.map((e) => [e.link, e]));
-  const incoming = [...cta, ...ss, ...a1, ...wf, ...fane, ...mon, ...stS6i, ...euNews, ...esTtl, ...itMf, ...l7, ...pba, ...psm, ...fhq, ...pt12, ...gsc, ...epic, ...eb, ...cacLfcc, ...csm];
+  const incoming = [...cta, ...ss, ...a1, ...wf, ...fane, ...mon, ...stS6i, ...euNews, ...esTtl, ...itMf, ...nbaExp, ...tse, ...l7, ...pba, ...psm, ...fhq, ...pt12, ...gsc, ...epic, ...eb, ...cacLfcc, ...csm, ...css];
 
   const byLink = new Map();
   // Keep valid upcoming existing events first

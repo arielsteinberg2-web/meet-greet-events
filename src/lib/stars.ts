@@ -65,6 +65,136 @@ const EVERGREEN_ICONS: { name: string; sport: SportKey; bio: string; img?: strin
     img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Caitlin_Clark_2024_%28cropped%29.jpg/330px-Caitlin_Clark_2024_%28cropped%29.jpg',
   },
   {
+    name: 'Victor Wembanyama',
+    sport: 'basketball',
+    bio: 'San Antonio Spurs center, 2024 NBA Rookie of the Year, and generational two-way phenom. Track NBA Experiences appearances, Fanatics signings, and US/France fan events.',
+  },
+  {
+    name: 'Luka Doncic',
+    sport: 'basketball',
+    bio: 'Multi-time All-NBA First Team superstar and NBA scoring champion. Track Jordan Brand appearances, NBA All-Star fan events, and public autograph signings.',
+  },
+  {
+    name: 'Jayson Tatum',
+    sport: 'basketball',
+    bio: 'Boston Celtics NBA Champion and multi-time All-NBA First Team forward. Track Jordan Brand pop-ups, championship autograph signings, and VIP meet & greets.',
+  },
+  {
+    name: 'Anthony Edwards',
+    sport: 'basketball',
+    bio: 'Minnesota Timberwolves All-Star guard and Olympic gold medalist. Track adidas store activations, NBA fan fests, and public autograph sessions.',
+  },
+  {
+    name: 'Giannis Antetokounmpo',
+    sport: 'basketball',
+    bio: '2-time NBA MVP, NBA Champion, and Milwaukee Bucks superstar. Track Nike appearances, NBA Global Games fan zones, and verified signing events.',
+  },
+  {
+    name: 'Kevin Durant',
+    sport: 'basketball',
+    bio: '2-time NBA Champion, 2-time Finals MVP, and 4-time Olympic gold medalist. Track Fanatics Fest appearances, Nike events, and public autograph signings.',
+  },
+  {
+    name: 'Nikola Jokic',
+    sport: 'basketball',
+    bio: '3-time NBA MVP and NBA Champion with the Denver Nuggets. Track NBA All-Star fan events, Nuggets fan fests, and authenticated signing announcements.',
+  },
+  {
+    name: 'Shai Gilgeous-Alexander',
+    sport: 'basketball',
+    bio: 'Oklahoma City Thunder All-NBA superstar and Converse signature athlete. Track NBA meet & greets, sneaker-store pop-ups, and fan events.',
+  },
+  {
+    name: 'Allen Iverson',
+    sport: 'basketball',
+    bio: 'Basketball Hall of Famer, 2001 NBA MVP, and cultural icon. Frequently headlines US sports card expos, Reebok appearances, and public autograph signings.',
+  },
+  {
+    name: 'Dennis Rodman',
+    sport: 'basketball',
+    bio: '5-time NBA Champion and Basketball Hall of Famer. Regularly hosts public meet & greets, hobby shop autograph signings, and VIP photo ops nationwide.',
+  },
+  {
+    name: 'Dwyane Wade',
+    sport: 'basketball',
+    bio: '3-time NBA Champion, Finals MVP, and Basketball Hall of Famer. Appears at NBA Legends events, book signings, and VIP fan experiences.',
+  },
+  {
+    name: 'Larry Bird',
+    sport: 'basketball',
+    bio: '3-time NBA Champion, 3-time NBA MVP, and Boston Celtics Hall of Famer. Track authenticated public signings and NBA Legends appearances.',
+  },
+  {
+    name: 'Angel Reese',
+    sport: 'basketball',
+    bio: 'WNBA All-Star forward for the Chicago Sky and NCAA Champion. Track Reebok activations, WNBA fan days, and public meet & greet announcements.',
+  },
+  {
+    name: 'Paige Bueckers',
+    sport: 'basketball',
+    bio: 'WNBA star guard and NCAA National Champion. Track Nike activations, WNBA fan fests, and public autograph signing announcements.',
+  },
+  {
+    name: 'Alexa Bliss',
+    sport: 'wrestling',
+    bio: 'Multi-time WWE Women’s Champion and fan-favorite WWE Superstar. Track WWE World, Comic-Con photo ops, and public autograph signings.',
+  },
+  {
+    name: 'Blake Monroe',
+    sport: 'wrestling',
+    bio: 'Pro wrestling star and rising fan favorite. Track upcoming wrestling convention meet & greets, VIP photo ops, and public autograph signings.',
+  },
+  {
+    name: 'Cody Rhodes',
+    sport: 'wrestling',
+    bio: 'The American Nightmare and Undisputed WWE Champion. Track WWE World, Fanatics Fest, and public autograph & photo op appearances.',
+  },
+  {
+    name: 'Roman Reigns',
+    sport: 'wrestling',
+    bio: 'The Tribal Chief and multi-time WWE Champion. Track WrestleMania weekend WWE World appearances, VIP photo ops, and authenticated signings.',
+  },
+  {
+    name: 'Rhea Ripley',
+    sport: 'wrestling',
+    bio: 'WWE Women’s World Champion and global superstar. Track WWE World, Comic-Con appearances, and public photo op & autograph tickets.',
+  },
+  {
+    name: 'CM Punk',
+    sport: 'wrestling',
+    bio: 'Multi-time WWE World Champion and Chicago wrestling icon. Track WWE World, Fanatics Fest, and convention meet & greets.',
+  },
+  {
+    name: 'John Cena',
+    sport: 'wrestling',
+    bio: '16-time World Champion, WWE legend, and Hollywood actor. Track Comic-Con photo ops, Fan Expo appearances, and farewell tour fan events.',
+  },
+  {
+    name: 'Becky Lynch',
+    sport: 'wrestling',
+    bio: 'Multi-time WWE Women’s Champion and bestselling author. Track book signings, WWE World appearances, and convention meet & greets.',
+  },
+  {
+    name: 'Bianca Belair',
+    sport: 'wrestling',
+    bio: 'The EST of WWE and multi-time WWE Women’s Champion. Track WWE World, store signings, and convention photo ops.',
+  },
+  {
+    name: 'Seth Rollins',
+    sport: 'wrestling',
+    bio: 'Multi-time WWE World Champion and WrestleMania headliner. Track WWE World, Fanatics Fest, and public autograph signings.',
+  },
+  {
+    name: 'Liv Morgan',
+    sport: 'wrestling',
+    bio: 'WWE Women’s World Champion and fan-favorite Superstar. Track WWE World, Comic-Con photo ops, and public autograph appearances.',
+  },
+  {
+    name: 'Jey Uso',
+    sport: 'wrestling',
+    bio: 'Main Event Jey Uso and WWE Superstar. Track WWE World, Fanatics Fest, and public meet & greet signing events.',
+  },
+  {
     name: 'Tom Brady',
     sport: 'football',
     bio: '7-time Super Bowl champion and NFL legend. Track CardVault by Tom Brady store events, Fanatics Fest appearances, and VIP autograph signings.',
