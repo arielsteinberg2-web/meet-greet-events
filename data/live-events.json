@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-07T04:17:05.082Z",
-  "count": 848,
+  "generatedAt": "2026-12-07T21:42:15.495Z",
+  "count": 859,
   "events": [
     {
       "id": "mond_24927",
@@ -633,6 +633,48 @@
       "img": "https://static.tredipi.cloud/blobs/photo_ext_v/9/4/f/7/94f784d1-05dd-446c-b5ce-c6fabd402667_large.jpg?_639317192751632895"
     },
     {
+      "id": "cta_12/08/jonah-coleman",
+      "player": "Jonah Coleman",
+      "title": "Denver Broncos — Public Autograph Signing",
+      "sport": "football",
+      "date": "2026-12-09",
+      "venue": "Waxxed Sports Cards",
+      "city": "Highlands Ranch, CO",
+      "link": "https://www.cravetheauto.com/autograph-appearances/12/08/jonah-coleman",
+      "notes": "CRAVETHEAUTO.COM Event Verification Link Autograph Event Details: $99 Any Item, $39 Inscription Need something to have signed at your event? Order the item from us! Free shipping. Order Helmets / Footballs | Minis, F/S Speed Reps, Authentic Speed We list every",
+      "source": "cravetheauto.com",
+      "addedAt": "2026-12-07",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/2025-0723_Jonah_Coleman.jpg/330px-2025-0723_Jonah_Coleman.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "cta_12/08/luther-burden-iii",
+      "player": "Luther Burden III",
+      "title": "Chicago Bears — Public Autograph Signing",
+      "sport": "football",
+      "date": "2026-12-09",
+      "venue": "Champs Sports",
+      "city": "Oak Brook, IL",
+      "link": "https://www.cravetheauto.com/autograph-appearances/12/08/luther-burden-iii",
+      "notes": "CRAVETHEAUTO.COM Event Verification Link Autograph Event Details: Wristbands provided with a qualifying $50+ purchase. See event verification link for details. Need something to have signed at your event? Order the item from us! Free shipping. Order Helmets /",
+      "source": "cravetheauto.com",
+      "addedAt": "2026-12-07",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Luther_Burden_III_%2854857809017%29_%28cropped%29.jpg/330px-Luther_Burden_III_%2854857809017%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "cta_12/08/max-hurleman",
+      "player": "Max Hurleman",
+      "title": "Pittsburgh Steelers — Public Autograph Signing",
+      "sport": "football",
+      "date": "2026-12-09",
+      "venue": "Baseball Card Castle (724)772-0490",
+      "city": "Cranberry Township, PA",
+      "link": "https://www.cravetheauto.com/autograph-appearances/12/08/max-hurleman",
+      "notes": "CRAVETHEAUTO.COM Event Verification Link Autograph Event Details: $20 Regular Item $25 Premium Item 3/$50 Regular Item $10 Inscription Need something to have signed at your event? Order the item from us! Free shipping. Order Helmets / Footballs | Minis, F/S Sp",
+      "source": "cravetheauto.com",
+      "addedAt": "2026-12-07",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Max_Hurleman.jpg/330px-Max_Hurleman.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
       "id": "eb_2004863883846",
       "player": "Layers",
       "title": "An Evening With Layers",
@@ -696,7 +738,7 @@
       "date": "2026-12-09",
       "venue": "UK Theatre Tour (Multiple Venues)",
       "city": "London, UK",
-      "price": "from &pound;35.00 - &pound;62.50",
+      "price": "from &pound;35.00 - &pound;51.99",
       "link": "https://www.fane.co.uk/yotam-ottolenghi",
       "notes": "Yotam Ottolenghi will be cooking live on stage, sharing the inspiration behind vegetable-forward meals, tray-baked options, and delicious desserts—all designed to be made in under 30 minutes, cooked in one pot, or prepped ahead.",
       "source": "fane.co.uk",
@@ -1423,6 +1465,22 @@
       "lang": "es",
       "addedAt": "2026-12-05",
       "img": "https://www.todostuslibros.com/storage/img/1975/ACTIVIDADES%20RETIRO_WEB_Mateos.png"
+    },
+    {
+      "id": "ttl_15038",
+      "player": "Jaime Narváez",
+      "title": "Presentación: «Una distancia menguante. Mediaciones sobre alta y baja cultura» con Jaime Narváez",
+      "sport": "book",
+      "date": "2026-12-11",
+      "time": "19:30",
+      "venue": "Librería Serendipia",
+      "city": "Ciudad Real, Spain",
+      "link": "https://www.todostuslibros.com/actividad/15038",
+      "notes": "Presentación: «Una distancia menguante. Mediaciones sobre alta y baja cultura» con Jaime Narváez at Librería Serendipia (Calatrava, 24, 13003, Ciudad Real). Book signing & author appearance in Spain.",
+      "source": "todostuslibros.com",
+      "lang": "es",
+      "addedAt": "2026-12-07",
+      "img": "https://www.todostuslibros.com/storage/img/923/Presentacion-Distancia-Menguante-Libreria-Serendipia%20(1).png"
     },
     {
       "id": "fhq_adrian_peterson_autograph_event",
@@ -2870,6 +2928,22 @@
       "img": "https://www.todostuslibros.com/storage/img/1130/OyM.jpg"
     },
     {
+      "id": "ttl_15040",
+      "player": "\"Los 5 grandes de África\"",
+      "title": "Presentación del libro: \"Los 5 grandes de África\"",
+      "sport": "book",
+      "date": "2026-12-14",
+      "time": "20:00",
+      "venue": "Librería Patagonia",
+      "city": "Valencia, Spain",
+      "link": "https://www.todostuslibros.com/actividad/15040",
+      "notes": "Presentación del libro: \"Los 5 grandes de África\" at Librería Patagonia (Hospital, 1, 46001, Valencia). Book signing & author appearance in Spain.",
+      "source": "todostuslibros.com",
+      "lang": "es",
+      "addedAt": "2026-12-07",
+      "img": "https://www.todostuslibros.com/storage/img/474/ttl-1.png"
+    },
+    {
       "id": "cta_12/14/grace-zumwinkle",
       "player": "Grace Zumwinkle",
       "title": "Minnesota Frost — Public Autograph Signing",
@@ -3793,6 +3867,22 @@
       "img": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198904437%2F444083779614%2F1%2Foriginal.20261130-110453?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=6e0191ce6e9b7050bc17ca67e0d3bc7f"
     },
     {
+      "id": "psm_allen_iverson_autograph_signing",
+      "player": "Allen Iverson",
+      "title": "Allen Iverson — Authenticated Autograph Signing (Mail-In / Send-In)",
+      "sport": "basketball",
+      "date": "2026-12-28",
+      "venue": "Powers Sports Memorabilia (Send-In)",
+      "city": "Houston, TX",
+      "price": "From $199",
+      "link": "https://www.powerssportsmemorabilia.com/products/allen-iverson-autograph-signing",
+      "notes": "Authenticated mail-in / send-in autograph signing with Allen Iverson. Confirm submission deadline and pricing on Powers Sports Memorabilia.",
+      "source": "powerssportsmemorabilia.com",
+      "noMG": true,
+      "addedAt": "2026-12-05",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Allen_Iverson_08_B.jpg/330px-Allen_Iverson_08_B.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
       "id": "eb_2005083956088",
       "player": "King’s 80’s Birthday Day Live Show and Book signing",
       "title": "King’s 80’s Birthday Day Live Show and Book signing",
@@ -3822,22 +3912,6 @@
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Andrei_Vasilevskiy_2018-05-21_1.jpg/330px-Andrei_Vasilevskiy_2018-05-21_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
-      "id": "psm_allen_iverson_autograph_signing",
-      "player": "Allen Iverson",
-      "title": "Allen Iverson — Authenticated Autograph Signing (Mail-In / Send-In)",
-      "sport": "basketball",
-      "date": "2026-12-30",
-      "venue": "Powers Sports Memorabilia (Send-In)",
-      "city": "Houston, TX",
-      "price": "From $199",
-      "link": "https://www.powerssportsmemorabilia.com/products/allen-iverson-autograph-signing",
-      "notes": "Authenticated mail-in / send-in autograph signing with Allen Iverson. Confirm submission deadline and pricing on Powers Sports Memorabilia.",
-      "source": "powerssportsmemorabilia.com",
-      "noMG": true,
-      "addedAt": "2026-12-05",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Allen_Iverson_08_B.jpg/330px-Allen_Iverson_08_B.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
       "id": "psm_andre_johnson_autograph_signing",
       "player": "Andre Johnson",
       "title": "Andre Johnson — Authenticated Autograph Signing (Mail-In / Send-In)",
@@ -3852,6 +3926,20 @@
       "noMG": true,
       "addedAt": "2026-12-05",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Andre_Johnson_2010.jpg/330px-Andre_Johnson_2010.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "cta_01/02/mainely",
+      "player": "Bruce Shoebottom Boston Bruins",
+      "title": "Mainely Card Shows",
+      "sport": "hockey",
+      "date": "2027-01-02",
+      "venue": "Central Main Community College (207)636-0413",
+      "city": "Auburn, ME",
+      "link": "https://www.cravetheauto.com/autograph-appearances/01/02/mainely",
+      "notes": "CRAVETHEAUTO.COM A CRAVETHEAUTO.COM PREMIER LISTING! MAINELY CARD SHOWS PRESENTS… BRUCE SHOEBOTTOM Boston Bruins & Former Maine Mariners + TONY ATLAS Professional Wrestling Great January 2nd, 2027 Show: 9:00am-2:00pm Signing: 11:00am-12:30pm $3 admission, 100",
+      "source": "cravetheauto.com",
+      "addedAt": "2026-12-07",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Tony_Atlas%2C_wrestler%2C_at_Big_Lick_Comic_Con_in_Roanoke%2C_Va_in_February_2026_%2855085724441%29.jpg/330px-Tony_Atlas%2C_wrestler%2C_at_Big_Lick_Comic_Con_in_Roanoke%2C_Va_in_February_2026_%2855085724441%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "id": "cta_01/03/alex-tuch",
@@ -12329,6 +12417,21 @@
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Rob_Schneider_2025.jpg/330px-Rob_Schneider_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
+      "id": "ss_an_evening_with_liverpool_legends_23rd_september_2027",
+      "player": "Liverpool Legends",
+      "title": "An Evening with Liverpool Legends - 23rd September 2027",
+      "sport": "soccer",
+      "date": "2027-09-23",
+      "time": "18:00",
+      "venue": "The Gaiety Southsea",
+      "city": "United Kingdom",
+      "link": "https://www.superstarspeakers.co.uk/event-details/an-evening-with-liverpool-legends-23rd-september-2027",
+      "notes": "Join Dean Saunders, John Barnes and Paul Walsh for an unforgettable evening of football stories, laughter and memories from one of the greatest eras in Liverpool FC history.",
+      "source": "superstarspeakers.co.uk",
+      "addedAt": "2026-12-07",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Bruce_Grobbelaar.png/330px-Bruce_Grobbelaar.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
       "id": "wf_the_blindboy_podcast_4",
       "player": "The Blindboy Podcast",
       "title": "The Blindboy Podcast",
@@ -12341,6 +12444,21 @@
       "source": "waterfront.co.uk",
       "addedAt": "2026-12-05",
       "img": "https://cdn.waterfront.co.uk/assets/_1440x732_crop_center-center_60_none/The-Blindboy-Podcast-23-September-2027-Waterfront-Hall.png"
+    },
+    {
+      "id": "ss_an_evening_with_liverpool_legends_26th_september_2027_sw",
+      "player": "Liverpool Legends",
+      "title": "An Evening with Liverpool Legends - 26th September 2027- Swansea",
+      "sport": "soccer",
+      "date": "2027-09-26",
+      "time": "18:00",
+      "venue": "Swansea City Football Club",
+      "city": "Swansea, UK",
+      "link": "https://www.superstarspeakers.co.uk/event-details/an-evening-with-liverpool-legends-26th-september-2027-swansea",
+      "notes": "🔴 Liverpool Legends are coming to Swansea! 🔴 Join Bruce Grobbelaar John Barnes and Peter Beardsley for an unforgettable evening of football stories, laughter and memories from one of the greatest eras in Liverpool FC history.",
+      "source": "superstarspeakers.co.uk",
+      "addedAt": "2026-12-07",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Bruce_Grobbelaar.png/330px-Bruce_Grobbelaar.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "id": "eb_1991843308956",
