@@ -20,7 +20,10 @@ const bundle = getEventsBundle();
 const canonicalUrl = `https://meetandgreet.events/hub/${hub.slug}/`;
 const otherHubs = getHubProfiles().filter((h) => h.slug !== hub.slug).slice(0, 8);
 
-const pageTitle = `${hub.title} (${bundle.yearLabel}) | Meet & Greet Events`;
+const pageTitle =
+  hub.events.length > 0
+    ? `${hub.events.length} Verified ${hub.title} (${bundle.yearLabel})`
+    : `${hub.title} (${bundle.yearLabel}) | Meet & Greet Events`;
 
 const jsonLd = [
   {

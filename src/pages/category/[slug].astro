@@ -22,7 +22,10 @@ const events = bundle.byCategory[category.key];
 const sources = ORGANIZER_SOURCES.filter((s) => s.categories.includes(category.key));
 const canonicalUrl = `https://meetandgreet.events/category/${category.slug}/`;
 
-const pageTitle = `${category.seoTitle} (${bundle.yearLabel}) | Meet & Greet Events`;
+const pageTitle =
+  events.length > 0
+    ? `${events.length} Verified ${category.seoTitle} (${bundle.yearLabel})`
+    : `${category.seoTitle} (${bundle.yearLabel}) | Meet & Greet Events`;
 const pageDesc = `${category.seoDescription} ${events.length > 0 ? `${events.length} verified upcoming listings with direct ticket links.` : 'Get instant alerts as new signings are announced.'}`;
 
 const jsonLd = [
