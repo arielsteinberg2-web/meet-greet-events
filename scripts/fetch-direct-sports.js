@@ -1870,10 +1870,10 @@ async function fetchTSEBuffaloDirect() {
 }
 
 // ── 23. ENGLISH WIKIPEDIA NOTABILITY GATE (Purges anonymous/unknown locals from open sources) ──
-const OPEN_SOURCE_RE = /^(?:eventbrite\.|eventi\.mondadoristore\.it|lafeltrinelli\.it|todostuslibros\.com)/i;
+const OPEN_SOURCE_RE = /^(?:eventbrite\.|eventi\.mondadoristore\.it|lafeltrinelli\.it|todostuslibros\.com|please\.co|vipnation\.com)/i;
 const BANNED_BOOKSTORE_RE = /^(?:lafeltrinelli\.it|todostuslibros\.com)$/i;
-const NOTABLE_BRAND_RE = /\b(nba\s+legends|nba\s+all-?star|arsenal\s+legends|liverpool\s+legends|manchester\s+united\s+legends|chelsea\s+legends|leeds\s+united\s+legends|celtic\s+legends|rangers\s+legends|operazione\s+nostalgia)\b/i;
-const WIKI_PERSON_DESC_RE = /\b(born\s+\d{4}|\d{4}[–-]\d{4}|player|footballer|athlete|boxer|wrestler|actor|actress|singer|musician|band|trio|duo|group|rapper|politician|president|prime minister|writer|novelist|author|journalist|broadcaster|presenter|comedian|director|coach|manager|celebrity|personality|chef|host|model|driver|fighter|champion|olympian)\b/i;
+const NOTABLE_BRAND_RE = /\b(nba\s+legends|nba\s+all-?star|arsenal\s+legends|liverpool\s+legends|manchester\s+united\s+legends|chelsea\s+legends|leeds\s+united\s+legends|celtic\s+legends|rangers\s+legends|operazione\s+nostalgia|wwe)\b/i;
+const WIKI_PERSON_DESC_RE = /\b(born\s+\d{4}|\d{4}[–-]\d{4}|player|footballer|athlete|boxer|wrestler|actor|actress|singer|songwriter|vocalist|musician|guitarist|drummer|pianist|saxophonist|dj|producer|band|trio|duo|group|rapper|politician|president|prime minister|writer|novelist|author|journalist|broadcaster|presenter|comedian|director|coach|manager|celebrity|personality|entertainer|chef|host|model|driver|fighter|champion|olympian|psychotherapist|therapist|podcaster)\b/i;
 
 function extractCandidateNames(ev) {
   const raw = `${ev.player || ''}`;
@@ -2007,7 +2007,7 @@ async function fetchTicketmasterVIPMeetAndGreets() {
           if (!player || player.length < 3 || /^vip\b/i.test(player)) {
             player = rawName.replace(/\s*[-–—].*$/, '').trim();
           }
-          if (!player || player.length < 3) continue;
+          if (!player || player.length < 3 || /^(?:add\s*-?\s*on|vip\s*(?:upgrade|package|add-?on)|live\s*nation)$/i.test(player)) continue;
 
           const venueObj = ev._embedded?.venues?.[0];
           const venue = stripHtml(venueObj?.name || 'Ticketmaster Venue');
@@ -2053,6 +2053,192 @@ async function fetchTicketmasterVIPMeetAndGreets() {
   return events;
 }
 
+// ── 25. LIVE NATION / VIP NATION OFFICIAL VIP MEET & GREET CATALOG ───────────
+const VIPN_STRICT_MG_RE = /\b(meet\s*(?:&|and)\s*greet|m\s*&\s*g|individual\s*photo|personal\s*photo(?:graph)?|group\s*photo\s*(?:op(?:portunity)?)?\s*with|photo\s*(?:op(?:portunity)?)?\s*with\s+(?:the\s+)?(?!your\s*party|the\s*vip|vip\s*backdrop|backdrop|photo\s*wall|banner|lounge)|mix\s*(?:&|and)\s*mingle|send[- ]?off\s*(?:event|experience)?|special\s+appearance\s+from)\b/i;
+const VIPN_NON_ARTIST_BULLET_RE = /backdrop|no artist participation|photo wall|commemorate your evening|with your party|in front of the stage|photobooth/i;
+
+async function fetchVIPNation() {
+  const events = [];
+  try {
+    const pointerUrl = `https://dn9vpp1cp40r1.cloudfront.net/vipnation/2/api-cache/gzip/p_vipnation2.txt?cacheBust=${Date.now()}`;
+    const stateUrl = (await fetchText(pointerUrl, 10000)).trim();
+    if (!/^https?:\/\//.test(stateUrl)) return events;
+    const raw = JSON.parse(await fetchText(stateUrl, 20000));
+    const data = raw?.data || {};
+
+    const artists = data.getArtists?.artists || [];
+    const tours = data.getTours?.tours || [];
+    const tourDates = data.getTourDates?.tourDates || [];
+    const venues = data.getVenues?.venues || [];
+
+    const artistById = new Map(artists.map((a) => [String(a.instanceId), a]));
+    const tourById = new Map(tours.map((t) => [String(t.instanceId), t]));
+    const venueById = new Map(venues.map((v) => [String(v.instanceId), v]));
+
+    const byTour = new Map();
+    for (const td of tourDates) {
+      if (!td.eventDate || td.eventDate < todayStr || td.isTest || td.isPrivate) continue;
+      const tid = String(td.tourInstanceId);
+      if (!byTour.has(tid)) byTour.set(tid, []);
+      byTour.get(tid).push(td);
+    }
+
+    const seenKey = new Set();
+    for (const [tid, dates] of byTour.entries()) {
+      const tour = tourById.get(tid);
+      if (!tour || tour.isTest || tour.isPrivate) continue;
+      const tourDesc = stripHtml(tour.description || '');
+      if (/vip\s*cancell?ed/i.test(tourDesc)) continue;
+
+      const pkgs = [...(tour.defaultPackages || []), ...(dates[0]?.packages || [])];
+      let matchedPkg = null;
+      for (const p of pkgs) {
+        if (String(p.status) === '0') continue;
+        const pName = stripHtml(p.name || '');
+        const bullets = (p.details || '').split(/<\/li>|<br\s*\/?>/i).map(stripHtml);
+        const artistBullets = bullets.filter((b) => b && !VIPN_NON_ARTIST_BULLET_RE.test(b));
+        if (VIPN_STRICT_MG_RE.test(`${pName} | ${artistBullets.join(' ; ')}`)) {
+          matchedPkg = { name: pName || 'VIP Meet & Greet Package', salePrice: p.salePrice || p.facePrice || '' };
+          break;
+        }
+      }
+      if (!matchedPkg && VIPN_STRICT_MG_RE.test(tourDesc)) {
+        matchedPkg = { name: 'VIP Meet & Greet Experience', salePrice: '' };
+      }
+      if (!matchedPkg) continue;
+
+      const artistObj = artistById.get(String(tour.artistInstanceId));
+      const player = stripHtml(tour.artistName || artistObj?.name || '').trim();
+      if (!player || player.length < 3) continue;
+
+      const img = tour.squareImage || tour.thumbImage || artistObj?.squareImage || artistObj?.photo || tour.photo || undefined;
+      const priceM = String(matchedPkg.salePrice || '').match(/\$(\d[\d,]*)/);
+      const price = priceM ? `From $${priceM[1]}` : undefined;
+      const sport = classifyByHeadliner(player, `${player} ${tour.name || ''} ${matchedPkg.name}`, '', 'celeb');
+
+      dates.sort((a, b) => (a.eventDate || '').localeCompare(b.eventDate || ''));
+      for (const td of dates) {
+        const venueObj = venueById.get(String(td.venueInstanceId));
+        const venue = stripHtml(venueObj?.name || 'Live Nation Venue').slice(0, 80);
+        const cityName = stripHtml(td.city || venueObj?.city || '');
+        const stateCode = stripHtml(td.stateId || venueObj?.stateId || '');
+        const country = stripHtml(td.countryId || venueObj?.countryId || '');
+        const city = country === 'United States' && stateCode
+          ? [cityName, stateCode].filter(Boolean).join(', ')
+          : [cityName, stateCode && country === 'Canada' ? stateCode : country].filter(Boolean).join(', ');
+        if (!city) continue;
+
+        const dedupKey = `${player.toLowerCase()}|${td.eventDate}|${city.toLowerCase()}`;
+        if (seenKey.has(dedupKey)) continue;
+        seenKey.add(dedupKey);
+
+        const rawLink = (td.packagesLink || '').trim();
+        const link = /^https?:\/\//i.test(rawLink)
+          ? rawLink.split('?')[0]
+          : `https://www.vipnation.com${td.page?.path || tour.page?.path || ''}`;
+        if (!link) continue;
+
+        events.push({
+          id: `vipn_${td.instanceId || td.id}`,
+          player: player.slice(0, 80),
+          title: `${player} — ${matchedPkg.name.slice(0, 85)}`,
+          sport,
+          date: td.eventDate,
+          time: td.eventTime ? td.eventTime.slice(0, 5) : undefined,
+          venue,
+          city,
+          ...(price ? { price } : {}),
+          link,
+          notes: `Official Live Nation / VIP Nation package (${matchedPkg.name}) for ${player} (${tour.name || 'Tour'}) at ${venue}. ${tourDesc.slice(0, 140)}`.trim(),
+          source: 'vipnation.com',
+          addedAt: todayStr,
+          ...(img && /^https?:\/\//i.test(img) ? { img } : {}),
+        });
+      }
+    }
+  } catch (e) {
+    console.warn('VIP Nation failed:', e.message);
+  }
+  return events;
+}
+
+// ── 26. PLEASE & THANK YOU (please.co) — OFFICIAL MUSIC & WWE VIP MEET & GREETS ──
+async function fetchPleaseCoVIP() {
+  const events = [];
+  const SKIP_RE = /\b(shipping|walk-?up|merch\s+only|poster\s+only|vinyl|t-?shirt|hoodie|hat|beanie|bundle\s+only)\b/i;
+  const MG_RE = /\b(meet\s*(?:&|and)\s*greet|m\s*&\s*g|photo\s*op|vip\s*(?:upgrade|experience|package))\b/i;
+  const bestByKey = new Map();
+
+  try {
+    for (let page = 1; page <= 3; page++) {
+      const data = JSON.parse(await fetchText(`https://please.co/products.json?limit=250&page=${page}`, 12000));
+      const products = data?.products || [];
+      if (!products.length) break;
+
+      for (const p of products) {
+        const title = stripHtml(p.title || '');
+        const body = stripHtml(p.body_html || '');
+        if (!title || SKIP_RE.test(title)) continue;
+        if (/no artist participation/i.test(body)) continue;
+        if (!MG_RE.test(`${title} ${body}`)) continue;
+
+        const availVariants = (p.variants || []).filter((v) => v.available !== false);
+        if (!availVariants.length) continue;
+
+        const dm = title.match(/\((\d{1,2})\/(\d{1,2})\/(\d{2,4})\s*@\s*([^)]+)\)/);
+        if (!dm) continue;
+        const yr = dm[3].length === 2 ? `20${dm[3]}` : dm[3];
+        const date = `${yr}-${dm[1].padStart(2, '0')}-${dm[2].padStart(2, '0')}`;
+        if (date < todayStr) continue;
+        const city = dm[4].trim();
+
+        const rawTag = Array.isArray(p.tags) && p.tags.length ? stripHtml(p.tags[0]) : '';
+        let player = rawTag && rawTag.length >= 3 && rawTag.length <= 50 && !/vip|upgrade|ticket|tour/i.test(rawTag)
+          ? rawTag
+          : title
+              .replace(/\s*\([^)]*\).*$/, '')
+              .replace(/\s*(?:VIP\s*(?:Upgrade|Experience|Package|Meet\s*(?:&|and)\s*Greet)|Meet\s*(?:&|and)\s*Greet).*$/i, '')
+              .trim();
+        if (!player || player.length < 3) continue;
+
+        const minPrice = Math.min(...availVariants.map((v) => Number(v.price)).filter((n) => Number.isFinite(n) && n > 0));
+        const priceNum = Number.isFinite(minPrice) ? minPrice : 999999;
+        const key = `${player.toLowerCase()}|${date}|${city.toLowerCase()}`;
+        const prev = bestByKey.get(key);
+        if (prev && prev._priceNum <= priceNum) continue;
+
+        const img = p.images?.[0]?.src;
+        const sport = classifyByHeadliner(player, `${title} ${body}`, '', /wwe/i.test(player) ? 'wrestling' : 'celeb');
+
+        bestByKey.set(key, {
+          _priceNum: priceNum,
+          id: `please_${p.handle}`.slice(0, 60),
+          player: player.slice(0, 80),
+          title: title.slice(0, 120),
+          sport,
+          date,
+          venue: 'Tour Venue (VIP Upgrade)',
+          city,
+          ...(Number.isFinite(minPrice) ? { price: `From $${Math.round(minPrice)}` } : {}),
+          link: `https://please.co/products/${p.handle}`,
+          notes: `Official Please & Thank You VIP Meet & Greet upgrade for ${player} in ${city}. ${body.slice(0, 150)}`.trim(),
+          source: 'please.co',
+          addedAt: todayStr,
+          ...(img ? { img } : {}),
+        });
+      }
+      if (products.length < 250) break;
+    }
+    for (const ev of bestByKey.values()) {
+      delete ev._priceNum;
+      events.push(ev);
+    }
+  } catch (e) {
+    console.warn('Please.co VIP failed:', e.message);
+  }
+  return events;
+}
+
 async function main() {
   const tierArg = process.argv.find((a) => a.startsWith('--tier='));
   const tier = tierArg ? tierArg.split('=')[1].toLowerCase() : 'all';
@@ -2081,6 +2267,8 @@ async function main() {
     fetchNBAExperiences(),
     fetchTSEBuffaloDirect(),
     fetchTicketmasterVIPMeetAndGreets(),
+    fetchVIPNation(),
+    fetchPleaseCoVIP(),
   ]);
 
   // Deep/slow tier (4 named-guest convention/signing sources — runs every 3 days or manual dispatch)
@@ -2095,7 +2283,7 @@ async function main() {
 
   // Run Eventbrite in parallel with other domains (its internal loop stays politely throttled sequentially)
   const [
-    [cta, ss, l7, pba, fhq, pt12, gsc, psm, a1, wf, fane, mon, stS6i, euNews, esTtl, itMf, nbaExp, tse, tmVip],
+    [cta, ss, l7, pba, fhq, pt12, gsc, psm, a1, wf, fane, mon, stS6i, euNews, esTtl, itMf, nbaExp, tse, tmVip, vipNation, pleaseCo],
     [epic, cacLfcc, csm, css],
     eb,
   ] = await Promise.all([
@@ -2117,6 +2305,8 @@ async function main() {
   console.log(`  NBA Experiences VIP:      ${nbaExp.length}`);
   console.log(`  TSE Buffalo (Shopify):    ${tse.length}`);
   console.log(`  Ticketmaster VIP M&Gs:    ${tmVip.length}`);
+  console.log(`  Live Nation VIP Nation:   ${vipNation.length}`);
+  console.log(`  Please.co VIP M&Gs:       ${pleaseCo.length}`);
   console.log(`  Legends 7 (UK):           ${l7.length}`);
   console.log(`  Palm Beach Autographs:    ${pba.length}`);
   console.log(`  Powers Sports (Shopify):  ${psm.length}`);
@@ -2145,7 +2335,7 @@ async function main() {
   if (repaired > 0) console.log(`  Repaired ${repaired} shifted Epic/Leap entries`);
 
   const existingByLink = new Map(existing.map((e) => [e.link, e]));
-  const incoming = [...cta, ...ss, ...a1, ...wf, ...fane, ...mon, ...stS6i, ...euNews, ...esTtl, ...itMf, ...nbaExp, ...tse, ...tmVip, ...l7, ...pba, ...psm, ...fhq, ...pt12, ...gsc, ...epic, ...eb, ...cacLfcc, ...csm, ...css];
+  const incoming = [...cta, ...ss, ...a1, ...wf, ...fane, ...mon, ...stS6i, ...euNews, ...esTtl, ...itMf, ...nbaExp, ...tse, ...tmVip, ...vipNation, ...pleaseCo, ...l7, ...pba, ...psm, ...fhq, ...pt12, ...gsc, ...epic, ...eb, ...cacLfcc, ...csm, ...css];
 
   const byLink = new Map();
   // Keep valid upcoming existing events first
