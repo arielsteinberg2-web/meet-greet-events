@@ -1963,6 +1963,96 @@ async function filterByWikipediaNotability(events) {
   return kept;
 }
 
+// ── 24. TICKETMASTER DISCOVERY API — VIP MEET & GREET PACKAGES & UPGRADES ───
+const TM_COUNTRIES = ['US', 'CA', 'GB', 'IE', 'AU', 'DE', 'FR', 'ES', 'IT', 'NL', 'MX'];
+const TM_COUNTRY_NAME = {
+  US: 'USA', CA: 'Canada', GB: 'UK', IE: 'Ireland', AU: 'Australia',
+  DE: 'Germany', FR: 'France', ES: 'Spain', IT: 'Italy', NL: 'Netherlands', MX: 'Mexico',
+};
+const TM_SKIP_RE = /\b(parking|lounge\s+only|fast\s+lane|skip\s+the\s+line|early\s+entry\s+only|amped.?up|photo.?merch.?upsell|bluey|paw\s+patrol|peppa\s+pig|disney\s+on\s+ice|monster\s+jam|santa\s+claus|bethel\s+music|lottery|raffle|contest|giveaway|sweepstake|q&a\s+upgrade|soundcheck\s+only)\b/i;
+const TM_MG_RE = /\b(meet\s*(?:&|and)\s*greet|vip\s*meet|photo\s*op\s*(?:with|package|upgrade))\b/i;
+
+async function fetchTicketmasterVIPMeetAndGreets() {
+  const apiKey = process.env.TM_API_KEY || '';
+  if (!apiKey) return [];
+  const events = [];
+  const seenUrl = new Set();
+  const keywords = ['meet and greet', 'meet & greet', 'vip meet', 'meet and greet package', 'vip upgrade'];
+
+  for (const cc of TM_COUNTRIES) {
+    for (const kw of keywords) {
+      try {
+        const url = `https://app.ticketmaster.com/discovery/v2/events.json?apikey=${encodeURIComponent(apiKey)}&keyword=${encodeURIComponent(kw)}&countryCode=${cc}&size=50&sort=date,asc`;
+        const res = await fetch(url, { signal: AbortSignal.timeout(12000) });
+        if (!res.ok) continue;
+        const data = await res.json();
+        for (const ev of data?._embedded?.events || []) {
+          const rawName = stripHtml(ev.name || '');
+          const infoText = stripHtml(`${ev.info || ''} ${ev.pleaseNote || ''} ${(ev.products || []).map((p) => p.name || '').join(' ')}`);
+          const combined = `${rawName} ${infoText}`;
+          if (!TM_MG_RE.test(combined)) continue;
+          if (TM_SKIP_RE.test(rawName)) continue;
+
+          const date = ev.dates?.start?.localDate;
+          if (!date || date < todayStr) continue;
+          const link = (ev.url || '').split('?')[0];
+          if (!link || seenUrl.has(link)) continue;
+          seenUrl.add(link);
+
+          const attractionName = stripHtml(ev._embedded?.attractions?.[0]?.name || '');
+          let player = attractionName || rawName
+            .replace(/\s*[-–—|:]?\s*(?:vip\s*)?(?:meet\s*(?:&|and)\s*greet|meet\s*greet)\s*(?:upgrade|experience|package|ticket|add-?on)?.*$/i, '')
+            .replace(/\s*\([^)]*(?:vip|meet|upgrade)[^)]*\)/gi, '')
+            .trim();
+          if (!player || player.length < 3 || /^vip\b/i.test(player)) {
+            player = rawName.replace(/\s*[-–—].*$/, '').trim();
+          }
+          if (!player || player.length < 3) continue;
+
+          const venueObj = ev._embedded?.venues?.[0];
+          const venue = stripHtml(venueObj?.name || 'Ticketmaster Venue');
+          const locality = stripHtml(venueObj?.city?.name || '');
+          const stateCode = venueObj?.state?.stateCode || '';
+          const city = cc === 'US'
+            ? [locality, stateCode].filter(Boolean).join(', ')
+            : [locality, TM_COUNTRY_NAME[cc] || cc].filter(Boolean).join(', ');
+
+          const pr = ev.priceRanges?.[0];
+          const sym = pr?.currency === 'GBP' ? '£' : pr?.currency === 'EUR' ? '€' : '$';
+          const price = pr && Number.isFinite(pr.min) ? `From ${sym}${Math.round(pr.min)}` : undefined;
+
+          const tmImg = Array.isArray(ev.images)
+            ? (ev.images.find((i) => i.url && i.width >= 300 && i.width <= 1400 && !i.fallback)?.url || ev.images[0]?.url)
+            : undefined;
+
+          const seg = (ev.classifications?.[0]?.segment?.name || '').toLowerCase();
+          const defaultSport = seg === 'sports' ? 'other' : 'celeb';
+          const sport = classifyByHeadliner(player, `${rawName} ${infoText}`, '', defaultSport);
+
+          events.push({
+            id: `tm_${ev.id}`,
+            player: player.slice(0, 80),
+            title: rawName.slice(0, 120),
+            sport,
+            date,
+            time: ev.dates?.start?.localTime ? ev.dates.start.localTime.slice(0, 5) : undefined,
+            venue: venue.slice(0, 80),
+            city,
+            ...(price ? { price } : {}),
+            link,
+            notes: `Official Ticketmaster VIP Meet & Greet package/upgrade for ${player} at ${venue}. ${infoText.slice(0, 150)}`.trim(),
+            source: 'ticketmaster.com',
+            addedAt: todayStr,
+            ...(tmImg ? { img: tmImg } : {}),
+          });
+        }
+      } catch {}
+      await sleep(220);
+    }
+  }
+  return events;
+}
+
 async function main() {
   const tierArg = process.argv.find((a) => a.startsWith('--tier='));
   const tier = tierArg ? tierArg.split('=')[1].toLowerCase() : 'all';
@@ -1990,6 +2080,7 @@ async function main() {
     fetchItalyMondadoriAndFeltrinelli(),
     fetchNBAExperiences(),
     fetchTSEBuffaloDirect(),
+    fetchTicketmasterVIPMeetAndGreets(),
   ]);
 
   // Deep/slow tier (4 named-guest convention/signing sources — runs every 3 days or manual dispatch)
@@ -2004,7 +2095,7 @@ async function main() {
 
   // Run Eventbrite in parallel with other domains (its internal loop stays politely throttled sequentially)
   const [
-    [cta, ss, l7, pba, fhq, pt12, gsc, psm, a1, wf, fane, mon, stS6i, euNews, esTtl, itMf, nbaExp, tse],
+    [cta, ss, l7, pba, fhq, pt12, gsc, psm, a1, wf, fane, mon, stS6i, euNews, esTtl, itMf, nbaExp, tse, tmVip],
     [epic, cacLfcc, csm, css],
     eb,
   ] = await Promise.all([
@@ -2025,6 +2116,7 @@ async function main() {
   console.log(`  Italy Mondadori/Feltr.:   ${itMf.length}`);
   console.log(`  NBA Experiences VIP:      ${nbaExp.length}`);
   console.log(`  TSE Buffalo (Shopify):    ${tse.length}`);
+  console.log(`  Ticketmaster VIP M&Gs:    ${tmVip.length}`);
   console.log(`  Legends 7 (UK):           ${l7.length}`);
   console.log(`  Palm Beach Autographs:    ${pba.length}`);
   console.log(`  Powers Sports (Shopify):  ${psm.length}`);
@@ -2053,7 +2145,7 @@ async function main() {
   if (repaired > 0) console.log(`  Repaired ${repaired} shifted Epic/Leap entries`);
 
   const existingByLink = new Map(existing.map((e) => [e.link, e]));
-  const incoming = [...cta, ...ss, ...a1, ...wf, ...fane, ...mon, ...stS6i, ...euNews, ...esTtl, ...itMf, ...nbaExp, ...tse, ...l7, ...pba, ...psm, ...fhq, ...pt12, ...gsc, ...epic, ...eb, ...cacLfcc, ...csm, ...css];
+  const incoming = [...cta, ...ss, ...a1, ...wf, ...fane, ...mon, ...stS6i, ...euNews, ...esTtl, ...itMf, ...nbaExp, ...tse, ...tmVip, ...l7, ...pba, ...psm, ...fhq, ...pt12, ...gsc, ...epic, ...eb, ...cacLfcc, ...csm, ...css];
 
   const byLink = new Map();
   // Keep valid upcoming existing events first

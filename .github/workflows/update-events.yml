@@ -97,6 +97,8 @@ jobs:
 
       - name: Fetch direct zero-quota sources (tier=${{ steps.plan.outputs.direct_tier }})
         run: node scripts/fetch-direct-sports.js --tier=${{ steps.plan.outputs.direct_tier }}
+        env:
+          TM_API_KEY: ${{ secrets.TM_API_KEY }}
 
       - name: Scan fresh Instagram posts & reels + Pop-Up News RSS (past 7 days)
         run: node scripts/fetch-instagram-events.js
