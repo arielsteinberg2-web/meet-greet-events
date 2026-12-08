@@ -133,6 +133,14 @@ jobs:
           ASTRO_TELEMETRY_DISABLED: '1'
         run: npm run build
 
+      - name: Send automated star alerts for newly added events
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          ALERTS_ADMIN_KEY: ${{ secrets.ALERTS_ADMIN_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          DIGEST_FROM: ${{ secrets.DIGEST_FROM }}
+        run: node scripts/send-alerts.js
+
       - name: Commit and push updated data
         if: steps.changes.outputs.changed == 'true'
         run: |
@@ -141,6 +149,9 @@ jobs:
           git add data/live-events.json data/seeds.json
           if [ -f data/photo-cache.json ]; then
             git add data/photo-cache.json
+          fi
+          if [ -f data/sent-alerts.json ]; then
+            git add data/sent-alerts.json
           fi
           if git diff --staged --quiet; then
             echo "No staged changes to commit."

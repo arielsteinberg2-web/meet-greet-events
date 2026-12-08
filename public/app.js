@@ -303,14 +303,35 @@
       e.preventDefault();
       var status = document.getElementById('notStatus');
       var btn = notifyForm.querySelector('button[type="submit"]');
+      var topic = document.getElementById('not-topic').value.trim();
+      var email = document.getElementById('not-email').value.trim();
       btn.disabled = true; status.textContent = 'Saving…';
-      await sendW3F(
-        '[meetandgreet.events] Notify Me: ' + document.getElementById('not-topic').value.trim(),
-        'Topic: ' + document.getElementById('not-topic').value.trim() + '\nEmail: ' + document.getElementById('not-email').value.trim()
-      );
-      status.textContent = '✅ Done! We will email you when matching events are added.';
+      var handled = false;
+      try {
+        var r = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ topic: topic, email: email }),
+        });
+        if (r.ok) {
+          var data = await r.json();
+          handled = Boolean(data && data.ok);
+          if (handled && data.matchesCount > 0) {
+            status.textContent = '✅ Saved! Found ' + data.matchesCount + ' live event(s) — check your inbox!';
+          }
+        }
+      } catch (err) {}
+      if (!handled) {
+        await sendW3F(
+          '[meetandgreet.events] Notify Me: ' + topic,
+          'Topic: ' + topic + '\nEmail: ' + email
+        );
+      }
+      if (!status.textContent || status.textContent === 'Saving…') {
+        status.textContent = '✅ Done! We will email you when matching events are added.';
+      }
       notifyForm.reset(); btn.disabled = false;
-      setTimeout(function () { status.textContent = ''; closeAllModals(); }, 1800);
+      setTimeout(function () { status.textContent = ''; closeAllModals(); }, 2200);
     });
   }
 
