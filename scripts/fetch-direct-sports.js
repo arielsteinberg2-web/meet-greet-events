@@ -122,15 +122,15 @@ function classifyByHeadliner(player, rawTitle, meta = '', fallback = null) {
     return 'other';
   }
   // 3. Soccer / Football (Europe & MLS)
-  if (/\b(soccer|mls|nwsl|premier\s+league|fifa|la\s+liga|serie\s+a|bundesliga|champions\s+league|liverpool|manchester\s+united|man\s+utd|arsenal|everton|newcastle|celtic\s+(?:fc|legend)|rangers\s+(?:fc|legend)|glasgow\s+rangers|aston\s+villa|villa\s+legends|leeds\s+united|chelsea\s+legends|tottenham\s+legends|west\s+ham\s+legends|football\s+legend|ni\s+legends|northern\s+ireland.*legends|ryan\s+giggs|bryan\s+robson|tony\s+adams|steven\s+gerrard|david\s+beckham|graeme\s+souness|john\s+hartson|liam\s+brady|alan\s+smith|eric\s+cantona|dwight\s+yorke|andy\s+cole|yorke\s*(?:&|and)\s*cole|henrik\s+larsson|sean\s+dyche|dani\s+carvajal|razor\s+ruddock|neil\s+ruddock|paul\s+gascoigne|paul\s+merson|matt\s+le\s+tissier|robbie\s+fowler|jamie\s+carragher|peter\s+schmeichel|roy\s+keane|gary\s+neville|ian\s+rush|kenny\s+dalglish|john\s+barnes|bruce\s+grobbelaar|glenn\s+hoddle|harry\s+redknapp|geoff\s+hurst|gerry\s+armstrong|david\s+healy|steven\s+davis|f[uú]tbol|calcio|fu[sß]ball|autogrammstunde|firma\s+de\s+aut[oó]grafos)\b/i.test(head)) {
+  if (/\b(soccer|mls|nwsl|premier\s+league|fifa|la\s+liga|laliga|elpartidazo|el\s+cl[aá]sico|serie\s+a|bundesliga|champions\s+league|liverpool|manchester\s+united|man\s+utd|arsenal|everton|newcastle|celtic\s+(?:fc|legend)|rangers\s+(?:fc|legend)|glasgow\s+rangers|aston\s+villa|villa\s+legends|leeds\s+united|chelsea\s+legends|tottenham|spurs\s+legends|west\s+ham|sunderland\s+legends|football\s+legend|ni\s+legends|northern\s+ireland.*legends|ryan\s+giggs|bryan\s+robson|tony\s+adams|steven\s+gerrard|david\s+beckham|graeme\s+souness|john\s+hartson|liam\s+brady|alan\s+smith|eric\s+cantona|dwight\s+yorke|andy\s+cole|yorke\s*(?:&|and)\s*cole|henrik\s+larsson|sean\s+dyche|dani\s+carvajal|razor\s+ruddock|neil\s+ruddock|paul\s+gascoigne|paul\s+merson|matt\s+le\s+tissier|robbie\s+fowler|jamie\s+carragher|peter\s+schmeichel|roy\s+keane|gary\s+neville|ian\s+rush|kenny\s+dalglish|john\s+barnes|jan\s+molby|jan\s+mølby|bruce\s+grobbelaar|glenn\s+hoddle|ossie\s+ardiles|steve\s+perryman|chris\s+waddle|ricky\s+villa|steve\s+bruce|gary\s+pallister|david\s+may|clayton\s+blackmore|tony\s+cottee|julian\s+dicks|frank\s+mcavennie|duncan\s+ferguson|rickie\s+lambert|harry\s+redknapp|geoff\s+hurst|gerry\s+armstrong|david\s+healy|steven\s+davis|carles\s+puyol|eden\s+hazard|f[uú]tbol|calcio|fu[sß]ball|autogrammstunde|firma\s+de\s+aut[oó]grafos)\b/i.test(head)) {
     return 'soccer';
   }
   // 4. Celebrities / Actors / Musicians / Comic-Cons
   if (/\b(cuba\s+gooding|brian\s+baumgartner|the\s+office|brian\s+kilmeade|dure\s+fishan|lou\s+gramm|album\s+signing|comic\s*con|fan\s+expo|anime\s+con|charlie\s+brown|peppermint\s+patty|collect-a-con|film\s+&\s+comic)\b/i.test(head)) {
     return 'celeb';
   }
-  // 5. Books & Author Readings
-  if (/\b(book\s+signing|reading\s+conversation|author\s+talk|bestselling\s+author|firma\s+de\s+libros|firma\s+copie|lesung|signierstunde)\b/i.test(head)) {
+  // 5. Books, Talks, Adventurers & Broadcasters (check BEFORE fallback so UK broadcasters like Ben Fogle never inherit soccer!)
+  if (/\b(book\s+signing|reading\s+conversation|author\s+talk|bestselling\s+author|firma\s+de\s+libros|firma\s+copie|lesung|signierstunde|ben\s+fogle|adventurer|broadcaster|explorer|outdoor\s+experience|expedition|historian)\b/i.test(head)) {
     return 'book';
   }
   // 6. Basketball (NBA / WNBA / NCAA)
@@ -822,12 +822,12 @@ function isNamelessGenericEvent(ev) {
   if (src === 'cardshopmap.com' && ev.noMG) return true;
   const player = (ev.player || '').trim();
   const combined = `${player} ${ev.title || ''}`;
-  if (EB_SPAM_RE.test(combined)) return true;
+  if (EB_SPAM_RE.test(combined) && !/\b(watch\s+party\s+with\s+[A-Z]|elpartidazo|el\s+cl[aá]sico|nba\s+legends)\b/i.test(combined)) return true;
   if (NAMELESS_GENERIC_SHOW_RE.test(player)) return true;
   return false;
 }
 
-const EB_KEEP_RE = /\b(an\s+evening\s+with|a\s+night\s+with|legends?\s+(?:evening|night|dinner|event|live|party)|nba\s+legends|football\s+legend|soccer\s+legend|rugby\s+legend|boxing\s+legend|autograph\s+(?:signing|session)|autographs?\s*&\s*photo\s*ops?|public\s+signing|meet\s*(?:&|and)\s*greet|book\s+signing|author\s+signing|german\s+film\s+comic\s+con|autogrammstunde|signierstunde|firma\s+de\s+aut[oó]grafos|firma\s+de\s+libros|firma\s+de\s+discos|firma\s+especial|firma\s+con\b|presentaci[oó]n\s+(?:del\s+)?libro|encuentro\s+(?:literario|con\s+(?:el\s+|la\s+)?autor)|firmacopie|firma\s+copie|presentazione\s+(?:del\s+)?(?:nuovo\s+)?libro|incontro\s+con\s+(?:l['’]autore|la\s+voce|[A-Z])|dialogo\s+con\s+[A-Z]|d[eé]dicace|s[eé]ance\s+de\s+d[eé]dicace|rencontre\s*(?:&|et|-)?\s*d[eé]dicace|rencontre\s+(?:exceptionnelle\s+)?avec\s+[A-Z]|wrestling\s+meet|fanfest)\b/i;
+const EB_KEEP_RE = /\b(an\s+evening\s+with|a\s+night\s+with|legends?\s+(?:evening|night|dinner|event|live|party)|nba\s+legends|watch\s+party\s+with\s+[A-Z]|elpartidazo|el\s+cl[aá]sico|football\s+legend|soccer\s+legend|rugby\s+legend|boxing\s+legend|autograph\s+(?:signing|session)|autographs?\s*&\s*photo\s*ops?|public\s+signing|meet\s*(?:&|and)\s*greet|book\s+signing|author\s+signing|german\s+film\s+comic\s+con|autogrammstunde|signierstunde|firma\s+de\s+aut[oó]grafos|firma\s+de\s+libros|firma\s+de\s+discos|firma\s+especial|firma\s+con\b|presentaci[oó]n\s+(?:del\s+)?libro|encuentro\s+(?:literario|con\s+(?:el\s+|la\s+)?autor)|firmacopie|firma\s+copie|presentazione\s+(?:del\s+)?(?:nuovo\s+)?libro|incontro\s+con\s+(?:l['’]autore|la\s+voce|[A-Z])|dialogo\s+con\s+[A-Z]|d[eé]dicace|s[eé]ance\s+de\s+d[eé]dicace|rencontre\s*(?:&|et|-)?\s*d[eé]dicace|rencontre\s+(?:exceptionnelle\s+)?avec\s+[A-Z]|wrestling\s+meet|fanfest)\b/i;
 
 const EB_QUERIES = [
   // UK & Ireland Soccer & Sports Legends + Book Signings (generic card shows & regional comic-cons removed)
@@ -866,7 +866,11 @@ const EB_QUERIES = [
   { url: 'https://www.eventbrite.fr/d/france/meet-and-greet/', country: 'France', defaultSport: 'celeb' },
   // Canada
   { url: 'https://www.eventbrite.ca/d/canada/autograph-signing/', country: 'Canada', defaultSport: 'other' },
-  // USA Named Autograph Signings, NBA, Wrestling, Celebrity & Major Book Signings (gated by Wikipedia Notability)
+  // USA Named Autograph Signings, NBA, LaLiga, Wrestling, Celebrity & Major Book Signings (gated by Wikipedia Notability)
+  { url: 'https://www.eventbrite.com/d/united-states/nba-legend/', country: 'USA', defaultSport: 'basketball' },
+  { url: 'https://www.eventbrite.com/d/united-states/nba-all-star/', country: 'USA', defaultSport: 'basketball' },
+  { url: 'https://www.eventbrite.com/d/united-states/laliga/', country: 'USA', defaultSport: 'soccer' },
+  { url: 'https://www.eventbrite.es/d/spain/laliga/', country: 'Spain', defaultSport: 'soccer' },
   { url: 'https://www.eventbrite.com/d/united-states/nba-autograph/', country: 'USA', defaultSport: 'basketball' },
   { url: 'https://www.eventbrite.com/d/united-states/basketball-autograph/', country: 'USA', defaultSport: 'basketball' },
   { url: 'https://www.eventbrite.com/d/united-states/autograph-signing/', country: 'USA', defaultSport: 'other' },
@@ -914,7 +918,7 @@ async function fetchEventbriteDirect(maxQueries = EB_QUERIES.length) {
           const date = String(it.startDate).slice(0, 10);
           if (date < todayStr) continue;
 
-          if (EB_SPAM_RE.test(name)) continue;
+          if (EB_SPAM_RE.test(name) && !/\b(watch\s+party\s+with\s+[A-Z]|elpartidazo|el\s+cl[aá]sico|nba\s+legends)\b/i.test(name)) continue;
           if (!EB_KEEP_RE.test(name)) continue;
           seenUrl.add(cleanUrl);
 
@@ -937,7 +941,10 @@ async function fetchEventbriteDirect(maxQueries = EB_QUERIES.length) {
             .trim();
           if (!player || player.length < 3) player = name;
 
-          const sport = classifyByHeadliner(player, `${name} ${desc}`, '', q.defaultSport);
+          const ebFallback = q.defaultSport === 'soccer' && !/\b(football|soccer|fc\b|united|liverpool|arsenal|chelsea|celtic|rangers|villa|leeds|spurs|tottenham|laliga|la\s+liga|elpartidazo|premier\s+league|serie\s+a|bundesliga)\b/i.test(`${name} ${desc}`)
+            ? 'book'
+            : q.defaultSport;
+          const sport = classifyByHeadliner(player, `${name} ${desc}`, '', ebFallback);
           const host = new URL(cleanUrl).hostname.replace(/^www\./, '');
           const idMatch = cleanUrl.match(/(\d{8,})$/);
           const rawImg = typeof it.image === 'string' ? it.image : (Array.isArray(it.image) ? it.image[0] : it.image?.url);
@@ -2275,6 +2282,164 @@ async function fetchPleaseCoVIP() {
   return events;
 }
 
+// ── 27. FRONT ROW PROMOTIONS UK (European & UK Football Legends Evenings) ────
+async function fetchFrontRowPromotionsUK() {
+  const events = [];
+  try {
+    const xml = await fetchText('https://frontrowpromotions.co.uk/frp_event-sitemap.xml', 12000);
+    const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)]
+      .map((m) => m[1].trim())
+      .filter((u) => /\/events\/[^/]+\/?$/i.test(u));
+
+    const parsed = await mapConcurrent(locs.slice(0, 45), 5, async (url) => {
+      try {
+        const html = await fetchText(url, 9000);
+        const rawTitle = stripHtml(
+          html.match(/property="og:title"\s+content="([^"]+)"/i)?.[1] ||
+          html.match(/<title>([^<]+)<\/title>/i)?.[1] || ''
+        ).replace(/\s*[-–|]\s*Front\s+Row\s+Promotions.*$/i, '').trim();
+        const desc = stripHtml(html.match(/property="og:description"\s+content="([^"]+)"/i)?.[1] || '');
+        const img = html.match(/property="og:image"\s+content="([^"]+)"/i)?.[1] || undefined;
+
+        const clean = html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+        const dm = clean.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s+(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(202[678])\b/i);
+        if (!dm) return null;
+        const mo = MONTHS[dm[2].toLowerCase().slice(0, 3)];
+        if (!mo) return null;
+        const date = `${dm[3]}-${mo}-${dm[1].padStart(2, '0')}`;
+        if (date < todayStr) return null;
+
+        const priceNums = [...clean.matchAll(/£(\d+(?:\.\d{2})?)/g)].map((m) => Number(m[1])).filter((n) => n >= 15 && n <= 400);
+        const price = priceNums.length ? `From £${Math.round(Math.min(...priceNums))}` : undefined;
+
+        // Parse venue & city from title/slug (e.g. "... at Adams Park, Wycombe" or "... at Kassam Stadium")
+        const atM = rawTitle.match(/\bat\s+(?:the\s+)?([^–—|]+)$/i);
+        const venue = atM ? atM[1].trim().slice(0, 70) : 'UK Stadium / Theatre';
+        const CITY_MAP = [
+          [/adams\s+park|wycombe/i, 'High Wycombe, UK'],
+          [/kassam|oxford/i, 'Oxford, UK'],
+          [/watford/i, 'Watford, UK'],
+          [/stadium\s+mk|milton\s+keynes/i, 'Milton Keynes, UK'],
+          [/ashton\s+gate|bristol/i, 'Bristol, UK'],
+          [/st\.?\s*mary'?s|southampton/i, 'Southampton, UK'],
+          [/beck\s+theatre|hayes/i, 'Hayes, London, UK'],
+          [/shrewsbury|severn/i, 'Shrewsbury, UK'],
+          [/carrow\s+road|norwich/i, 'Norwich, UK'],
+          [/northampton/i, 'Northampton, UK'],
+          [/maidstone/i, 'Maidstone, UK'],
+          [/exeter|sandy\s+park/i, 'Exeter, UK'],
+          [/colchester|jobserve/i, 'Colchester, UK'],
+          [/reading|select\s+car/i, 'Reading, UK'],
+          [/stamford/i, 'Stamford, UK'],
+        ];
+        let city = 'UK';
+        for (const [re, label] of CITY_MAP) {
+          if (re.test(`${rawTitle} ${url}`)) { city = label; break; }
+        }
+
+        const player = rawTitle
+          .replace(/^An\s+Evening\s+with\s+/i, '')
+          .replace(/\s+at\s+(?:the\s+)?.*$/i, '')
+          .replace(/\s*[-–—]\s*(?:Shrewsbury|Watford|Oxford|Wycombe|Bristol|Southampton).*$/i, '')
+          .trim() || rawTitle;
+
+        const isCombat = /frank\s+bruno|boxing|calzaghe|benn|hatton|froch/i.test(`${rawTitle} ${desc}`);
+        const sport = isCombat ? 'wrestling' : 'soccer';
+        const slug = url.split('/').filter(Boolean).pop();
+
+        return {
+          id: `frp_${slug}`.slice(0, 60),
+          player: player.slice(0, 80),
+          title: rawTitle.slice(0, 120),
+          sport,
+          date,
+          venue,
+          city,
+          ...(price ? { price } : {}),
+          link: url,
+          notes: (desc || `${rawTitle}. Live stories, Q&A and VIP photo op packages with football legends.`).slice(0, 240),
+          source: 'frontrowpromotions.co.uk',
+          addedAt: todayStr,
+          ...(img && /^https?:\/\//i.test(img) ? { img } : {}),
+        };
+      } catch {
+        return null;
+      }
+    });
+    events.push(...parsed.filter(Boolean));
+  } catch (e) {
+    console.warn('Front Row Promotions UK failed:', e.message);
+  }
+  return events;
+}
+
+// ── 28. TRISTAR PRODUCTIONS HOUSTON SHOW (NBA, MLB & NFL Hall of Famers) ───
+async function fetchTristarHouston() {
+  const events = [];
+  try {
+    const html = await fetchText('https://www.tristarproductions.com/schedule.html', 12000);
+    // Extract show date range (e.g. "Feb 5-7, 2027")
+    const dm = html.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.?\s+(\d{1,2})\s*[-–]\s*(\d{1,2}),?\s+(202[678])\b/i);
+    if (!dm) return events;
+    const mo = MONTHS[dm[1].toLowerCase().slice(0, 3)];
+    const date = `${dm[4]}-${mo}-${dm[2].padStart(2, '0')}`;
+    const endDate = `${dm[4]}-${mo}-${dm[3].padStart(2, '0')}`;
+    if (date < todayStr) return events;
+
+    const seen = new Set();
+    const imgMatches = [...html.matchAll(/<img[^>]+src="(shows\/photos\/[^"]+)"/gi)];
+    const nameMatches = [...html.matchAll(/<span class="hou-player-names">([^<]+)<\/span>/gi)];
+
+    // Map photo filenames to URLs for accurate per-player photo pairing
+    const photoPool = imgMatches.map((m) => ({
+      norm: m[1].toLowerCase().replace(/[^a-z0-9]/g, ''),
+      url: `https://www.tristarproductions.com/${m[1]}`,
+    }));
+
+    for (const nm of nameMatches) {
+      const name = stripHtml(nm[1]).trim();
+      if (!name || name.length < 4 || seen.has(name.toLowerCase())) continue;
+      seen.add(name.toLowerCase());
+
+      // Determine sport from section heading preceding this guest + headliner classifier
+      const before = html.slice(0, nm.index);
+      const lastBball = before.lastIndexOf('BASKETBALL');
+      const lastBball2 = before.lastIndexOf('BASEBALL');
+      const lastFball = before.lastIndexOf('FOOTBALL');
+      const sectionSport = lastBball > Math.max(lastBball2, lastFball)
+        ? 'basketball'
+        : lastFball > lastBball2
+          ? 'football'
+          : 'baseball';
+      const sport = classifyByHeadliner(name, `${name} TRISTAR Houston`, '', sectionSport);
+
+      const nameNorm = name.toLowerCase().replace(/[^a-z0-9]/g, '');
+      const lastWord = name.split(/\s+/).pop().toLowerCase().replace(/[^a-z0-9]/g, '');
+      const photo = photoPool.find((p) => p.norm.includes(nameNorm)) || photoPool.find((p) => lastWord.length >= 4 && p.norm.includes(lastWord));
+
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      events.push({
+        id: `tristar_${date}_${slug}`.slice(0, 60),
+        player: name,
+        title: `TRISTAR Houston Show — Public Autograph Signing & Photo Op`,
+        sport,
+        date,
+        endDate,
+        venue: 'NRG Arena',
+        city: 'Houston, TX',
+        link: `https://www.tristarproductions.com/schedule.html#${slug}`,
+        notes: `${name} appearing in person for public autographs & photo ops at the 41st Annual TRISTAR Houston Collectors Show (${dm[0]}), NRG Arena, Houston, TX.`,
+        source: 'tristarproductions.com',
+        addedAt: todayStr,
+        ...(photo ? { img: photo.url } : {}),
+      });
+    }
+  } catch (e) {
+    console.warn('TRISTAR Houston failed:', e.message);
+  }
+  return events;
+}
+
 async function main() {
   const tierArg = process.argv.find((a) => a.startsWith('--tier='));
   const tier = tierArg ? tierArg.split('=')[1].toLowerCase() : 'all';
@@ -2305,6 +2470,8 @@ async function main() {
     fetchTicketmasterVIPMeetAndGreets(),
     fetchVIPNation(),
     fetchPleaseCoVIP(),
+    fetchFrontRowPromotionsUK(),
+    fetchTristarHouston(),
   ]);
 
   // Deep/slow tier (4 named-guest convention/signing sources — runs every 3 days or manual dispatch)
@@ -2319,18 +2486,20 @@ async function main() {
 
   // Run Eventbrite in parallel with other domains (its internal loop stays politely throttled sequentially)
   const [
-    [cta, ss, l7, pba, fhq, pt12, gsc, psm, a1, wf, fane, mon, stS6i, euNews, esTtl, itMf, nbaExp, tse, tmVip, vipNation, pleaseCo],
+    [cta, ss, l7, pba, fhq, pt12, gsc, psm, a1, wf, fane, mon, stS6i, euNews, esTtl, itMf, nbaExp, tse, tmVip, vipNation, pleaseCo, frontRowUk, tristarHou],
     [epic, cacLfcc, csm, css],
     eb,
   ] = await Promise.all([
     fastPromise,
     deepPromise,
-    fetchEventbriteDirect(isFast ? 28 : EB_QUERIES.length),
+    fetchEventbriteDirect(isFast ? 32 : EB_QUERIES.length),
   ]);
 
   console.log(`  CraveTheAuto JSON:        ${cta.length}`);
   console.log(`  Superstar Speakers (UK):  ${ss.length}`);
   console.log(`  A1 Sporting Speakers (UK):${a1.length}`);
+  console.log(`  Front Row Promotions (UK):${frontRowUk.length}`);
+  console.log(`  TRISTAR Houston Show:     ${tristarHou.length}`);
   console.log(`  Waterfront & Ulster Hall: ${wf.length}`);
   console.log(`  Fane UK (Live Tours):     ${fane.length}`);
   console.log(`  Monopoly Events (UK CC):  ${mon.length}`);
@@ -2371,7 +2540,7 @@ async function main() {
   if (repaired > 0) console.log(`  Repaired ${repaired} shifted Epic/Leap entries`);
 
   const existingByLink = new Map(existing.map((e) => [e.link, e]));
-  const incoming = [...cta, ...ss, ...a1, ...wf, ...fane, ...mon, ...stS6i, ...euNews, ...esTtl, ...itMf, ...nbaExp, ...tse, ...tmVip, ...vipNation, ...pleaseCo, ...l7, ...pba, ...psm, ...fhq, ...pt12, ...gsc, ...epic, ...eb, ...cacLfcc, ...csm, ...css];
+  const incoming = [...cta, ...ss, ...a1, ...frontRowUk, ...tristarHou, ...wf, ...fane, ...mon, ...stS6i, ...euNews, ...esTtl, ...itMf, ...nbaExp, ...tse, ...tmVip, ...vipNation, ...pleaseCo, ...l7, ...pba, ...psm, ...fhq, ...pt12, ...gsc, ...epic, ...eb, ...cacLfcc, ...csm, ...css];
 
   const byLink = new Map();
   // Keep valid upcoming existing events first
