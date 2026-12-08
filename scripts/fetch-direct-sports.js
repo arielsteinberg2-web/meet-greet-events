@@ -855,41 +855,25 @@ const EB_QUERIES = [
   { url: 'https://www.eventbrite.de/d/germany/comic-con/?page=3', country: 'Germany', defaultSport: 'celeb' },
   { url: 'https://www.eventbrite.de/d/germany/autogrammstunde/', country: 'Germany', defaultSport: 'celeb' },
   { url: 'https://www.eventbrite.de/d/germany/signierstunde/', country: 'Germany', defaultSport: 'book' },
-  // Spain
-  { url: 'https://www.eventbrite.es/d/spain/firma-de-libros/', country: 'Spain', defaultSport: 'book' },
-  { url: 'https://www.eventbrite.es/d/spain/presentacion-libro/', country: 'Spain', defaultSport: 'book' },
+  // Spain (Sports, Celebrities & Autographs only — gated by Wikipedia Notability)
   { url: 'https://www.eventbrite.es/d/spain/firma-de-autografos/', country: 'Spain', defaultSport: 'celeb' },
-  { url: 'https://www.eventbrite.es/d/spain--madrid/libro/', country: 'Spain', defaultSport: 'book' },
-  { url: 'https://www.eventbrite.es/d/spain--barcelona/libro/', country: 'Spain', defaultSport: 'book' },
-  // Italy
-  { url: 'https://www.eventbrite.it/d/italy/firmacopie/', country: 'Italy', defaultSport: 'book' },
-  { url: 'https://www.eventbrite.it/d/italy/presentazione-libro/', country: 'Italy', defaultSport: 'book' },
-  { url: 'https://www.eventbrite.it/d/italy/incontro-con-autore/', country: 'Italy', defaultSport: 'book' },
-  // France
-  { url: 'https://www.eventbrite.fr/d/france/dedicace/', country: 'France', defaultSport: 'book' },
-  { url: 'https://www.eventbrite.fr/d/france/rencontre-dedicace/', country: 'France', defaultSport: 'book' },
-  { url: 'https://www.eventbrite.fr/d/france--paris/dedicace/', country: 'France', defaultSport: 'book' },
-  { url: 'https://www.eventbrite.fr/d/france--lyon/dedicace/', country: 'France', defaultSport: 'book' },
-  { url: 'https://www.eventbrite.fr/d/france--bordeaux/dedicace/', country: 'France', defaultSport: 'book' },
-  { url: 'https://www.eventbrite.fr/d/france--toulouse/dedicace/', country: 'France', defaultSport: 'book' },
-  { url: 'https://www.eventbrite.fr/d/france/rencontre-auteur/', country: 'France', defaultSport: 'book' },
+  { url: 'https://www.eventbrite.es/d/spain/meet-and-greet/', country: 'Spain', defaultSport: 'celeb' },
+  // Italy (Music/Celeb Firmacopie & Meet & Greets — gated by Wikipedia Notability)
+  { url: 'https://www.eventbrite.it/d/italy/firmacopie/', country: 'Italy', defaultSport: 'celeb' },
+  { url: 'https://www.eventbrite.it/d/italy/meet-and-greet/', country: 'Italy', defaultSport: 'celeb' },
+  // France (Major Stars & VIP Dédicaces — gated by Wikipedia Notability)
+  { url: 'https://www.eventbrite.fr/d/france/dedicace/', country: 'France', defaultSport: 'celeb' },
+  { url: 'https://www.eventbrite.fr/d/france/meet-and-greet/', country: 'France', defaultSport: 'celeb' },
   // Canada
-  { url: 'https://www.eventbrite.ca/d/canada/book-signing/', country: 'Canada', defaultSport: 'book' },
   { url: 'https://www.eventbrite.ca/d/canada/autograph-signing/', country: 'Canada', defaultSport: 'other' },
-  // USA Named Autograph Signings, NBA, Wrestling, Celebrity & Book Signings
+  // USA Named Autograph Signings, NBA, Wrestling, Celebrity & Major Book Signings (gated by Wikipedia Notability)
   { url: 'https://www.eventbrite.com/d/united-states/nba-autograph/', country: 'USA', defaultSport: 'basketball' },
   { url: 'https://www.eventbrite.com/d/united-states/basketball-autograph/', country: 'USA', defaultSport: 'basketball' },
   { url: 'https://www.eventbrite.com/d/united-states/autograph-signing/', country: 'USA', defaultSport: 'other' },
   { url: 'https://www.eventbrite.com/d/united-states/autograph-signing/?page=2', country: 'USA', defaultSport: 'other' },
-  { url: 'https://www.eventbrite.com/d/united-states/autograph-signing/?page=3', country: 'USA', defaultSport: 'other' },
   { url: 'https://www.eventbrite.com/d/united-states/football-autograph/', country: 'USA', defaultSport: 'football' },
   { url: 'https://www.eventbrite.com/d/united-states/wrestling-meet-and-greet/', country: 'USA', defaultSport: 'wrestling' },
   { url: 'https://www.eventbrite.com/d/united-states/book-signing/', country: 'USA', defaultSport: 'book' },
-  { url: 'https://www.eventbrite.com/d/united-states/book-signing/?page=2', country: 'USA', defaultSport: 'book' },
-  { url: 'https://www.eventbrite.com/d/united-states/book-signing/?page=3', country: 'USA', defaultSport: 'book' },
-  { url: 'https://www.eventbrite.com/d/united-states/book-signing/?page=4', country: 'USA', defaultSport: 'book' },
-  { url: 'https://www.eventbrite.com/d/united-states/author-signing/', country: 'USA', defaultSport: 'book' },
-  { url: 'https://www.eventbrite.com/d/united-states/author-signing/?page=2', country: 'USA', defaultSport: 'book' },
   { url: 'https://www.eventbrite.com/d/united-states/celebrity-meet-and-greet/', country: 'USA', defaultSport: 'celeb' },
 ];
 
@@ -1669,29 +1653,17 @@ async function fetchSpainTodosTusLibros() {
 async function fetchItalyMondadoriAndFeltrinelli() {
   const events = [];
 
-  // 19a. Mondadori Store Italy (Music & Book Firmacopie across Milan, Rome, Naples, Turin...)
+  // 19a. Mondadori Store Italy — MAJOR ARTIST/CELEB INSTORE TOURS ONLY (e.g. Il Volo, Pinguini Tattici Nucleari)
+  // Generic local bookstore /event/ calendar & laFeltrinelli removed to keep only globally recognizable stars.
   try {
-    const [tourHtml, evHtml1, evHtml2] = await Promise.all([
-      fetchText('https://eventi.mondadoristore.it/it/tour/?type=upcoming', 10000).catch(() => ''),
-      fetchText('https://eventi.mondadoristore.it/it/event/?type=upcoming', 10000).catch(() => ''),
-      fetchText('https://eventi.mondadoristore.it/it/event/?type=upcoming&page=2', 10000).catch(() => ''),
-    ]);
-
+    const tourHtml = await fetchText('https://eventi.mondadoristore.it/it/tour/?type=upcoming', 10000).catch(() => '');
     const eventUrls = new Set();
-    for (const h of [evHtml1, evHtml2]) {
-      for (const m of h.matchAll(/href="(https?:\/\/eventi\.mondadoristore\.it\/it\/event\/(202[6-9])\/(\d{2})\/(\d{2})\/[^"]+)"/gi)) {
-        const iso = `${m[2]}-${m[3]}-${m[4]}`;
-        if (iso >= todayStr && !/secret-santa|capsula-del-tempo|babbo-natale|natale-in-libreria|laboratorio-bambini/i.test(m[1])) {
-          eventUrls.add(m[1]);
-        }
-      }
-    }
 
-    // Expand active artist/author instore tours (e.g. Pinguini Tattici Nucleari, Sal Da Vinci, Mauro Repetto)
+    // Expand active major artist/celebrity instore tours only
     const tourUrls = [...new Set([...tourHtml.matchAll(/href="(https?:\/\/eventi\.mondadoristore\.it\/it\/tour\/[^"?]+\/\d+\/)"/gi)].map((m) => m[1]))]
-      .filter((u) => !/natale-in-libreria|esordi-un-ciclo/i.test(u));
+      .filter((u) => !/natale-in-libreria|esordi-un-ciclo|bambini|natale/i.test(u));
 
-    await mapConcurrent(tourUrls.slice(0, 8), 4, async (tUrl) => {
+    await mapConcurrent(tourUrls.slice(0, 10), 4, async (tUrl) => {
       try {
         const th = await fetchText(tUrl, 9000);
         for (const m of th.matchAll(/href="(https?:\/\/eventi\.mondadoristore\.it\/it\/event\/(202[6-9])\/(\d{2})\/(\d{2})\/[^"]+)"/gi)) {
@@ -1755,61 +1727,7 @@ async function fetchItalyMondadoriAndFeltrinelli() {
     console.warn('Italy Mondadori failed:', e.message);
   }
 
-  // 19b. La Feltrinelli Italy (Presentazioni Libri & Firmacopie across Rome, Milan, Palermo, Bari...)
-  try {
-    const html = await fetchText('https://www.lafeltrinelli.it/eventi', 12000);
-    const relUrls = [...new Set([...html.matchAll(/href="(\/eventi\/[A-Za-z0-9_-]+\/[a-z0-9_-]+(?:\/[a-z0-9_-]+)?)"/gi)].map((m) => m[1]))];
-
-    const parsedFelt = await mapConcurrent(relUrls.slice(0, 20), 5, async (rel) => {
-      try {
-        const url = `https://www.lafeltrinelli.it${rel}`;
-        const page = await fetchText(url, 9000);
-        if (/\bAnnullato\b/i.test(page.slice(0, 15000))) return null;
-        const ldM = page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
-        if (!ldM) return null;
-        const ld = JSON.parse(ldM[1]);
-        if (!ld || ld['@type'] !== 'Event' || !ld.name || !ld.startDate) return null;
-        const date = String(ld.startDate).slice(0, 10);
-        if (date < todayStr) return null;
-        const time = String(ld.startDate).includes('T') ? String(ld.startDate).slice(11, 16) : undefined;
-        const name = stripHtml(ld.name);
-        const desc = stripHtml(ld.description || '');
-        if (/bambini|laboratorio|babbo natale/i.test(name)) return null;
-
-        const conM = name.match(/\bcon\s+([A-ZÀ-Ý][a-zà-ÿ'’-]+(?:\s+[A-ZÀ-Ý][a-zà-ÿ'’-]+){1,2})/);
-        const descM = desc.match(/^([A-ZÀ-Ý][a-zà-ÿ'’-]+(?:\s+[A-ZÀ-Ý][a-zà-ÿ'’-]+){1,2})\s+(?:incontra|presenta|firma)/);
-        const player = (conM?.[1] || descM?.[1] || name.split(/[-–—:|]/)[0]).trim();
-        const cityRaw = stripHtml(ld.location?.address?.addressLocality || '');
-        const city = cityRaw ? `${cityRaw}, Italy` : 'Italy';
-        const venue = stripHtml(ld.location?.name || `laFeltrinelli ${cityRaw || ''}`).trim();
-        const img = Array.isArray(ld.image) ? ld.image[0] : (typeof ld.image === 'string' ? ld.image : ld.image?.url);
-        const sport = classifyByHeadliner(player, `${name} ${desc}`, '', 'book');
-
-        return {
-          id: 'felt_' + rel.replace(/[^a-z0-9]+/gi, '_').slice(0, 54),
-          player: player.slice(0, 80),
-          title: name.slice(0, 120),
-          sport,
-          date,
-          time,
-          venue: venue.slice(0, 80),
-          city,
-          link: url,
-          notes: `${desc || name} — Official laFeltrinelli firmacopie & book signing in ${city}.`.slice(0, 260),
-          source: 'lafeltrinelli.it',
-          lang: 'it',
-          addedAt: todayStr,
-          ...(img && /^https?:\/\//i.test(img) ? { img } : {}),
-        };
-      } catch {
-        return null;
-      }
-    });
-    events.push(...parsedFelt);
-  } catch (e) {
-    console.warn('Italy Feltrinelli failed:', e.message);
-  }
-
+  // laFeltrinelli removed — only major globally notable artists/athletes pass the Wikipedia Notability Gate.
   return events;
 }
 
@@ -1951,6 +1869,95 @@ async function fetchTSEBuffaloDirect() {
   return events;
 }
 
+// ── 23. ENGLISH WIKIPEDIA NOTABILITY GATE (Purges anonymous/unknown locals from open sources) ──
+const OPEN_SOURCE_RE = /^(?:eventbrite\.|eventi\.mondadoristore\.it|lafeltrinelli\.it|todostuslibros\.com)/i;
+const BANNED_BOOKSTORE_RE = /^(?:lafeltrinelli\.it|todostuslibros\.com)$/i;
+const NOTABLE_BRAND_RE = /\b(nba\s+legends|nba\s+all-?star|arsenal\s+legends|liverpool\s+legends|manchester\s+united\s+legends|chelsea\s+legends|leeds\s+united\s+legends|celtic\s+legends|rangers\s+legends|operazione\s+nostalgia)\b/i;
+const WIKI_PERSON_DESC_RE = /\b(born\s+\d{4}|\d{4}[–-]\d{4}|player|footballer|athlete|boxer|wrestler|actor|actress|singer|musician|band|trio|duo|group|rapper|politician|president|prime minister|writer|novelist|author|journalist|broadcaster|presenter|comedian|director|coach|manager|celebrity|personality|chef|host|model|driver|fighter|champion|olympian)\b/i;
+
+function extractCandidateNames(ev) {
+  const raw = `${ev.player || ''}`;
+  const cleaned = raw
+    .replace(/^(?:Dédicace|Rencontre\s*(?:&|et)\s*Dédicace|Dialogo\s+con|Incontro\s+con|Firmacopie(?:\s+natalizio)?\s+con|Firma\s+de|Meet\s*(?:&|and)\s*Greet\s+with|Meet|An\s+Evening\s+with|A\s+Night\s+with|Talk\s+and\s+Book\s+Signing\s+with(?:\s+Bestselling\s+Author)?|Book\s+Signing\s+with(?:\s+Author)?|New\s+Years?\s+Eve\s+with|Leeds\s+United\s+Legends|Arsenal\s+Legends|Liverpool\s+Legends)\s+/i, '')
+    .replace(/\s+(?:at|in|@|-|–|—|\|)\s+.*$/i, '')
+    .replace(/\s+(?:Book\s+Signing|Author\s+Talk|Arsenal\s+Legends.*|Meet\s*(?:&|and)\s*Greet.*|Autograph.*)$/i, '')
+    .trim();
+
+  const parts = cleaned
+    .split(/\s*(?:&|\band\b|,|\be\b|\by\b)\s*/i)
+    .map((s) => s.trim())
+    .filter((s) => s.length >= 4 && s.length <= 45);
+
+  const out = new Set();
+  for (const p of parts) {
+    const norm = p === p.toUpperCase() || /\b[A-Z]{4,}\b/.test(p) ? titleCase(p) : p;
+    out.add(norm);
+  }
+  return [...out];
+}
+
+async function filterByWikipediaNotability(events) {
+  const openEvents = events.filter((ev) => OPEN_SOURCE_RE.test(ev.source || ''));
+  if (!openEvents.length) return events;
+
+  const eventCandidates = new Map();
+  const allNames = new Set();
+  for (const ev of openEvents) {
+    if (BANNED_BOOKSTORE_RE.test(ev.source || '')) continue;
+    if (NOTABLE_BRAND_RE.test(`${ev.player || ''} ${ev.title || ''}`)) continue;
+    const names = extractCandidateNames(ev);
+    eventCandidates.set(ev.link, names);
+    for (const n of names) allNames.add(n);
+  }
+
+  const notableNames = new Set();
+  const nameList = [...allNames];
+
+  for (let i = 0; i < nameList.length; i += 40) {
+    const batch = nameList.slice(i, i + 40);
+    const url = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(batch.join('|'))}&redirects=1&prop=info|pageprops&format=json`;
+    try {
+      const data = JSON.parse(await fetchText(url, 10000));
+      const normMap = new Map();
+      for (const n of data.query?.normalized || []) normMap.set(n.from, n.to);
+      const redirMap = new Map();
+      for (const r of data.query?.redirects || []) redirMap.set(r.from, r.to);
+
+      const pagesByTitle = new Map();
+      for (const p of Object.values(data.query?.pages || {})) {
+        if (!p || p.missing !== undefined) continue;
+        if (p.pageprops && 'disambiguation' in p.pageprops) continue;
+        if ((p.length || 0) < 6000) continue;
+        const shortDesc = p.pageprops?.['wikibase-shortdesc'] || '';
+        if (!WIKI_PERSON_DESC_RE.test(shortDesc)) continue;
+        pagesByTitle.set(p.title, true);
+      }
+
+      for (const orig of batch) {
+        let cur = normMap.get(orig) || orig;
+        cur = redirMap.get(cur) || cur;
+        if (pagesByTitle.has(cur)) notableNames.add(orig);
+      }
+    } catch {}
+    await sleep(150);
+  }
+
+  let dropped = 0;
+  const kept = events.filter((ev) => {
+    const src = ev.source || '';
+    if (!OPEN_SOURCE_RE.test(src)) return true;
+    if (BANNED_BOOKSTORE_RE.test(src)) { dropped++; return false; }
+    if (NOTABLE_BRAND_RE.test(`${ev.player || ''} ${ev.title || ''}`)) return true;
+    const names = eventCandidates.get(ev.link) || [];
+    const ok = names.some((n) => notableNames.has(n));
+    if (!ok) dropped++;
+    return ok;
+  });
+
+  console.log(`  [Notability Gate] Dropped ${dropped} anonymous/non-notable open-source events (kept ${openEvents.length - dropped}/${openEvents.length} verified notable figures)`);
+  return kept;
+}
+
 async function main() {
   const tierArg = process.argv.find((a) => a.startsWith('--tier='));
   const tier = tierArg ? tierArg.split('=')[1].toLowerCase() : 'all';
@@ -1974,7 +1981,7 @@ async function main() {
     fetchMonopolyEventsUK(),
     fetchSeeTicketsAndSixthAndI(),
     fetchEuropeanClubSigningsRSS(),
-    fetchSpainTodosTusLibros(),
+    Promise.resolve([]), // TodosTusLibros removed (anonymous local bookstores)
     fetchItalyMondadoriAndFeltrinelli(),
     fetchNBAExperiences(),
     fetchTSEBuffaloDirect(),
@@ -2067,8 +2074,10 @@ async function main() {
     }
   }
 
-  const finalEvents = [...byLink.values()]
-    .filter((ev) => !isNamelessGenericEvent(ev))
+  const filteredRaw = [...byLink.values()].filter((ev) => !isNamelessGenericEvent(ev));
+  const notableEvents = await filterByWikipediaNotability(filteredRaw);
+
+  const finalEvents = notableEvents
     .map((ev) => {
       const src = ev.source || '';
       const verified = /fortheloveofwrestling\.co\.uk/i.test(src)
