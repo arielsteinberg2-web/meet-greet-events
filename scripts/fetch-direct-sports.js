@@ -1911,40 +1911,76 @@ async function filterByWikipediaNotability(events) {
   }
 
   const notableNames = new Set();
+  const disambigNames = new Set();
   const nameList = [...allNames];
 
-  for (let i = 0; i < nameList.length; i += 40) {
-    const batch = nameList.slice(i, i + 40);
-    const url = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(batch.join('|'))}&redirects=1&prop=info|pageprops&format=json`;
-    try {
-      const res = await fetch(url, {
-        headers: { 'User-Agent': 'MeetGreetEvents/1.0 (https://meetandgreet.events)', Accept: 'application/json' },
-        signal: AbortSignal.timeout(10000),
-      });
-      if (!res.ok) continue;
-      const data = await res.json();
-      const normMap = new Map();
-      for (const n of data.query?.normalized || []) normMap.set(n.from, n.to);
-      const redirMap = new Map();
-      for (const r of data.query?.redirects || []) redirMap.set(r.from, r.to);
+  async function queryWikiBatch(titles, onMatch, onDisambig) {
+    for (let i = 0; i < titles.length; i += 40) {
+      const batch = titles.slice(i, i + 40);
+      const url = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(batch.join('|'))}&redirects=1&prop=info|pageprops&format=json`;
+      try {
+        const res = await fetch(url, {
+          headers: { 'User-Agent': 'MeetGreetEvents/1.0 (https://meetandgreet.events)', Accept: 'application/json' },
+          signal: AbortSignal.timeout(10000),
+        });
+        if (!res.ok) continue;
+        const data = await res.json();
+        const normMap = new Map();
+        for (const n of data.query?.normalized || []) normMap.set(n.from, n.to);
+        const redirMap = new Map();
+        for (const r of data.query?.redirects || []) redirMap.set(r.from, r.to);
 
-      const pagesByTitle = new Map();
-      for (const p of Object.values(data.query?.pages || {})) {
-        if (!p || p.missing !== undefined) continue;
-        if (p.pageprops && 'disambiguation' in p.pageprops) continue;
-        if ((p.length || 0) < 6000) continue;
-        const shortDesc = p.pageprops?.['wikibase-shortdesc'] || '';
-        if (!WIKI_PERSON_DESC_RE.test(shortDesc)) continue;
-        pagesByTitle.set(p.title, true);
-      }
+        const pagesByTitle = new Map();
+        const disambigTitles = new Set();
+        for (const p of Object.values(data.query?.pages || {})) {
+          if (!p || p.missing !== undefined) continue;
+          if (p.pageprops && 'disambiguation' in p.pageprops) {
+            disambigTitles.add(p.title);
+            continue;
+          }
+          if ((p.length || 0) < 6000) continue;
+          const shortDesc = p.pageprops?.['wikibase-shortdesc'] || '';
+          if (!WIKI_PERSON_DESC_RE.test(shortDesc)) {
+            disambigTitles.add(p.title);
+            continue;
+          }
+          pagesByTitle.set(p.title, true);
+        }
 
-      for (const orig of batch) {
-        let cur = normMap.get(orig) || orig;
-        cur = redirMap.get(cur) || cur;
-        if (pagesByTitle.has(cur)) notableNames.add(orig);
+        for (const orig of batch) {
+          let cur = normMap.get(orig) || orig;
+          cur = redirMap.get(cur) || cur;
+          if (pagesByTitle.has(cur)) onMatch(orig);
+          else if (onDisambig && disambigTitles.has(cur)) onDisambig(orig);
+        }
+      } catch {}
+      await sleep(150);
+    }
+  }
+
+  await queryWikiBatch(
+    nameList,
+    (orig) => notableNames.add(orig),
+    (orig) => disambigNames.add(orig)
+  );
+
+  // Fallback for bands/artists whose Wikipedia title is a disambiguation page (e.g. "Creed (band)", "Foreigner (band)", "Mario (singer)")
+  if (disambigNames.size > 0) {
+    const SUFFIXES = [' (band)', ' (musician)', ' (singer)', ' (DJs)'];
+    const variantToOrig = new Map();
+    const variants = [];
+    for (const orig of disambigNames) {
+      if (notableNames.has(orig)) continue;
+      for (const sfx of SUFFIXES) {
+        const v = `${orig}${sfx}`;
+        variantToOrig.set(v, orig);
+        variants.push(v);
       }
-    } catch {}
-    await sleep(150);
+    }
+    await queryWikiBatch(variants, (v) => {
+      const orig = variantToOrig.get(v);
+      if (orig) notableNames.add(orig);
+    });
   }
 
   let dropped = 0;

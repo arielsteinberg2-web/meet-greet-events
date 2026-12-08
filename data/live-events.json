@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-08T21:59:49.494Z",
-  "count": 1050,
+  "generatedAt": "2026-12-08T22:06:27.399Z",
+  "count": 1143,
   "events": [
     {
       "id": "mond_24794",
@@ -607,6 +607,36 @@
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_6lack_2026_national_1779482995.jpg"
     },
     {
+      "id": "vipn_590811",
+      "player": "Mario",
+      "title": "Mario — MARIO MEET & GREET UPGRADE",
+      "sport": "celeb",
+      "date": "2026-12-11",
+      "time": "19:00",
+      "venue": "Raymond James Stadium",
+      "city": "Tampa, FL",
+      "link": "https://www.ticketmaster.com/event/0D00651C4A3091E7",
+      "notes": "Official Live Nation / VIP Nation package (MARIO MEET & GREET UPGRADE) for Mario (The R&B Tour - Starring Usher Raymond & Chris Brown) at Raymond James Stadium. Already have tickets to the show? Upgrade to the VIP experience!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/mario_2026_1280x1280_v3_1782878204.jpg"
+    },
+    {
+      "id": "vipn_596519",
+      "player": "Tank",
+      "title": "Tank — TANK MEET & GREET UPGRADE",
+      "sport": "celeb",
+      "date": "2026-12-11",
+      "time": "19:00",
+      "venue": "Raymond James Stadium",
+      "city": "Tampa, FL",
+      "link": "https://www.ticketmaster.com/event/0D00652D45D7A479",
+      "notes": "Official Live Nation / VIP Nation package (TANK MEET & GREET UPGRADE) for Tank (The R&B Tour - Starring Usher Raymond & Chris Brown) at Raymond James Stadium. Already have tickets to the show? Upgrade to the VIP experience!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/tank_2026_1280x1280_v2_1789273974.jpg"
+    },
+    {
       "id": "vipn_596247",
       "player": "Kip Moore",
       "title": "Kip Moore — KIP MOORE VIP Q&A EXPERIENCE",
@@ -897,6 +927,36 @@
       "source": "seetickets.com",
       "addedAt": "2026-12-05",
       "img": "https://c.ststat.net/content/entimg/tour/0a3bd13e-e643-40d7-ad11-55a929e00012.jpg"
+    },
+    {
+      "id": "vipn_590812",
+      "player": "Mario",
+      "title": "Mario — MARIO MEET & GREET UPGRADE",
+      "sport": "celeb",
+      "date": "2026-12-12",
+      "time": "19:00",
+      "venue": "Raymond James Stadium",
+      "city": "Tampa, FL",
+      "link": "https://www.ticketmaster.com/event/0D00651C4A3291E9",
+      "notes": "Official Live Nation / VIP Nation package (MARIO MEET & GREET UPGRADE) for Mario (The R&B Tour - Starring Usher Raymond & Chris Brown) at Raymond James Stadium. Already have tickets to the show? Upgrade to the VIP experience!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/mario_2026_1280x1280_v3_1782878204.jpg"
+    },
+    {
+      "id": "vipn_596520",
+      "player": "Tank",
+      "title": "Tank — TANK MEET & GREET UPGRADE",
+      "sport": "celeb",
+      "date": "2026-12-12",
+      "time": "19:00",
+      "venue": "Raymond James Stadium",
+      "city": "Tampa, FL",
+      "link": "https://www.ticketmaster.com/event/0D00652D45D9A47C",
+      "notes": "Official Live Nation / VIP Nation package (TANK MEET & GREET UPGRADE) for Tank (The R&B Tour - Starring Usher Raymond & Chris Brown) at Raymond James Stadium. Already have tickets to the show? Upgrade to the VIP experience!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/tank_2026_1280x1280_v2_1789273974.jpg"
     },
     {
       "id": "vipn_596248",
@@ -6096,6 +6156,21 @@
       "img": "https://cdn.shopify.com/s/files/1/0655/5457/9678/files/c8aa8ee7-c327-437c-9af9-f9e294d082f8_02e2d7b6-a664-4204-a8d3-e388d7011e8a.jpg?v=1795029499"
     },
     {
+      "id": "please_waterparks-02-14-2027-melbourne-aus",
+      "player": "Waterparks",
+      "title": "Waterparks (02/14/2027 @ Melbourne, AUS)",
+      "sport": "celeb",
+      "date": "2027-02-14",
+      "venue": "Tour Venue (VIP Upgrade)",
+      "city": "Melbourne, AUS",
+      "price": "From $118",
+      "link": "https://please.co/products/waterparks-02-14-2027-melbourne-aus",
+      "notes": "Official Please & Thank You VIP Meet & Greet upgrade for Waterparks in Melbourne, AUS. - Meet & Greet with Waterparks - One (1) individual photo with Waterparks - One (1) Early Entry into the venue before public doors - Early access to t",
+      "source": "please.co",
+      "addedAt": "2026-12-08",
+      "img": "https://cdn.shopify.com/s/files/1/0655/5457/9678/files/3e31fc98-2ffc-4af7-a5ed-05b491a3dbef_8201043c-c14f-42c0-88a5-4a6f4b03b4fc.jpg?v=1792534977"
+    },
+    {
       "id": "tm_Z698xZbpZ16vfYvNo-",
       "player": "Electric Callboy - TANZNEID WORLD TOUR 2027 | VIP Upgrades",
       "sport": "celeb",
@@ -6125,6 +6200,21 @@
       "img": "https://cdn.shopify.com/s/files/1/0655/5457/9678/files/TheoryOfADeadman_VIP_UKEU_Product_2026_Square.jpg?v=1778623461"
     },
     {
+      "id": "vipn_595605",
+      "player": "Foreigner",
+      "title": "Foreigner — VIP Meet & Greet Experience",
+      "sport": "celeb",
+      "date": "2027-02-15",
+      "time": "20:00",
+      "venue": "Peabody Auditorium",
+      "city": "Daytona Beach, FL",
+      "link": "https://www.axs.com/events/1576643/foreigner-the-hits-unplugged-tickets",
+      "notes": "Official Live Nation / VIP Nation package (VIP Meet & Greet Experience) for Foreigner (The Hits Unplugged) at Peabody Auditorium. Premium tickets, sit on stage for the first 3 Foreigner songs, backstage tour, Q&A session and photo op with the band (socially distanced),",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/foreigner_2026_1280x1280_1756232631.jpg"
+    },
+    {
       "id": "please_theory-of-a-deadman-vip-upgrade-02-16-2027-amsterdam-",
       "player": "Theory of a Deadman",
       "title": "Theory of a Deadman VIP Upgrade (02/16/2027 @ Amsterdam, NL)",
@@ -6138,6 +6228,36 @@
       "source": "please.co",
       "addedAt": "2026-12-08",
       "img": "https://cdn.shopify.com/s/files/1/0655/5457/9678/files/TheoryOfADeadman_VIP_UKEU_Product_2026_Square.jpg?v=1778623461"
+    },
+    {
+      "id": "please_waterparks-02-16-2027-adelaide-aus-3",
+      "player": "Waterparks",
+      "title": "Waterparks (02/16/2027 @ Adelaide, AUS)",
+      "sport": "celeb",
+      "date": "2027-02-16",
+      "venue": "Tour Venue (VIP Upgrade)",
+      "city": "Adelaide, AUS",
+      "price": "From $118",
+      "link": "https://please.co/products/waterparks-02-16-2027-adelaide-aus-3",
+      "notes": "Official Please & Thank You VIP Meet & Greet upgrade for Waterparks in Adelaide, AUS. - Meet & Greet with Waterparks - One (1) individual photo with Waterparks - One (1) Early Entry into the venue before public doors - Early access to t",
+      "source": "please.co",
+      "addedAt": "2026-12-08",
+      "img": "https://cdn.shopify.com/s/files/1/0655/5457/9678/files/3e31fc98-2ffc-4af7-a5ed-05b491a3dbef_e08ffde5-6652-48ba-b56a-6870f07803a0.jpg?v=1792534915"
+    },
+    {
+      "id": "vipn_596737",
+      "player": "Foreigner",
+      "title": "Foreigner — VIP Meet & Greet Experience",
+      "sport": "celeb",
+      "date": "2027-02-16",
+      "time": "20:00",
+      "venue": "Ruth Eckerd Hall",
+      "city": "Clearwater, FL",
+      "link": "https://www.rutheckerdhall.com/events/detail/foreigner",
+      "notes": "Official Live Nation / VIP Nation package (VIP Meet & Greet Experience) for Foreigner (The Hits Unplugged) at Ruth Eckerd Hall. Premium tickets, sit on stage for the first 3 Foreigner songs, backstage tour, Q&A session and photo op with the band (socially distanced),",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/foreigner_2026_1280x1280_1756232631.jpg"
     },
     {
       "id": "vipn_596478",
@@ -6245,6 +6365,21 @@
       "img": "https://cdn.shopify.com/s/files/1/0655/5457/9678/files/c8aa8ee7-c327-437c-9af9-f9e294d082f8_069051de-5e9c-4a35-90de-c685165c4d85.jpg?v=1795029499"
     },
     {
+      "id": "please_waterparks-02-18-2027-perth-aus-2",
+      "player": "Waterparks",
+      "title": "Waterparks (02/18/2027 @ Perth, AUS)",
+      "sport": "celeb",
+      "date": "2027-02-18",
+      "venue": "Tour Venue (VIP Upgrade)",
+      "city": "Perth, AUS",
+      "price": "From $118",
+      "link": "https://please.co/products/waterparks-02-18-2027-perth-aus-2",
+      "notes": "Official Please & Thank You VIP Meet & Greet upgrade for Waterparks in Perth, AUS. - Meet & Greet with Waterparks - One (1) individual photo with Waterparks - One (1) Early Entry into the venue before public doors - Early access to t",
+      "source": "please.co",
+      "addedAt": "2026-12-08",
+      "img": "https://cdn.shopify.com/s/files/1/0655/5457/9678/files/3e31fc98-2ffc-4af7-a5ed-05b491a3dbef_7cbcfcae-86f9-4ebd-b2e4-b6ccc224f05d.jpg?v=1792534861"
+    },
+    {
       "id": "ss_an_evening_with_joe_calzaghe_18th_february_2027_swansea",
       "player": "Joe Calzaghe",
       "title": "An Evening with Joe Calzaghe - 18th February 2027 - Swansea",
@@ -6319,6 +6454,21 @@
       "source": "please.co",
       "addedAt": "2026-12-08",
       "img": "https://cdn.shopify.com/s/files/1/0655/5457/9678/files/TheoryOfADeadman_VIP_UKEU_Product_2026_Square.jpg?v=1778623461"
+    },
+    {
+      "id": "vipn_595608",
+      "player": "Foreigner",
+      "title": "Foreigner — VIP Meet & Greet Experience",
+      "sport": "celeb",
+      "date": "2027-02-19",
+      "time": "20:00",
+      "venue": "Pompano Beach Amphitheater",
+      "city": "Pompano Beach, FL",
+      "link": "https://www.axs.com/events/1580798/foreigner-tickets",
+      "notes": "Official Live Nation / VIP Nation package (VIP Meet & Greet Experience) for Foreigner (The Hits Unplugged) at Pompano Beach Amphitheater. Premium tickets, sit on stage for the first 3 Foreigner songs, backstage tour, Q&A session and photo op with the band (socially distanced),",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/foreigner_2026_1280x1280_1756232631.jpg"
     },
     {
       "id": "eb_2005868474604",
@@ -6426,6 +6576,21 @@
       "img": "https://cdn.shopify.com/s/files/1/0655/5457/9678/files/TheoryOfADeadman_VIP_UKEU_Product_2026_Square.jpg?v=1778623461"
     },
     {
+      "id": "please_waterparks-02-20-2027-sydney-aus-3",
+      "player": "Waterparks",
+      "title": "Waterparks (02/20/2027 @ Sydney, AUS)",
+      "sport": "celeb",
+      "date": "2027-02-20",
+      "venue": "Tour Venue (VIP Upgrade)",
+      "city": "Sydney, AUS",
+      "price": "From $118",
+      "link": "https://please.co/products/waterparks-02-20-2027-sydney-aus-3",
+      "notes": "Official Please & Thank You VIP Meet & Greet upgrade for Waterparks in Sydney, AUS. - Meet & Greet with Waterparks - One (1) individual photo with Waterparks - One (1) Early Entry into the venue before public doors - Early access to t",
+      "source": "please.co",
+      "addedAt": "2026-12-08",
+      "img": "https://cdn.shopify.com/s/files/1/0655/5457/9678/files/3e31fc98-2ffc-4af7-a5ed-05b491a3dbef_ef45d1cc-2edb-413c-882b-5b59d4acd82d.jpg?v=1792534794"
+    },
+    {
       "id": "eb_2004343269675",
       "player": "Rickie Lambert",
       "title": "An Evening With Rickie Lambert",
@@ -6467,6 +6632,21 @@
       "source": "please.co",
       "addedAt": "2026-12-08",
       "img": "https://cdn.shopify.com/s/files/1/0655/5457/9678/files/cb2d3146-0bbe-434a-875c-593f3ffa6668_4e0b4e52-d479-4502-acd7-3f0c490cfb6f.jpg?v=1794337168"
+    },
+    {
+      "id": "please_waterparks-02-21-2027-brisbane-aus-2",
+      "player": "Waterparks",
+      "title": "Waterparks (02/21/2027 @ Brisbane, AUS)",
+      "sport": "celeb",
+      "date": "2027-02-21",
+      "venue": "Tour Venue (VIP Upgrade)",
+      "city": "Brisbane, AUS",
+      "price": "From $118",
+      "link": "https://please.co/products/waterparks-02-21-2027-brisbane-aus-2",
+      "notes": "Official Please & Thank You VIP Meet & Greet upgrade for Waterparks in Brisbane, AUS. - Meet & Greet with Waterparks - One (1) individual photo with Waterparks - One (1) Early Entry into the venue before public doors - Early access to t",
+      "source": "please.co",
+      "addedAt": "2026-12-08",
+      "img": "https://cdn.shopify.com/s/files/1/0655/5457/9678/files/3e31fc98-2ffc-4af7-a5ed-05b491a3dbef_b03c0e67-74c8-4738-a27e-71a583d92bc8.jpg?v=1792534726"
     },
     {
       "id": "vipn_596125",
@@ -7489,6 +7669,20 @@
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/New_York_Rangers_at_Seattle_Kraken_-_October_21%2C_2023_-_Braden_Schneider_%2853278061438%29_%28cropped%29.jpg/330px-New_York_Rangers_at_Seattle_Kraken_-_October_21%2C_2023_-_Braden_Schneider_%2853278061438%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
+      "id": "eb_2004061617245",
+      "player": "Leeds Legends Paul Reaney and Eddie Gray in Scarborough",
+      "title": "An Evening with Leeds Legends Paul Reaney and Eddie Gray in Scarborough",
+      "sport": "soccer",
+      "date": "2027-03-05",
+      "venue": "Scarborough South Cliff Golf Club",
+      "city": "Scarborough, UK",
+      "link": "https://www.eventbrite.co.uk/e/an-evening-with-leeds-legends-paul-reaney-and-eddie-gray-in-scarborough-tickets-2004061617245",
+      "notes": "Another not-to-be-missed evening with Paul & Eddie at South Cliff Golf Club, Scarborough on Friday 5th March 2027",
+      "source": "eventbrite.co.uk",
+      "addedAt": "2026-12-08",
+      "img": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1196933300%2F356342668263%2F1%2Foriginal.20261030-151249?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=9a8d92f2c0b53bbefc37f8c802cae4c1"
+    },
+    {
       "id": "ss_an_evening_with_everton_legends_5th_march_2027_wigan",
       "player": "Everton Legends",
       "title": "An Evening with Everton Legends - 5th March 2027 - Wigan",
@@ -7743,6 +7937,36 @@
       "img": "https://cdn.shopify.com/s/files/1/0655/5457/9678/files/c2f0a35f-1728-47bb-8bea-217d085db375_500885e7-ab59-46db-8c13-4558d023598c.jpg?v=1795202622"
     },
     {
+      "id": "vipn_597728",
+      "player": "Foreigner",
+      "title": "Foreigner — VIP Meet & Greet Experience",
+      "sport": "celeb",
+      "date": "2027-03-09",
+      "time": "20:00",
+      "venue": "Tuacahn Center for the Arts",
+      "city": "Ivins, UT",
+      "link": "https://www.tuacahn.org/concert/foreigner/",
+      "notes": "Official Live Nation / VIP Nation package (VIP Meet & Greet Experience) for Foreigner (2026 - 2027) at Tuacahn Center for the Arts. Premium tickets, sit on stage for the first 3 Foreigner songs, backstage tour, Q&A session and photo op with the band (socially distanced),",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/foreigner_2026_1280x1280__solo__1766008103.jpg"
+    },
+    {
+      "id": "vipn_597351",
+      "player": "Foreigner",
+      "title": "Foreigner — VIP Meet & Greet Experience",
+      "sport": "celeb",
+      "date": "2027-03-10",
+      "time": "20:00",
+      "venue": "Venetian Theatre at the Venetian Las Vegas",
+      "city": "Las Vegas, NV",
+      "link": "https://www.ticketmaster.com/foreigner-50-years-of-hits-live-las-vegas-nevada-03-10-2027/event/1700653D9EC2A4C9",
+      "notes": "Official Live Nation / VIP Nation package (VIP Meet & Greet Experience) for Foreigner (Live In Las Vegas 2027) at Venetian Theatre at the Venetian Las Vegas. Premium tickets, sit on stage for the first 3 Foreigner songs, backstage tour, Q&A session and photo op with the band (socially distanced),",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/foreigner_vegas_2027_1280x1280_1792861009.jpg"
+    },
+    {
       "id": "vipn_597742",
       "player": "Jhené Aiko",
       "title": "Jhené Aiko — SOUND VIP PACKAGE",
@@ -7967,6 +8191,21 @@
       "title": "ADD ON MEET&GREET: The Irish Rovers ( NOT A TICKET TO SHOW)"
     },
     {
+      "id": "vipn_597352",
+      "player": "Foreigner",
+      "title": "Foreigner — VIP Meet & Greet Experience",
+      "sport": "celeb",
+      "date": "2027-03-12",
+      "time": "20:00",
+      "venue": "Venetian Theatre at the Venetian Las Vegas",
+      "city": "Las Vegas, NV",
+      "link": "https://www.ticketmaster.com/foreigner-50-years-of-hits-live-las-vegas-nevada-03-12-2027/event/1700653D9EC6A4D0",
+      "notes": "Official Live Nation / VIP Nation package (VIP Meet & Greet Experience) for Foreigner (Live In Las Vegas 2027) at Venetian Theatre at the Venetian Las Vegas. Premium tickets, sit on stage for the first 3 Foreigner songs, backstage tour, Q&A session and photo op with the band (socially distanced),",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/foreigner_vegas_2027_1280x1280_1792861009.jpg"
+    },
+    {
       "id": "vipn_597743",
       "player": "Jhené Aiko",
       "title": "Jhené Aiko — SOUND VIP PACKAGE",
@@ -7996,6 +8235,21 @@
       "source": "please.co",
       "addedAt": "2026-12-08",
       "img": "https://cdn.shopify.com/s/files/1/0655/5457/9678/files/c2f0a35f-1728-47bb-8bea-217d085db375_9fad30a2-57be-4a51-a09c-326b84d05a5a.jpg?v=1795202777"
+    },
+    {
+      "id": "vipn_597353",
+      "player": "Foreigner",
+      "title": "Foreigner — VIP Meet & Greet Experience",
+      "sport": "celeb",
+      "date": "2027-03-13",
+      "time": "20:00",
+      "venue": "Venetian Theatre at the Venetian Las Vegas",
+      "city": "Las Vegas, NV",
+      "link": "https://www.ticketmaster.com/foreigner-50-years-of-hits-live-las-vegas-nevada-03-13-2027/event/1700653D9ECAA4D4",
+      "notes": "Official Live Nation / VIP Nation package (VIP Meet & Greet Experience) for Foreigner (Live In Las Vegas 2027) at Venetian Theatre at the Venetian Las Vegas. Premium tickets, sit on stage for the first 3 Foreigner songs, backstage tour, Q&A session and photo op with the band (socially distanced),",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/foreigner_vegas_2027_1280x1280_1792861009.jpg"
     },
     {
       "id": "vipn_597744",
@@ -8164,6 +8418,21 @@
       "source": "please.co",
       "addedAt": "2026-12-08",
       "img": "https://cdn.shopify.com/s/files/1/0655/5457/9678/files/c2f0a35f-1728-47bb-8bea-217d085db375_c9acd5bb-8905-4c93-a13b-2e9bf53589fb.jpg?v=1795202850"
+    },
+    {
+      "id": "vipn_597354",
+      "player": "Foreigner",
+      "title": "Foreigner — VIP Meet & Greet Experience",
+      "sport": "celeb",
+      "date": "2027-03-17",
+      "time": "20:00",
+      "venue": "Venetian Theatre at the Venetian Las Vegas",
+      "city": "Las Vegas, NV",
+      "link": "https://www.ticketmaster.com/foreigner-50-years-of-hits-live-las-vegas-nevada-03-17-2027/event/1700653D9ECEA4D9",
+      "notes": "Official Live Nation / VIP Nation package (VIP Meet & Greet Experience) for Foreigner (Live In Las Vegas 2027) at Venetian Theatre at the Venetian Las Vegas. Premium tickets, sit on stage for the first 3 Foreigner songs, backstage tour, Q&A session and photo op with the band (socially distanced),",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/foreigner_vegas_2027_1280x1280_1792861009.jpg"
     },
     {
       "id": "vipn_598210",
@@ -9851,6 +10120,21 @@
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_ayrastarr_2027_national_1791590468.jpg"
     },
     {
+      "id": "vipn_597355",
+      "player": "Foreigner",
+      "title": "Foreigner — VIP Meet & Greet Experience",
+      "sport": "celeb",
+      "date": "2027-03-19",
+      "time": "20:00",
+      "venue": "Venetian Theatre at the Venetian Las Vegas",
+      "city": "Las Vegas, NV",
+      "link": "https://www.ticketmaster.com/foreigner-50-years-of-hits-live-las-vegas-nevada-03-19-2027/event/1700653D9ED2A4DD",
+      "notes": "Official Live Nation / VIP Nation package (VIP Meet & Greet Experience) for Foreigner (Live In Las Vegas 2027) at Venetian Theatre at the Venetian Las Vegas. Premium tickets, sit on stage for the first 3 Foreigner songs, backstage tour, Q&A session and photo op with the band (socially distanced),",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/foreigner_vegas_2027_1280x1280_1792861009.jpg"
+    },
+    {
       "id": "vipn_597747",
       "player": "Jhené Aiko",
       "title": "Jhené Aiko — SOUND VIP PACKAGE",
@@ -9940,6 +10224,21 @@
       "source": "vipnation.com",
       "addedAt": "2026-12-08",
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_saintlevant_2026_national_1783636571.jpg"
+    },
+    {
+      "id": "vipn_597356",
+      "player": "Foreigner",
+      "title": "Foreigner — VIP Meet & Greet Experience",
+      "sport": "celeb",
+      "date": "2027-03-20",
+      "time": "20:00",
+      "venue": "Venetian Theatre at the Venetian Las Vegas",
+      "city": "Las Vegas, NV",
+      "link": "https://www.ticketmaster.com/foreigner-50-years-of-hits-live-las-vegas-nevada-03-20-2027/event/1700653D9ED7A4E8",
+      "notes": "Official Live Nation / VIP Nation package (VIP Meet & Greet Experience) for Foreigner (Live In Las Vegas 2027) at Venetian Theatre at the Venetian Las Vegas. Premium tickets, sit on stage for the first 3 Foreigner songs, backstage tour, Q&A session and photo op with the band (socially distanced),",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/foreigner_vegas_2027_1280x1280_1792861009.jpg"
     },
     {
       "id": "st__event_an_evening_with_michael_vaughan_exmouth_pavilion_",
@@ -10464,6 +10763,21 @@
       "source": "vipnation.com",
       "addedAt": "2026-12-08",
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_saintlevant_2026_national_1783636571.jpg"
+    },
+    {
+      "id": "vipn_597655",
+      "player": "Foreigner",
+      "title": "Foreigner — VIP Meet & Greet Experience",
+      "sport": "celeb",
+      "date": "2027-03-27",
+      "time": "20:00",
+      "venue": "Great Park Live",
+      "city": "Irvine, CA",
+      "link": "https://www.tixr.com/groups/greatparklive/events/foreigner-celebrating-50-years-212744",
+      "notes": "Official Live Nation / VIP Nation package (VIP Meet & Greet Experience) for Foreigner (2026 - 2027) at Great Park Live. Premium tickets, sit on stage for the first 3 Foreigner songs, backstage tour, Q&A session and photo op with the band (socially distanced),",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/foreigner_2026_1280x1280__solo__1766008103.jpg"
     },
     {
       "id": "ss_an_evening_with_manchester_united_legends_1990_fa_cup_sp",
@@ -12446,6 +12760,21 @@
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Geoff_Hurst_%282%29.jpg/330px-Geoff_Hurst_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
+      "id": "vipn_595971",
+      "player": "Foreigner",
+      "title": "Foreigner — VIP Meet & Greet Experience",
+      "sport": "celeb",
+      "date": "2027-04-27",
+      "time": "20:00",
+      "venue": "Beacon Theatre",
+      "city": "New York, NY",
+      "link": "https://www.ticketmaster.com/foreigner-celebrating-fifty-years-new-york-new-york-04-27-2027/event/3B0065147CCB21BD",
+      "notes": "Official Live Nation / VIP Nation package (VIP Meet & Greet Experience) for Foreigner (2026 - 2027) at Beacon Theatre. Premium tickets, sit on stage for the first 3 Foreigner songs, backstage tour, Q&A session and photo op with the band (socially distanced),",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/foreigner_2026_1280x1280__solo__1766008103.jpg"
+    },
+    {
       "id": "vipn_597770",
       "player": "Jhené Aiko",
       "title": "Jhené Aiko — SOUND VIP PACKAGE",
@@ -12505,6 +12834,21 @@
       "source": "a1sportingspeakers.com",
       "addedAt": "2026-12-05",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Geoff_Hurst_%282%29.jpg/330px-Geoff_Hurst_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "vipn_595972",
+      "player": "Foreigner",
+      "title": "Foreigner — VIP Meet & Greet Experience",
+      "sport": "celeb",
+      "date": "2027-04-28",
+      "time": "20:00",
+      "venue": "The Wellmont Theater",
+      "city": "Montclair, NJ",
+      "link": "https://www.ticketmaster.com/foreigner-celebrating-fifty-years-montclair-new-jersey-04-28-2027/event/02006519C20D5AE2",
+      "notes": "Official Live Nation / VIP Nation package (VIP Meet & Greet Experience) for Foreigner (2026 - 2027) at The Wellmont Theater. Premium tickets, sit on stage for the first 3 Foreigner songs, backstage tour, Q&A session and photo op with the band (socially distanced),",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/foreigner_2026_1280x1280__solo__1766008103.jpg"
     },
     {
       "id": "vipn_596973",
@@ -12679,6 +13023,22 @@
       "img": "https://cdn.shopify.com/s/files/1/0655/5457/9678/files/5996f798-802b-41e6-b9d8-cf1bcc77993e_a1b06421-9043-4c49-bddb-13d84a88097e.jpg?v=1796229306"
     },
     {
+      "id": "vipn_597124",
+      "player": "Two Friends",
+      "title": "Two Friends — IN THE MIX VIP EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-04-30",
+      "time": "19:00",
+      "venue": "Red Rocks Amphitheatre",
+      "city": "Morrison, CO",
+      "price": "From $160",
+      "link": "https://www.axs.com/events/1651536/two-friends-tickets",
+      "notes": "Official Live Nation / VIP Nation package (IN THE MIX VIP EXPERIENCE) for Two Friends (Big Bootie World Red Rocks) at Red Rocks Amphitheatre. Premium tickets, Mix & Mingle with Matt & Eli of Two Friends, personal photograph with Two Friends, exclusive VIP merch gift pack & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_2027_1280x1280__red_rocks__1791842027.jpg"
+    },
+    {
       "id": "vipn_597772",
       "player": "Jhené Aiko",
       "title": "Jhené Aiko — SOUND VIP PACKAGE",
@@ -12724,6 +13084,21 @@
       "source": "vipnation.com",
       "addedAt": "2026-12-08",
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_calvinharris_2027_national_1792088231.jpg"
+    },
+    {
+      "id": "vipn_595973",
+      "player": "Foreigner",
+      "title": "Foreigner — VIP Meet & Greet Experience",
+      "sport": "celeb",
+      "date": "2027-04-30",
+      "time": "20:00",
+      "venue": "Capitol Theatre",
+      "city": "Port Chester, NY",
+      "link": "https://www.ticketmaster.com/foreigner-celebrating-fifty-years-port-chester-new-york-04-30-2027/event/1D006518F04A1D60",
+      "notes": "Official Live Nation / VIP Nation package (VIP Meet & Greet Experience) for Foreigner (2026 - 2027) at Capitol Theatre. Premium tickets, sit on stage for the first 3 Foreigner songs, backstage tour, Q&A session and photo op with the band (socially distanced),",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/foreigner_2026_1280x1280__solo__1766008103.jpg"
     },
     {
       "id": "vipn_596798",
@@ -12817,6 +13192,21 @@
       "img": "https://cdn.shopify.com/s/files/1/0655/5457/9678/files/02519a99-b431-47c3-8430-d031a4693cbe_46f97573-3ea6-4eb1-ba1c-1de077b7c1db.jpg?v=1791906202"
     },
     {
+      "id": "vipn_597879",
+      "player": "Foreigner",
+      "title": "Foreigner — VIP Meet & Greet Experience",
+      "sport": "celeb",
+      "date": "2027-05-01",
+      "time": "20:00",
+      "venue": "Mohegan Sun Arena",
+      "city": "Uncasville, CT",
+      "link": "https://www.ticketmaster.com/foreigner-celebrating-fifty-years-uncasville-connecticut-05-01-2027/event/1D00656DBAD45470",
+      "notes": "Official Live Nation / VIP Nation package (VIP Meet & Greet Experience) for Foreigner (2026 - 2027) at Mohegan Sun Arena. Premium tickets, sit on stage for the first 3 Foreigner songs, backstage tour, Q&A session and photo op with the band (socially distanced),",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/foreigner_2026_1280x1280__solo__1766008103.jpg"
+    },
+    {
       "id": "vipn_597773",
       "player": "Jhené Aiko",
       "title": "Jhené Aiko — SOUND VIP PACKAGE",
@@ -12908,6 +13298,21 @@
       "source": "vipnation.com",
       "addedAt": "2026-12-08",
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_calvinharris_2027_national_1792088231.jpg"
+    },
+    {
+      "id": "vipn_595974",
+      "player": "Foreigner",
+      "title": "Foreigner — VIP Meet & Greet Experience",
+      "sport": "celeb",
+      "date": "2027-05-02",
+      "time": "20:00",
+      "venue": "Flagstar at Westbury Music Fair",
+      "city": "Westbury, NY",
+      "link": "https://www.ticketmaster.com/foreigner-celebrating-fifty-years-westbury-new-york-05-02-2027/event/00006513B14AF2C1",
+      "notes": "Official Live Nation / VIP Nation package (VIP Meet & Greet Experience) for Foreigner (2026 - 2027) at Flagstar at Westbury Music Fair. Premium tickets, sit on stage for the first 3 Foreigner songs, backstage tour, Q&A session and photo op with the band (socially distanced),",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/foreigner_2026_1280x1280__solo__1766008103.jpg"
     },
     {
       "id": "vipn_595984",
@@ -13005,6 +13410,22 @@
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_calvinharris_2027_national_1792088231.jpg"
     },
     {
+      "id": "vipn_597623",
+      "player": "Two Friends",
+      "title": "Two Friends — IN THE MIX VIP EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-05-05",
+      "time": "19:30",
+      "venue": "The Factory",
+      "city": "Chesterfield, MO",
+      "price": "From $160",
+      "link": "https://www.ticketmaster.com/two-friends-big-bootie-world-saint-louis-missouri-05-05-2027/event/21006565F3071BB9",
+      "notes": "Official Live Nation / VIP Nation package (IN THE MIX VIP EXPERIENCE) for Two Friends (Big Bootie World) at The Factory. Premium tickets, Big Bootie Surprise + Q&A w/ Two Friends, personal photograph with Two Friends, exclusive VIP merch gift pack & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_2027_1280x1280_1793918684.jpg"
+    },
+    {
       "id": "fane__frank_gardner",
       "player": "Frank Gardner",
       "title": "Frank Gardner — Live UK Tour (Fane)",
@@ -13049,6 +13470,22 @@
       "source": "vipnation.com",
       "addedAt": "2026-12-08",
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_rileygreen_2027_national_1790349984.jpg"
+    },
+    {
+      "id": "vipn_597624",
+      "player": "Two Friends",
+      "title": "Two Friends — IN THE MIX VIP EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-05-06",
+      "time": "19:00",
+      "venue": "Everwise Amphitheater at White River State Park",
+      "city": "Indianapolis, IN",
+      "price": "From $160",
+      "link": "https://www.ticketmaster.com/two-friends-big-bootie-world-indianapolis-indiana-05-06-2027/event/05006564D04BAD97",
+      "notes": "Official Live Nation / VIP Nation package (IN THE MIX VIP EXPERIENCE) for Two Friends (Big Bootie World) at Everwise Amphitheater at White River State Park. Premium tickets, Big Bootie Surprise + Q&A w/ Two Friends, personal photograph with Two Friends, exclusive VIP merch gift pack & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_2027_1280x1280_1793918684.jpg"
     },
     {
       "id": "eb_2005513016419",
@@ -13160,6 +13597,22 @@
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_saintlevant_2026_national_1783636571.jpg"
     },
     {
+      "id": "vipn_597625",
+      "player": "Two Friends",
+      "title": "Two Friends — IN THE MIX VIP EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-05-07",
+      "time": "20:00",
+      "venue": "Landmark Credit Union Live",
+      "city": "Milwaukee, WI",
+      "price": "From $160",
+      "link": "https://www.ticketmaster.com/two-friends-big-bootie-world-milwaukee-wisconsin-05-07-2027/event/07006563913628A1",
+      "notes": "Official Live Nation / VIP Nation package (IN THE MIX VIP EXPERIENCE) for Two Friends (Big Bootie World) at Landmark Credit Union Live. Premium tickets, Big Bootie Surprise + Q&A w/ Two Friends, personal photograph with Two Friends, exclusive VIP merch gift pack & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_2027_1280x1280_1793918684.jpg"
+    },
+    {
       "id": "cta_05/08/jonny-gomes",
       "player": "Jonny Gomes",
       "title": "Boston Red Sox Great — Public Autograph Signing",
@@ -13219,6 +13672,22 @@
       "source": "vipnation.com",
       "addedAt": "2026-12-08",
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_rileygreen_2027_national_1790349984.jpg"
+    },
+    {
+      "id": "vipn_597626",
+      "player": "Two Friends",
+      "title": "Two Friends — IN THE MIX VIP EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-05-08",
+      "time": "21:00",
+      "venue": "Armory",
+      "city": "Minneapolis, MN",
+      "price": "From $160",
+      "link": "https://www.ticketmaster.com/two-friends-big-bootie-world-minneapolis-minnesota-05-08-2027/event/06006566BC230D5E",
+      "notes": "Official Live Nation / VIP Nation package (IN THE MIX VIP EXPERIENCE) for Two Friends (Big Bootie World) at Armory. Premium tickets, Big Bootie Surprise + Q&A w/ Two Friends, personal photograph with Two Friends, exclusive VIP merch gift pack & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_2027_1280x1280_1793918684.jpg"
     },
     {
       "id": "cta_05/09/mainely",
@@ -13559,6 +14028,22 @@
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_calvinharris_2027_national_1792088231.jpg"
     },
     {
+      "id": "vipn_596723",
+      "player": "Two Friends",
+      "title": "Two Friends — THE BACKSTAGE EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-05-15",
+      "time": "18:30",
+      "venue": "Huntington Bank Pavilion at Northerly Island",
+      "city": "Chicago, IL",
+      "price": "From $649",
+      "link": "https://www.ticketmaster.com/two-friends-present-big-bootie-land-chicago-illinois-05-15-2027/event/04006532EEA6D308",
+      "notes": "Official Live Nation / VIP Nation package (THE BACKSTAGE EXPERIENCE) for Two Friends (Big Bootie Land Chicago 2027) at Huntington Bank Pavilion at Northerly Island. GA Pit tickets, exclusive viewing area, first access to every Big Bootie Land event that weekend, dedicated VIP lines for early venue entry",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_chicago_1280x1280_clean_1790033155.jpg"
+    },
+    {
       "id": "please_cameron-whitcomb-05-16-2027-denver-co",
       "player": "Cameron Whitcomb",
       "title": "Cameron Whitcomb (05/16/2027 @ Denver, CO)",
@@ -13741,6 +14226,22 @@
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_rileygreen_2027_national_1790349984.jpg"
     },
     {
+      "id": "vipn_597627",
+      "player": "Two Friends",
+      "title": "Two Friends — IN THE MIX VIP EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-05-21",
+      "time": "19:30",
+      "venue": "Masonic Temple Theatre",
+      "city": "Detroit, MI",
+      "price": "From $160",
+      "link": "https://www.axs.com/events/1690387/two-friends-tickets",
+      "notes": "Official Live Nation / VIP Nation package (IN THE MIX VIP EXPERIENCE) for Two Friends (Big Bootie World) at Masonic Temple Theatre. Premium tickets, Big Bootie Surprise + Q&A w/ Two Friends, personal photograph with Two Friends, exclusive VIP merch gift pack & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_2027_1280x1280_1793918684.jpg"
+    },
+    {
       "id": "ss_an_evening_with_joe_calzaghe_norwich_21st_may_2027",
       "player": "Joe Calzaghe - Norwich",
       "title": "An Evening with Joe Calzaghe - Norwich - 21st May 2027",
@@ -13864,6 +14365,22 @@
       "img": "https://static.wixstatic.com/media/01be3d_0248f532b18a4339ac9dcb636417ea0b~mv2.png/v1/fill/w_1536,h_1024,al_c/01be3d_0248f532b18a4339ac9dcb636417ea0b~mv2.png"
     },
     {
+      "id": "vipn_597628",
+      "player": "Two Friends",
+      "title": "Two Friends — IN THE MIX VIP EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-05-22",
+      "time": "19:30",
+      "venue": "HISTORY Ottawa",
+      "city": "Ottawa, ON",
+      "price": "From $160",
+      "link": "https://www.ticketmaster.ca/two-friends-big-bootie-world-ottawa-ontario-05-22-2027/event/31006562FAB47EB5",
+      "notes": "Official Live Nation / VIP Nation package (IN THE MIX VIP EXPERIENCE) for Two Friends (Big Bootie World) at HISTORY Ottawa. Premium tickets, Big Bootie Surprise + Q&A w/ Two Friends, personal photograph with Two Friends, exclusive VIP merch gift pack & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_2027_1280x1280_1793918684.jpg"
+    },
+    {
       "id": "vipn_597254",
       "player": "Calvin Harris",
       "title": "Calvin Harris — ULTIMATE MEET & GREET VIP LOUNGE PACKAGE",
@@ -13910,6 +14427,22 @@
       "source": "vipnation.com",
       "addedAt": "2026-12-08",
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_rileygreen_2027_national_1790349984.jpg"
+    },
+    {
+      "id": "vipn_597787",
+      "player": "Two Friends",
+      "title": "Two Friends — IN THE MIX VIP EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-05-23",
+      "time": "19:30",
+      "venue": "HISTORY Ottawa",
+      "city": "Ottawa, ON",
+      "price": "From $160",
+      "link": "https://www.ticketmaster.ca/two-friends-big-bootie-world-ottawa-ontario-05-23-2027/event/3100656D7E73263F",
+      "notes": "Official Live Nation / VIP Nation package (IN THE MIX VIP EXPERIENCE) for Two Friends (Big Bootie World) at HISTORY Ottawa. Premium tickets, Big Bootie Surprise + Q&A w/ Two Friends, personal photograph with Two Friends, exclusive VIP merch gift pack & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_2027_1280x1280_1793918684.jpg"
     },
     {
       "id": "vipn_597258",
@@ -14126,6 +14659,22 @@
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_calvinharris_2027_national_1792088231.jpg"
     },
     {
+      "id": "vipn_597629",
+      "player": "Two Friends",
+      "title": "Two Friends — IN THE MIX VIP EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-05-28",
+      "time": "22:00",
+      "venue": "Echostage",
+      "city": "Washington, DC",
+      "price": "From $160",
+      "link": "https://www.ticketmaster.com/two-friends-big-bootie-world-washington-district-of-columbia-05-28-2027/event/15006569863338F2",
+      "notes": "Official Live Nation / VIP Nation package (IN THE MIX VIP EXPERIENCE) for Two Friends (Big Bootie World) at Echostage. Premium tickets, Big Bootie Surprise + Q&A w/ Two Friends, personal photograph with Two Friends, exclusive VIP merch gift pack & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_2027_1280x1280_1793918684.jpg"
+    },
+    {
       "id": "vipn_597805",
       "player": "Niko Moon",
       "title": "Niko Moon — ULTIMATE GOOD TIME FEST VIP EXPERIENCE – SINGLE DAY",
@@ -14158,6 +14707,22 @@
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_calvinharris_2027_national_1792088231.jpg"
     },
     {
+      "id": "vipn_597630",
+      "player": "Two Friends",
+      "title": "Two Friends — IN THE MIX VIP EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-05-29",
+      "time": "20:00",
+      "venue": "MGM Music Hall at Fenway",
+      "city": "Boston, MA",
+      "price": "From $160",
+      "link": "https://www.ticketmaster.com/two-friends-big-bootie-world-boston-massachusetts-05-29-2027/event/01006562FBF6428F",
+      "notes": "Official Live Nation / VIP Nation package (IN THE MIX VIP EXPERIENCE) for Two Friends (Big Bootie World) at MGM Music Hall at Fenway. Premium tickets, Big Bootie Surprise + Q&A w/ Two Friends, personal photograph with Two Friends, exclusive VIP merch gift pack & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_2027_1280x1280_1793918684.jpg"
+    },
+    {
       "id": "fane__patrick_radden_keefe",
       "player": "Patrick Radden Keefe",
       "title": "Patrick Radden Keefe — Live UK Tour (Fane)",
@@ -14187,6 +14752,22 @@
       "source": "vipnation.com",
       "addedAt": "2026-12-08",
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_calvinharris_2027_national_1792088231.jpg"
+    },
+    {
+      "id": "vipn_598261",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-06-02",
+      "time": "19:00",
+      "venue": "KFC Yum! Center",
+      "city": "Louisville, KY",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-louisville-kentucky-06-02-2027/event/1600658497256D54",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at KFC Yum! Center. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
     },
     {
       "id": "vipn_596806",
@@ -14250,6 +14831,22 @@
       "img": "https://upload.wikimedia.org/wikipedia/commons/1/13/Ryan_Giggs_2015_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
+      "id": "vipn_598262",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-06-04",
+      "time": "19:00",
+      "venue": "Acrisure Amphitheater",
+      "city": "Grand Rapids, MI",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-grand-rapids-michigan-06-04-2027/event/0800658406E1D3CC",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Acrisure Amphitheater. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
       "id": "vipn_596807",
       "player": "Riley Green",
       "title": "Riley Green — RILEY GREEN ULTIMATE VIP MEET & GREET EXPERIENCE",
@@ -14264,6 +14861,38 @@
       "source": "vipnation.com",
       "addedAt": "2026-12-08",
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_rileygreen_2027_national_1790349984.jpg"
+    },
+    {
+      "id": "vipn_597631",
+      "player": "Two Friends",
+      "title": "Two Friends — IN THE MIX VIP EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-06-04",
+      "time": "19:00",
+      "venue": "Skyline Stage at the Mann",
+      "city": "Philadelphia, PA",
+      "price": "From $160",
+      "link": "https://www.ticketmaster.com/two-friends-big-bootie-world-philadelphia-pennsylvania-06-04-2027/event/020065648A7736A2",
+      "notes": "Official Live Nation / VIP Nation package (IN THE MIX VIP EXPERIENCE) for Two Friends (Big Bootie World) at Skyline Stage at the Mann. Premium tickets, Big Bootie Surprise + Q&A w/ Two Friends, personal photograph with Two Friends, exclusive VIP merch gift pack & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_2027_1280x1280_1793918684.jpg"
+    },
+    {
+      "id": "vipn_597633",
+      "player": "Two Friends",
+      "title": "Two Friends — IN THE MIX VIP EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-06-05",
+      "time": "19:00",
+      "venue": "Under the 'K' Bridge Park",
+      "city": "Brooklyn, NY",
+      "price": "From $160",
+      "link": "https://www.axs.com/events/1694423/two-friends-tickets",
+      "notes": "Official Live Nation / VIP Nation package (IN THE MIX VIP EXPERIENCE) for Two Friends (Big Bootie World) at Under the 'K' Bridge Park. Premium tickets, Big Bootie Surprise + Q&A w/ Two Friends, personal photograph with Two Friends, exclusive VIP merch gift pack & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_2027_1280x1280_1793918684.jpg"
     },
     {
       "id": "cta_tampa-2-show",
@@ -14310,6 +14939,22 @@
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Brian_McClair_%282017-07-29_img03%29.jpg/330px-Brian_McClair_%282017-07-29_img03%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
+      "id": "vipn_598263",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-06-05",
+      "time": "19:00",
+      "venue": "Blossom Music Center",
+      "city": "Cuyahoga Falls, OH",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-cuyahoga-falls-ohio-06-05-2027/event/05006584E68DE972",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Blossom Music Center. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
       "id": "vipn_596942",
       "player": "Riley Green",
       "title": "Riley Green — RILEY GREEN ULTIMATE VIP MEET & GREET EXPERIENCE",
@@ -14324,6 +14969,70 @@
       "source": "vipnation.com",
       "addedAt": "2026-12-08",
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_rileygreen_2027_national_1790349984.jpg"
+    },
+    {
+      "id": "vipn_598264",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-06-08",
+      "time": "19:00",
+      "venue": "Hollywood Casino Amphitheater",
+      "city": "Maryland Heights, MO",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-maryland-heights-missouri-06-08-2027/event/0600658496BB75A9",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Hollywood Casino Amphitheater. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
+      "id": "vipn_597634",
+      "player": "Two Friends",
+      "title": "Two Friends — IN THE MIX VIP EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-06-09",
+      "time": "19:00",
+      "venue": "KEMBA Live!",
+      "city": "Columbus, OH",
+      "price": "From $160",
+      "link": "https://www.axs.com/events/1692576/two-friends-tickets",
+      "notes": "Official Live Nation / VIP Nation package (IN THE MIX VIP EXPERIENCE) for Two Friends (Big Bootie World) at KEMBA Live!. Premium tickets, Big Bootie Surprise + Q&A w/ Two Friends, personal photograph with Two Friends, exclusive VIP merch gift pack & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_2027_1280x1280_1793918684.jpg"
+    },
+    {
+      "id": "vipn_598265",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-06-09",
+      "time": "19:00",
+      "venue": "Morton Amphitheater",
+      "city": "Riverside, MO",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-kansas-city-missouri-06-09-2027/event/21006584C48E1829",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Morton Amphitheater. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
+      "id": "vipn_597635",
+      "player": "Two Friends",
+      "title": "Two Friends — IN THE MIX VIP EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-06-10",
+      "time": "18:30",
+      "venue": "Stage AE Outdoors",
+      "city": "Pittsburgh, PA",
+      "price": "From $160",
+      "link": "https://www.axs.com/events/1688957/two-friends-tickets",
+      "notes": "Official Live Nation / VIP Nation package (IN THE MIX VIP EXPERIENCE) for Two Friends (Big Bootie World) at Stage AE Outdoors. Premium tickets, Big Bootie Surprise + Q&A w/ Two Friends, personal photograph with Two Friends, exclusive VIP merch gift pack & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_2027_1280x1280_1793918684.jpg"
     },
     {
       "id": "vipn_596821",
@@ -14357,6 +15066,38 @@
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Brian_McClair_%282017-07-29_img03%29.jpg/330px-Brian_McClair_%282017-07-29_img03%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
+      "id": "vipn_597636",
+      "player": "Two Friends",
+      "title": "Two Friends — IN THE MIX VIP EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-06-11",
+      "time": "19:00",
+      "venue": "MegaCorp Pavilion",
+      "city": "Newport, KY",
+      "price": "From $160",
+      "link": "https://www.axs.com/events/1691115/two-friends-tickets",
+      "notes": "Official Live Nation / VIP Nation package (IN THE MIX VIP EXPERIENCE) for Two Friends (Big Bootie World) at MegaCorp Pavilion. Premium tickets, Big Bootie Surprise + Q&A w/ Two Friends, personal photograph with Two Friends, exclusive VIP merch gift pack & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_2027_1280x1280_1793918684.jpg"
+    },
+    {
+      "id": "vipn_598324",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-06-11",
+      "time": "19:00",
+      "venue": "Fiddler's Green Amphitheatre",
+      "city": "Greenwood Village, CO",
+      "price": "From $1,200",
+      "link": "https://www.axs.com/events/1729152/creed-the-one-tour-tickets",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Fiddler's Green Amphitheatre. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
       "id": "ss_an_evening_with_liverpool_legends_portsmouth_11th_june_2",
       "player": "Liverpool Legends - Portsmouth",
       "title": "An Evening with Liverpool Legends - Portsmouth - 11th June 2027",
@@ -14386,6 +15127,22 @@
       "source": "vipnation.com",
       "addedAt": "2026-12-08",
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_rileygreen_2027_national_1790349984.jpg"
+    },
+    {
+      "id": "vipn_597637",
+      "player": "Two Friends",
+      "title": "Two Friends — IN THE MIX VIP EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-06-12",
+      "time": "20:00",
+      "venue": "Jacobs Pavilion at Nautica",
+      "city": "Cleveland, OH",
+      "price": "From $160",
+      "link": "https://www.axs.com/events/1688795/two-friends-big-bootie-world-tickets",
+      "notes": "Official Live Nation / VIP Nation package (IN THE MIX VIP EXPERIENCE) for Two Friends (Big Bootie World) at Jacobs Pavilion at Nautica. Premium tickets, Big Bootie Surprise + Q&A w/ Two Friends, personal photograph with Two Friends, exclusive VIP merch gift pack & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_2027_1280x1280_1793918684.jpg"
     },
     {
       "id": "vipn_596943",
@@ -14419,6 +15176,70 @@
       "img": "https://static.wixstatic.com/media/01be3d_3ea3bfadf6574f1584c0f933b86bed95~mv2.png/v1/fill/w_1672,h_941,al_c/01be3d_3ea3bfadf6574f1584c0f933b86bed95~mv2.png"
     },
     {
+      "id": "vipn_598266",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-06-13",
+      "time": "19:00",
+      "venue": "Utah First Credit Union Amphitheatre",
+      "city": "West Valley City, UT",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-west-valley-city-utah-06-13-2027/event/1E0065830BB2F895",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Utah First Credit Union Amphitheatre. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
+      "id": "vipn_598267",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-06-15",
+      "time": "19:00",
+      "venue": "Toyota Amphitheatre",
+      "city": "Wheatland, CA",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-wheatland-california-06-15-2027/event/1C00658351173D7D",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Toyota Amphitheatre. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
+      "id": "vipn_598268",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-06-16",
+      "time": "19:00",
+      "venue": "Shoreline Amphitheatre",
+      "city": "Mountain View, CA",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-mountain-view-california-06-16-2027/event/1C006584607A30FD",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Shoreline Amphitheatre. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
+      "id": "vipn_597638",
+      "player": "Two Friends",
+      "title": "Two Friends — IN THE MIX VIP EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-06-16",
+      "time": "19:00",
+      "venue": "The Ritz",
+      "city": "Raleigh, NC",
+      "price": "From $160",
+      "link": "https://www.ticketmaster.com/two-friends-big-bootie-world-raleigh-north-carolina-06-16-2027/event/2D006562DA9FE147",
+      "notes": "Official Live Nation / VIP Nation package (IN THE MIX VIP EXPERIENCE) for Two Friends (Big Bootie World) at The Ritz. Premium tickets, Big Bootie Surprise + Q&A w/ Two Friends, personal photograph with Two Friends, exclusive VIP merch gift pack & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_2027_1280x1280_1793918684.jpg"
+    },
+    {
       "id": "vipn_598212",
       "player": "Russell Dickerson",
       "title": "Russell Dickerson — RUSSELL DICKERSON ULTIMATE VIP MEET & GREET EXPERIENCE",
@@ -14433,6 +15254,22 @@
       "source": "vipnation.com",
       "addedAt": "2026-12-08",
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/arthouse_russelldickerson_2027_vip_national_1280x1280_1796076702.jpg"
+    },
+    {
+      "id": "vipn_597640",
+      "player": "Two Friends",
+      "title": "Two Friends — IN THE MIX VIP EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-06-17",
+      "time": "19:00",
+      "venue": "Firefly Distillery",
+      "city": "North Charleston, SC",
+      "price": "From $160",
+      "link": "https://www.ticketmaster.com/two-friends-big-bootie-world-north-charleston-south-carolina-06-17-2027/event/2D006564B3398810",
+      "notes": "Official Live Nation / VIP Nation package (IN THE MIX VIP EXPERIENCE) for Two Friends (Big Bootie World) at Firefly Distillery. Premium tickets, Big Bootie Surprise + Q&A w/ Two Friends, personal photograph with Two Friends, exclusive VIP merch gift pack & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_2027_1280x1280_1793918684.jpg"
     },
     {
       "id": "fane__amol_rajan",
@@ -14491,6 +15328,22 @@
       "addedAt": "2026-12-05"
     },
     {
+      "id": "vipn_598269",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-06-18",
+      "time": "19:00",
+      "venue": "North Island Credit Union Amphitheatre",
+      "city": "Chula Vista, CA",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-chula-vista-california-06-18-2027/event/0A0065838EC6440D",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at North Island Credit Union Amphitheatre. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
       "id": "vipn_596809",
       "player": "Riley Green",
       "title": "Riley Green — RILEY GREEN ULTIMATE VIP MEET & GREET EXPERIENCE",
@@ -14523,6 +15376,22 @@
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/arthouse_russelldickerson_2027_vip_national_1280x1280_1796076702.jpg"
     },
     {
+      "id": "vipn_597641",
+      "player": "Two Friends",
+      "title": "Two Friends — IN THE MIX VIP EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-06-18",
+      "time": "20:00",
+      "venue": "Skyla Credit Union Amphitheatre",
+      "city": "Charlotte, NC",
+      "price": "From $160",
+      "link": "https://www.ticketmaster.com/two-friends-big-bootie-world-charlotte-north-carolina-06-18-2027/event/2D00656ABDF34472",
+      "notes": "Official Live Nation / VIP Nation package (IN THE MIX VIP EXPERIENCE) for Two Friends (Big Bootie World) at Skyla Credit Union Amphitheatre. Premium tickets, Big Bootie Surprise + Q&A w/ Two Friends, personal photograph with Two Friends, exclusive VIP merch gift pack & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_2027_1280x1280_1793918684.jpg"
+    },
+    {
       "id": "ss_an_evening_with_boxing_legend_nigel_benn_portsmouth_19th",
       "player": "Nigel Benn - Portsmouth",
       "title": "An Evening with Boxing Legend Nigel Benn - Portsmouth- 19th June 2027",
@@ -14549,6 +15418,22 @@
       "notes": "Ticketmaster VIP M&G upgrade. Concert ticket sold separately.",
       "source": "ticketmaster.com (Discovery API)",
       "addedAt": "2026-12-05"
+    },
+    {
+      "id": "vipn_598270",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-06-19",
+      "time": "17:00",
+      "venue": "Glen Helen Amphitheater",
+      "city": "San Bernardino, CA",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-san-bernardino-california-06-19-2027/event/0900658302284E9C",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Glen Helen Amphitheater. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
     },
     {
       "id": "vipn_596944",
@@ -14581,6 +15466,22 @@
       "source": "vipnation.com",
       "addedAt": "2026-12-08",
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/arthouse_russelldickerson_2027_vip_national_1280x1280_1796076702.jpg"
+    },
+    {
+      "id": "vipn_597642",
+      "player": "Two Friends",
+      "title": "Two Friends — IN THE MIX VIP EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-06-19",
+      "time": "20:00",
+      "venue": "Coca-Cola Roxy",
+      "city": "Atlanta, GA",
+      "price": "From $160",
+      "link": "https://www.ticketmaster.com/two-friends-big-bootie-world-atlanta-georgia-06-19-2027/event/0E006566C8694573",
+      "notes": "Official Live Nation / VIP Nation package (IN THE MIX VIP EXPERIENCE) for Two Friends (Big Bootie World) at Coca-Cola Roxy. Premium tickets, Big Bootie Surprise + Q&A w/ Two Friends, personal photograph with Two Friends, exclusive VIP merch gift pack & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_2027_1280x1280_1793918684.jpg"
     },
     {
       "id": "wf_chris_hadfield_exploring_the_new_space_age",
@@ -14625,6 +15526,38 @@
       "addedAt": "2026-12-05"
     },
     {
+      "id": "vipn_598271",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-06-21",
+      "time": "19:00",
+      "venue": "Talking Stick Resort Amphitheatre",
+      "city": "Phoenix, AZ",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-phoenix-arizona-06-21-2027/event/190065849BCD4234",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Talking Stick Resort Amphitheatre. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
+      "id": "vipn_597644",
+      "player": "Two Friends",
+      "title": "Two Friends — IN THE MIX VIP EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-06-24",
+      "time": "21:00",
+      "venue": "SILO Houston",
+      "city": "Houston, TX",
+      "price": "From $160",
+      "link": "https://go.disco.ly/tf624",
+      "notes": "Official Live Nation / VIP Nation package (IN THE MIX VIP EXPERIENCE) for Two Friends (Big Bootie World) at SILO Houston. Premium tickets, Big Bootie Surprise + Q&A w/ Two Friends, personal photograph with Two Friends, exclusive VIP merch gift pack & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_2027_1280x1280_1793918684.jpg"
+    },
+    {
       "id": "nbaexp_nba_draft_2027",
       "player": "NBA Legends — NBA Draft 2027",
       "title": "NBA Draft 2027 — Official VIP Prospect & Legends Meet & Greet",
@@ -14653,6 +15586,22 @@
       "source": "superstarspeakers.co.uk",
       "addedAt": "2026-12-05",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Bruce_Grobbelaar.png/330px-Bruce_Grobbelaar.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "vipn_598272",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-06-24",
+      "time": "19:00",
+      "venue": "Moody Center ATX",
+      "city": "Austin, TX",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-austin-texas-06-24-2027/event/3A00658479D92C09",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Moody Center ATX. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
     },
     {
       "id": "vipn_597481",
@@ -14717,6 +15666,22 @@
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_rileygreen_2027_national_1790349984.jpg"
     },
     {
+      "id": "vipn_597645",
+      "player": "Two Friends",
+      "title": "Two Friends — IN THE MIX VIP EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-06-25",
+      "time": "20:00",
+      "venue": "Moody Amphitheater",
+      "city": "Austin, TX",
+      "price": "From $160",
+      "link": "https://www.ticketmaster.com/event/3A00656B8C3969B4",
+      "notes": "Official Live Nation / VIP Nation package (IN THE MIX VIP EXPERIENCE) for Two Friends (Big Bootie World) at Moody Amphitheater. Premium tickets, Big Bootie Surprise + Q&A w/ Two Friends, personal photograph with Two Friends, exclusive VIP merch gift pack & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_2027_1280x1280_1793918684.jpg"
+    },
+    {
       "id": "cta_06/26/mainely",
       "player": "Dennis \"oil Can\" Boyd & Bob Stanley Former Boston Red Sox",
       "title": "Mainely Card Shows",
@@ -14777,6 +15742,38 @@
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_rileygreen_2027_national_1790349984.jpg"
     },
     {
+      "id": "vipn_598273",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-06-26",
+      "time": "19:00",
+      "venue": "The Cynthia Woods Mitchell Pavilion",
+      "city": "Woodlands, TX",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-the-woodlands-texas-06-26-2027/event/3A006584A1A458D6",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at The Cynthia Woods Mitchell Pavilion. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
+      "id": "vipn_597646",
+      "player": "Two Friends",
+      "title": "Two Friends — IN THE MIX VIP EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-06-26",
+      "time": "20:00",
+      "venue": "The Pavilion at Toyota Music Factory",
+      "city": "Irving, TX",
+      "price": "From $160",
+      "link": "https://www.ticketmaster.com/two-friends-big-bootie-world-irving-texas-06-26-2027/event/0C006566FCA4FC82",
+      "notes": "Official Live Nation / VIP Nation package (IN THE MIX VIP EXPERIENCE) for Two Friends (Big Bootie World) at The Pavilion at Toyota Music Factory. Premium tickets, Big Bootie Surprise + Q&A w/ Two Friends, personal photograph with Two Friends, exclusive VIP merch gift pack & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_2027_1280x1280_1793918684.jpg"
+    },
+    {
       "id": "fane__king_mcenroe",
       "player": "Billie Jean King & John McEnroe",
       "title": "Billie Jean King & John McEnroe — Live UK Tour (Fane)",
@@ -14822,6 +15819,22 @@
       "img": "https://upload.wikimedia.org/wikipedia/commons/1/13/Ryan_Giggs_2015_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
+      "id": "vipn_598274",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-06-27",
+      "time": "19:00",
+      "venue": "Dos Equis Pavilion",
+      "city": "Dallas, TX",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-dallas-texas-06-27-2027/event/0C006584EF44BDD5",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Dos Equis Pavilion. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
       "id": "fane__kate_lister",
       "player": "Betwixt the Sheets LIVE with Dr Kate Lister",
       "title": "Betwixt the Sheets LIVE with Dr Kate Lister — Live UK Tour (Fane)",
@@ -14837,6 +15850,54 @@
       "img": "https://fane-9a2.kxcdn.com/static_fane/images/campaign/820x500/betwixt_the_sheets_live_with_dr_kate_lister-7949348226.jpg"
     },
     {
+      "id": "vipn_598275",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-06-29",
+      "time": "19:00",
+      "venue": "Coca-Cola Amphitheater",
+      "city": "Birmingham, AL",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-birmingham-alabama-06-29-2027/event/20006583A1E03FBE",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Coca-Cola Amphitheater. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
+      "id": "vipn_597375",
+      "player": "Two Friends",
+      "title": "Two Friends — IN THE MIX VIP EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-06-30",
+      "time": "19:00",
+      "venue": "RBC Amphitheatre",
+      "city": "Toronto, ON",
+      "price": "From $160",
+      "link": "https://www.ticketmaster.ca/two-friends-present-big-bootie-world-toronto-ontario-06-30-2027/event/10006557B1BEA9E1",
+      "notes": "Official Live Nation / VIP Nation package (IN THE MIX VIP EXPERIENCE) for Two Friends (Big Bootie World Toronto) at RBC Amphitheatre. Premium tickets, Mix & Mingle with Matt & Eli of Two Friends, personal photograph with Two Friends, exclusive VIP merch gift pack & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_toronto_2027_1280x1280_1792884484.jpg"
+    },
+    {
+      "id": "vipn_598276",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-06-30",
+      "time": "19:00",
+      "venue": "Buckhead Theatre by SCANA Energy",
+      "city": "Atlanta, GA",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-atlanta-georgia-06-30-2027/event/0E006584C55EB8F4",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Buckhead Theatre by SCANA Energy. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
       "id": "ss_an_evening_with_liverpool_legends_1st_july_2027_burnley",
       "player": "Liverpool Legends",
       "title": "An Evening with Liverpool Legends - 1st July 2027 - Burnley",
@@ -14850,6 +15911,22 @@
       "source": "superstarspeakers.co.uk",
       "addedAt": "2026-12-05",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Bruce_Grobbelaar.png/330px-Bruce_Grobbelaar.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "vipn_597647",
+      "player": "Two Friends",
+      "title": "Two Friends — IN THE MIX VIP EXPERIENCE",
+      "sport": "celeb",
+      "date": "2027-07-01",
+      "time": "20:00",
+      "venue": "The KEE to Bala",
+      "city": "Bala, ON",
+      "price": "From $160",
+      "link": "https://www.ticketmaster.ca/two-friends-big-bootie-world-bala-ontario-07-01-2027/event/1000655E2919658E",
+      "notes": "Official Live Nation / VIP Nation package (IN THE MIX VIP EXPERIENCE) for Two Friends (Big Bootie World) at The KEE to Bala. Premium tickets, Big Bootie Surprise + Q&A w/ Two Friends, personal photograph with Two Friends, exclusive VIP merch gift pack & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/two_friends_2027_1280x1280_1793918684.jpg"
     },
     {
       "id": "vipn_598138",
@@ -14881,6 +15958,22 @@
       "source": "superstarspeakers.co.uk",
       "addedAt": "2026-12-05",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Bruce_Grobbelaar.png/330px-Bruce_Grobbelaar.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "vipn_598277",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-07-02",
+      "time": "19:00",
+      "venue": "MIDFLORIDA Credit Union Amphitheatre",
+      "city": "Tampa, FL",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-tampa-florida-07-02-2027/event/0D006583EB407506",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at MIDFLORIDA Credit Union Amphitheatre. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
     },
     {
       "id": "vipn_598139",
@@ -14929,6 +16022,37 @@
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Bruce_Grobbelaar.png/330px-Bruce_Grobbelaar.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
+      "id": "vipn_598202",
+      "player": "Foreigner",
+      "title": "Foreigner — VIP Meet & Greet Experience",
+      "sport": "celeb",
+      "date": "2027-07-03",
+      "time": "19:00",
+      "venue": "The Colosseum at Caesars Windsor",
+      "city": "Windsor, ON",
+      "link": "https://www.ticketmaster.ca/foreigner-celebrating-fifty-years-windsor-ontario-07-03-2027/event/1000657807341A61",
+      "notes": "Official Live Nation / VIP Nation package (VIP Meet & Greet Experience) for Foreigner (2026 - 2027) at The Colosseum at Caesars Windsor. Premium tickets, sit on stage for the first 3 Foreigner songs, backstage tour, Q&A session and photo op with the band (socially distanced),",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/foreigner_2026_1280x1280__solo__1766008103.jpg"
+    },
+    {
+      "id": "vipn_598278",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-07-03",
+      "time": "19:00",
+      "venue": "iTHINK Financial Amphitheatre",
+      "city": "West Palm Beach, FL",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-west-palm-beach-florida-07-03-2027/event/0D006584ADC297A0",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at iTHINK Financial Amphitheatre. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
       "id": "vipn_598140",
       "player": "Russell Dickerson",
       "title": "Russell Dickerson — RUSSELL DICKERSON ULTIMATE VIP MEET & GREET EXPERIENCE",
@@ -14943,6 +16067,38 @@
       "source": "vipnation.com",
       "addedAt": "2026-12-08",
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/arthouse_russelldickerson_2027_vip_national_1280x1280_1796076702.jpg"
+    },
+    {
+      "id": "vipn_598279",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-07-06",
+      "time": "19:00",
+      "venue": "Truliant Amphitheater",
+      "city": "Charlotte, NC",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-charlotte-north-carolina-07-06-2027/event/2D006583EEDC8045",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Truliant Amphitheater. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
+      "id": "vipn_598280",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-07-07",
+      "time": "19:00",
+      "venue": "Coastal Credit Union Music Park at Walnut Creek",
+      "city": "Raleigh, NC",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-raleigh-north-carolina-07-07-2027/event/2D0065839ED19F21",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Coastal Credit Union Music Park at Walnut Creek. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
     },
     {
       "id": "ss_an_evening_with_liverpool_legends_8th_july_2027_glasgow",
@@ -15170,6 +16326,22 @@
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Bruce_Grobbelaar.png/330px-Bruce_Grobbelaar.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
+      "id": "vipn_598281",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-07-09",
+      "time": "19:00",
+      "venue": "Veterans United Home Loans Amphitheater at Virginia Beach",
+      "city": "Virginia Beach, VA",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-virginia-beach-virginia-07-09-2027/event/010065848076490F",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Veterans United Home Loans Amphitheater at Virginia Beach. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
       "id": "vipn_598141",
       "player": "Russell Dickerson",
       "title": "Russell Dickerson — RUSSELL DICKERSON ULTIMATE VIP MEET & GREET EXPERIENCE",
@@ -15199,6 +16371,38 @@
       "source": "superstarspeakers.co.uk",
       "addedAt": "2026-12-05",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Bruce_Grobbelaar.png/330px-Bruce_Grobbelaar.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "vipn_598282",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-07-10",
+      "time": "19:00",
+      "venue": "Jiffy Lube Live",
+      "city": "Bristow, VA",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-bristow-virginia-07-10-2027/event/15006583A98C657B",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Jiffy Lube Live. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
+      "id": "vipn_598283",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-07-13",
+      "time": "19:00",
+      "venue": "Pine Knob Music Theatre",
+      "city": "Clarkston, MI",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-clarkston-michigan-07-13-2027/event/08006583EB548F1C",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Pine Knob Music Theatre. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
     },
     {
       "id": "ss_an_evening_with_liverpool_legends_15th_july_2027_glouces",
@@ -15263,6 +16467,21 @@
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Steve_McMahon.jpg/330px-Steve_McMahon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
+      "id": "vipn_597880",
+      "player": "Foreigner",
+      "title": "Foreigner — VIP Meet & Greet Experience",
+      "sport": "celeb",
+      "date": "2027-07-16",
+      "time": "19:00",
+      "venue": "Maine Savings Amphitheater",
+      "city": "Bangor, ME",
+      "link": "https://www.ticketmaster.com/foreigner-classic-rock-meets-yacht-rock-bangor-maine-07-16-2027/event/0100656E32D5E544",
+      "notes": "Official Live Nation / VIP Nation package (VIP Meet & Greet Experience) for Foreigner (2026 - 2027) at Maine Savings Amphitheater. Premium tickets, sit on stage for the first 3 Foreigner songs, backstage tour, Q&A session and photo op with the band (socially distanced),",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/foreigner_2026_1280x1280__solo__1766008103.jpg"
+    },
+    {
       "id": "vipn_596814",
       "player": "Riley Green",
       "title": "Riley Green — RILEY GREEN ULTIMATE VIP MEET & GREET EXPERIENCE",
@@ -15292,6 +16511,100 @@
       "source": "superstarspeakers.co.uk",
       "addedAt": "2026-12-08",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Kevin_Phillips_2014.jpg/330px-Kevin_Phillips_2014.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "vipn_598284",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-07-17",
+      "time": "19:00",
+      "venue": "RBC Amphitheatre",
+      "city": "Toronto, ON",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.ca/creed-the-one-tour-toronto-ontario-07-17-2027/event/10006584B52BA2D2",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at RBC Amphitheatre. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
+      "id": "vipn_597881",
+      "player": "Foreigner",
+      "title": "Foreigner — VIP Meet & Greet Experience",
+      "sport": "celeb",
+      "date": "2027-07-17",
+      "time": "19:00",
+      "venue": "BankNH Pavilion",
+      "city": "Gilford, NH",
+      "link": "https://www.ticketmaster.com/foreigner-classic-rock-meets-yacht-rock-gilford-new-hampshire-07-17-2027/event/0100656B2DF3EC65",
+      "notes": "Official Live Nation / VIP Nation package (VIP Meet & Greet Experience) for Foreigner (2026 - 2027) at BankNH Pavilion. Premium tickets, sit on stage for the first 3 Foreigner songs, backstage tour, Q&A session and photo op with the band (socially distanced),",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/foreigner_2026_1280x1280__solo__1766008103.jpg"
+    },
+    {
+      "id": "vipn_598285",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-07-18",
+      "time": "19:00",
+      "venue": "Darien Lake Amphitheater",
+      "city": "Darien Center, NY",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-darien-center-new-york-07-18-2027/event/0000658499EE806D",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Darien Lake Amphitheater. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
+      "id": "vipn_597882",
+      "player": "Foreigner",
+      "title": "Foreigner — VIP Meet & Greet Experience",
+      "sport": "celeb",
+      "date": "2027-07-18",
+      "time": "19:00",
+      "venue": "Bethel Woods Center for the Arts",
+      "city": "Bethel, NY",
+      "link": "https://www.ticketmaster.com/foreigner-classic-rock-meets-yacht-rock-bethel-new-york-07-18-2027/event/0000656CC7032639",
+      "notes": "Official Live Nation / VIP Nation package (VIP Meet & Greet Experience) for Foreigner (2026 - 2027) at Bethel Woods Center for the Arts. Premium tickets, sit on stage for the first 3 Foreigner songs, backstage tour, Q&A session and photo op with the band (socially distanced),",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/foreigner_2026_1280x1280__solo__1766008103.jpg"
+    },
+    {
+      "id": "vipn_598286",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-07-20",
+      "time": "19:00",
+      "venue": "The Pavilion at Star Lake",
+      "city": "Burgettstown, PA",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-burgettstown-pennsylvania-07-20-2027/event/16006584E5FF149E",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at The Pavilion at Star Lake. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
+      "id": "vipn_598287",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-07-21",
+      "time": "19:00",
+      "venue": "Northwell at Jones Beach Theater",
+      "city": "Wantagh, NY",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-wantagh-new-york-07-21-2027/event/1D006583BA593EB4",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Northwell at Jones Beach Theater. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
     },
     {
       "id": "ss_an_evening_with_liverpool_legends_22nd_july_2027_chester",
@@ -15372,6 +16685,22 @@
       "img": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Whelan%2C_Ronnie.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
+      "id": "vipn_598288",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-07-23",
+      "time": "19:00",
+      "venue": "Xfinity Center",
+      "city": "Mansfield, MA",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-mansfield-massachusetts-07-23-2027/event/01006583D6252E4C",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Xfinity Center. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
       "id": "vipn_596816",
       "player": "Riley Green",
       "title": "Riley Green — RILEY GREEN ULTIMATE VIP MEET & GREET EXPERIENCE",
@@ -15434,6 +16763,38 @@
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/arthouse_russelldickerson_2027_vip_national_1280x1280_1796076702.jpg"
     },
     {
+      "id": "vipn_598289",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-07-25",
+      "time": "19:00",
+      "venue": "Albany Med Health System at SPAC",
+      "city": "Saratoga Springs, NY",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-saratoga-springs-new-york-07-25-2027/event/00006584A786A337",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Albany Med Health System at SPAC. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
+      "id": "vipn_598290",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-07-27",
+      "time": "19:00",
+      "venue": "The Meadows Music Theatre",
+      "city": "Hartford, CT",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-hartford-connecticut-07-27-2027/event/1D006583D58C5440",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at The Meadows Music Theatre. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
       "id": "fane__stuart_jos",
       "player": "Ashes Live",
       "title": "Ashes Live — Live UK Tour (Fane)",
@@ -15447,6 +16808,22 @@
       "source": "fane.co.uk",
       "addedAt": "2026-12-05",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Jos_Buttler_in_2023.jpg/330px-Jos_Buttler_in_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "vipn_598291",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-07-28",
+      "time": "19:00",
+      "venue": "PNC Bank Arts Center",
+      "city": "Holmdel, NJ",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-holmdel-new-jersey-07-28-2027/event/02006583A5909779",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at PNC Bank Arts Center. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
     },
     {
       "id": "ss_an_evening_with_liverpool_legends_29th_july_2027_guildfo",
@@ -15480,6 +16857,22 @@
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_rileygreen_2027_national_1790349984.jpg"
     },
     {
+      "id": "vipn_598292",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-07-30",
+      "time": "19:00",
+      "venue": "Freedom Mortgage Pavilion",
+      "city": "Camden, NJ",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-camden-new-jersey-07-30-2027/event/020065848AFC4D7D",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Freedom Mortgage Pavilion. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
       "id": "vipn_596819",
       "player": "Riley Green",
       "title": "Riley Green — RILEY GREEN ULTIMATE VIP MEET & GREET EXPERIENCE",
@@ -15494,6 +16887,22 @@
       "source": "vipnation.com",
       "addedAt": "2026-12-08",
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_rileygreen_2027_national_1790349984.jpg"
+    },
+    {
+      "id": "vipn_598293",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-07-31",
+      "time": "19:00",
+      "venue": "Hersheypark Stadium",
+      "city": "Hershey, PA",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-hershey-pennsylvania-07-31-2027/event/02006584CBCADD4E",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Hersheypark Stadium. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
     },
     {
       "id": "vipn_596820",
@@ -15544,6 +16953,38 @@
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/arthouse_russelldickerson_2027_vip_national_1280x1280_1796076702.jpg"
     },
     {
+      "id": "vipn_598294",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-08-17",
+      "time": "19:00",
+      "venue": "The Farmer Music Center",
+      "city": "Cincinnati, OH",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-cincinnati-ohio-08-17-2027/event/16006581D3BAA3FD",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at The Farmer Music Center. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
+      "id": "vipn_598295",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-08-18",
+      "time": "19:00",
+      "venue": "American Family Insurance Amphitheater",
+      "city": "Milwaukee, WI",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-milwaukee-wisconsin-08-18-2027/event/07006584922830BF",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at American Family Insurance Amphitheater. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
+    },
+    {
       "id": "vipn_598147",
       "player": "Russell Dickerson",
       "title": "Russell Dickerson — RUSSELL DICKERSON ULTIMATE VIP MEET & GREET EXPERIENCE",
@@ -15558,6 +16999,22 @@
       "source": "vipnation.com",
       "addedAt": "2026-12-08",
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/arthouse_russelldickerson_2027_vip_national_1280x1280_1796076702.jpg"
+    },
+    {
+      "id": "vipn_598296",
+      "player": "Creed",
+      "title": "Creed — CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-08-20",
+      "time": "19:00",
+      "venue": "Ruoff Music Center",
+      "city": "Noblesville, IN",
+      "price": "From $1,200",
+      "link": "https://www.ticketmaster.com/creed-the-one-tour-noblesville-indiana-08-20-2027/event/0500658302D3FA78",
+      "notes": "Official Live Nation / VIP Nation package (CREED “ONE” ONSTAGE VIEWING, M&G AND SOUNDCHECK VIP PACKAGE) for Creed (The ONE Tour) at Ruoff Music Center. Premium tickets, opportunity to watch the first three songs from onstage, Meet & Greet and photo with the band, pre-show artist soundcheck p",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_creed_shinedown_2027_national_1796404728.jpg"
     },
     {
       "id": "vipn_598148",
