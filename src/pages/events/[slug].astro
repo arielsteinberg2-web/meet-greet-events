@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import EventCard from '../../components/EventCard.astro';
 import { COIN_SVGS, SPORT_CLS } from '../../components/SportIcons';
 import { CATEGORY_BY_KEY } from '../../lib/categories';
-import { addUTM, formatEventDate, getEventsBundle, parseOfferPrice, toIsoCountry, type EventItem } from '../../lib/events';
+import { addUTM, formatEventDate, getEventsBundle, getSigningGearLinks, parseOfferPrice, toIsoCountry, type EventItem } from '../../lib/events';
 import { getStarProfiles } from '../../lib/stars';
 
 export function getStaticPaths() {
@@ -31,8 +31,9 @@ const shareCanonical = `${canonicalUrl}?utm_source=share&utm_medium=social&utm_c
 const formattedDate = formatEventDate(event.date, event.time);
 const shortDate = new Date(`${event.date}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const matchingStar = getStarProfiles().find((s) => s.events.some((e) => e.id === event.id));
-const shareTxtEnc = encodeURIComponent(`${event.player} — ${event.title} (${formattedDate}${event.city ? ', ' + event.city : ''})`);
+const shareTxtEnc = encodeURIComponent(`🚨 ${event.player} is doing a live Meet & Greet${event.city ? ' in ' + event.city.split(',')[0].trim() : ''} on ${shortDate}! Who's going?`);
 const shareUrlEnc = encodeURIComponent(shareCanonical);
+const gearLinks = getSigningGearLinks(event.player, event.sport);
 
 const sameCity = event.citySlug
   ? bundle.events.filter((e) => e.id !== event.id && e.citySlug === event.citySlug).slice(0, 6)
@@ -282,6 +283,26 @@ const breadcrumbSchema = {
           >
             🔔 Get Alerts for {event.player}
           </button>
+
+          {gearLinks.length > 0 && (
+            <div style="margin-top:10px;padding:12px;border-radius:10px;background:rgba(0,229,204,0.05);border:1px solid rgba(0,229,204,0.18)">
+              <div style="font-size:0.78rem;font-weight:700;color:#00e5cc;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:8px">
+                Need an item to get signed?
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                {gearLinks.map((g) => (
+                  <a
+                    href={g.url}
+                    target="_blank"
+                    rel="noopener sponsored nofollow"
+                    style="font-size:0.82rem;color:#e6f4f1;text-decoration:none;padding:6px 8px;border-radius:6px;background:rgba(255,255,255,0.04)"
+                  >
+                    {g.label} ↗
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
 
           <button
             type="button"

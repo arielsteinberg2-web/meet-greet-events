@@ -604,10 +604,66 @@ export function addUTM(url: string, player?: string, campaign = 'event_listing')
     u.searchParams.set('utm_campaign', campaign);
     if (player) u.searchParams.set('utm_content', slugify(player).slice(0, 60) || player.slice(0, 60));
     u.searchParams.set('ref', 'meetandgreet.events');
-    return u.toString();
+    const tagged = u.toString();
+
+    // Optional zero-friction Affiliate Link Router (activated by setting env vars in Cloudflare Pages)
+    const host = u.hostname.toLowerCase();
+    const tmBase = import.meta.env.PUBLIC_IMPACT_TM_BASE || '';
+    const fanBase = import.meta.env.PUBLIC_IMPACT_FANATICS_BASE || '';
+    const ebCamp = import.meta.env.PUBLIC_EBAY_CAMPID || '';
+    const amzTag = import.meta.env.PUBLIC_AMAZON_TAG || '';
+
+    if (tmBase && /ticketmaster\.|livenation\./.test(host)) {
+      return `${tmBase}${encodeURIComponent(tagged)}`;
+    }
+    if (fanBase && /fanatics\./.test(host)) {
+      return `${fanBase}${encodeURIComponent(tagged)}`;
+    }
+    if (ebCamp && /ebay\./.test(host)) {
+      u.searchParams.set('mkcid', '1');
+      u.searchParams.set('mkrid', '711-53200-19255-0');
+      u.searchParams.set('campid', ebCamp);
+      return u.toString();
+    }
+    if (amzTag && /amazon\./.test(host)) {
+      u.searchParams.set('tag', amzTag);
+      return u.toString();
+    }
+    return tagged;
   } catch {
     return url;
   }
+}
+
+export function getSigningGearLinks(player: string, sport: SportKey): { label: string; url: string }[] {
+  const cleanName = player.split(/\s*[—–&+,]\s*/)[0].trim();
+  if (!cleanName || cleanName.length < 4) return [];
+  const itemBySport: Partial<Record<SportKey, string>> = {
+    basketball: 'basketball jersey',
+    football: 'mini helmet jersey',
+    baseball: 'baseball jersey',
+    hockey: 'hockey puck jersey',
+    soccer: 'soccer jersey',
+    wrestling: 'action figure replica belt',
+  };
+  const gearTerm = itemBySport[sport];
+  if (!gearTerm) return [];
+  const q = encodeURIComponent(`${cleanName} ${gearTerm}`);
+  const qName = encodeURIComponent(cleanName);
+  return [
+    {
+      label: `🏀 Shop ${cleanName} Jerseys & Gear (Fanatics)`,
+      url: addUTM(`https://www.fanatics.com/?query=${qName}`, cleanName, 'signing_gear_fanatics'),
+    },
+    {
+      label: `✍️ Unsigned Items & Cards to Sign (eBay)`,
+      url: addUTM(`https://www.ebay.com/sch/i.html?_nkw=${q}`, cleanName, 'signing_gear_ebay'),
+    },
+    {
+      label: `🖊️ Autograph Paint Pens & Display Cases (Amazon)`,
+      url: addUTM(`https://www.amazon.com/s?k=${encodeURIComponent('autograph paint pen display case ' + gearTerm.split(' ')[0])}`, cleanName, 'signing_gear_amazon'),
+    },
+  ];
 }
 
 export function toIsoCountry(country: string): string {

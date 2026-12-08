@@ -188,22 +188,75 @@ async function postTweetOAuth1(text, creds) {
   return JSON.parse(body);
 }
 
+const TEAM_HASHTAGS = [
+  [/lakers|lebron|magic johnson|michael cooper|dwight howard/i, '#Lakers'],
+  [/bulls|dennis rodman|scottie pippen|matas buzelis|randy brown/i, '#BullsNation'],
+  [/celtics|larry bird|jayson tatum|paul pierce|kevin mchale/i, '#Celtics'],
+  [/knicks|patrick ewing/i, '#Knicks'],
+  [/warriors|stephen curry|rick barry/i, '#DubNation'],
+  [/bears|brian urlacher|devin hester|jim covert/i, '#DaBears'],
+  [/packers|brett favre|antonio freeman/i, '#GoPackGo'],
+  [/steelers|terry bradshaw|troy fautanu/i, '#HereWeGo'],
+  [/patriots|tom brady|ty law|adam vinatieri/i, '#Patriots'],
+  [/bills|jim kelly|thurman thomas/i, '#BillsMafia'],
+  [/yankees|mariano rivera|tino martinez|wade boggs/i, '#Yankees'],
+  [/cubs|sammy sosa|andre dawson/i, '#Cubs'],
+  [/liverpool|steven gerrard|robbie fowler|rickie lambert/i, '#LFC'],
+  [/manchester united|eric cantona|bryan robson|yorke/i, '#MUFC'],
+  [/arsenal|liam brady|alan smith|tony adams/i, '#AFC'],
+  [/celtic|henrik larsson|john hartson/i, '#CelticFC'],
+  [/wwe|undertaker|sting|alexa bliss|sheamus|jerry lawler|tiffany stratton/i, '#WWE'],
+];
+
+function extraHashtag(ev) {
+  const hay = `${ev.player} ${ev.title} ${ev.notes || ''}`;
+  for (const [re, tag] of TEAM_HASHTAGS) {
+    if (re.test(hay)) return tag;
+  }
+  const cityFirst = (ev.city || '').split(',')[0].trim();
+  if (/^(Chicago|Rosemont|New York|Brooklyn|Los Angeles|Miami|London|Manchester|Houston|Dallas|Boston|Orlando|Las Vegas|Phoenix)$/i.test(cityFirst)) {
+    return '#' + cityFirst.replace(/\s+/g, '');
+  }
+  return '';
+}
+
+function composeWeeklyRoundup(events) {
+  const top4 = events.slice(0, 4);
+  const lines = top4.map((ev) => {
+    const m = SPORT_META[ev.sport] || SPORT_META.other;
+    const cityShort = (ev.city || '').split(',')[0].trim();
+    return `${m.emoji} ${ev.player.slice(0, 26)} (${cityShort || fmtShort(ev.date)})`;
+  });
+  const url = 'https://meetandgreet.events/this-week/?utm_source=x&utm_medium=social&utm_campaign=weekly_roundup';
+  return `🔥 Top Upcoming Meet & Greets & Signings:\n\n${lines.join('\n')}\n\nFull verified list (650+ events):\n${url}\n\n#NBA #NFL #WWE #Autographs`;
+}
+
+function fmtShort(dateStr) {
+  const d = new Date(`${dateStr}T12:00:00Z`);
+  return isNaN(d.getTime()) ? dateStr : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+}
+
 function composeTweet(ev) {
   const meta = SPORT_META[ev.sport] || SPORT_META.other;
   const dateLabel = formatShortDate(ev.date);
+  const cityShort = (ev.city || '').split(',')[0].trim();
   const loc = [ev.venue, ev.city].filter(Boolean).join(', ');
   const slug = makeEventSlug(ev);
   const url = `https://meetandgreet.events/events/${slug}/?utm_source=x&utm_medium=social&utm_campaign=auto_post`;
   const priceLine = ev.price ? ` · ${ev.price}` : '';
+  const extraTag = extraHashtag(ev);
+  const tags = extraTag && !meta.tags.includes(extraTag) ? `${extraTag} ${meta.tags}` : meta.tags;
 
-  const headline = `${meta.emoji} ${ev.player} — Upcoming Meet & Greet / Signing`;
-  const details = `📅 ${dateLabel}${priceLine}\n📍 ${loc.slice(0, 65)}`;
-  const footer = `Official tickets:\n${url}\n\n${meta.tags}`;
+  const hook = cityShort && cityShort.length <= 16
+    ? `🚨 ${cityShort} fans! ${meta.emoji} ${ev.player} live Meet & Greet / Signing`
+    : `🚨 ${meta.emoji} ${ev.player} — Upcoming Meet & Greet / Signing`;
+  const details = `📅 ${dateLabel}${priceLine}\n📍 ${loc.slice(0, 60)}`;
+  const footer = `Official tickets:\n${url}\n\n${tags}`;
 
-  let text = `${headline}\n${details}\n\n${footer}`;
+  let text = `${hook}\n${details}\n\n${footer}`;
   // X counts URLs as 23 chars; keep well under 280 chars
   if (text.replace(url, 'x'.repeat(23)).length > 265) {
-    text = `${meta.emoji} ${ev.player}\n📅 ${dateLabel} · 📍 ${(ev.city || ev.venue || '').slice(0, 45)}\n\n${url}\n${meta.tags}`;
+    text = `${meta.emoji} ${ev.player}\n📅 ${dateLabel} · 📍 ${(ev.city || ev.venue || '').slice(0, 42)}\n\n${url}\n${tags}`;
   }
   return text;
 }
@@ -235,6 +288,12 @@ async function main() {
     })
     .sort((a, b) => b.score - a.score || (a.ev.date || '').localeCompare(b.ev.date || ''));
 
+  // On Mondays & Fridays at morning UTC slot (hour < 16), post a high-bookmark "Top 4 This Week" roundup instead of a single card!
+  const nowUtc = new Date();
+  const isRoundupSlot = (nowUtc.getUTCDay() === 1 || nowUtc.getUTCDay() === 5) && nowUtc.getUTCHours() < 16;
+  const roundupKey = `roundup_${today}`;
+  const useRoundup = isRoundupSlot && !postedSet.has(roundupKey) && candidates.length >= 4;
+
   const picked = candidates.slice(0, MAX_POSTS).map((c) => c.ev);
   if (!picked.length) {
     console.log('No unposted upcoming events available.');
@@ -256,9 +315,12 @@ async function main() {
 
   if (DRY_RUN || (!hasOAuth2 && !hasOAuth1)) {
     console.log(DRY_RUN ? '[DRY RUN] Generated X posts:' : '[SKIP] X API secrets not configured yet — previewing post(s):');
-    for (const ev of picked) {
-      console.log('---');
-      console.log(composeTweet(ev));
+    if (useRoundup) {
+      console.log('---\n' + composeWeeklyRoundup(candidates.map((c) => c.ev)));
+    } else {
+      for (const ev of picked) {
+        console.log('---\n' + composeTweet(ev));
+      }
     }
     return;
   }
@@ -270,12 +332,20 @@ async function main() {
   }
 
   let sent = 0;
-  for (const ev of picked) {
-    const text = composeTweet(ev);
+  if (useRoundup) {
+    const text = composeWeeklyRoundup(candidates.map((c) => c.ev));
     const res = hasOAuth2 ? await postTweetBearer(text, bearerToken) : await postTweetOAuth1(text, oauth1);
-    console.log(`Posted to X (id=${res?.data?.id || 'ok'}): ${ev.player}`);
-    postedSet.add(ev.id || ev.link);
+    console.log(`Posted weekly roundup to X (id=${res?.data?.id || 'ok'})`);
+    postedSet.add(roundupKey);
     sent++;
+  } else {
+    for (const ev of picked) {
+      const text = composeTweet(ev);
+      const res = hasOAuth2 ? await postTweetBearer(text, bearerToken) : await postTweetOAuth1(text, oauth1);
+      console.log(`Posted to X (id=${res?.data?.id || 'ok'}): ${ev.player}`);
+      postedSet.add(ev.id || ev.link);
+      sent++;
+    }
   }
 
   if (sent > 0) {
