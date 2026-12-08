@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EventCard from '../components/EventCard.astro';
+import { getEventsBundle } from '../lib/events';
+
+const bundle = getEventsBundle();
+const freeEvents = bundle.events.filter((ev) =>
+  /\b(free|toy\s+donation|no\s+cost|\$0|£0)\b/i.test(`${ev.price || ''} ${ev.notes || ''} ${ev.title || ''}`)
+);
+
+const canonicalUrl = 'https://meetandgreet.events/free/';
+const pageTitle = `Free Meet & Greets & Free Autograph Signings (${bundle.yearLabel}) | Meet & Greet Events`;
+const pageDesc = `Find verified free celebrity and athlete meet & greets, free store appearances, toy drive signings, and fan fest autograph sessions (${bundle.yearLabel}).`;
+
+const faqs = [
+  {
+    q: 'Where can I find free athlete and celebrity meet & greets?',
+    a: 'Free public meet & greets happen most often at sneaker & retail flagship pop-ups (NBA Store, Nike, adidas, Reebok), holiday toy drives, team fan fests, tennis open practice days, and select bookstore signings.',
+  },
+  {
+    q: 'Do free autograph signings require RSVP or arriving early?',
+    a: 'Yes — most free signings distribute wristbands on a first-come, first-served basis 1–2 hours before the player arrives, or require a free Eventbrite RSVP or toy donation.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: pageTitle,
+    url: canonicalUrl,
+    description: pageDesc,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://meetandgreet.events/' },
+      { '@type': 'ListItem', position: 2, name: 'Free Meet & Greets', item: canonicalUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDesc} canonical={canonicalUrl} jsonLd={jsonLd}>
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>›</span> <span>Free Meet &amp; Greets</span>
+    </nav>
+
+    <section class="seo-hero">
+      <span class="pill-tag">FREE ADMISSION &amp; CHARITY SIGNINGS</span>
+      <h1>Free Meet &amp; Greets &amp; Autograph Signings ({bundle.yearLabel})</h1>
+      <p>
+        Track verified free public signings, retail pop-ups, holiday toy drives, and fan days across the US, UK, and Europe — updated twice daily.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+        <button
+          type="button"
+          class="btn btn-p"
+          data-open-modal="notifyModal"
+          data-notify-topic="Free meet & greet signings"
+        >
+          🔔 Alert Me on Free Signings
+        </button>
+        <a href="https://x.com/meetgreetfinder" target="_blank" rel="noopener" class="btn btn-s">
+          𝕏 Follow @meetgreetfinder
+        </a>
+      </div>
+    </section>
+
+    {freeEvents.length > 0 ? (
+      <section style="margin-bottom:32px">
+        <div class="th">
+          <h2>Upcoming Free &amp; Charity Appearances</h2>
+          <span class="tc">{freeEvents.length}</span>
+        </div>
+        <div class="grid">
+          {freeEvents.map((ev) => <EventCard event={ev} />)}
+        </div>
+      </section>
+    ) : (
+      <section class="empty-state" style="margin-bottom:32px">
+        <h3>Free pop-up signings drop on short notice</h3>
+        <p style="margin:8px auto 16px;max-width:540px">
+          Most free retail and athlete appearances are announced 24–72 hours ahead on Instagram. Set an instant alert or follow @meetgreetfinder on X to catch them first.
+        </p>
+        <button type="button" class="btn btn-p" data-open-modal="notifyModal" data-notify-topic="Free meet & greet signings">
+          🔔 Get Instant Free Signing Alerts
+        </button>
+      </section>
+    )}
+
+    <section class="faq-section" style="margin-bottom:36px">
+      <h2>Free Meet &amp; Greet FAQ</h2>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="faq-item" open>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

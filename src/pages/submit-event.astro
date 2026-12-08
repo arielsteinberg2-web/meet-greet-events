@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getEventsBundle } from '../lib/events';
+
+const bundle = getEventsBundle();
+const canonicalUrl = 'https://meetandgreet.events/submit-event/';
+const pageTitle = `Submit an Autograph Signing or Meet & Greet Event (Free Listing) | Meet & Greet Events`;
+const pageDesc = `Promoters, card shops, bookstores, and fans: list your upcoming public athlete or celebrity autograph signing for free on meetandgreet.events (${bundle.events.length}+ verified events).`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: pageTitle,
+    url: canonicalUrl,
+    description: pageDesc,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://meetandgreet.events/' },
+      { '@type': 'ListItem', position: 2, name: 'Submit an Event', item: canonicalUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDesc} canonical={canonicalUrl} jsonLd={jsonLd}>
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>›</span> <span>Submit an Event</span>
+    </nav>
+
+    <section class="seo-hero">
+      <span class="pill-tag">FREE FOR PROMOTERS, CARD SHOPS &amp; FANS</span>
+      <h1>Submit a Public Signing or Meet &amp; Greet</h1>
+      <p>
+        Hosting a public athlete autograph signing, sports card show guest, Comic-Con appearance, or celebrity book talk? Submit your verified event for free — we send targeted collector traffic with full referral attribution directly to your ticket page and promote top drops on <a href="https://x.com/meetgreetfinder" target="_blank" rel="noopener" style="color:#00e5cc">@meetgreetfinder</a>.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+        <button type="button" class="btn btn-p" data-open-modal="submitModal">
+          📨 Open Quick Submission Form
+        </button>
+        <a href="/embed/" class="btn btn-s">🔌 Add Our Free Calendar Widget</a>
+        <a href="/advertise/" class="btn btn-s">⭐ Featured / Sponsored Placement</a>
+      </div>
+    </section>
+
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:40px">
+      <div style="padding:18px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.09)">
+        <h2 style="font-size:1rem;margin:0 0 6px;color:#00e5cc">1. Direct Official Ticket Links</h2>
+        <p style="font-size:0.86rem;opacity:0.82;margin:0;line-height:1.5">We never sit between you and your buyers — every click goes straight to your official store or ticket checkout with clean referral tracking.</p>
+      </div>
+      <div style="padding:18px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.09)">
+        <h2 style="font-size:1rem;margin:0 0 6px;color:#00e5cc">2. Instant Email Alerts &amp; X Drops</h2>
+        <p style="font-size:0.86rem;opacity:0.82;margin:0;line-height:1.5">Fans subscribed to that athlete, team, or state receive instant email notifications, and top signings are shared to @meetgreetfinder.</p>
+      </div>
+      <div style="padding:18px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.09)">
+        <h2 style="font-size:1rem;margin:0 0 6px;color:#00e5cc">3. Indexed on Google &amp; AI Search</h2>
+        <p style="font-size:0.86rem;opacity:0.82;margin:0;line-height:1.5">Every approved event gets its own Google Event Rich Result schema page and is pushed to Bing / ChatGPT Search via IndexNow.</p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

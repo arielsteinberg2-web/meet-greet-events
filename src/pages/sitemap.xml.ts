@@ -5,6 +5,7 @@ import { getStarProfiles } from '../lib/stars';
 import { getTeamProfiles } from '../lib/teams';
 import { getExpoProfiles } from '../lib/expos';
 import { getHubProfiles } from '../lib/hubs';
+import { getStateProfiles } from '../lib/states';
 
 const SITE = 'https://meetandgreet.events';
 
@@ -18,17 +19,21 @@ export const GET: APIRoute = () => {
   const teams = getTeamProfiles();
   const expos = getExpoProfiles();
   const hubs = getHubProfiles();
+  const states = getStateProfiles();
   const lastMod = bundle.generatedAt.slice(0, 10);
 
   const entries: { loc: string; lastmod: string; changefreq: string; priority: string }[] = [
     { loc: `${SITE}/`, lastmod: lastMod, changefreq: 'daily', priority: '1.0' },
     { loc: `${SITE}/this-week/`, lastmod: lastMod, changefreq: 'daily', priority: '0.9' },
     { loc: `${SITE}/this-month/`, lastmod: lastMod, changefreq: 'daily', priority: '0.9' },
+    { loc: `${SITE}/free/`, lastmod: lastMod, changefreq: 'daily', priority: '0.85' },
+    { loc: `${SITE}/states/`, lastmod: lastMod, changefreq: 'daily', priority: '0.85' },
     { loc: `${SITE}/stars/`, lastmod: lastMod, changefreq: 'daily', priority: '0.85' },
     { loc: `${SITE}/teams/`, lastmod: lastMod, changefreq: 'daily', priority: '0.85' },
     { loc: `${SITE}/expos/`, lastmod: lastMod, changefreq: 'daily', priority: '0.85' },
     { loc: `${SITE}/wishlist/`, lastmod: lastMod, changefreq: 'weekly', priority: '0.8' },
     { loc: `${SITE}/cities/`, lastmod: lastMod, changefreq: 'daily', priority: '0.8' },
+    { loc: `${SITE}/submit-event/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.7' },
     { loc: `${SITE}/embed/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.65' },
     { loc: `${SITE}/guides/how-to-meet-athletes/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE}/guides/meet-and-greet-prices/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.8' },
@@ -80,6 +85,15 @@ export const GET: APIRoute = () => {
       lastmod: lastMod,
       changefreq: 'daily',
       priority: hub.events.length > 0 ? '0.85' : '0.75',
+    });
+  }
+
+  for (const st of states) {
+    entries.push({
+      loc: `${SITE}/state/${st.slug}/`,
+      lastmod: lastMod,
+      changefreq: 'daily',
+      priority: st.events.length > 0 ? '0.85' : '0.7',
     });
   }
 

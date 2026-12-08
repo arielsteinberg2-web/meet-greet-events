@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getEventsBundle } from '../../lib/events';
+import { getStateProfiles } from '../../lib/states';
+
+const bundle = getEventsBundle();
+const states = getStateProfiles();
+const activeStates = states.filter((s) => s.events.length > 0);
+const otherStates = states.filter((s) => s.events.length === 0);
+
+const canonicalUrl = 'https://meetandgreet.events/states/';
+const pageTitle = `Autograph Signings & Meet & Greets by US State (${bundle.yearLabel}) | Meet & Greet Events`;
+const pageDesc = `Browse upcoming NBA, NFL, MLB, NHL, WWE & celebrity autograph signings and meet & greets across all 50 US states with direct official ticket links.`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: pageTitle,
+    url: canonicalUrl,
+    description: pageDesc,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://meetandgreet.events/' },
+      { '@type': 'ListItem', position: 2, name: 'US States', item: canonicalUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDesc} canonical={canonicalUrl} jsonLd={jsonLd}>
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>›</span> <span>US States</span>
+    </nav>
+
+    <section class="seo-hero">
+      <span class="pill-tag">ALL 50 US STATES · {activeStates.length} STATES WITH LIVE EVENTS</span>
+      <h1>Autograph Signings &amp; Meet &amp; Greets by State ({bundle.yearLabel})</h1>
+      <p>
+        Find verified upcoming public athlete signings, card shows, Comic-Cons, and celebrity appearances in your US state — updated twice daily.
+      </p>
+    </section>
+
+    <section style="margin-bottom:32px">
+      <div class="th">
+        <h2>States with Confirmed Upcoming Events</h2>
+        <span class="tc">{activeStates.length}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px">
+        {activeStates.map((s) => (
+          <a
+            href={`/state/${s.slug}/`}
+            style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.09);text-decoration:none;color:inherit"
+          >
+            <strong style="font-size:0.94rem">{s.name}</strong>
+            <span class="pill-tag" style="margin:0">{s.events.length} live</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    {otherStates.length > 0 && (
+      <section style="margin-bottom:36px">
+        <h2 style="font-size:1.05rem;margin-bottom:10px">Track Alerts in Other US States</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          {otherStates.map((s) => (
+            <a href={`/state/${s.slug}/`} class="btn btn-s" style="font-size:0.82rem">{s.name}</a>
+          ))}
+        </div>
+      </section>
+    )}
+  </main>
+</BaseLayout>

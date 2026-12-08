@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EventCard from '../../components/EventCard.astro';
+import { getEventsBundle } from '../../lib/events';
+import { getStateProfiles, type StateProfile } from '../../lib/states';
+
+export function getStaticPaths() {
+  return getStateProfiles().map((state) => ({
+    params: { slug: state.slug },
+    props: { state },
+  }));
+}
+
+interface Props {
+  state: StateProfile;
+}
+
+const { state } = Astro.props;
+const bundle = getEventsBundle();
+const canonicalUrl = `https://meetandgreet.events/state/${state.slug}/`;
+const topStates = getStateProfiles().filter((s) => s.slug !== state.slug && s.events.length > 0).slice(0, 10);
+
+const pageTitle =
+  state.events.length > 0
+    ? `${state.events.length} Verified Autograph Signings & Meet & Greets in ${state.name} (${bundle.yearLabel})`
+    : `Autograph Signings & Meet & Greets in ${state.name} (${bundle.yearLabel}) | Meet & Greet Events`;
+
+const pageDesc =
+  state.events.length > 0
+    ? `Browse ${state.events.length} verified upcoming NBA, NFL, MLB, WWE & celebrity autograph signings and meet & greets in ${state.name} (${bundle.yearLabel}) with direct official ticket links.`
+    : `Track upcoming public athlete autograph signings, card shows, and celebrity meet & greets in ${state.name}. Set a free instant email alert.`;
+
+const faqs = [
+  {
+    q: `Are there upcoming autograph signings or meet & greets in ${state.name}?`,
+    a:
+      state.events.length > 0
+        ? `Yes — there ${state.events.length === 1 ? 'is 1 verified upcoming event' : `are ${state.events.length} verified upcoming events`} in ${state.name} listed above, starting ${state.events[0].date}.`
+        : `No public signings in ${state.name} are on sale this week, but new appearances are added twice daily. Click "Get ${state.name} Alerts" to receive an instant email when a verified event drops.`,
+  },
+  {
+    q: `How do I buy official tickets for ${state.name} signings?`,
+    a: `Every listing on meetandgreet.events links directly to the verified organizer, memorabilia shop, or primary ticketing platform — never unverified resellers.`,
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: pageTitle,
+    url: canonicalUrl,
+    description: pageDesc,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://meetandgreet.events/' },
+      { '@type': 'ListItem', position: 2, name: 'US States', item: 'https://meetandgreet.events/states/' },
+      { '@type': 'ListItem', position: 3, name: state.name, item: canonicalUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDesc} canonical={canonicalUrl} jsonLd={jsonLd}>
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>›</span>
+      <a href="/states/">US States</a> <span>›</span>
+      <span>{state.name}</span>
+    </nav>
+
+    <section class="seo-hero">
+      <span class="pill-tag">USA · {state.name.toUpperCase()} ({state.code})</span>
+      <h1>Autograph Signings &amp; Meet &amp; Greets in {state.name} ({bundle.yearLabel})</h1>
+      <p>
+        Verified upcoming NBA, NFL, MLB, NHL, WWE, and celebrity public autograph signings, photo ops, and collector expos in {state.name}.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+        <button
+          type="button"
+          class="btn btn-p"
+          data-open-modal="notifyModal"
+          data-notify-topic={`${state.name} autograph signings`}
+        >
+          🔔 Get {state.name} Alerts
+        </button>
+        <a href="/submit-event/" class="btn btn-s">📨 Submit a {state.name} Signing</a>
+      </div>
+    </section>
+
+    {state.events.length > 0 ? (
+      <section style="margin-bottom:32px">
+        <div class="th">
+          <h2>Upcoming Events in {state.name}</h2>
+          <span class="tc">{state.events.length}</span>
+        </div>
+        <div class="grid">
+          {state.events.map((ev) => <EventCard event={ev} />)}
+        </div>
+      </section>
+    ) : (
+      <section class="empty-state" style="margin-bottom:32px">
+        <h3>No confirmed public signings in {state.name} this week</h3>
+        <p style="margin:8px auto 16px;max-width:540px">
+          Set a free instant alert and we will email you the moment a verified organizer announces an athlete or celebrity appearance in {state.name}.
+        </p>
+        <button
+          type="button"
+          class="btn btn-p"
+          data-open-modal="notifyModal"
+          data-notify-topic={`${state.name} autograph signings`}
+        >
+          🔔 Notify Me for {state.name}
+        </button>
+      </section>
+    )}
+
+    <section class="faq-section" style="margin-bottom:32px">
+      <h2>{state.name} Signings FAQ</h2>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="faq-item" open>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section style="margin-bottom:32px">
+      <h2 style="font-size:1.1rem;margin-bottom:10px">Other Popular US States</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        {topStates.map((ts) => (
+          <a href={`/state/${ts.slug}/`} class="btn btn-s">
+            {ts.name} ({ts.events.length})
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>
