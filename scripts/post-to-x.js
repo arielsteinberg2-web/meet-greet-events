@@ -228,7 +228,12 @@ function composeWeeklyRoundup(events) {
     return `${m.emoji} ${ev.player.slice(0, 26)} (${cityShort || fmtShort(ev.date)})`;
   });
   const url = 'https://meetandgreet.events/this-week/?utm_source=x&utm_medium=social&utm_campaign=weekly_roundup';
-  return `🔥 Top Upcoming Meet & Greets & Signings:\n\n${lines.join('\n')}\n\nFull verified list (650+ events):\n${url}\n\n#NBA #NFL #WWE #Autographs`;
+  return `🔥 Top Upcoming Meet & Greets & Signings:\n\n${lines.join('\n')}\n\nFull verified list (1,100+ events):\n${url}\n\n#NBA #NFL #WWE #Autographs`;
+}
+
+function composeFlexFriday() {
+  const url = 'https://meetandgreet.events/wall/?utm_source=x&utm_medium=social&utm_campaign=flex_friday';
+  return `📸 #FlexFriday — Show off your best Meet & Greet photo or signed item!\n\nMet a sports legend, singer, WWE superstar, or actor? Drop your photo in the replies 👇\n\nWe repost our favorites & feature them on our Fan Hall of Fame:\n${url}\n\n#Autographs #MeetAndGreet #SportsCards`;
 }
 
 function fmtShort(dateStr) {
@@ -288,11 +293,15 @@ async function main() {
     })
     .sort((a, b) => b.score - a.score || (a.ev.date || '').localeCompare(b.ev.date || ''));
 
-  // On Mondays & Fridays at morning UTC slot (hour < 16), post a high-bookmark "Top 4 This Week" roundup instead of a single card!
+  // On Mondays & Fridays morning UTC slot (hour < 16): post a high-bookmark "Top 4 This Week" roundup.
+  // On Fridays afternoon UTC slot (hour >= 16): post the weekly #FlexFriday community photo thread!
   const nowUtc = new Date();
   const isRoundupSlot = (nowUtc.getUTCDay() === 1 || nowUtc.getUTCDay() === 5) && nowUtc.getUTCHours() < 16;
+  const isFlexSlot = nowUtc.getUTCDay() === 5 && nowUtc.getUTCHours() >= 16;
   const roundupKey = `roundup_${today}`;
+  const flexKey = `flex_${today}`;
   const useRoundup = isRoundupSlot && !postedSet.has(roundupKey) && candidates.length >= 4;
+  const useFlex = !useRoundup && isFlexSlot && !postedSet.has(flexKey);
 
   const picked = candidates.slice(0, MAX_POSTS).map((c) => c.ev);
   if (!picked.length) {
@@ -317,6 +326,8 @@ async function main() {
     console.log(DRY_RUN ? '[DRY RUN] Generated X posts:' : '[SKIP] X API secrets not configured yet — previewing post(s):');
     if (useRoundup) {
       console.log('---\n' + composeWeeklyRoundup(candidates.map((c) => c.ev)));
+    } else if (useFlex) {
+      console.log('---\n' + composeFlexFriday());
     } else {
       for (const ev of picked) {
         console.log('---\n' + composeTweet(ev));
@@ -337,6 +348,12 @@ async function main() {
     const res = hasOAuth2 ? await postTweetBearer(text, bearerToken) : await postTweetOAuth1(text, oauth1);
     console.log(`Posted weekly roundup to X (id=${res?.data?.id || 'ok'})`);
     postedSet.add(roundupKey);
+    sent++;
+  } else if (useFlex) {
+    const text = composeFlexFriday();
+    const res = hasOAuth2 ? await postTweetBearer(text, bearerToken) : await postTweetOAuth1(text, oauth1);
+    console.log(`Posted #FlexFriday community prompt to X (id=${res?.data?.id || 'ok'})`);
+    postedSet.add(flexKey);
     sent++;
   } else {
     for (const ev of picked) {
