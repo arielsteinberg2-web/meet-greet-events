@@ -2,6 +2,8 @@ import type { APIRoute } from 'astro';
 import { CATEGORIES } from '../lib/categories';
 import { getEventsBundle } from '../lib/events';
 import { getStarProfiles } from '../lib/stars';
+import { getTeamProfiles } from '../lib/teams';
+import { getExpoProfiles } from '../lib/expos';
 
 const SITE = 'https://meetandgreet.events';
 
@@ -12,6 +14,8 @@ function xmlEsc(s: string): string {
 export const GET: APIRoute = () => {
   const bundle = getEventsBundle();
   const stars = getStarProfiles();
+  const teams = getTeamProfiles();
+  const expos = getExpoProfiles();
   const lastMod = bundle.generatedAt.slice(0, 10);
 
   const entries: { loc: string; lastmod: string; changefreq: string; priority: string }[] = [
@@ -19,7 +23,10 @@ export const GET: APIRoute = () => {
     { loc: `${SITE}/this-week/`, lastmod: lastMod, changefreq: 'daily', priority: '0.9' },
     { loc: `${SITE}/this-month/`, lastmod: lastMod, changefreq: 'daily', priority: '0.9' },
     { loc: `${SITE}/stars/`, lastmod: lastMod, changefreq: 'daily', priority: '0.85' },
+    { loc: `${SITE}/teams/`, lastmod: lastMod, changefreq: 'daily', priority: '0.85' },
+    { loc: `${SITE}/expos/`, lastmod: lastMod, changefreq: 'daily', priority: '0.85' },
     { loc: `${SITE}/cities/`, lastmod: lastMod, changefreq: 'daily', priority: '0.8' },
+    { loc: `${SITE}/embed/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.65' },
     { loc: `${SITE}/guides/how-to-meet-athletes/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE}/guides/meet-and-greet-prices/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE}/sources/`, lastmod: lastMod, changefreq: 'weekly', priority: '0.6' },
@@ -43,6 +50,24 @@ export const GET: APIRoute = () => {
       lastmod: lastMod,
       changefreq: 'weekly',
       priority: star.events.length > 0 || star.isEvergreenIcon ? '0.8' : '0.7',
+    });
+  }
+
+  for (const team of teams) {
+    entries.push({
+      loc: `${SITE}/team/${team.slug}/`,
+      lastmod: lastMod,
+      changefreq: 'daily',
+      priority: team.events.length > 0 ? '0.85' : '0.75',
+    });
+  }
+
+  for (const expo of expos) {
+    entries.push({
+      loc: `${SITE}/expo/${expo.slug}/`,
+      lastmod: lastMod,
+      changefreq: 'daily',
+      priority: expo.events.length > 0 ? '0.85' : '0.75',
     });
   }
 

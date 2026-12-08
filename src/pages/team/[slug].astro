@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EventCard from '../../components/EventCard.astro';
+import { getEventsBundle } from '../../lib/events';
+import { getTeamProfiles, type TeamProfile } from '../../lib/teams';
+
+export function getStaticPaths() {
+  return getTeamProfiles().map((team) => ({
+    params: { slug: team.slug },
+    props: { team },
+  }));
+}
+
+interface Props {
+  team: TeamProfile;
+}
+
+const { team } = Astro.props;
+const bundle = getEventsBundle();
+const canonicalUrl = `https://meetandgreet.events/team/${team.slug}/`;
+const relatedTeams = getTeamProfiles()
+  .filter((t) => t.slug !== team.slug && t.league === team.league)
+  .slice(0, 8);
+
+const pageTitle = `${team.name} Meet & Greets & Player Autograph Signings (${bundle.yearLabel}) | Meet & Greet Events`;
+const pageDesc =
+  team.events.length > 0
+    ? `Find ${team.events.length} verified upcoming ${team.name} player & legend meet and greet events and autograph signings in ${bundle.yearLabel}. Direct official tickets.`
+    : `How to meet ${team.name} players & legends in ${bundle.yearLabel}: track public autograph signings, photo ops, and VIP fan experiences. Set a free email alert.`;
+
+const faqs = [
+  {
+    q: `How can I meet ${team.name} players and legends in person?`,
+    a: team.howToMeet,
+  },
+  {
+    q: `Are there upcoming ${team.name} autograph signings scheduled right now?`,
+    a:
+      team.events.length > 0
+        ? `Yes — there ${team.events.length === 1 ? 'is 1 confirmed upcoming appearance' : `are ${team.events.length} confirmed upcoming appearances`} involving ${team.name} players or legends listed above, starting ${team.events[0].date}.`
+        : `No public ${team.name} signings are on sale today, but new dates are added daily. Click "Get ${team.name} Alerts" on this page to be notified as soon as a verified organizer announces a player signing.`,
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SportsTeam',
+    name: team.name,
+    sport: team.categoryLabel,
+    url: canonicalUrl,
+    description: team.intro,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://meetandgreet.events/' },
+      { '@type': 'ListItem', position: 2, name: 'Teams', item: 'https://meetandgreet.events/teams/' },
+      { '@type': 'ListItem', position: 3, name: team.name, item: canonicalUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDesc} canonical={canonicalUrl} jsonLd={jsonLd}>
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>›</span>
+      <a href="/teams/">Teams</a> <span>›</span>
+      <span>{team.name}</span>
+    </nav>
+
+    <section class="seo-hero">
+      <span class="pill-tag">{team.league} · {team.city}</span>
+      <h1>{team.name} Meet &amp; Greets &amp; Autograph Signings ({bundle.yearLabel})</h1>
+      <p>{team.intro}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+        <button
+          type="button"
+          class="btn btn-p"
+          data-open-modal="notifyModal"
+          data-notify-topic={`${team.name} player meet & greets`}
+        >
+          🔔 Get {team.name} Alerts
+        </button>
+        <a href={`/category/${team.categorySlug}/`} class="btn btn-s">
+          All {team.categoryLabel} Events →
+        </a>
+      </div>
+    </section>
+
+    {team.events.length > 0 ? (
+      <section style="margin-bottom:32px">
+        <div class="th">
+          <h2>Upcoming {team.name} Appearances</h2>
+          <span class="tc">{team.events.length}</span>
+        </div>
+        <div class="grid">
+          {team.events.map((ev) => (
+            <EventCard event={ev} />
+          ))}
+        </div>
+      </section>
+    ) : (
+      <section class="empty-state" style="margin-bottom:32px">
+        <h3>No confirmed public {team.name} signings this week</h3>
+        <p style="margin:8px auto 16px;max-width:560px">
+          {team.howToMeet} Set a free instant alert and we will email you as soon as a verified {team.name} player or legend announces a signing.
+        </p>
+        <button
+          type="button"
+          class="btn btn-p"
+          data-open-modal="notifyModal"
+          data-notify-topic={`${team.name} player meet & greets`}
+        >
+          🔔 Notify Me About {team.name}
+        </button>
+      </section>
+    )}
+
+    <section class="faq-section" style="margin-bottom:32px">
+      <h2>{team.name} Meet &amp; Greet FAQ</h2>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="faq-item" open>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    {relatedTeams.length > 0 && (
+      <section style="margin-bottom:32px">
+        <h2 style="font-size:1.15rem;margin-bottom:12px">More {team.league} Teams</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          {relatedTeams.map((rt) => (
+            <a href={`/team/${rt.slug}/`} class="btn btn-s">
+              {rt.name} {rt.events.length > 0 ? `(${rt.events.length})` : ''}
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </main>
+</BaseLayout>

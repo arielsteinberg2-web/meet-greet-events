@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getEventsBundle } from '../lib/events';
+
+const bundle = getEventsBundle();
+const canonicalUrl = 'https://meetandgreet.events/embed/';
+const pageTitle = `Free Upcoming Meet & Greet Events Widget for Your Website | Meet & Greet Events`;
+const pageDesc = `Embed a free, auto-updating calendar of verified NBA, NFL, MLB, Soccer, WWE & Celebrity autograph signings on your card shop, blog, or fan site.`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: pageTitle,
+    url: canonicalUrl,
+    description: pageDesc,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://meetandgreet.events/' },
+      { '@type': 'ListItem', position: 2, name: 'Free Embed Widget', item: canonicalUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDesc} canonical={canonicalUrl} jsonLd={jsonLd}>
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>›</span> <span>Free Embed Widget</span>
+    </nav>
+
+    <section class="seo-hero">
+      <span class="pill-tag">FREE FOR CARD SHOPS, BLOGS &amp; FAN SITES</span>
+      <h1>Embed Live Meet &amp; Greet Events on Your Website</h1>
+      <p>
+        Add an auto-updating list of verified NBA, NFL, MLB, Soccer, WWE, and Celebrity autograph signings to your site in 10 seconds. Lightweight, zero dependencies, and updated twice daily from {bundle.events.length} verified listings.
+      </p>
+    </section>
+
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-bottom:40px">
+      <div style="padding:20px;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1)">
+        <h2 style="font-size:1.1rem;margin-top:0">1. Customize Your Widget</h2>
+
+        <label style="display:block;margin:12px 0 6px;font-size:0.85rem;font-weight:600">Category</label>
+        <select id="wSport" class="city-sel" style="width:100%">
+          <option value="all">All Sports &amp; Celebrities</option>
+          <option value="basketball">NBA &amp; Basketball</option>
+          <option value="football">NFL &amp; Football</option>
+          <option value="baseball">MLB &amp; Baseball</option>
+          <option value="soccer">Soccer &amp; Football Legends</option>
+          <option value="wrestling">WWE, Wrestling &amp; Boxing</option>
+          <option value="hockey">NHL &amp; Hockey</option>
+          <option value="celeb">Celebrity &amp; Comic-Con</option>
+        </select>
+
+        <label style="display:block;margin:12px 0 6px;font-size:0.85rem;font-weight:600">Number of Events</label>
+        <select id="wLimit" class="city-sel" style="width:100%">
+          <option value="5">5 events</option>
+          <option value="6" selected>6 events</option>
+          <option value="8">8 events</option>
+          <option value="10">10 events</option>
+        </select>
+
+        <label style="display:block;margin:12px 0 6px;font-size:0.85rem;font-weight:600">Theme</label>
+        <select id="wTheme" class="city-sel" style="width:100%">
+          <option value="dark">Dark Mode</option>
+          <option value="light">Light Mode</option>
+        </select>
+
+        <h2 style="font-size:1.1rem;margin:20px 0 8px">2. Copy &amp; Paste HTML</h2>
+        <textarea
+          id="wCode"
+          readonly
+          rows="4"
+          style="width:100%;font-family:monospace;font-size:12px;padding:10px;border-radius:8px;background:rgba(0,0,0,0.35);color:#00e5cc;border:1px solid rgba(255,255,255,0.14)"
+        ></textarea>
+        <button type="button" id="wCopy" class="btn btn-p" style="margin-top:10px">📋 Copy Embed Code</button>
+      </div>
+
+      <div>
+        <h2 style="font-size:1.1rem;margin-top:0">Live Preview</h2>
+        <div id="wPreview">
+          <div class="mng-widget" data-sport="all" data-limit="6" data-theme="dark"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script is:inline src="/embed.js"></script>
+  <script is:inline>
+    (function () {
+      var s = document.getElementById('wSport');
+      var l = document.getElementById('wLimit');
+      var t = document.getElementById('wTheme');
+      var code = document.getElementById('wCode');
+      var copyBtn = document.getElementById('wCopy');
+      var prev = document.getElementById('wPreview');
+
+      function update() {
+        var snippet = '<div class="mng-widget" data-sport="' + s.value + '" data-limit="' + l.value + '" data-theme="' + t.value + '"></div>\n<script src="https://meetandgreet.events/embed.js" async><\/script>';
+        code.value = snippet;
+        prev.innerHTML = '<div class="mng-widget" data-sport="' + s.value + '" data-limit="' + l.value + '" data-theme="' + t.value + '"></div>';
+        var sc = document.createElement('script');
+        sc.src = '/embed.js?v=' + Date.now();
+        prev.appendChild(sc);
+      }
+
+      [s, l, t].forEach(function (el) { el.addEventListener('change', update); });
+      copyBtn.addEventListener('click', function () {
+        navigator.clipboard && navigator.clipboard.writeText(code.value);
+        copyBtn.textContent = '✅ Copied!';
+        setTimeout(function () { copyBtn.textContent = '📋 Copy Embed Code'; }, 1600);
+      });
+      update();
+    })();
+  </script>
+</BaseLayout>

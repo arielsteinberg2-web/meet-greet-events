@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getEventsBundle } from '../../lib/events';
+import { getExpoProfiles } from '../../lib/expos';
+
+const bundle = getEventsBundle();
+const expos = getExpoProfiles();
+const canonicalUrl = 'https://meetandgreet.events/expos/';
+const pageTitle = `Major Sports & Celebrity Autograph Expos & Conventions (${bundle.yearLabel}) | Meet & Greet Events`;
+const pageDesc = `Track guest lineups, autograph signings, and photo ops at the biggest sports & celebrity conventions: Chicago Sports Spectacular, Fanatics Fest, NSCC, WWE World, FAN EXPO & LFCC.`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: pageTitle,
+    url: canonicalUrl,
+    description: pageDesc,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://meetandgreet.events/' },
+      { '@type': 'ListItem', position: 2, name: 'Major Expos', item: canonicalUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDesc} canonical={canonicalUrl} jsonLd={jsonLd}>
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>›</span> <span>Major Expos &amp; Conventions</span>
+    </nav>
+
+    <section class="seo-hero">
+      <span class="pill-tag">MAJOR EXPOS · {expos.length} SHOWS</span>
+      <h1>Major Autograph Expos &amp; Fan Conventions ({bundle.yearLabel})</h1>
+      <p>
+        Permanent trackers for the biggest US, UK, and European sports card shows, NBA/WWE fan festivals, and Comic-Cons — updated automatically as new guests are announced.
+      </p>
+    </section>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:36px">
+      {expos.map((expo) => (
+        <a
+          href={`/expo/${expo.slug}/`}
+          style="display:flex;flex-direction:column;justify-content:space-between;padding:18px;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.09);text-decoration:none;color:inherit;gap:10px"
+        >
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+              <span style="font-size:0.75rem;opacity:0.7">{expo.location}</span>
+              <span class="pill-tag" style="margin:0">
+                {expo.events.length > 0 ? `${expo.events.length} guests` : 'Tracker'}
+              </span>
+            </div>
+            <h2 style="font-size:1.08rem;margin:0 0 6px">{expo.name}</h2>
+            <p style="font-size:0.85rem;opacity:0.8;margin:0;line-height:1.45">{expo.intro.slice(0, 145)}…</p>
+          </div>
+          <span style="font-size:0.82rem;color:#00e5cc;font-weight:600">View guest lineup &amp; tickets →</span>
+        </a>
+      ))}
+    </div>
+  </main>
+</BaseLayout>

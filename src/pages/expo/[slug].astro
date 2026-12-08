@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EventCard from '../../components/EventCard.astro';
+import { getEventsBundle } from '../../lib/events';
+import { getExpoProfiles, type ExpoProfile } from '../../lib/expos';
+
+export function getStaticPaths() {
+  return getExpoProfiles().map((expo) => ({
+    params: { slug: expo.slug },
+    props: { expo },
+  }));
+}
+
+interface Props {
+  expo: ExpoProfile;
+}
+
+const { expo } = Astro.props;
+const bundle = getEventsBundle();
+const canonicalUrl = `https://meetandgreet.events/expo/${expo.slug}/`;
+const otherExpos = getExpoProfiles().filter((e) => e.slug !== expo.slug).slice(0, 6);
+
+const pageTitle = `${expo.name} Guest List, Autographs & Photo Ops (${bundle.yearLabel}) | Meet & Greet Events`;
+const pageDesc =
+  expo.events.length > 0
+    ? `Browse ${expo.events.length} confirmed celebrity & athlete autograph guests at ${expo.name} (${expo.location}) with direct official ticket links.`
+    : `Track upcoming guest announcements, autograph tickets, and photo ops for ${expo.name} (${expo.location}). Set a free instant email alert.`;
+
+const faqs = [
+  {
+    q: `Where and when does ${expo.name} take place?`,
+    a: `${expo.name} takes place in ${expo.location} (${expo.typicalDates}). Check the confirmed guest cards above or set a free alert for newly announced dates.`,
+  },
+  {
+    q: `How do autograph and photo op tickets work at ${expo.name}?`,
+    a: expo.tips,
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'EventSeries',
+    name: expo.name,
+    url: canonicalUrl,
+    description: expo.intro,
+    location: { '@type': 'Place', name: expo.location },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://meetandgreet.events/' },
+      { '@type': 'ListItem', position: 2, name: 'Major Expos', item: 'https://meetandgreet.events/expos/' },
+      { '@type': 'ListItem', position: 3, name: expo.name, item: canonicalUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDesc} canonical={canonicalUrl} jsonLd={jsonLd}>
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>›</span>
+      <a href="/expos/">Major Expos</a> <span>›</span>
+      <span>{expo.name}</span>
+    </nav>
+
+    <section class="seo-hero">
+      <span class="pill-tag">{expo.country} · {expo.typicalDates}</span>
+      <h1>{expo.name} Guest Lineup &amp; Autograph Tickets ({bundle.yearLabel})</h1>
+      <p>{expo.intro}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+        <button
+          type="button"
+          class="btn btn-p"
+          data-open-modal="notifyModal"
+          data-notify-topic={`${expo.name} guest announcements`}
+        >
+          🔔 Get {expo.name} Guest Alerts
+        </button>
+        <a href={expo.officialUrl} target="_blank" rel="noopener noreferrer" class="btn btn-s">
+          Official Show Website ↗
+        </a>
+      </div>
+    </section>
+
+    {expo.events.length > 0 ? (
+      <section style="margin-bottom:32px">
+        <div class="th">
+          <h2>Confirmed Guests &amp; Appearances</h2>
+          <span class="tc">{expo.events.length}</span>
+        </div>
+        <div class="grid">
+          {expo.events.map((ev) => (
+            <EventCard event={ev} />
+          ))}
+        </div>
+      </section>
+    ) : (
+      <section class="empty-state" style="margin-bottom:32px">
+        <h3>Next guest lineup announcement coming soon</h3>
+        <p style="margin:8px auto 16px;max-width:560px">
+          {expo.tips} Subscribe to free alerts and we will notify you as soon as {expo.name} announces its next wave of autograph and photo op guests.
+        </p>
+        <button
+          type="button"
+          class="btn btn-p"
+          data-open-modal="notifyModal"
+          data-notify-topic={`${expo.name} guest announcements`}
+        >
+          🔔 Alert Me When Guests Drop
+        </button>
+      </section>
+    )}
+
+    <section class="faq-section" style="margin-bottom:32px">
+      <h2>{expo.name} FAQ &amp; Visitor Tips</h2>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="faq-item" open>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section style="margin-bottom:32px">
+      <h2 style="font-size:1.15rem;margin-bottom:12px">Other Major Expos</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        {otherExpos.map((ox) => (
+          <a href={`/expo/${ox.slug}/`} class="btn btn-s">
+            {ox.name} {ox.events.length > 0 ? `(${ox.events.length})` : ''}
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>
