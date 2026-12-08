@@ -1,4 +1,4 @@
-name: Auto-post top meet & greet to X (@meetgreetevents)
+name: Auto-post top meet & greet to X (@meetgreetfinder)
 
 on:
   schedule:
@@ -34,6 +34,9 @@ jobs:
 
       - name: Post top upcoming event to X
         env:
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
           X_API_KEY: ${{ secrets.X_API_KEY }}
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
@@ -46,12 +49,13 @@ jobs:
             node scripts/post-to-x.js
           fi
 
-      - name: Commit posted-x.json tracker if updated
+      - name: Commit posted-x.json and encrypted OAuth2 state if updated
         run: |
-          if [ -n "$(git status --porcelain data/posted-x.json)" ]; then
+          if [ -n "$(git status --porcelain data/posted-x.json data/x-oauth-state.enc)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/posted-x.json
-            git commit -m "chore: record posted X event"
+            git add -f data/posted-x.json
+            [ -f data/x-oauth-state.enc ] && git add -f data/x-oauth-state.enc
+            git commit -m "chore: record posted X event & rotated OAuth2 state"
             git push
           fi

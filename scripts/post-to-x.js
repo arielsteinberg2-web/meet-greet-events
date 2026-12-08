@@ -1,13 +1,17 @@
 #!/usr/bin/env node
 /**
  * post-to-x.js
- * Automatically posts 1–2 top upcoming verified meet & greet events per day to X (@meetgreetevents)
- * using X API v2 (OAuth 1.0a, zero external dependencies).
+ * Automatically posts 1 top upcoming verified meet & greet event per day to X (@meetgreetfinder)
+ * using X API v2 (supports OAuth 2.0 with encrypted refresh-token rotation + OAuth 1.0a fallback,
+ * zero external npm dependencies).
  *
- * Required GitHub Secrets (when not in --dry-run):
+ * OAuth 2.0 GitHub Secrets (for X apps created Dec 2026+):
+ *   X_CLIENT_ID, X_CLIENT_SECRET, X_REFRESH_TOKEN
+ *   (Rotated refresh tokens are stored AES-256-GCM encrypted in data/x-oauth-state.enc
+ *    using a key derived from X_CLIENT_SECRET — never stored in plaintext.)
+ *
+ * OAuth 1.0a GitHub Secrets (legacy fallback):
  *   X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET
- *
- * Tracks already-posted event IDs in data/posted-x.json to never double-post.
  */
 
 import { readFileSync, writeFileSync, existsSync } from 'fs';
@@ -18,6 +22,7 @@ import crypto from 'crypto';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_FILE = join(__dirname, '../data/live-events.json');
 const POSTED_FILE = join(__dirname, '../data/posted-x.json');
+const OAUTH_STATE_FILE = join(__dirname, '../data/x-oauth-state.enc');
 
 const DRY_RUN = process.argv.includes('--dry-run');
 const MAX_POSTS = Number(process.env.X_MAX_POSTS || 1);
@@ -67,11 +72,91 @@ function formatShortDate(dateStr) {
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 }
 
+// ── AES-256-GCM helpers for rotated OAuth 2.0 refresh token ──────────────────
+function deriveKey(secret) {
+  return crypto.createHash('sha256').update(`mng-x-oauth2:${secret}`).digest();
+}
+
+function encryptToken(plaintext, secret) {
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv('aes-256-gcm', deriveKey(secret), iv);
+  const enc = Buffer.concat([cipher.update(plaintext, 'utf8'), cipher.final()]);
+  const tag = cipher.getAuthTag();
+  return JSON.stringify({
+    v: 1,
+    iv: iv.toString('base64'),
+    tag: tag.toString('base64'),
+    data: enc.toString('base64'),
+    updatedAt: new Date().toISOString(),
+  }, null, 2) + '\n';
+}
+
+function decryptToken(rawJson, secret) {
+  const obj = JSON.parse(rawJson);
+  const decipher = crypto.createDecipheriv('aes-256-gcm', deriveKey(secret), Buffer.from(obj.iv, 'base64'));
+  decipher.setAuthTag(Buffer.from(obj.tag, 'base64'));
+  const dec = Buffer.concat([decipher.update(Buffer.from(obj.data, 'base64')), decipher.final()]);
+  return dec.toString('utf8');
+}
+
+async function getOAuth2BearerToken(clientId, clientSecret, envRefreshToken) {
+  let refreshToken = envRefreshToken;
+  if (existsSync(OAUTH_STATE_FILE)) {
+    try {
+      const decrypted = decryptToken(readFileSync(OAUTH_STATE_FILE, 'utf8'), clientSecret);
+      if (decrypted && decrypted.length > 10) refreshToken = decrypted;
+    } catch {
+      // Fallback to env secret if key/file changed
+    }
+  }
+
+  const basic = Buffer.from(`${clientId}:${clientSecret}`).toString('base64');
+  const form = new URLSearchParams({
+    grant_type: 'refresh_token',
+    refresh_token: refreshToken,
+    client_id: clientId,
+  });
+
+  const res = await fetch('https://api.x.com/2/oauth2/token', {
+    method: 'POST',
+    headers: {
+      Authorization: `Basic ${basic}`,
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    body: form.toString(),
+    signal: AbortSignal.timeout(15000),
+  });
+  const body = await res.text();
+  if (!res.ok) throw new Error(`X OAuth2 refresh HTTP ${res.status}: ${body.slice(0, 240)}`);
+  const parsed = JSON.parse(body);
+
+  if (parsed.refresh_token) {
+    writeFileSync(OAUTH_STATE_FILE, encryptToken(parsed.refresh_token, clientSecret));
+  }
+  return parsed.access_token;
+}
+
+async function postTweetBearer(text, bearerToken) {
+  const res = await fetch('https://api.x.com/2/tweets', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${bearerToken}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ text }),
+    signal: AbortSignal.timeout(15000),
+  });
+  const body = await res.text();
+  if (!res.ok) throw new Error(`X API HTTP ${res.status}: ${body.slice(0, 240)}`);
+  return JSON.parse(body);
+}
+
+// ── Legacy OAuth 1.0a fallback ───────────────────────────────────────────────
 function pctEncode(str) {
   return encodeURIComponent(String(str)).replace(/[!'()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase());
 }
 
-function buildOAuthHeader(method, url, creds) {
+function buildOAuth1Header(method, url, creds) {
   const oauth = {
     oauth_consumer_key: creds.apiKey,
     oauth_nonce: crypto.randomBytes(16).toString('hex'),
@@ -80,29 +165,19 @@ function buildOAuthHeader(method, url, creds) {
     oauth_token: creds.accessToken,
     oauth_version: '1.0',
   };
-  const paramStr = Object.keys(oauth)
-    .sort()
-    .map((k) => `${pctEncode(k)}=${pctEncode(oauth[k])}`)
-    .join('&');
+  const paramStr = Object.keys(oauth).sort().map((k) => `${pctEncode(k)}=${pctEncode(oauth[k])}`).join('&');
   const baseStr = `${method.toUpperCase()}&${pctEncode(url)}&${pctEncode(paramStr)}`;
   const signingKey = `${pctEncode(creds.apiSecret)}&${pctEncode(creds.accessSecret)}`;
   oauth.oauth_signature = crypto.createHmac('sha1', signingKey).update(baseStr).digest('base64');
-
-  return (
-    'OAuth ' +
-    Object.keys(oauth)
-      .sort()
-      .map((k) => `${pctEncode(k)}="${pctEncode(oauth[k])}"`)
-      .join(', ')
-  );
+  return 'OAuth ' + Object.keys(oauth).sort().map((k) => `${pctEncode(k)}="${pctEncode(oauth[k])}"`).join(', ');
 }
 
-async function postTweet(text, creds) {
+async function postTweetOAuth1(text, creds) {
   const url = 'https://api.twitter.com/2/tweets';
   const res = await fetch(url, {
     method: 'POST',
     headers: {
-      Authorization: buildOAuthHeader('POST', url, creds),
+      Authorization: buildOAuth1Header('POST', url, creds),
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({ text }),
@@ -122,12 +197,12 @@ function composeTweet(ev) {
   const priceLine = ev.price ? ` · ${ev.price}` : '';
 
   const headline = `${meta.emoji} ${ev.player} — Upcoming Meet & Greet / Signing`;
-  const details = `📅 ${dateLabel}${priceLine}\n📍 ${loc.slice(0, 70)}`;
-  const footer = `Official tickets & details:\n${url}\n\n${meta.tags}`;
+  const details = `📅 ${dateLabel}${priceLine}\n📍 ${loc.slice(0, 65)}`;
+  const footer = `Official tickets:\n${url}\n\n${meta.tags}`;
 
   let text = `${headline}\n${details}\n\n${footer}`;
   // X counts URLs as 23 chars; keep well under 280 chars
-  if (text.length > 295) {
+  if (text.replace(url, 'x'.repeat(23)).length > 265) {
     text = `${meta.emoji} ${ev.player}\n📅 ${dateLabel} · 📍 ${(ev.city || ev.venue || '').slice(0, 45)}\n\n${url}\n${meta.tags}`;
   }
   return text;
@@ -147,7 +222,6 @@ async function main() {
   const today = new Date().toISOString().slice(0, 10);
   const in60Days = new Date(Date.now() + 60 * 86400000).toISOString().slice(0, 10);
 
-  // Rank best unposted upcoming events (prefer verified photo, US/UK high-demand sports, happening within 60 days)
   const candidates = events
     .filter((ev) => ev.date && ev.date >= today && ev.date <= in60Days)
     .filter((ev) => ev.link && !ev.linkBroken && !postedSet.has(ev.id || ev.link))
@@ -167,15 +241,20 @@ async function main() {
     return;
   }
 
-  const creds = {
+  const clientId = process.env.X_CLIENT_ID || '';
+  const clientSecret = process.env.X_CLIENT_SECRET || '';
+  const refreshToken = process.env.X_REFRESH_TOKEN || '';
+  const hasOAuth2 = Boolean(clientId && clientSecret && (refreshToken || existsSync(OAUTH_STATE_FILE)));
+
+  const oauth1 = {
     apiKey: process.env.X_API_KEY || '',
     apiSecret: process.env.X_API_SECRET || '',
     accessToken: process.env.X_ACCESS_TOKEN || '',
     accessSecret: process.env.X_ACCESS_SECRET || '',
   };
-  const hasCreds = Boolean(creds.apiKey && creds.apiSecret && creds.accessToken && creds.accessSecret);
+  const hasOAuth1 = Boolean(oauth1.apiKey && oauth1.apiSecret && oauth1.accessToken && oauth1.accessSecret);
 
-  if (DRY_RUN || !hasCreds) {
+  if (DRY_RUN || (!hasOAuth2 && !hasOAuth1)) {
     console.log(DRY_RUN ? '[DRY RUN] Generated X posts:' : '[SKIP] X API secrets not configured yet — previewing post(s):');
     for (const ev of picked) {
       console.log('---');
@@ -184,10 +263,16 @@ async function main() {
     return;
   }
 
+  let bearerToken = '';
+  if (hasOAuth2) {
+    bearerToken = await getOAuth2BearerToken(clientId, clientSecret, refreshToken);
+    console.log('Authenticated with X API v2 OAuth 2.0 (refresh token rotated & encrypted).');
+  }
+
   let sent = 0;
   for (const ev of picked) {
     const text = composeTweet(ev);
-    const res = await postTweet(text, creds);
+    const res = hasOAuth2 ? await postTweetBearer(text, bearerToken) : await postTweetOAuth1(text, oauth1);
     console.log(`Posted to X (id=${res?.data?.id || 'ok'}): ${ev.player}`);
     postedSet.add(ev.id || ev.link);
     sent++;
