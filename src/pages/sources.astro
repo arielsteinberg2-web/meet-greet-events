@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { ORGANIZER_SOURCES } from '../lib/sources';
 import { CATEGORY_BY_KEY } from '../lib/categories';
+import { addUTM } from '../lib/events';
 
 const canonicalUrl = 'https://meetandgreet.events/sources/';
 ---
@@ -27,7 +28,7 @@ const canonicalUrl = 'https://meetandgreet.events/sources/';
 
     <div class="hub-grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:48px">
       {ORGANIZER_SOURCES.map((src) => (
-        <a href={src.url} target="_blank" rel="noopener noreferrer" class="hub-card" style="gap:8px;padding:18px">
+        <a href={addUTM(src.url, src.name, 'sources_directory')} target="_blank" rel="noopener" class="hub-card" style="gap:8px;padding:18px">
           <div class="hub-card-top">
             <span class="hub-title">{src.name}</span>
             <span class="hub-count">{src.region}</span>

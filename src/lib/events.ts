@@ -603,6 +603,7 @@ export function addUTM(url: string, player?: string, campaign = 'event_listing')
     u.searchParams.set('utm_medium', 'referral');
     u.searchParams.set('utm_campaign', campaign);
     if (player) u.searchParams.set('utm_content', slugify(player).slice(0, 60) || player.slice(0, 60));
+    u.searchParams.set('ref', 'meetandgreet.events');
     return u.toString();
   } catch {
     return url;

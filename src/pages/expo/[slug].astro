@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EventCard from '../../components/EventCard.astro';
-import { getEventsBundle } from '../../lib/events';
+import { addUTM, getEventsBundle } from '../../lib/events';
 import { getExpoProfiles, type ExpoProfile } from '../../lib/expos';
 
 export function getStaticPaths() {
@@ -88,7 +88,7 @@ const jsonLd = [
         >
           🔔 Get {expo.name} Guest Alerts
         </button>
-        <a href={expo.officialUrl} target="_blank" rel="noopener noreferrer" class="btn btn-s">
+        <a href={addUTM(expo.officialUrl, expo.name, 'expo_hub')} target="_blank" rel="noopener" class="btn btn-s">
           Official Show Website ↗
         </a>
       </div>
