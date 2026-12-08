@@ -4,6 +4,7 @@ import { getEventsBundle } from '../lib/events';
 import { getStarProfiles } from '../lib/stars';
 import { getTeamProfiles } from '../lib/teams';
 import { getExpoProfiles } from '../lib/expos';
+import { getHubProfiles } from '../lib/hubs';
 
 const SITE = 'https://meetandgreet.events';
 
@@ -16,6 +17,7 @@ export const GET: APIRoute = () => {
   const stars = getStarProfiles();
   const teams = getTeamProfiles();
   const expos = getExpoProfiles();
+  const hubs = getHubProfiles();
   const lastMod = bundle.generatedAt.slice(0, 10);
 
   const entries: { loc: string; lastmod: string; changefreq: string; priority: string }[] = [
@@ -25,6 +27,7 @@ export const GET: APIRoute = () => {
     { loc: `${SITE}/stars/`, lastmod: lastMod, changefreq: 'daily', priority: '0.85' },
     { loc: `${SITE}/teams/`, lastmod: lastMod, changefreq: 'daily', priority: '0.85' },
     { loc: `${SITE}/expos/`, lastmod: lastMod, changefreq: 'daily', priority: '0.85' },
+    { loc: `${SITE}/wishlist/`, lastmod: lastMod, changefreq: 'weekly', priority: '0.8' },
     { loc: `${SITE}/cities/`, lastmod: lastMod, changefreq: 'daily', priority: '0.8' },
     { loc: `${SITE}/embed/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.65' },
     { loc: `${SITE}/guides/how-to-meet-athletes/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.8' },
@@ -68,6 +71,15 @@ export const GET: APIRoute = () => {
       lastmod: lastMod,
       changefreq: 'daily',
       priority: expo.events.length > 0 ? '0.85' : '0.75',
+    });
+  }
+
+  for (const hub of hubs) {
+    entries.push({
+      loc: `${SITE}/hub/${hub.slug}/`,
+      lastmod: lastMod,
+      changefreq: 'daily',
+      priority: hub.events.length > 0 ? '0.85' : '0.75',
     });
   }
 

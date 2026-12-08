@@ -236,7 +236,36 @@ const pageDesc = `Find ${events.length}+ verified meet & greet events in ${yearL
         })}
       </div>
 
-      <div class="results-meta">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;margin:0 0 14px;border-radius:12px;background:rgba(0,229,204,0.06);border:1px solid rgba(0,229,204,0.18)">
+        <div style="font-size:0.86rem;line-height:1.4">
+          <strong style="color:#00e5cc">Never miss a signing drop:</strong> Get twice-daily NBA, NFL, WWE &amp; Celeb alerts on X or via email.
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <a
+            href="https://x.com/meetgreetfinder"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-p"
+            style="padding:6px 12px;font-size:0.8rem"
+          >
+            𝕏 Follow @meetgreetfinder
+          </a>
+          <button
+            type="button"
+            class="btn btn-s"
+            style="padding:6px 12px;font-size:0.8rem"
+            data-open-modal="notifyModal"
+            data-notify-topic="Weekly Top NBA, WWE & Celebrity Signings"
+          >
+            🔔 Free Weekly Alerts
+          </button>
+          <a href="/wishlist/" class="btn btn-s" style="padding:6px 12px;font-size:0.8rem">
+            🔥 Fan Wishlist
+          </a>
+        </div>
+      </div>
+
+      <div class="results-meta" id="dirSummary">
         <div>
           Showing <strong id="dirVisibleCount">{events.length}</strong>{' '}
           <span id="dirVisibleUnit">upcoming events</span>

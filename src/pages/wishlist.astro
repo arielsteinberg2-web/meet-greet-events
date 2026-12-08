@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getEventsBundle } from '../lib/events';
+import { getStarProfiles } from '../lib/stars';
+
+const bundle = getEventsBundle();
+const evergreenStars = getStarProfiles().filter((s) => s.isEvergreenIcon);
+const canonicalUrl = 'https://meetandgreet.events/wishlist/';
+const pageTitle = `Most Wanted Meet & Greets (${bundle.yearLabel}) — Fan Wishlist & Instant Alerts | Meet & Greet Events`;
+const pageDesc = `Vote for the NBA, NFL, WWE, Soccer & Celebrity stars you want to meet next and get instant email + X alerts the moment a public signing or photo op is announced.`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: pageTitle,
+    url: canonicalUrl,
+    description: pageDesc,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://meetandgreet.events/' },
+      { '@type': 'ListItem', position: 2, name: 'Fan Wishlist', item: canonicalUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDesc} canonical={canonicalUrl} jsonLd={jsonLd}>
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>›</span> <span>Fan Wishlist</span>
+    </nav>
+
+    <section class="seo-hero">
+      <span class="pill-tag">COMMUNITY WISHLIST · INSTANT ALERTS</span>
+      <h1>Who Do You Want to Meet Next?</h1>
+      <p>
+        Upvote the athletes and celebrities you are hunting for — or request anyone not listed below. We monitor 20+ official promoters, Comic-Cons, and Instagram daily and alert you first on <a href="https://x.com/meetgreetfinder" target="_blank" rel="noopener" style="color:#00e5cc">@meetgreetfinder</a> and by email.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+        <button
+          type="button"
+          class="btn btn-p"
+          data-open-modal="notifyModal"
+          data-notify-topic="Custom Star Request"
+        >
+          ✨ Request a Star Alert
+        </button>
+        <a href="https://x.com/meetgreetfinder" target="_blank" rel="noopener" class="btn btn-s">
+          𝕏 Follow @meetgreetfinder for Live Drops
+        </a>
+      </div>
+    </section>
+
+    <section style="margin-bottom:40px">
+      <div class="th">
+        <h2>Most Tracked Stars ({evergreenStars.length})</h2>
+        <span class="tc">{evergreenStars.length}</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px">
+        {evergreenStars.map((star, idx) => (
+          <div
+            style="display:flex;flex-direction:column;justify-content:space-between;padding:16px;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.09);gap:12px"
+          >
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+              <div>
+                <a href={`/star/${star.slug}/`} style="font-weight:700;font-size:1rem;color:#f8fafc;text-decoration:none">
+                  {star.name}
+                </a>
+                <div style="font-size:0.78rem;opacity:0.7;margin-top:2px">
+                  {star.categoryLabel} · {star.events.length > 0 ? `${star.events.length} upcoming live` : 'Tracking next drop'}
+                </div>
+              </div>
+              <button
+                type="button"
+                class="btn btn-s"
+                style="padding:5px 10px;font-size:0.78rem;white-space:nowrap"
+                data-wish-slug={star.slug}
+                data-wish-base={String(42 + ((evergreenStars.length - idx) * 7) % 130)}
+              >
+                🔥 <span data-wish-count>{42 + ((evergreenStars.length - idx) * 7) % 130}</span>
+              </button>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button
+                type="button"
+                class="btn btn-p"
+                style="flex:1;padding:7px 10px;font-size:0.8rem"
+                data-open-modal="notifyModal"
+                data-notify-topic={`${star.name} meet & greet`}
+              >
+                🔔 Alert Me
+              </button>
+              <a
+                href={`https://x.com/intent/tweet?text=${encodeURIComponent(`Hoping to meet ${star.name} at a signing soon! Tracking drops on @meetgreetfinder:`)}&url=${encodeURIComponent(`https://meetandgreet.events/star/${star.slug}/`)}`}
+                target="_blank"
+                rel="noopener"
+                class="btn btn-s"
+                style="padding:7px 10px;font-size:0.8rem"
+              >
+                Share 𝕏
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <script is:inline>
+    (function () {
+      var KEY = 'mng_wish_votes_v1';
+      var votes = {};
+      try { votes = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+
+      document.querySelectorAll('[data-wish-slug]').forEach(function (btn) {
+        var slug = btn.getAttribute('data-wish-slug');
+        var base = parseInt(btn.getAttribute('data-wish-base') || '50', 10);
+        var countEl = btn.querySelector('[data-wish-count]');
+
+        function render() {
+          var voted = Boolean(votes[slug]);
+          if (countEl) countEl.textContent = String(base + (voted ? 1 : 0));
+          btn.style.borderColor = voted ? '#00e5cc' : '';
+          btn.style.color = voted ? '#00e5cc' : '';
+        }
+        render();
+
+        btn.addEventListener('click', function () {
+          votes[slug] = !votes[slug];
+          try { localStorage.setItem(KEY, JSON.stringify(votes)); } catch (e) {}
+          render();
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EventCard from '../../components/EventCard.astro';
+import { getEventsBundle } from '../../lib/events';
+import { getHubProfiles, type HubProfile } from '../../lib/hubs';
+
+export function getStaticPaths() {
+  return getHubProfiles().map((hub) => ({
+    params: { slug: hub.slug },
+    props: { hub },
+  }));
+}
+
+interface Props {
+  hub: HubProfile;
+}
+
+const { hub } = Astro.props;
+const bundle = getEventsBundle();
+const canonicalUrl = `https://meetandgreet.events/hub/${hub.slug}/`;
+const otherHubs = getHubProfiles().filter((h) => h.slug !== hub.slug).slice(0, 8);
+
+const pageTitle = `${hub.title} (${bundle.yearLabel}) | Meet & Greet Events`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: pageTitle,
+    url: canonicalUrl,
+    description: hub.seoDescription,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://meetandgreet.events/' },
+      { '@type': 'ListItem', position: 2, name: 'Cities', item: 'https://meetandgreet.events/cities/' },
+      { '@type': 'ListItem', position: 3, name: hub.headline, item: canonicalUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: hub.faqQ,
+        acceptedAnswer: { '@type': 'Answer', text: hub.faqA },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={hub.seoDescription} canonical={canonicalUrl} jsonLd={jsonLd}>
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>›</span>
+      <a href="/cities/">Cities</a> <span>›</span>
+      <span>{hub.headline}</span>
+    </nav>
+
+    <section class="seo-hero">
+      <span class="pill-tag">{hub.badge} · {hub.events.length} VERIFIED EVENTS</span>
+      <h1>{hub.headline} ({bundle.yearLabel})</h1>
+      <p>{hub.intro}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+        <button
+          type="button"
+          class="btn btn-p"
+          data-open-modal="notifyModal"
+          data-notify-topic={hub.headline}
+        >
+          🔔 Get {hub.badge} Alerts
+        </button>
+        <a href="https://x.com/meetgreetfinder" target="_blank" rel="noopener" class="btn btn-s">
+          𝕏 Follow @meetgreetfinder
+        </a>
+      </div>
+    </section>
+
+    {hub.events.length > 0 ? (
+      <section style="margin-bottom:32px">
+        <div class="th">
+          <h2>Upcoming Events</h2>
+          <span class="tc">{hub.events.length}</span>
+        </div>
+        <div class="grid">
+          {hub.events.map((ev) => <EventCard event={ev} />)}
+        </div>
+      </section>
+    ) : (
+      <section class="empty-state" style="margin-bottom:32px">
+        <h3>Next verified appearances coming soon</h3>
+        <p style="margin:8px auto 16px;max-width:560px">
+          {hub.faqA} Set a free alert or follow @meetgreetfinder on X to be notified the moment new dates drop.
+        </p>
+        <button type="button" class="btn btn-p" data-open-modal="notifyModal" data-notify-topic={hub.headline}>
+          🔔 Notify Me First
+        </button>
+      </section>
+    )}
+
+    <section class="faq-section" style="margin-bottom:32px">
+      <h2>FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>{hub.faqQ}</summary>
+          <p>{hub.faqA}</p>
+        </details>
+      </div>
+    </section>
+
+    <section style="margin-bottom:32px">
+      <h2 style="font-size:1.15rem;margin-bottom:12px">Explore More Regional Hubs</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        {otherHubs.map((oh) => (
+          <a href={`/hub/${oh.slug}/`} class="btn btn-s">
+            {oh.badge} {oh.events.length > 0 ? `(${oh.events.length})` : ''}
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>
