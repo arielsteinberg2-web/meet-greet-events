@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-08T20:15:23.991Z",
-  "count": 665,
+  "generatedAt": "2026-12-08T21:45:25.266Z",
+  "count": 668,
   "events": [
     {
       "id": "mond_24794",
@@ -1707,6 +1707,70 @@
       "img": "https://a.espncdn.com/i/headshots/nfl/players/full/3728281.png"
     },
     {
+      "id": "psm_allen_iverson_autograph_signing",
+      "player": "Allen Iverson",
+      "title": "Allen Iverson — Authenticated Autograph Signing (Mail-In / Send-In)",
+      "sport": "basketball",
+      "date": "2026-12-22",
+      "venue": "Powers Sports Memorabilia (Send-In)",
+      "city": "Houston, TX",
+      "price": "From $199",
+      "link": "https://www.powerssportsmemorabilia.com/products/allen-iverson-autograph-signing",
+      "notes": "Authenticated mail-in / send-in autograph signing with Allen Iverson. Confirm submission deadline and pricing on Powers Sports Memorabilia.",
+      "source": "powerssportsmemorabilia.com",
+      "noMG": true,
+      "addedAt": "2026-12-05",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Allen_Iverson_08_B.jpg/330px-Allen_Iverson_08_B.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "psm_andre_johnson_autograph_signing",
+      "player": "Andre Johnson",
+      "title": "Andre Johnson — Authenticated Autograph Signing (Mail-In / Send-In)",
+      "sport": "football",
+      "date": "2026-12-22",
+      "venue": "Powers Sports Memorabilia (Send-In)",
+      "city": "Houston, TX",
+      "price": "From $169",
+      "link": "https://www.powerssportsmemorabilia.com/products/andre-johnson-autograph-signing",
+      "notes": "Authenticated mail-in / send-in autograph signing with Andre Johnson. Confirm submission deadline and pricing on Powers Sports Memorabilia.",
+      "source": "powerssportsmemorabilia.com",
+      "noMG": true,
+      "addedAt": "2026-12-05",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Andre_Johnson_2010.jpg/330px-Andre_Johnson_2010.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "psm_santana_moss_autograph_signing_1",
+      "player": "Santana Moss",
+      "title": "Santana Moss — Authenticated Autograph Signing (Mail-In / Send-In)",
+      "sport": "football",
+      "date": "2026-12-22",
+      "venue": "Powers Sports Memorabilia (Send-In)",
+      "city": "Houston, TX",
+      "price": "From $49",
+      "link": "https://www.powerssportsmemorabilia.com/products/santana-moss-autograph-signing-1",
+      "notes": "Authenticated mail-in / send-in autograph signing with Santana Moss. Confirm submission deadline and pricing on Powers Sports Memorabilia.",
+      "source": "powerssportsmemorabilia.com",
+      "noMG": true,
+      "addedAt": "2026-12-08",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Santana_Moss_%2845672382272%29.jpg/330px-Santana_Moss_%2845672382272%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "psm_zach_thomas_autograph_signing",
+      "player": "Zach Thomas",
+      "title": "Zach Thomas — Authenticated Autograph Signing (Mail-In / Send-In)",
+      "sport": "football",
+      "date": "2026-12-22",
+      "venue": "Powers Sports Memorabilia (Send-In)",
+      "city": "Houston, TX",
+      "price": "From $149",
+      "link": "https://www.powerssportsmemorabilia.com/products/zach-thomas-autograph-signing",
+      "notes": "Authenticated mail-in / send-in autograph signing with Zach Thomas. Confirm submission deadline and pricing on Powers Sports Memorabilia.",
+      "source": "powerssportsmemorabilia.com",
+      "noMG": true,
+      "addedAt": "2026-12-08",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Zach_Thomas.jpg/330px-Zach_Thomas.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
       "id": "psm_michael_turner_autograph_signing",
       "player": "Michael Turner",
       "title": "Michael Turner — Authenticated Autograph Signing (Mail-In / Send-In)",
@@ -1751,22 +1815,6 @@
       "img": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198870746%2F2743006807631%2F1%2Foriginal.20261129-193911?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=a1f211430e57c25e5012c3947bd1b3af"
     },
     {
-      "id": "psm_allen_iverson_autograph_signing",
-      "player": "Allen Iverson",
-      "title": "Allen Iverson — Authenticated Autograph Signing (Mail-In / Send-In)",
-      "sport": "basketball",
-      "date": "2026-12-28",
-      "venue": "Powers Sports Memorabilia (Send-In)",
-      "city": "Houston, TX",
-      "price": "From $199",
-      "link": "https://www.powerssportsmemorabilia.com/products/allen-iverson-autograph-signing",
-      "notes": "Authenticated mail-in / send-in autograph signing with Allen Iverson. Confirm submission deadline and pricing on Powers Sports Memorabilia.",
-      "source": "powerssportsmemorabilia.com",
-      "noMG": true,
-      "addedAt": "2026-12-05",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Allen_Iverson_08_B.jpg/330px-Allen_Iverson_08_B.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
       "id": "pba_andrei_vasilevskiy_in_store_tampa_bay_lightning_public_",
       "player": "Andrei Vasilevskiy",
       "title": "ANDREI VASILEVSKIY In-Store Tampa Bay Lightning Public Autograph Signing Event In Tampa At Inte",
@@ -1780,22 +1828,6 @@
       "source": "palmbeachautographs.com",
       "addedAt": "2026-12-05",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Andrei_Vasilevskiy_2018-05-21_1.jpg/330px-Andrei_Vasilevskiy_2018-05-21_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "id": "psm_andre_johnson_autograph_signing",
-      "player": "Andre Johnson",
-      "title": "Andre Johnson — Authenticated Autograph Signing (Mail-In / Send-In)",
-      "sport": "football",
-      "date": "2026-12-30",
-      "venue": "Powers Sports Memorabilia (Send-In)",
-      "city": "Houston, TX",
-      "price": "From $169",
-      "link": "https://www.powerssportsmemorabilia.com/products/andre-johnson-autograph-signing",
-      "notes": "Authenticated mail-in / send-in autograph signing with Andre Johnson. Confirm submission deadline and pricing on Powers Sports Memorabilia.",
-      "source": "powerssportsmemorabilia.com",
-      "noMG": true,
-      "addedAt": "2026-12-05",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Andre_Johnson_2010.jpg/330px-Andre_Johnson_2010.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "id": "cta_01/02/mainely",
@@ -3386,17 +3418,18 @@
     },
     {
       "id": "tm_1AoZk4JGkeDHzqn",
-      "player": "ADD ON: Kim Mitchell & The Headpins ( NOT A TICKET TO SHOW)",
+      "player": "Kim Mitchell",
       "sport": "celeb",
       "date": "2027-01-28",
       "time": "20:00",
       "venue": "River Cree Resort & Casino",
-      "city": "Enoch, AB 🇨🇦",
+      "city": "Enoch, Canada",
       "link": "https://www.ticketmaster.ca/add-on-meetgreet-kim-mitchell-the-enoch-alberta-01-28-2027/event/11006566BBF3876A",
-      "notes": "Ticketmaster VIP M&G upgrade. Concert ticket sold separately.",
-      "source": "ticketmaster.com (Discovery API)",
+      "notes": "Official Ticketmaster VIP Meet & Greet package/upgrade for Kim Mitchell at River Cree Resort & Casino. THIS IS NOT AN EVENT TICKET. THIS TICKET IS YOUR PASSES FOR THE ADD ON MEET AND GREET. A SEPARATE TICKET IS REQUIRED TO WATCH THE SHOW. Fanatic Meet a",
+      "source": "ticketmaster.com",
       "addedAt": "2026-12-05",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Kim_Mitchell_performing_at_Hogs_For_Hospice%2C_Leamington%2C_Ontario%2C_2025-08-01_20.jpg/330px-Kim_Mitchell_performing_at_Hogs_For_Hospice%2C_Leamington%2C_Ontario%2C_2025-08-01_20.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Kim_Mitchell_performing_at_Hogs_For_Hospice%2C_Leamington%2C_Ontario%2C_2025-08-01_20.jpg/330px-Kim_Mitchell_performing_at_Hogs_For_Hospice%2C_Leamington%2C_Ontario%2C_2025-08-01_20.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "title": "ADD ON MEET&GREET: Kim Mitchell & The Headpins ( NOT A TICKET TO SHOW)"
     },
     {
       "id": "epic_fan-expo-portland_brandon-rogers",
@@ -4511,6 +4544,21 @@
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Vince_Russo_2007.jpg/330px-Vince_Russo_2007.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
+      "id": "tm_vv1AFZk3pGkd3iGkE",
+      "player": "GenX The Takeover Comedy Tour",
+      "title": "GenX The Takeover Comedy Tour",
+      "sport": "celeb",
+      "date": "2027-02-06",
+      "time": "20:00",
+      "venue": "Music Hall Center",
+      "city": "Detroit, MI",
+      "link": "https://www.ticketmaster.com/genx-the-takeover-comedy-tour-detroit-michigan-02-06-2027/event/08006496D2B0C1A7",
+      "notes": "Official Ticketmaster VIP Meet & Greet package/upgrade for GenX The Takeover Comedy Tour at Music Hall Center. MUST PURCHASE SHOW TICKET BEFORE YOU CAN BUY MEET & GREET PRE-SHOW VIP MEET & GREET ADD-ON PACKAGE INCLUDES: Exclusive Meet & Greet with the Creators,",
+      "source": "ticketmaster.com",
+      "addedAt": "2026-12-08",
+      "img": "https://s1.ticketm.net/dam/c/03e/e15ef00f-2c87-4421-ae61-d740851a703e_105891_TABLET_LANDSCAPE_16_9.jpg"
+    },
+    {
       "id": "fane__jon_ronson",
       "player": "Jon Ronson",
       "title": "Jon Ronson — Live UK Tour (Fane)",
@@ -5156,17 +5204,18 @@
     },
     {
       "id": "tm_vvG1YZ_5Ly4MuC",
-      "player": "RuPaul's Drag Race VIP M&G Upgrade",
+      "player": "Live Nation - Meet and Greet Package",
       "sport": "celeb",
       "date": "2027-02-27",
       "time": "18:00",
       "venue": "The Pavilion at Toyota Music Factory",
-      "city": "Irving, TX 🇺🇸",
+      "city": "Irving, TX",
       "link": "https://www.ticketmaster.com/rupauls-drag-race-vip-mg-upgrade-irving-texas-02-27-2027/event/0C0064B7F957734E",
-      "notes": "Ticketmaster VIP M&G upgrade. Concert ticket sold separately.",
-      "source": "ticketmaster.com (Discovery API)",
+      "notes": "Official Ticketmaster VIP Meet & Greet package/upgrade for Live Nation - Meet and Greet Package at The Pavilion at Toyota Music Factory. Enjoy a private meet and greet with the queens before the show and one premium reserved ticket! **Guests must arrive by 6PM to participate in the meet",
+      "source": "ticketmaster.com",
       "addedAt": "2026-12-05",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Rupaul%E2%80%99s_Drag_Race_UK_Logo.png/330px-Rupaul%E2%80%99s_Drag_Race_UK_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Rupaul%E2%80%99s_Drag_Race_UK_Logo.png/330px-Rupaul%E2%80%99s_Drag_Race_UK_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "title": "RuPaul's Drag Race VIP M&G Upgrade"
     },
     {
       "id": "st__event_an_evening_with_ben_cohen_exeter_corn_exchange_36",
@@ -5729,17 +5778,18 @@
     },
     {
       "id": "tm_1AoZk40GkdypttP",
-      "player": "ADD ON: Abbamania & Night Fever ( NOT A TICKET TO SHOW)",
+      "player": "Abbamania",
       "sport": "celeb",
       "date": "2027-03-07",
       "time": "18:00",
       "venue": "River Cree Resort & Casino",
-      "city": "Enoch, AB 🇨🇦",
+      "city": "Enoch, Canada",
       "link": "https://www.ticketmaster.ca/add-on-meetgreet-abbamania-night-fever-enoch-alberta-03-07-2027/event/11006564F95A9A65",
-      "notes": "Ticketmaster VIP M&G upgrade. Concert ticket sold separately.",
-      "source": "ticketmaster.com (Discovery API)",
+      "notes": "Official Ticketmaster VIP Meet & Greet package/upgrade for Abbamania at River Cree Resort & Casino. THIS IS NOT AN EVENT TICKET. THIS TICKET IS YOUR PASSES FOR THE ADD ON MEET AND GREET. A SEPARATE TICKET IS REQUIRED TO WATCH THE SHOW. Fanatic Meet a",
+      "source": "ticketmaster.com",
       "addedAt": "2026-12-05",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/JIAYOU.png/330px-JIAYOU.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/JIAYOU.png/330px-JIAYOU.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "title": "ADD ON MEET&GREET: Abbamania & Night Fever ( NOT A TICKET TO SHOW)"
     },
     {
       "id": "wf_ni_legends",
@@ -5859,17 +5909,18 @@
     },
     {
       "id": "tm_1AoZk4eGkdbIWWp",
-      "player": "ADD ON: The Irish Rovers ( NOT A TICKET TO SHOW)",
+      "player": "The Irish Rovers",
       "sport": "celeb",
       "date": "2027-03-12",
       "time": "20:00",
       "venue": "River Cree Resort & Casino",
-      "city": "Enoch, AB 🇨🇦",
+      "city": "Enoch, Canada",
       "link": "https://www.ticketmaster.ca/add-on-meetgreet-the-irish-rovers-enoch-alberta-03-12-2027/event/11006542D8A3DF56",
-      "notes": "Ticketmaster VIP M&G upgrade. Concert ticket sold separately.",
-      "source": "ticketmaster.com (Discovery API)",
+      "notes": "Official Ticketmaster VIP Meet & Greet package/upgrade for The Irish Rovers at River Cree Resort & Casino. THIS IS NOT AN EVENT TICKET. THIS TICKET IS YOUR PASSES FOR THE ADD ON MEET AND GREET. A SEPARATE TICKET IS REQUIRED TO WATCH THE SHOW. Fanatic Meet a",
+      "source": "ticketmaster.com",
       "addedAt": "2026-12-05",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/JIAYOU.png/330px-JIAYOU.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/JIAYOU.png/330px-JIAYOU.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "title": "ADD ON MEET&GREET: The Irish Rovers ( NOT A TICKET TO SHOW)"
     },
     {
       "id": "fane__bear_grylls",
@@ -7506,17 +7557,18 @@
     },
     {
       "id": "tm_1778v0G65K4x1NM",
-      "player": "ADD ON: RuPaul Drag Race: Werq The World 2027 Tour",
+      "player": "ADD ON",
       "sport": "celeb",
       "date": "2027-03-20",
       "time": "21:00",
       "venue": "River Cree Resort & Casino",
-      "city": "Enoch, AB 🇨🇦",
+      "city": "Enoch, Canada",
       "link": "https://www.ticketmaster.ca/add-on-meetgreet-rupaul-drag-race-enoch-alberta-03-20-2027/event/110064B4D588A8F7",
-      "notes": "Ticketmaster VIP M&G upgrade. Concert ticket sold separately.",
-      "source": "ticketmaster.com (Discovery API)",
+      "notes": "Official Ticketmaster VIP Meet & Greet package/upgrade for ADD ON at River Cree Resort & Casino. THIS IS NOT AN EVENT TICKET. THIS TICKET IS YOUR PASSES FOR THE ADD ON MEET AND GREET. A SEPARATE TICKET IS REQUIRED TO WATCH THE SHOW. Meet and Greet",
+      "source": "ticketmaster.com",
       "addedAt": "2026-12-05",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/2019_California_Hall_of_Fame_Ceremony_01_%28cropped2%29.jpg/330px-2019_California_Hall_of_Fame_Ceremony_01_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/2019_California_Hall_of_Fame_Ceremony_01_%28cropped2%29.jpg/330px-2019_California_Hall_of_Fame_Ceremony_01_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "title": "ADD ON MEET&GREET: RuPaul Drag Race: Werq The World 2027 Tour"
     },
     {
       "id": "st__event_an_evening_with_michael_vaughan_exmouth_pavilion_",
@@ -8596,16 +8648,18 @@
     },
     {
       "id": "tm_G5dVZ_2rSgAZb",
-      "player": "Carolina Ross- Oasis Rossa",
+      "player": "Carolina Ross",
       "sport": "celeb",
       "date": "2027-05-27",
       "time": "20:30",
       "venue": "El Lunario del Auditorio Nacional",
-      "city": "Ciudad de México, CDMX 🇲🇽",
+      "city": "Ciudad de México, Mexico",
       "link": "https://www.ticketmaster.com.mx/carolina-ross-oasis-rossa-meetgreet-ciudad-de-mexico-27-05-2027/event/3D0064F7B3D45018",
-      "notes": "Ticketmaster VIP M&G upgrade. Concert ticket sold separately.",
-      "source": "ticketmaster.com (Discovery API)",
-      "addedAt": "2026-12-05"
+      "notes": "Official Ticketmaster VIP Meet & Greet package/upgrade for Carolina Ross at El Lunario del Auditorio Nacional. Oasis Rossa es el nuevo universo artístico de Carolina Ross: un concepto que transforma el desierto en un espacio donde florecen la esperanza, el amor",
+      "source": "ticketmaster.com",
+      "addedAt": "2026-12-05",
+      "title": "Carolina Ross- Oasis Rossa Meet&Greet",
+      "img": "https://s1.ticketm.net/dam/a/e00/c35ae1cf-9421-43a0-9b8b-d5c833adfe00_TABLET_LANDSCAPE_16_9.jpg"
     },
     {
       "id": "ss_an_audience_with_man_utd_legends_28th_may_2027",
@@ -9527,17 +9581,18 @@
     },
     {
       "id": "tm_1Av7Z_4GkgSM3PF",
-      "player": "ADD ON: AN EVENING WITH ROB SCHNEIDER(NOT A TICKET TO SHOW)",
+      "player": "Rob Schneider",
       "sport": "celeb",
       "date": "2027-09-11",
       "time": "20:00",
       "venue": "River Cree Resort & Casino",
-      "city": "Enoch, AB 🇨🇦",
+      "city": "Enoch, Canada",
       "link": "https://www.ticketmaster.ca/add-on-meetgreet-an-evening-with-enoch-alberta-09-11-2027/event/1100655D73DD2948",
-      "notes": "Ticketmaster VIP M&G upgrade. Concert ticket sold separately.",
-      "source": "ticketmaster.com (Discovery API)",
+      "notes": "Official Ticketmaster VIP Meet & Greet package/upgrade for Rob Schneider at River Cree Resort & Casino. THIS IS NOT AN EVENT TICKET. THIS TICKET IS YOUR PASSES FOR THE ADD ON MEET AND GREET. A SEPARATE TICKET IS REQUIRED TO WATCH THE SHOW. Fanatic Meet a",
+      "source": "ticketmaster.com",
       "addedAt": "2026-12-05",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Rob_Schneider_2025.jpg/330px-Rob_Schneider_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Rob_Schneider_2025.jpg/330px-Rob_Schneider_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "title": "ADD ON MEET&GREET: AN EVENING WITH ROB SCHNEIDER(NOT A TICKET TO SHOW)"
     },
     {
       "id": "ss_an_evening_with_liverpool_legends_22nd_september_2027_pl",
