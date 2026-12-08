@@ -32,3 +32,13 @@
 /data/events.json
   Cache-Control: public, max-age=1800
   Content-Type: application/json; charset=utf-8
+
+/events-feed.json
+  Cache-Control: public, max-age=1800
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json; charset=utf-8
+
+/embed.js
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Content-Type: application/javascript; charset=utf-8
