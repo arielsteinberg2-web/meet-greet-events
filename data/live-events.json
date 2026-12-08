@@ -1,7 +1,23 @@
 {
-  "generatedAt": "2026-12-08T03:32:14.658Z",
-  "count": 626,
+  "generatedAt": "2026-12-08T03:40:35.460Z",
+  "count": 652,
   "events": [
+    {
+      "id": "mond_24794",
+      "player": "Il Volo",
+      "title": "Il Volo incontra i fan e firma le copie del nuovo album: \"Our Christmas\" - Epic/Sony Music Italy",
+      "sport": "celeb",
+      "date": "2026-12-08",
+      "time": "10:30",
+      "venue": "Mondadori Duomo - Milano",
+      "city": "Milano, Italy",
+      "link": "https://eventi.mondadoristore.it/it/event/2026/12/08/il-volo-incontra-i-fan-e-firma-le-copie-del-nuovo-album-our-christmas-/24794/",
+      "notes": "Official Mondadori Store firmacopie / meet & greet in Milano, Italy. 08/12/2026 ore 10:30 - Mondadori Duomo - PIAZZA DUOMO ANGOLO VIA MAZZINI MILANO (MI) -",
+      "source": "eventi.mondadoristore.it",
+      "lang": "it",
+      "addedAt": "2026-12-07",
+      "img": "https://static.tredipi.cloud/blobs/photo_ext_v/d/1/7/7/d177f6ed-fbba-4127-8b35-770d467eeafb_large.jpg?_639301641940071061"
+    },
     {
       "id": "cta_12/07/green-bay-packers",
       "player": "BRANDON CISSE, ZAIRE FRANKLIN, TRAVIS GLOVER & LUKAS VAN NESS Green Bay Packers",
@@ -29,6 +45,34 @@
       "source": "cravetheauto.com",
       "addedAt": "2026-12-05",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/2025-05-04_Deutschland_gegen_USA_%28Eishockey-L%C3%A4nderspiel%29_by_Sandro_Halank%E2%80%93037.jpg/330px-2025-05-04_Deutschland_gegen_USA_%28Eishockey-L%C3%A4nderspiel%29_by_Sandro_Halank%E2%80%93037.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "eb_2005415094532",
+      "player": "Catherine Cho and Ela Lee",
+      "title": "An Evening with Catherine Cho and Ela Lee",
+      "sport": "book",
+      "date": "2026-12-08",
+      "venue": "Danbi Books",
+      "city": "New Malden, UK",
+      "link": "https://www.eventbrite.com/e/an-evening-with-catherine-cho-and-ela-lee-tickets-2005415094532",
+      "notes": "Join us for a cosy evening with Catherine Cho and Ela Lee in joint conversation on Tuesday 8th December 2026 at Danbi Books!✨",
+      "source": "eventbrite.com",
+      "addedAt": "2026-12-05",
+      "img": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198635149%2F3022211813730%2F1%2Foriginal.20261124-195826?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.504&fp-y=0.552&s=af48effabf963f8b69ab0ae0075d8569"
+    },
+    {
+      "id": "eb_1796432672570_ctrd5",
+      "player": "Max Hurleman",
+      "title": "Autograph Session. Dec. 8 2026. 6pm 7pm",
+      "sport": "football",
+      "date": "2026-12-08",
+      "venue": "Baseball Card Castle",
+      "city": "Cranberry Twp",
+      "link": "https://www.eventbrite.com/e/max-hurleman-autograph-session-dec-82026-6pm-7pm-tickets-2005491053728",
+      "notes": "Max Hurleman Autograph Session. Dec. 8,2026. 6pm -7pm",
+      "source": "eventbrite.com",
+      "addedAt": "2026-11-30",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Max_Hurleman.jpg/330px-Max_Hurleman.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "id": "psm_brett_favre_autograph_signing",
@@ -89,6 +133,22 @@
       "source": "ticketmaster.com (Discovery API)",
       "addedAt": "2026-12-05",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Syd_tha_Kid_Toronto_2011.jpg/330px-Syd_tha_Kid_Toronto_2011.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "mond_24889",
+      "player": "Pinguini Tattici Nucleari",
+      "title": "I Pinguini Tattici Nucleari incontrano il pubblico e firmano le copie del nuovo album: \"REPLAY\" - Epic/Sony Music I",
+      "sport": "celeb",
+      "date": "2026-12-09",
+      "time": "18:30",
+      "venue": "Mondadori Duomo - Milano",
+      "city": "Milano, Italy",
+      "link": "https://eventi.mondadoristore.it/it/event/2026/12/09/i-pinguini-tattici-nucleari-incontrano-il-pubblico-e-firmano-le-copie-/24889/",
+      "notes": "Official Mondadori Store firmacopie / meet & greet in Milano, Italy. 09/12/2026 ore 18:30 - Mondadori Duomo - PIAZZA DUOMO ANGOLO VIA MAZZINI MILANO (MI) -",
+      "source": "eventi.mondadoristore.it",
+      "lang": "it",
+      "addedAt": "2026-12-07",
+      "img": "https://static.tredipi.cloud/blobs/photo_ext_v/c/f/2/1/cf215434-d378-485d-9200-b255879c2a8c_large.jpg?_639306980410811634"
     },
     {
       "id": "cta_12/08/jonah-coleman",
@@ -194,6 +254,78 @@
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Austin_Reaves_drives.jpg/330px-Austin_Reaves_drives.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
+      "id": "mond_25037",
+      "player": "Pinguini Tattici Nucleari",
+      "title": "I Pinguini Tattici Nucleari incontrano il pubblico e firmano le copie del nuovo album: \"REPLAY\" - Epic/Sony Music I",
+      "sport": "celeb",
+      "date": "2026-12-10",
+      "time": "18:00",
+      "venue": "Mondadori Bookstore Marcianise - c/o CC Campania",
+      "city": "Marcianise, Italy",
+      "link": "https://eventi.mondadoristore.it/it/event/2026/12/10/i-pinguini-tattici-nucleari-incontrano-il-pubblico-e-firmano-le-copie-/25037/",
+      "notes": "Official Mondadori Store firmacopie / meet & greet in Marcianise, Italy. 10/12/2026 ore 18:00 - Mondadori Bookstore - CC Campania Marcianise - LOCALITÀ AURNO C/O C.C. CAMPANIA MARCIANISE (CE) -",
+      "source": "eventi.mondadoristore.it",
+      "lang": "it",
+      "addedAt": "2026-12-07",
+      "img": "https://static.tredipi.cloud/blobs/photo_ext_v/9/6/1/b/961b78d6-7ec3-41b8-9f1f-8f312e134df5_large.jpg?_639313964586941264"
+    },
+    {
+      "id": "eb_2004953766688",
+      "player": "Ben Fogle",
+      "title": "An Evening with Ben Fogle",
+      "sport": "soccer",
+      "date": "2026-12-10",
+      "venue": "Tiso Glasgow Outdoor Experience",
+      "city": "Glasgow, UK",
+      "link": "https://www.eventbrite.co.uk/e/an-evening-with-ben-fogle-tickets-2004953766688",
+      "notes": "Join adventurer and broadcaster Ben Fogle for an evening on Buffalo Systems.",
+      "source": "eventbrite.co.uk",
+      "addedAt": "2026-12-05",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Ben_Fogle_in_2023_in_Antarctica_04.jpg/330px-Ben_Fogle_in_2023_in_Antarctica_04.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "eb_2005035560335",
+      "player": "Dialogo con Giuseppe Conte - presentazione del libro Una Nuova Primavera",
+      "title": "Dialogo con Giuseppe Conte - presentazione del libro Una Nuova Primavera",
+      "sport": "book",
+      "date": "2026-12-10",
+      "venue": "Salsedine Spazio Eventi",
+      "city": "Isola Sacra, Fiumicino, Italy",
+      "link": "https://www.eventbrite.com/e/biglietti-dialogo-con-giuseppe-conte-presentazione-del-libro-una-nuova-primavera-2005035560335",
+      "notes": "Incontro con Giuseppe Conte per parlare del suo libro *Una Nuova Primavera* e dialogare con il pubblico. Modera Annalisa Girardi.",
+      "source": "eventbrite.com",
+      "addedAt": "2026-12-07",
+      "img": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198253976%2F257224439695%2F1%2Foriginal.20261118-164856?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.471&fp-y=0.089&s=349b1ccf82f5a1058cff305bd7d39646"
+    },
+    {
+      "id": "eb_2003121393009",
+      "player": "Liam Brady",
+      "title": "Dog & Duck Presents A Night with Liam Brady",
+      "sport": "soccer",
+      "date": "2026-12-10",
+      "venue": "The Dog & Duck",
+      "city": "London, UK",
+      "link": "https://www.eventbrite.com/e/dog-duck-presents-a-night-with-liam-brady-tickets-2003121393009",
+      "notes": "Arsenal and Ireland Legend. Live Q & A hosted by Lansdowne roar. Raffle on night. All proceeds go to London horseplay centre !",
+      "source": "eventbrite.com",
+      "addedAt": "2026-12-05",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Liam_Brady_2021_RT%C3%89_Sport.png/330px-Liam_Brady_2021_RT%C3%89_Sport.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "eb_2005711356660",
+      "player": "Dédicace François HOLLANDE",
+      "title": "Dédicace François HOLLANDE",
+      "sport": "book",
+      "date": "2026-12-10",
+      "venue": "Gibert Dijon",
+      "city": "Dijon, France",
+      "link": "https://www.eventbrite.fr/e/dedicace-francois-hollande-tickets-2005711356660",
+      "notes": "Dédicace François HOLLANDE",
+      "source": "eventbrite.fr",
+      "addedAt": "2026-12-05",
+      "img": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199000136%2F952326786873%2F1%2Foriginal.20261201-171235?w=512&auto=format%2Ccompress&q=75&sharp=10&rect=0%2C0%2C2160%2C1080&s=d3d943875c0fbff8e33d6b647cdc9168"
+    },
+    {
       "id": "tm_vv1A7ZkfwGkdWZeTB",
       "player": "Syd - Early Entry VIP Upgrade",
       "sport": "celeb",
@@ -264,6 +396,20 @@
       "img": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1192694432%2F356342668263%2F1%2Foriginal.20260904-161735?crop=focalpoint&fit=crop&h=200&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=b00a20fd5eb73979aaa75f7a9e4af9d0"
     },
     {
+      "id": "eb_2001040922265",
+      "player": "Shane Williams, James Hook & Lee Byrne at Barry RFC",
+      "title": "An Evening with Shane Williams, James Hook & Lee Byrne at Barry RFC",
+      "sport": "other",
+      "date": "2026-12-11",
+      "venue": "Barry Rugby Football Club",
+      "city": "Barry, UK",
+      "link": "https://www.eventbrite.co.uk/e/an-evening-with-shane-williams-james-hook-lee-byrne-at-barry-rfc-tickets-2001040922265",
+      "notes": "Three Welsh rugby legends. One unforgettable night at Barry RFC. Stories, laughs, behind-the-scenes memories and a live audience Q&A.",
+      "source": "eventbrite.co.uk",
+      "addedAt": "2026-12-05",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/James_Clarke_Hook%2C_Lock_and_Whitfield_c._1880.jpg/330px-James_Clarke_Hook%2C_Lock_and_Whitfield_c._1880.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
       "id": "eb_2004027472116",
       "player": "Liam Brady & Alan Smith Arsenal Legends Evening",
       "title": "Liam Brady & Alan Smith Arsenal Legends Evening",
@@ -276,6 +422,20 @@
       "source": "eventbrite.co.uk",
       "addedAt": "2026-12-05",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Liam_Brady_2021_RT%C3%89_Sport.png/330px-Liam_Brady_2021_RT%C3%89_Sport.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "eb_2003668866517",
+      "player": "Brian Kilmeade",
+      "title": "An Evening with Brian Kilmeade",
+      "sport": "celeb",
+      "date": "2026-12-11",
+      "venue": "Books-A-Million",
+      "city": "Columbia, MD",
+      "link": "https://www.eventbrite.com/e/an-evening-with-brian-kilmeade-tickets-2003668866517",
+      "notes": "Meet Brian Kilmeade in person! Your ticket includes a copy of Uniting the States, a personalized book signing, and a photo with Brian!",
+      "source": "eventbrite.com",
+      "addedAt": "2026-12-05",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Brian_Kilmeade_2025_%28cropped%29.jpg/330px-Brian_Kilmeade_2025_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "id": "fane__zaina_arafat",
@@ -1122,6 +1282,20 @@
       "img": "https://static1.squarespace.com/static/5361973ee4b0482b3e2dd960/6b14145a5dbc5c75f74d1dc4/6b14145a5dbc5c75f74d1dcd/1563223527909/IMG_7568sm.jpg?format=1500w"
     },
     {
+      "id": "eb_2005146309589",
+      "player": "Troy Fautanu autograph signing. Dec. 15,2026. 6:00pm -7:00pm",
+      "title": "Troy Fautanu autograph signing. Dec. 15,2026. 6:00pm -7:00pm",
+      "sport": "other",
+      "date": "2026-12-15",
+      "venue": "Baseball Card Castle",
+      "city": "Cranberry Twp, PA",
+      "link": "https://www.eventbrite.com/e/troy-fautanu-autograph-signing-dec-152026-600pm-700pm-tickets-2005146309589",
+      "notes": "Autograph signing with Troy Fautanu on Dec. 15,2026. Purchase of ticket is required to participate.",
+      "source": "eventbrite.com",
+      "addedAt": "2026-11-25",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Fautanu2025.jpg/330px-Fautanu2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
       "id": "s6i_queer_collective_2",
       "player": "Queer Collective",
       "title": "Queer Collective — Live Conversation & Book Event",
@@ -1220,6 +1394,20 @@
       "source": "cravetheauto.com",
       "addedAt": "2026-12-05",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/2025-05-04_Deutschland_gegen_USA_%28Eishockey-L%C3%A4nderspiel%29_by_Sandro_Halank%E2%80%93027.jpg/330px-2025-05-04_Deutschland_gegen_USA_%28Eishockey-L%C3%A4nderspiel%29_by_Sandro_Halank%E2%80%93027.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "eb_2005506501934",
+      "player": "Colm Tóibín - Hatchards, Piccadilly",
+      "title": "Book signing with Colm Tóibín - Hatchards, Piccadilly",
+      "sport": "book",
+      "date": "2026-12-17",
+      "venue": "Hatchards",
+      "city": "London, UK",
+      "link": "https://www.eventbrite.co.uk/e/book-signing-with-colm-toibin-hatchards-piccadilly-tickets-2005506501934",
+      "notes": "We are delighted that Colm Tóibín will be signing copies of his latest book \"The Bridge\" here at Hatchards.",
+      "source": "eventbrite.co.uk",
+      "addedAt": "2026-12-05",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Colm_T%C3%B3ib%C3%ADn_at_Ed_Book_Fest_26_07.jpg/330px-Colm_T%C3%B3ib%C3%ADn_at_Ed_Book_Fest_26_07.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "id": "st__event_an_evening_with_carlton_palmer_the_garrison_37656",
@@ -1407,6 +1595,20 @@
       "source": "cravetheauto.com",
       "addedAt": "2026-12-05",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Cedric_Maxwell_2022.png/330px-Cedric_Maxwell_2022.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "eb_2005596925393",
+      "player": "Jason Allison | The Killing Yards",
+      "title": "Book Signing with Jason Allison | The Killing Yards",
+      "sport": "book",
+      "date": "2026-12-27",
+      "venue": "Books on Third",
+      "city": "Naples, FL",
+      "link": "https://www.eventbrite.com/e/book-signing-with-jason-allison-the-killing-yards-tickets-2005596925393",
+      "notes": "Join us for a Sunday morning with Jason Allison as he signs his new book, The Killing Yards.",
+      "source": "eventbrite.com",
+      "addedAt": "2026-12-05",
+      "img": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198870746%2F2743006807631%2F1%2Foriginal.20261129-193911?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=a1f211430e57c25e5012c3947bd1b3af"
     },
     {
       "id": "psm_allen_iverson_autograph_signing",
@@ -2928,6 +3130,20 @@
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Louie_Varland_%2853135172967%29_%28cropped%29.jpg/330px-Louie_Varland_%2853135172967%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
+      "id": "eb_1796434268037_ifx3z",
+      "player": "Tom Kenny",
+      "title": "Signing @ The Hive HQ Session 2",
+      "sport": "celeb",
+      "date": "2027-01-23",
+      "venue": "The Hive HQ",
+      "city": "North Richland Hills",
+      "link": "https://www.eventbrite.com/e/tom-kenny-signing-the-hive-hq-session-2-tickets-2005994632947",
+      "notes": "Tom Kenny Signing @ The Hive HQ Session 2",
+      "source": "eventbrite.com",
+      "addedAt": "2026-12-05",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Tom_Kenny_by_Gage_Skidmore_2.jpg/330px-Tom_Kenny_by_Gage_Skidmore_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
       "id": "fane__judi_dench",
       "player": "Judi Dench: Is It Too Late to Make a Run for It?",
       "title": "Judi Dench: Is It Too Late to Make a Run for It? — Live UK Tour (Fane)",
@@ -2970,6 +3186,34 @@
       "source": "cravetheauto.com",
       "addedAt": "2026-12-05",
       "img": "https://static1.squarespace.com/static/5361973ee4b0482b3e2dd960/6aa2a4c4c3af727a20ba05e1/6aa2a4c4c3af727a20ba05ec/1563223527909/IMG_7568sm.jpg?format=1500w"
+    },
+    {
+      "id": "eb_2004884311947",
+      "player": "Jane Rogoyska in Cambridge",
+      "title": "An Evening with Jane Rogoyska in Cambridge",
+      "sport": "book",
+      "date": "2027-01-27",
+      "venue": "Waterstones",
+      "city": "Cambridge, UK",
+      "link": "https://www.eventbrite.co.uk/e/an-evening-with-jane-rogoyska-in-cambridge-tickets-2004884311947",
+      "notes": "Join author Jane Rogoyska as she discusses her book Hotel Exile – a book about what happens on the edges of a war.",
+      "source": "eventbrite.co.uk",
+      "addedAt": "2026-12-05",
+      "img": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1070627843%2F206334532617%2F1%2Foriginal.20191204-120754?w=940&auto=format%2Ccompress&q=75&sharp=10&rect=0%2C0%2C7086%2C3543&s=764adc82e1fc05815ef9fc28311f6cbb"
+    },
+    {
+      "id": "eb_2005774018082",
+      "player": "Nick Hornby at Waterstones Manchester - Deansgate",
+      "title": "An Evening with Nick Hornby at Waterstones Manchester - Deansgate",
+      "sport": "book",
+      "date": "2027-01-28",
+      "venue": "Waterstones",
+      "city": "Manchester, UK",
+      "link": "https://www.eventbrite.co.uk/e/an-evening-with-nick-hornby-at-waterstones-manchester-deansgate-tickets-2005774018082",
+      "notes": "Deansgate welcomes the bestselling author of Fever Pitch and High Fidelity, in celebration of his latest novel Cash Out.",
+      "source": "eventbrite.co.uk",
+      "addedAt": "2026-12-07",
+      "img": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F535787599%2F206334532617%2F1%2Foriginal.20191204-120754?w=512&auto=format%2Ccompress&q=75&sharp=10&rect=0%2C0%2C7086%2C3543&s=b80d3f286dcd9d4168fb720cba38f79d"
     },
     {
       "id": "ss_an_evening_with_ryan_giggs_28th_january_2027",
@@ -3434,6 +3678,20 @@
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Sheepdogs_Wiki.jpg/330px-Sheepdogs_Wiki.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
+      "id": "eb_2003474359742",
+      "player": "Talk and Book Signing with Bestselling Author Beth Revis",
+      "title": "Talk and Book Signing with Bestselling Author Beth Revis",
+      "sport": "book",
+      "date": "2027-01-30",
+      "venue": "Half Price Books",
+      "city": "Dallas, TX",
+      "link": "https://www.eventbrite.com/e/talk-and-book-signing-with-bestselling-author-beth-revis-tickets-2003474359742",
+      "notes": "Join Half Price Books for an event with author Beth Revis, as she discusses her new book, Dragon of the Deep.",
+      "source": "eventbrite.com",
+      "addedAt": "2026-12-05",
+      "img": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1196194704%2F34123950201%2F1%2Foriginal.20261020-151050?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=a040afb5226fa717660cc9f8e139cea4"
+    },
+    {
       "id": "st__event_an_evening_with_stephen_fearing_kingsmead_house_3",
       "player": "'an evening with Stephen fearing'",
       "title": "'an evening with Stephen fearing'",
@@ -3560,6 +3818,20 @@
       "source": "cravetheauto.com",
       "addedAt": "2026-12-05",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Sammy_Sosa_2012_%28cropped%29.jpg/330px-Sammy_Sosa_2012_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "eb_1995458681633",
+      "player": "Gazza & Robbo",
+      "title": "An Evening with Gazza & Robbo",
+      "sport": "soccer",
+      "date": "2027-02-05",
+      "venue": "The Lowry Hotel",
+      "city": "Salford, UK",
+      "link": "https://www.eventbrite.co.uk/e/an-evening-with-gazza-robbo-tickets-1995458681633",
+      "notes": "A Night with Legends of England",
+      "source": "eventbrite.co.uk",
+      "addedAt": "2026-12-05",
+      "img": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1189698386%2F302492214416%2F1%2Foriginal.20260727-133937?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.502&fp-y=0.202&s=6171ee7750ecc216c8fcba2aef162d34"
     },
     {
       "id": "ss_an_evening_with_liverpool_legends_bradford_5th_february_",
@@ -4086,6 +4358,20 @@
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Geoff_Hurst_%282%29.jpg/330px-Geoff_Hurst_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
+      "id": "eb_2005383894211",
+      "player": "Lucy Clarke - Guildford",
+      "title": "An Evening with Lucy Clarke - Guildford",
+      "sport": "book",
+      "date": "2027-02-11",
+      "venue": "Waterstones",
+      "city": "Guildford, UK",
+      "link": "https://www.eventbrite.co.uk/e/an-evening-with-lucy-clarke-guildford-tickets-2005383894211",
+      "notes": "Join us to hear Lucy Clarke discuss her newest Thriller, Wish You Were Here.",
+      "source": "eventbrite.co.uk",
+      "addedAt": "2026-12-05",
+      "img": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F733461579%2F206334532617%2F1%2Foriginal.20240402-092254?w=512&auto=format%2Ccompress&q=75&sharp=10&rect=0%2C0%2C7086%2C3543&s=2a9cf886e0b12785ab9a549b615b8d36"
+    },
+    {
       "id": "ss_an_evening_with_everton_legends_11th_feb_2027_liverpool",
       "player": "Everton Legends",
       "title": "An Evening with Everton Legends - 11th Feb 2027 - Liverpool",
@@ -4412,6 +4698,20 @@
       "img": "https://d2xpg1khvwxlf1.cloudfront.net/production/images/original/184505-NBA-Experiences-Logo-Wordmark-DD-Blue-1241207673da44864646fa63b0ea1b73.png"
     },
     {
+      "id": "eb_2005868474604",
+      "player": "Robbie Fowler",
+      "title": "A Night with Robbie Fowler",
+      "sport": "soccer",
+      "date": "2027-02-19",
+      "venue": "Stormont Hotel Belfast",
+      "city": "Belfast, UK",
+      "link": "https://www.eventbrite.co.uk/e/a-night-with-robbie-fowler-tickets-2005868474604",
+      "notes": "An unforgettable evening with Robbie Fowler at the Stormont Hotel – football stories, laughs and memories live on stage.",
+      "source": "eventbrite.co.uk",
+      "addedAt": "2026-12-07",
+      "img": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199128410%2F351281065337%2F1%2Foriginal.20261203-121724?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=5c6320bba9da6bc41f64a3b9c0a0a059"
+    },
+    {
       "id": "ss_an_evening_with_liverpool_legends_19th_feb_2027_bedford",
       "player": "Liverpool Legends",
       "title": "An Evening with Liverpool Legends - 19th Feb 2027 - Bedford",
@@ -4440,6 +4740,20 @@
       "source": "superstarspeakers.co.uk",
       "addedAt": "2026-12-05",
       "img": "https://upload.wikimedia.org/wikipedia/commons/1/13/Ryan_Giggs_2015_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "id": "eb_2004343269675",
+      "player": "Rickie Lambert",
+      "title": "An Evening With Rickie Lambert",
+      "sport": "soccer",
+      "date": "2027-02-20",
+      "venue": "BH25 6DE",
+      "city": "New Milton, UK",
+      "link": "https://www.eventbrite.co.uk/e/an-evening-with-rickie-lambert-tickets-2004343269675",
+      "notes": "Come and Meet Rickie Lambert at The New Milton Hub on Saturday 20th February",
+      "source": "eventbrite.co.uk",
+      "addedAt": "2026-12-05",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Rickie_Lambert_2023.png/330px-Rickie_Lambert_2023.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "id": "eb_2005716422813",
@@ -4511,6 +4825,20 @@
       "source": "seetickets.com",
       "addedAt": "2026-12-05",
       "img": "https://c.ststat.net/content/entimg/tour/7f127dfc-7286-4b07-bed4-e7aadb7c1cc0.jpg"
+    },
+    {
+      "id": "eb_2004812486114",
+      "player": "Maggie O'Farrell",
+      "title": "An Evening with Maggie O'Farrell",
+      "sport": "book",
+      "date": "2027-02-24",
+      "venue": "St Canice's Cathedral, Kilkenny",
+      "city": "Kilkenny, Ireland",
+      "link": "https://www.eventbrite.ie/e/an-evening-with-maggie-ofarrell-tickets-2004812486114",
+      "notes": "An in-conversation event with the author of 'Land' and 'Hamnet' with very special guests",
+      "source": "eventbrite.ie",
+      "addedAt": "2026-12-05",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/MaggieOFarrell_EIBF2025_i280.jpg/330px-MaggieOFarrell_EIBF2025_i280.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "id": "st__event_an_evening_with_dr_amir_khan_the_old_woollen_3763",
@@ -5246,6 +5574,20 @@
       "img": "https://cdn.waterfront.co.uk/assets/_1440x732_crop_center-center_60_none/ulster-hall-march-2027-NI-legends.jpg"
     },
     {
+      "id": "eb_2003010294711",
+      "player": "Samantha Shannon at Broadway Cinema Nottingham",
+      "title": "An Evening with Samantha Shannon at Broadway Cinema Nottingham",
+      "sport": "book",
+      "date": "2027-03-11",
+      "venue": "Broadway Cinema",
+      "city": "Nottingham, UK",
+      "link": "https://www.eventbrite.co.uk/e/an-evening-with-samantha-shannon-at-broadway-cinema-nottingham-tickets-2003010294711",
+      "notes": "We are delighted to welcome Samantha Shannon to celebrate the release of her new book, The Moth Reborn.",
+      "source": "eventbrite.co.uk",
+      "addedAt": "2026-12-05",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Samantha_shannon_2024_1.jpg/330px-Samantha_shannon_2024_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
       "id": "fane__orna_guralnik",
       "player": "Dr Orna Guralnik",
       "title": "An Evening With Dr Orna Guralnik — Live UK Tour (Fane)",
@@ -5288,6 +5630,20 @@
       "source": "waterfront.co.uk",
       "addedAt": "2026-12-05",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Henrik_Larsson_in_Jan_2014.jpg/330px-Henrik_Larsson_in_Jan_2014.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "eb_2003403061487",
+      "player": "Alice Feeney at Waterstones Nottingham",
+      "title": "An Evening with Alice Feeney at Waterstones Nottingham",
+      "sport": "book",
+      "date": "2027-03-12",
+      "venue": "Waterstones",
+      "city": "Nottingham, UK",
+      "link": "https://www.eventbrite.co.uk/e/an-evening-with-alice-feeney-at-waterstones-nottingham-tickets-2003403061487",
+      "notes": "Join us for a very exciting evening with bestselling crime author Alice Feeney as we celebrate the publication of Twist.",
+      "source": "eventbrite.co.uk",
+      "addedAt": "2026-12-05",
+      "img": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1082597503%2F206334532617%2F1%2Foriginal.20191204-120754?w=940&auto=format%2Ccompress&q=75&sharp=10&rect=0%2C0%2C7086%2C3543&s=73410fe977cc48db78ffb97187ca3738"
     },
     {
       "id": "ss_an_evening_with_everton_legends_12th_march_2027_crewe",
@@ -5362,6 +5718,20 @@
       "source": "fane.co.uk",
       "addedAt": "2026-12-05",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Beau_Miles.jpg/330px-Beau_Miles.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "eb_2003136603504",
+      "player": "Samantha Shannon in Bristol",
+      "title": "An Evening with Samantha Shannon in Bristol",
+      "sport": "book",
+      "date": "2027-03-15",
+      "venue": "Waterstones",
+      "city": "Broadmead, UK",
+      "link": "https://www.eventbrite.co.uk/e/an-evening-with-samantha-shannon-in-bristol-tickets-2003136603504",
+      "notes": "The highly anticipated prenultimate volume of the touchstone Bone Season saga!",
+      "source": "eventbrite.co.uk",
+      "addedAt": "2026-12-05",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Samantha_shannon_2024_1.jpg/330px-Samantha_shannon_2024_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "id": "fane__michael_portillo",

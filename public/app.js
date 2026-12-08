@@ -387,8 +387,21 @@
       try { history.replaceState(null, '', qs ? '/?' + qs : '/'); } catch (e) {}
     }
 
-    function applyFilters() {
+    function scrollToResults() {
+      var anchor = document.getElementById('dirSummary') || groupsContainer;
+      if (!anchor) return;
+      var stickyBar = document.querySelector('.sticky-header') || document.querySelector('.toolbar-wrap') || document.querySelector('.toolbar');
+      var offset = (stickyBar ? stickyBar.offsetHeight : 84) + 12;
+      var rect = anchor.getBoundingClientRect();
+      if (rect.top < offset || rect.top > window.innerHeight - 120) {
+        var targetY = Math.max(0, window.scrollY + rect.top - offset);
+        window.scrollTo({ top: targetY, behavior: 'auto' });
+      }
+    }
+
+    function applyFilters(shouldScroll) {
       var q = searchIn ? searchIn.value.trim().toLowerCase() : '';
+      var qTokens = q ? q.split(/\s+/).filter(Boolean) : [];
       var cityVal = cityIn ? cityIn.value : '';
       var sortVal = sortIn ? sortIn.value : 'date-asc';
       var groups = Array.from(groupsContainer.querySelectorAll('.tgroup'));
@@ -423,7 +436,11 @@
           else if (activeSpecial === 'saved' && !savedIds.has(id)) ok = false;
           else if (!activeSpecial && activeSport !== 'all' && sport !== activeSport) ok = false;
           if (ok && cityVal && city !== cityVal) ok = false;
-          if (ok && q && blob.indexOf(q) === -1) ok = false;
+          if (ok && qTokens.length) {
+            for (var i = 0; i < qTokens.length; i++) {
+              if (blob.indexOf(qTokens[i]) === -1) { ok = false; break; }
+            }
+          }
           card.style.display = ok ? '' : 'none';
           if (ok) vis++;
         });
@@ -441,9 +458,10 @@
       if (resetBtn) resetBtn.style.display = (q || cityVal || activeSport !== 'all' || activeSpecial) ? '' : 'none';
       syncChipsUI();
       syncURL();
+      if (shouldScroll) scrollToResults();
     }
 
-    window.__applyDirectoryFilters = applyFilters;
+    window.__applyDirectoryFilters = function () { applyFilters(false); };
 
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
@@ -455,13 +473,18 @@
           activeSpecial = null;
           activeSport = activeSport === val ? 'all' : val;
         }
-        applyFilters();
+        applyFilters(true);
       });
     });
 
-    if (searchIn) searchIn.addEventListener('input', applyFilters);
-    if (cityIn) cityIn.addEventListener('change', applyFilters);
-    if (sortIn) sortIn.addEventListener('change', applyFilters);
+    if (searchIn) {
+      searchIn.addEventListener('input', function () { applyFilters(true); });
+      searchIn.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); applyFilters(true); searchIn.blur(); }
+      });
+    }
+    if (cityIn) cityIn.addEventListener('change', function () { applyFilters(true); });
+    if (sortIn) sortIn.addEventListener('change', function () { applyFilters(true); });
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
         if (searchIn) searchIn.value = '';
@@ -469,11 +492,11 @@
         if (sortIn) sortIn.value = 'date-asc';
         activeSport = 'all';
         activeSpecial = null;
-        applyFilters();
+        applyFilters(true);
       });
     }
 
-    applyFilters();
+    applyFilters(false);
   }
 
   // Lightweight privacy-friendly traffic, UTM & GA4 action telemetry -> BuildSpec Monitor Telegram Bot + GA4

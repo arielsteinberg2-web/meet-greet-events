@@ -1917,7 +1917,12 @@ async function filterByWikipediaNotability(events) {
     const batch = nameList.slice(i, i + 40);
     const url = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(batch.join('|'))}&redirects=1&prop=info|pageprops&format=json`;
     try {
-      const data = JSON.parse(await fetchText(url, 10000));
+      const res = await fetch(url, {
+        headers: { 'User-Agent': 'MeetGreetEvents/1.0 (https://meetandgreet.events)', Accept: 'application/json' },
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!res.ok) continue;
+      const data = await res.json();
       const normMap = new Map();
       for (const n of data.query?.normalized || []) normMap.set(n.from, n.to);
       const redirMap = new Map();
