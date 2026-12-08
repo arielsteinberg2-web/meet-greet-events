@@ -168,6 +168,27 @@ const HIGH_SIGNAL_IG_HANDLES = [
   { handle: 'clasico_legends',     sport: 'soccer' },
   { handle: 'flexworkmgt',         sport: 'football' },
   { handle: 'monumental_sports',   sport: 'basketball' },
+  // Official IG handles of our core website organizers + newly discovered IG-exclusive promoters
+  { handle: 'palmbeachautographs', sport: null },
+  { handle: 'tsebuffalo',          sport: 'football' },
+  { handle: 'bighornautographs',   sport: 'basketball' },
+  { handle: 'operazionenostalgia', sport: 'soccer' },
+  { handle: 'mcmcomiccon',         sport: 'celeb' },
+  { handle: 'supanovaexpo',        sport: 'celeb' },
+  { handle: 'signingshotline',     sport: null },
+  { handle: 'a1sportingspeakers',  sport: 'soccer' },
+  { handle: 'powerssportsmemorabilia', sport: null },
+  { handle: 'fanhqstore',          sport: null },
+  { handle: 'fortheloveofwrestling', sport: 'wrestling' },
+  { handle: 'londonfilmandcomiccon', sport: 'celeb' },
+  { handle: 'golden.autographs',   sport: null },
+  { handle: 'thehobbycardshow',    sport: null },
+  { handle: 'hobbyboxny',          sport: 'basketball' },
+  { handle: 'eliteiconsframing',   sport: 'basketball' },
+  { handle: 'inkfamousautographs', sport: null },
+  { handle: 'tsunamisyndicate',    sport: 'celeb' },
+  { handle: 'vimoh.access',        sport: 'soccer' },
+  { handle: 'firmastella',         sport: 'soccer' },
 ];
 
 // Zero-quota Google News RSS queries for pop-up & IG-announced M&Gs (past 7 days)
