@@ -73,11 +73,11 @@ function getInitials(name: string): string {
                 </span>
               </div>
               <div style="flex:1;min-width:0">
-                <div class="hub-card-top" style="gap:8px">
-                  <span class="hub-title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{src.name}</span>
+                <div class="hub-title" style="white-space:normal;line-height:1.25;word-break:break-word">{src.name}</div>
+                <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:4px">
                   <span class="hub-count" style="flex-shrink:0">{src.region}</span>
+                  {domain && <span style="font-size:0.72rem;color:var(--dim)">{domain}</span>}
                 </div>
-                {domain && <div style="font-size:0.72rem;color:var(--dim);margin-top:2px">{domain}</div>}
               </div>
             </div>
 
