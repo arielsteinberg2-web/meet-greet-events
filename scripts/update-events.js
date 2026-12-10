@@ -187,15 +187,19 @@ const ALL_QUERIES = [
   { q: '"fanatics fest" 2026 athlete signing meet greet VIP experience',      lang: 'en' },
   { q: 'site:fanaticsfest.com talent soccer football player photo op signing 2026', lang: 'en' },
   { q: 'fanatics fest NYC 2026 new talent announcement soccer football legend photo op', lang: 'en' },
-  // ── Soccer — broad Instagram discovery (catches unknown organizers) ──────────
-  { q: 'site:instagram.com "meet and greet" futbolista 2026',                sport: 'soccer', lang: 'es' },
-  { q: 'site:instagram.com "firma autógrafos" futbolista leyenda 2026',      sport: 'soccer', lang: 'es' },
-  { q: 'site:instagram.com "meet and greet" footballer soccer legend 2026',  sport: 'soccer', lang: 'en' },
-  { q: 'site:instagram.com autografi calciatore firma incontro fans 2026',   sport: 'soccer', lang: 'it' },
-  { q: 'site:instagram.com soccer legends "fan experience" OR "VIP" meet 2026', sport: 'soccer', lang: 'en' },
-  { q: 'site:instagram.com "encuentro con" futbolista firma fans 2026',      sport: 'soccer', lang: 'es' },
-  { q: 'site:instagram.com footballeur dédicace rencontre fans 2026',        sport: 'soccer', lang: 'fr' },
-  { q: 'site:instagram.com "meet and greet" futebol jogador lendas 2026',    sport: 'soccer', lang: 'pt' },
+  // ── Broad Instagram discovery (fresh posts & reels — catches unknown organizers) ──
+  { q: '(site:instagram.com/p/ OR site:instagram.com/reel/) ("meet and greet" OR "meet & greet") futbolista 2026',          sport: 'soccer', lang: 'es', tbs: 'qdr:m' },
+  { q: '(site:instagram.com/p/ OR site:instagram.com/reel/) "firma de autógrafos" OR "firma autógrafos" futbolista 2026', sport: 'soccer', lang: 'es', tbs: 'qdr:m' },
+  { q: '(site:instagram.com/p/ OR site:instagram.com/reel/) ("meet and greet" OR "meet & greet") footballer OR "soccer legend" 2026', sport: 'soccer', lang: 'en', tbs: 'qdr:m' },
+  { q: '(site:instagram.com/p/ OR site:instagram.com/reel/) ("firmacopie" OR "firma autografi" OR "meet and greet") calciatore 2026', sport: 'soccer', lang: 'it', tbs: 'qdr:m' },
+  { q: '(site:instagram.com/p/ OR site:instagram.com/reel/) ("dédicace" OR "meet and greet") footballeur 2026',            sport: 'soccer', lang: 'fr', tbs: 'qdr:m' },
+  { q: '(site:instagram.com/p/ OR site:instagram.com/reel/) ("meet and greet" OR "autógrafos") jogador futebol lendas 2026', sport: 'soccer', lang: 'pt', tbs: 'qdr:m' },
+  // ── German / DACH Instagram discovery (Germany, Austria, Switzerland) ──
+  { q: '(site:instagram.com/p/ OR site:instagram.com/reel/) ("Autogrammstunde" OR "Signierstunde") (Fußball OR Bundesliga OR Sportler OR Buch) 2026', lang: 'de', tbs: 'qdr:m' },
+  { q: '(site:instagram.com/p/ OR site:instagram.com/reel/) ("Meet & Greet" OR "Meet and Greet") (Deutschland OR Berlin OR München OR Köln OR Hamburg OR Wien OR Zürich) 2026', lang: 'de', tbs: 'qdr:m' },
+  // ── US/Global Sports & Music VIP Instagram discovery ──
+  { q: '(site:instagram.com/p/ OR site:instagram.com/reel/) ("autograph signing" OR "meet & greet" OR "public signing") ("NBA" OR "NFL" OR "MLB" OR "WWE") tickets 2026', lang: 'en', tbs: 'qdr:m' },
+  { q: '(site:instagram.com/p/ OR site:instagram.com/reel/) ("VIP Meet & Greet" OR "Meet & Greet upgrade") tour tickets 2026', sport: 'celeb', lang: 'en', tbs: 'qdr:m' },
   // ── Soccer — platform queries: Latin America (Argentina, Colombia, Peru) ────
   { q: 'site:ticketek.com.ar futbolista leyenda meet greet firma 2026',      sport: 'soccer', lang: 'es' },
   { q: 'site:tuboleta.com futbolista firma meet greet 2026',                 sport: 'soccer', lang: 'es' },
@@ -211,10 +215,14 @@ const ALL_QUERIES = [
   { q: '"soccer legends" "meet and greet" OR "VIP experience" 2026',         sport: 'soccer', lang: 'en' },
   // ── World Leaders & VIP Speaking Tours (fane, waterfront, monopoly, seetickets & IG pop-ups have dedicated free/daily scrapers) ──
   { q: '"An Evening with" "Barack Obama" OR "Michelle Obama" OR "Bill Clinton" tickets 2026', sport: 'book', lang: 'en' },
-  // ── Spanish LaLiga & German Bundesliga Club / Store Player Signings ──
+  // ── Spanish LaLiga & German DACH (Germany, Austria, Switzerland) Signings & M&G ──
   { q: 'site:getafecf.com OR site:atleticodemadrid.com OR site:valenciacf.com "firma de autógrafos" 2026', sport: 'soccer', lang: 'es' },
   { q: 'site:fcbarcelona.es OR site:realbetisbalompie.es OR site:athletic-club.eus "firma de autógrafos" 2026', sport: 'soccer', lang: 'es' },
-  { q: '"Autogrammstunde" Bundesliga OR Bayern OR Dortmund OR HSV OR Schalke 2026',             sport: 'soccer', lang: 'de' },
+  { q: '"Autogrammstunde" Bundesliga OR Bayern OR Dortmund OR HSV OR Schalke OR Eintracht 2026', sport: 'soccer', lang: 'de' },
+  { q: 'site:eventim.de ("Meet & Greet" OR "Meet and Greet" OR "VIP Paket" OR "Autogrammstunde") 2026', lang: 'de' },
+  { q: '(site:thalia.de OR site:hugendubel.de OR site:osiander.de) ("Signierstunde" OR "Autogrammstunde" OR "Buchsignierung") 2026', sport: 'book', lang: 'de' },
+  { q: '(site:oeticket.com OR site:ticketcorner.ch) ("Meet & Greet" OR "Meet and Greet" OR "VIP") 2026', lang: 'de' },
+  { q: '"Autogrammstunde" OR "Signierstunde" (Berlin OR München OR Hamburg OR Köln OR Frankfurt OR Stuttgart OR Wien OR Zürich) 2026', lang: 'de' },
 ];
 
 // ── INSTAGRAM ACCOUNTS — venue/organizer accounts to monitor via SerpAPI ──────
@@ -290,14 +298,18 @@ const INSTAGRAM_ACCOUNTS = [
   'monopolyevents', // Monopoly Events — Comic Con Liverpool, Scotland, Wales, Midlands, Manchester
   'comicconliverpool', // Comic Con Liverpool official guest announcements (e.g. Emilia Clarke)
   'waterfronthallbelfast', // Waterfront Hall & Ulster Hall Belfast — Henrik Larsson, NI Legends, Yorke & Cole
-  'vipnation',      // VIP Nation — posts new artist M&G tour packages
-  'vipnationeu',    // VIP Nation Europe — European artist M&G packages
-  'livenation',     // Live Nation — major concert promoter, posts VIP upgrade packages
-  // ── UK — soccer / sports signing organizers ──
+  'vipnation',       // VIP Nation — posts new artist M&G tour packages
+  'vipnationeurope', // VIP Nation Europe — European & German artist M&G packages
+  'livenation',      // Live Nation — major concert promoter, posts VIP upgrade packages
+  'livenationgsa',   // Live Nation GSA (Germany, Switzerland, Austria)
+  'eventim_de',      // Eventim Germany — VIP / Meet & Greet tour announcements
+  // ── UK & Europe — soccer / sports signing organizers ──
   'superstarspeakers_ltd',
   'allstarsignings',
   'iconsseries',
   'worldwide_signings',
+  'frontrowpromotionsuk',
+  'legadodeldeporte',
   // ── Europe — soccer legends events ──
   'fcbayernworld',
   'galacticosshowpolska2026',
@@ -323,10 +335,24 @@ const INSTAGRAM_ACCOUNTS = [
   'chelseafc',
   'liverpoolfc',
   'psg',
-  // ── Europe — German clubs (fan days & signing events) ──
+  // ── Europe — German / DACH clubs, conventions & bookstores (Autogrammstunden & M&G) ──
   'bvb09',
   'fcbayern',
   'eintrachtfrankfurt',
+  'hsv',
+  's04',
+  'fckoeln',
+  'vfb',
+  'rb_leipzig',
+  'werderbremen',
+  'bayer04fussball',
+  'fedcon',
+  'comicconstuttgart',
+  'germancomiccon',
+  'germanstrangercon',
+  'dokomi_expo',
+  'thalia_buchhandlungen',
+  'hugendubel_buchhandlungen',
   // ── Europe — Italian events ──
   'festivaldelcalcioitaliano',
   'fibersportsmemorabilia',
@@ -1165,14 +1191,53 @@ const PLAYER_QUERIES = PLAYERS_TODAY.flatMap(name => [
   { q: `"${name}" meet greet autograph signing fan 2026`, lang: 'en', sport: SOCCER_PLAYER_NAMES.has(name) ? 'soccer' : null },
 ]);
 
-// Pick 3 Instagram accounts to monitor today (rotating)
-const ACCOUNTS_TODAY = [0, 1, 2].map(offset =>
-  INSTAGRAM_ACCOUNTS[(dayOfYear * 3 + offset) % INSTAGRAM_ACCOUNTS.length]
+// Pick 6 Instagram accounts to monitor today (rotating ~2x faster) with sharp language-aware OR queries + 30-day freshness
+const GERMAN_IG_ACCOUNTS = new Set([
+  'bvb09', 'fcbayern', 'fcbayernworld', 'eintrachtfrankfurt', 'hsv', 's04', 'fckoeln',
+  'vfb', 'rb_leipzig', 'werderbremen', 'bayer04fussball', 'starbesuch', 'szene1at',
+  'fedcon', 'comicconstuttgart', 'germancomiccon', 'germanstrangercon', 'dokomi_expo',
+  'livenationgsa', 'eventim_de', 'thalia_buchhandlungen', 'hugendubel_buchhandlungen',
+]);
+const SPANISH_IG_ACCOUNTS = new Set([
+  'realmadrid', 'fundacionrealmadrid', 'fcbarcelona', 'atleticodemadrid', 'getafecf',
+  'laliga', 'laligausa', 'leyendasespanaoficial', 'legadodeldeporte', 'dueloleyendas',
+  'meetandgreet_experience_mexico', 'firm_autografos', 'passlinearg', 'ligamonumental',
+]);
+const ITALIAN_IG_ACCOUNTS = new Set([
+  'acmilan', 'juventus', 'inter', 'serieaoperazionenostalgia', 'festivaldelcalcioitaliano',
+  'fibersportsmemorabilia', 'elgauchino',
+]);
+const ACCOUNTS_TODAY = [0, 1, 2, 3, 4, 5].map(offset =>
+  INSTAGRAM_ACCOUNTS[(dayOfYear * 6 + offset) % INSTAGRAM_ACCOUNTS.length]
 );
-const INSTAGRAM_QUERIES = ACCOUNTS_TODAY.map(account => ({
-  q: `site:instagram.com/${account} autograph signing meet greet athlete appearance fan event 2026`,
-  lang: 'en',
-}));
+const INSTAGRAM_QUERIES = ACCOUNTS_TODAY.map(account => {
+  if (GERMAN_IG_ACCOUNTS.has(account)) {
+    return {
+      q: `site:instagram.com/${account} ("Autogrammstunde" OR "Meet & Greet" OR "Meet and Greet" OR "Signierstunde" OR "Fantreffen" OR "Stargast")`,
+      lang: 'de',
+      tbs: 'qdr:m',
+    };
+  }
+  if (SPANISH_IG_ACCOUNTS.has(account)) {
+    return {
+      q: `site:instagram.com/${account} ("meet and greet" OR "meet & greet" OR "firma de autógrafos" OR "sesión de firmas" OR "autógrafos")`,
+      lang: 'es',
+      tbs: 'qdr:m',
+    };
+  }
+  if (ITALIAN_IG_ACCOUNTS.has(account)) {
+    return {
+      q: `site:instagram.com/${account} ("meet and greet" OR "meet & greet" OR "firmacopie" OR "firma autografi" OR "incontro")`,
+      lang: 'it',
+      tbs: 'qdr:m',
+    };
+  }
+  return {
+    q: `site:instagram.com/${account} ("meet & greet" OR "meet and greet" OR "autograph signing" OR "public signing" OR "photo op" OR "in-store appearance")`,
+    lang: 'en',
+    tbs: 'qdr:m',
+  };
+});
 
 // Rotate ALL_QUERIES across 3 groups (runs weekly -> ~55 queries/run = ~220/mo across 7 keys).
 const CORE_QUERIES = ALL_QUERIES.slice(0, 12);
@@ -1492,7 +1557,7 @@ async function fetchWithRetry(url, attempts = 3) {
   return null;
 }
 
-async function fetchSerper(q, attempts = 3, key = SERPER_KEY) {
+async function fetchSerper(q, attempts = 3, key = SERPER_KEY, tbs = null) {
   for (let i = 0; i < attempts; i++) {
     try {
       const ctrl = new AbortController();
@@ -1501,7 +1566,7 @@ async function fetchSerper(q, attempts = 3, key = SERPER_KEY) {
         method: 'POST',
         signal: ctrl.signal,
         headers: { 'X-API-KEY': key, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ q, num: 10 }),
+        body: JSON.stringify({ q, num: 10, ...(tbs ? { tbs } : {}) }),
       });
       clearTimeout(t);
       if (r.status === 401 || r.status === 403 || r.status === 429) return 'dead';
@@ -1849,22 +1914,23 @@ async function main() {
   const SPLIT5 = Math.ceil(Q * 5 / 7);
   const SPLIT6 = Math.ceil(Q * 6 / 7);
 
-  for (const [i, { q, lang, sport: forceSport }] of QUERIES.entries()) {
+  for (const [i, { q, lang, sport: forceSport, tbs }] of QUERIES.entries()) {
     let data;
     let keyLabel;
 
     if (SEARCHAPI_KEY && !deadKeys.has('searchapi') && i >= SPLIT6) {
       keyLabel = 'searchapi';
-      const url = `https://www.searchapi.io/api/v1/search?engine=google&q=${encodeURIComponent(q)}&num=10&api_key=${SEARCHAPI_KEY}`;
+      const tp = tbs === 'qdr:m' ? '&time_period=last_month' : '';
+      const url = `https://www.searchapi.io/api/v1/search?engine=google&q=${encodeURIComponent(q)}&num=10${tp}&api_key=${SEARCHAPI_KEY}`;
       data = await fetchWithRetry(url);
       if (data === 'dead') { console.warn('  ⚠️  SearchApi key dead — falling back to SerpAPI KEY_1 for remaining queries'); deadKeys.add('searchapi'); data = null; }
     } else if (SERPER_KEY2 && !deadKeys.has('serper2') && i >= SPLIT5) {
       keyLabel = 'serper2';
-      data = await fetchSerper(q, 3, SERPER_KEY2);
+      data = await fetchSerper(q, 3, SERPER_KEY2, tbs);
       if (data === 'dead') { console.warn('  ⚠️  Serper KEY_2 quota exhausted for this run'); deadKeys.add('serper2'); data = null; }
     } else if (SERPER_KEY && !deadKeys.has('serper1') && i >= SPLIT4) {
       keyLabel = 'serper1';
-      data = await fetchSerper(q, 3, SERPER_KEY);
+      data = await fetchSerper(q, 3, SERPER_KEY, tbs);
       if (data === 'dead') { console.warn('  ⚠️  Serper KEY_1 quota exhausted for this run'); deadKeys.add('serper1'); data = null; }
     }
 
@@ -1881,7 +1947,8 @@ async function main() {
       ].filter(k => k.key && !deadKeys.has(k.label));
       for (const { key, label } of serpCandidates) {
         keyLabel = label;
-        const url = `https://serpapi.com/search.json?q=${encodeURIComponent(q)}&num=10&api_key=${key}`;
+        const tbsParam = tbs ? `&tbs=${encodeURIComponent(tbs)}` : '';
+        const url = `https://serpapi.com/search.json?q=${encodeURIComponent(q)}&num=10${tbsParam}&api_key=${key}`;
         data = await fetchWithRetry(url);
         if (data === 'dead') { console.warn(`  ⚠️  SerpAPI ${label} quota exhausted for this run (recharges monthly)`); deadKeys.add(label); data = null; continue; }
         break;
@@ -1891,12 +1958,12 @@ async function main() {
     // Emergency fallback: if all assigned SerpAPI keys dead, use Serper before giving up
     if (!data && SERPER_KEY && !deadKeys.has('serper1')) {
       keyLabel = 'serper1-fallback';
-      data = await fetchSerper(q, 3, SERPER_KEY);
+      data = await fetchSerper(q, 3, SERPER_KEY, tbs);
       if (data === 'dead') { console.warn('  ⚠️  Serper KEY_1 quota exhausted'); deadKeys.add('serper1'); data = null; }
     }
     if (!data && SERPER_KEY2 && !deadKeys.has('serper2')) {
       keyLabel = 'serper2-fallback';
-      data = await fetchSerper(q, 3, SERPER_KEY2);
+      data = await fetchSerper(q, 3, SERPER_KEY2, tbs);
       if (data === 'dead') { console.warn('  ⚠️  Serper KEY_2 quota exhausted'); deadKeys.add('serper2'); data = null; }
     }
 

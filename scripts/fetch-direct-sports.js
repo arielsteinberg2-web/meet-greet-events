@@ -849,12 +849,22 @@ const EB_QUERIES = [
   { url: 'https://www.eventbrite.co.uk/d/united-kingdom/book-signing/?page=2', country: 'UK', defaultSport: 'book' },
   { url: 'https://www.eventbrite.ie/d/ireland/football-legends/', country: 'Ireland', defaultSport: 'soccer' },
   { url: 'https://www.eventbrite.ie/d/ireland/book-signing/', country: 'Ireland', defaultSport: 'book' },
-  // Germany (German Film Comic Con lists individual named guest photo-op/autograph tickets!)
+  // Germany, Austria & Switzerland (DACH — Comic Con, Autogrammstunde, Signierstunde, Meet & Greet, Bundesliga)
   { url: 'https://www.eventbrite.de/d/germany/comic-con/', country: 'Germany', defaultSport: 'celeb' },
   { url: 'https://www.eventbrite.de/d/germany/comic-con/?page=2', country: 'Germany', defaultSport: 'celeb' },
   { url: 'https://www.eventbrite.de/d/germany/comic-con/?page=3', country: 'Germany', defaultSport: 'celeb' },
   { url: 'https://www.eventbrite.de/d/germany/autogrammstunde/', country: 'Germany', defaultSport: 'celeb' },
   { url: 'https://www.eventbrite.de/d/germany/signierstunde/', country: 'Germany', defaultSport: 'book' },
+  { url: 'https://www.eventbrite.de/d/germany/meet-and-greet/', country: 'Germany', defaultSport: 'celeb' },
+  { url: 'https://www.eventbrite.de/d/germany/buchsignierung/', country: 'Germany', defaultSport: 'book' },
+  { url: 'https://www.eventbrite.de/d/germany/bundesliga/', country: 'Germany', defaultSport: 'soccer' },
+  { url: 'https://www.eventbrite.de/d/germany/wrestling/', country: 'Germany', defaultSport: 'wrestling' },
+  { url: 'https://www.eventbrite.at/d/austria/autogrammstunde/', country: 'Austria', defaultSport: 'celeb' },
+  { url: 'https://www.eventbrite.at/d/austria/meet-and-greet/', country: 'Austria', defaultSport: 'celeb' },
+  { url: 'https://www.eventbrite.at/d/austria/signierstunde/', country: 'Austria', defaultSport: 'book' },
+  { url: 'https://www.eventbrite.ch/d/switzerland/autogrammstunde/', country: 'Switzerland', defaultSport: 'celeb' },
+  { url: 'https://www.eventbrite.ch/d/switzerland/meet-and-greet/', country: 'Switzerland', defaultSport: 'celeb' },
+  { url: 'https://www.eventbrite.ch/d/switzerland/signierstunde/', country: 'Switzerland', defaultSport: 'book' },
   // Spain (Sports, Celebrities & Autographs only — gated by Wikipedia Notability)
   { url: 'https://www.eventbrite.es/d/spain/firma-de-autografos/', country: 'Spain', defaultSport: 'celeb' },
   { url: 'https://www.eventbrite.es/d/spain/meet-and-greet/', country: 'Spain', defaultSport: 'celeb' },
@@ -1458,17 +1468,21 @@ async function fetchSeeTicketsAndSixthAndI() {
 async function fetchEuropeanClubSigningsRSS() {
   const events = [];
   const FEEDS = [
-    { url: 'https://news.google.com/rss/search?q=%22firma+de+aut%C3%B3grafos%22+OR+%22sesi%C3%B3n+de+firmas%22+futbol+when:14d&hl=es&gl=ES&ceid=ES:es', country: 'Spain', lang: 'es' },
-    { url: 'https://news.google.com/rss/search?q=%22Autogrammstunde%22+Fu%C3%9Fball+OR+Bundesliga+when:14d&hl=de&gl=DE&ceid=DE:de', country: 'Germany', lang: 'de' },
-    { url: 'https://news.google.com/rss/search?q=%22meet+and+greet%22+OR+%22firma+autografi%22+calcio+OR+calciatore+when:14d&hl=it&gl=IT&ceid=IT:it', country: 'Italy', lang: 'it' },
+    { url: 'https://news.google.com/rss/search?q=%22firma+de+aut%C3%B3grafos%22+OR+%22sesi%C3%B3n+de+firmas%22+futbol+when:14d&hl=es&gl=ES&ceid=ES:es', country: 'Spain', lang: 'es', defaultSport: 'soccer' },
+    { url: 'https://news.google.com/rss/search?q=%22Autogrammstunde%22+Fu%C3%9Fball+OR+Bundesliga+when:14d&hl=de&gl=DE&ceid=DE:de', country: 'Germany', lang: 'de', defaultSport: 'soccer' },
+    { url: 'https://news.google.com/rss/search?q=%22Autogrammstunde%22+OR+%22Signierstunde%22+when:14d&hl=de&gl=DE&ceid=DE:de', country: 'Germany', lang: 'de', defaultSport: 'celeb' },
+    { url: 'https://news.google.com/rss/search?q=%22Meet+%26+Greet%22+OR+%22Meet+and+Greet%22+Deutschland+OR+Berlin+OR+M%C3%BCnchen+OR+K%C3%B6ln+when:14d&hl=de&gl=DE&ceid=DE:de', country: 'Germany', lang: 'de', defaultSport: 'celeb' },
+    { url: 'https://news.google.com/rss/search?q=%22Autogrammstunde%22+OR+%22Meet+%26+Greet%22+when:14d&hl=de&gl=AT&ceid=AT:de', country: 'Austria', lang: 'de', defaultSport: 'celeb' },
+    { url: 'https://news.google.com/rss/search?q=%22Autogrammstunde%22+OR+%22Meet+%26+Greet%22+when:14d&hl=de&gl=CH&ceid=CH:de', country: 'Switzerland', lang: 'de', defaultSport: 'celeb' },
+    { url: 'https://news.google.com/rss/search?q=%22meet+and+greet%22+OR+%22firma+autografi%22+calcio+OR+calciatore+when:14d&hl=it&gl=IT&ceid=IT:it', country: 'Italy', lang: 'it', defaultSport: 'soccer' },
   ];
   const EU_MONTHS = {
     enero: '01', febrero: '02', marzo: '03', abril: '04', mayo: '05', junio: '06',
     julio: '07', agosto: '08', septiembre: '09', octubre: '10', noviembre: '11', diciembre: '12',
     gennaio: '01', febbraio: '02', aprile: '04', maggio: '05', giugno: '06',
     luglio: '07', settembre: '09', ottobre: '10', novembre: '11', dicembre: '12',
-    januar: '01', februar: '02', märz: '03', maerz: '03', mai: '05', juni: '06',
-    juli: '07', oktober: '10', dezember: '12',
+    januar: '01', februar: '02', märz: '03', maerz: '03', april: '04', mai: '05', juni: '06',
+    juli: '07', august: '08', september: '09', oktober: '10', november: '11', dezember: '12',
   };
 
   for (const feed of FEEDS) {
@@ -1482,13 +1496,13 @@ async function fetchEuropeanClubSigningsRSS() {
         if (!titleM || !linkM) continue;
         const title = stripHtml(titleM[1]).replace(/\s*[-–|]\s*[^-–|]{2,40}$/, '').trim();
         const link = linkM[1].trim();
-        if (!/autogrammstunde|firma\s+de\s+aut[oó]grafos|sesi[oó]n\s+de\s+firmas|firma\s+autografi|meet\s*(?:&|and)\s*greet/i.test(title)) continue;
+        if (!/autogrammstunde|signierstunde|buchsignierung|firma\s+de\s+aut[oó]grafos|sesi[oó]n\s+de\s+firmas|firma\s+autografi|meet\s*(?:&|and)\s*greet/i.test(title)) continue;
         // Skip clearly past recap articles ("grande successo", "éxito", "video")
-        if (/\b(video|galer[ií]a|grande\s+successo|fotos|resumen|war\s+ein\s+erfolg|begeisterte)\b/i.test(title)) continue;
+        if (/\b(video|galer[ií]a|grande\s+successo|fotos|resumen|war\s+ein\s+erfolg|begeisterte|rückblick)\b/i.test(title)) continue;
 
         // Parse explicit EU date in title like "12. Dezember" or "15 de diciembre"
         let date = null;
-        const dm = title.match(/\b(\d{1,2})\.?\s+(?:de\s+)?(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|gennaio|febbraio|aprile|maggio|giugno|luglio|settembre|ottobre|novembre|dicembre|januar|februar|m[äa]rz|mai|juni|juli|oktober|dezember)\b/i);
+        const dm = title.match(/\b(\d{1,2})\.?\s+(?:de\s+)?(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|gennaio|febbraio|aprile|maggio|giugno|luglio|settembre|ottobre|novembre|dicembre|januar|februar|m[äa]rz|april|mai|juni|juli|august|september|oktober|november|dezember)\b/i);
         if (dm) {
           const mo = EU_MONTHS[dm[2].toLowerCase()];
           if (mo) {
@@ -1505,9 +1519,9 @@ async function fetchEuropeanClubSigningsRSS() {
           id: 'gnews_' + `${feed.lang}_${date}_${title}`.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 54),
           player: title.slice(0, 80),
           title,
-          sport: 'soccer',
+          sport: classifyByHeadliner(title, title, '', feed.defaultSport || 'soccer'),
           date,
-          venue: `Club / Sponsor Signing (${feed.country})`,
+          venue: `Club / Store Signing (${feed.country})`,
           city: feed.country,
           link,
           notes: title,
@@ -2007,10 +2021,10 @@ async function filterByWikipediaNotability(events) {
 }
 
 // ── 24. TICKETMASTER DISCOVERY API — VIP MEET & GREET PACKAGES & UPGRADES ───
-const TM_COUNTRIES = ['US', 'CA', 'GB', 'IE', 'AU', 'DE', 'FR', 'ES', 'IT', 'NL', 'MX'];
+const TM_COUNTRIES = ['US', 'CA', 'GB', 'IE', 'AU', 'DE', 'AT', 'CH', 'FR', 'ES', 'IT', 'NL', 'MX'];
 const TM_COUNTRY_NAME = {
   US: 'USA', CA: 'Canada', GB: 'UK', IE: 'Ireland', AU: 'Australia',
-  DE: 'Germany', FR: 'France', ES: 'Spain', IT: 'Italy', NL: 'Netherlands', MX: 'Mexico',
+  DE: 'Germany', AT: 'Austria', CH: 'Switzerland', FR: 'France', ES: 'Spain', IT: 'Italy', NL: 'Netherlands', MX: 'Mexico',
 };
 const TM_SKIP_RE = /\b(parking|lounge\s+only|fast\s+lane|skip\s+the\s+line|early\s+entry\s+only|amped.?up|photo.?merch.?upsell|bluey|paw\s+patrol|peppa\s+pig|disney\s+on\s+ice|monster\s+jam|santa\s+claus|bethel\s+music|lottery|raffle|contest|giveaway|sweepstake|q&a\s+upgrade|soundcheck\s+only)\b/i;
 const TM_MG_RE = /\b(meet\s*(?:&|and)\s*greet|vip\s*meet|photo\s*op\s*(?:with|package|upgrade))\b/i;
@@ -2440,6 +2454,203 @@ async function fetchTristarHouston() {
   return events;
 }
 
+// ── 29. VIP NATION EUROPE — OFFICIAL EUROPEAN & DACH VIP MEET & GREET TOURS ──
+async function fetchVIPNationEU() {
+  const events = [];
+  const MON = {
+    jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06',
+    jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12',
+  };
+  const DACH_COUNTRIES = new Set(['germany', 'austria', 'switzerland', 'deutschland', 'österreich', 'schweiz']);
+  try {
+    const raw = await fetchText('https://www.vipnation.eu/events/json', 12000);
+    const data = JSON.parse(raw);
+    const nodes = (data?.nodes || []).map((x) => x.node).filter((n) => n && n.path);
+
+    // Fetch tour pages in polite batches of 5
+    for (let i = 0; i < nodes.length; i += 5) {
+      const batch = nodes.slice(i, i + 5);
+      await Promise.all(batch.map(async (node) => {
+        try {
+          const baseUrl = node.path.split('#')[0];
+          const html = await fetchText(baseUrl, 10000);
+          // Strict real-artist M&G / Photo Op / Send-Off check on package bullet items
+          const bullets = [...html.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)]
+            .map((m) => stripHtml(m[1]))
+            .filter((b) => b.length >= 12 && b.length <= 260);
+          const mgBullets = bullets.filter((b) => VIPN_STRICT_MG_RE.test(b) && !VIPN_NON_ARTIST_BULLET_RE.test(b));
+          if (!mgBullets.length) return;
+
+          const rawTitle = stripHtml(node.title || '').trim();
+          const artist = rawTitle
+            .replace(/\s*[-–—:|\/]\s*(?:the\s+)?(?:202[6-9]|world|europe|eu|uk|farewell|anniversary|unplugged|live|tour).*$/i, '')
+            .replace(/\s*\[[^\]]*\]\s*/g, ' ')
+            .replace(/\s+202[6-9](?:\s+tour)?$/i, '')
+            .replace(/\s+tour$/i, '')
+            .trim() || rawTitle;
+          if (!artist || artist.length < 2) return;
+
+          const img = node.field_preview_image?.src || node.field_masthead_image?.src || undefined;
+          const sport = classifyByHeadliner(artist, `${rawTitle} ${mgBullets[0]}`, '', 'celeb');
+
+          // Parse each concert row
+          const rows = html.split(/<div\s+class="mix\s+c-/i).slice(1);
+          const seenKey = new Set();
+          for (const row of rows) {
+            const monM = row.match(/<div\s+class="month">[\s\S]*?<span[^>]*>([A-Za-z]{3})<\/span>/i);
+            const dayM = row.match(/<div\s+class="day">[\s\S]*?<span[^>]*>(\d{1,2})<\/span>/i);
+            const yrM  = row.match(/<div\s+class="year">[\s\S]*?<span[^>]*>(\d{4})<\/span>/i);
+            if (!monM || !dayM || !yrM) continue;
+            const mo = MON[monM[1].toLowerCase()];
+            if (!mo) continue;
+            const date = `${yrM[1]}-${mo}-${dayM[1].padStart(2, '0')}`;
+            if (date < todayStr) continue;
+
+            const venueBlock = row.match(/<h3\s+class="venue">([\s\S]*?)<\/h3>/i);
+            const cityM = venueBlock ? venueBlock[1].match(/<span\s+class="city">([\s\S]*?)<\/span>/i) : null;
+            const cityName = cityM ? stripHtml(cityM[1]).trim() : '';
+            const venue = venueBlock
+              ? stripHtml(venueBlock[1].replace(/<span\s+class="city">[\s\S]*?<\/span>/i, '')).replace(/,\s*$/, '').trim()
+              : 'Live Nation Venue';
+            const countryM = row.match(/<h5\s+class="country">[\s\S]*?<div[^>]*>([\s\S]*?)<\/div>/i);
+            const country = countryM ? stripHtml(countryM[1]).trim() : 'Europe';
+            const city = [cityName, country].filter(Boolean).join(', ');
+            if (!city) continue;
+
+            const ticketM = row.match(/<div\s+class="concert-tickets">[\s\S]*?href="(https?:\/\/[^"]+)"/i);
+            const link = (ticketM ? ticketM[1] : `${baseUrl}#${date}-${cityName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`);
+            const dedupKey = `${artist}|${date}|${city}`.toLowerCase();
+            if (seenKey.has(dedupKey)) continue;
+            seenKey.add(dedupKey);
+
+            const isDach = DACH_COUNTRIES.has(country.toLowerCase());
+            events.push({
+              id: `vipneu_${date}_${artist}_${cityName}`.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 62),
+              player: artist.slice(0, 80),
+              title: `${rawTitle} — VIP Meet & Greet / Photo Op Package`.slice(0, 120),
+              sport,
+              date,
+              venue: (venue || 'Live Nation Venue').slice(0, 80),
+              city,
+              link,
+              notes: `Official VIP Nation Europe package for ${artist} in ${city}: ${mgBullets[0].slice(0, 160)}`,
+              source: 'vipnation.eu',
+              ...(isDach ? { lang: 'de' } : {}),
+              addedAt: todayStr,
+              ...(img ? { img } : {}),
+            });
+          }
+        } catch {}
+      }));
+    }
+  } catch (e) {
+    console.warn('VIP Nation EU failed:', e.message);
+  }
+  return events;
+}
+
+// ── 30. GERMAN CONVENTIONS — FEDCON (BONN), CCON STUTTGART & GERMAN STRANGER CON ──
+async function fetchGermanConventions() {
+  const events = [];
+  const seen = new Set();
+
+  // 30a. FedCon (Maritim Hotel Bonn, Germany)
+  try {
+    const [homeHtml, guestHtml] = await Promise.all([
+      fetchText('https://www.fedcon.de/en/', 10000),
+      fetchText('https://www.fedcon.de/en/highlights/starguests/', 10000),
+    ]);
+    const homePlain = stripHtml(homeHtml);
+    // Match "14.05. - 16.05.2027"
+    const dm = homePlain.match(/(\d{1,2})\.(\d{2})\.\s*[-–—]\s*(\d{1,2})\.(\d{2})\.(\d{4})/);
+    const date = dm ? `${dm[5]}-${dm[2]}-${dm[1].padStart(2, '0')}` : '2027-05-14';
+    const endDate = dm ? `${dm[5]}-${dm[4]}-${dm[3].padStart(2, '0')}` : '2027-05-16';
+    if (date >= todayStr) {
+      const cards = guestHtml.split(/<div\s+class="post-item\s+/i).slice(1);
+      for (const card of cards) {
+        const altM = card.match(/alt="[^"|]*\|\s*([^"]+)"/i);
+        const hM = card.match(/<h[234][^>]*>([\s\S]*?)<\/h[234]>/i);
+        const name = stripHtml((altM && altM[1]) || (hM && hM[1]) || '').trim();
+        if (!name || name.length < 4 || /guest|kontakt|info|news|everything/i.test(name)) continue;
+        const imgM = card.match(/<img[^>]+src="(https:\/\/www\.fedcon\.de\/wp-content\/uploads\/[^"]+)"/i);
+        const linkM = card.match(/<h[234][^>]*>[\s\S]*?href="(https:\/\/www\.fedcon\.de\/[^"]+)"/i)
+          || card.match(/href="(https:\/\/www\.fedcon\.de\/en\/[^"]+)"/i);
+        const link = linkM ? linkM[1] : `https://www.fedcon.de/en/highlights/starguests/#${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+        const key = `fedcon|${name.toLowerCase()}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+
+        events.push({
+          id: `fedcon_${date}_${name}`.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 60),
+          player: name,
+          title: `FedCon 35 Bonn — Autogrammstunde, Photo-Op & Meet & Greet`,
+          sport: 'celeb',
+          date,
+          endDate,
+          venue: 'Maritim Hotel Bonn',
+          city: 'Bonn, Germany',
+          link,
+          notes: `${name} live at FedCon 35 in Bonn, Germany (${date} – ${endDate}) for autographs (Autogrammstunde), photo ops & Meet & Greet.`,
+          source: 'fedcon.de',
+          lang: 'de',
+          addedAt: todayStr,
+          ...(imgM ? { img: imgM[1] } : {}),
+        });
+      }
+    }
+  } catch (e) {
+    console.warn('FedCon Germany failed:', e.message);
+  }
+
+  // 30b. German Stranger Con (Oberhausen, Germany)
+  try {
+    const sm = await fetchText('https://germanstrangercon.com/wp-sitemap-posts-eventalk_speaker-1.xml', 10000);
+    const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/gi)]
+      .map((m) => m[1].trim())
+      .filter((u) => !/coming-soon|prop-shoots|-\d+-\d+\/?$/i.test(u));
+    const date = '2027-06-19';
+    const endDate = '2027-06-20';
+    if (date >= todayStr) {
+      for (const u of locs.slice(0, 12)) {
+        try {
+          const slug = u.replace(/\/$/, '').split('/').pop() || '';
+          const fallbackName = slug.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+          if (!fallbackName || fallbackName.length < 4) continue;
+          const html = await fetchText(u, 8000);
+          const ogImg = html.match(/property="og:image"\s+content="([^"]+)"/i)?.[1];
+          const h1 = stripHtml(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || '').trim();
+          const name = (h1 && h1.length >= 4 && h1.length <= 45 && !/stranger con/i.test(h1)) ? h1 : fallbackName;
+          if (/coming\s+soon|\btba\b|to\s+be\s+announced/i.test(name)) continue;
+          const key = `gsc_de|${name.toLowerCase()}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+
+          events.push({
+            id: `gscde_${date}_${name}`.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 60),
+            player: name,
+            title: `German Stranger Con — Autogramme, Photo-Op & Meet & Greet`,
+            sport: 'celeb',
+            date,
+            endDate,
+            venue: 'Turbinenhalle Oberhausen',
+            city: 'Oberhausen, Germany',
+            link: u,
+            notes: `${name} appearing at German Stranger Con in Oberhausen, Germany for autographs (Autogrammstunde), photo ops & Meet & Greet.`,
+            source: 'germanstrangercon.com',
+            lang: 'de',
+            addedAt: todayStr,
+            ...(ogImg ? { img: ogImg } : {}),
+          });
+        } catch {}
+      }
+    }
+  } catch (e) {
+    console.warn('German Stranger Con failed:', e.message);
+  }
+
+  return events;
+}
+
 async function main() {
   const tierArg = process.argv.find((a) => a.startsWith('--tier='));
   const tier = tierArg ? tierArg.split('=')[1].toLowerCase() : 'all';
@@ -2472,6 +2683,8 @@ async function main() {
     fetchPleaseCoVIP(),
     fetchFrontRowPromotionsUK(),
     fetchTristarHouston(),
+    fetchVIPNationEU(),
+    fetchGermanConventions(),
   ]);
 
   // Deep/slow tier (4 named-guest convention/signing sources — runs every 3 days or manual dispatch)
@@ -2486,13 +2699,13 @@ async function main() {
 
   // Run Eventbrite in parallel with other domains (its internal loop stays politely throttled sequentially)
   const [
-    [cta, ss, l7, pba, fhq, pt12, gsc, psm, a1, wf, fane, mon, stS6i, euNews, esTtl, itMf, nbaExp, tse, tmVip, vipNation, pleaseCo, frontRowUk, tristarHou],
+    [cta, ss, l7, pba, fhq, pt12, gsc, psm, a1, wf, fane, mon, stS6i, euNews, esTtl, itMf, nbaExp, tse, tmVip, vipNation, pleaseCo, frontRowUk, tristarHou, vipNationEu, deCons],
     [epic, cacLfcc, csm, css],
     eb,
   ] = await Promise.all([
     fastPromise,
     deepPromise,
-    fetchEventbriteDirect(isFast ? 32 : EB_QUERIES.length),
+    fetchEventbriteDirect(isFast ? 38 : EB_QUERIES.length),
   ]);
 
   console.log(`  CraveTheAuto JSON:        ${cta.length}`);
@@ -2511,6 +2724,8 @@ async function main() {
   console.log(`  TSE Buffalo (Shopify):    ${tse.length}`);
   console.log(`  Ticketmaster VIP M&Gs:    ${tmVip.length}`);
   console.log(`  Live Nation VIP Nation:   ${vipNation.length}`);
+  console.log(`  VIP Nation Europe (DACH+):${vipNationEu.length}`);
+  console.log(`  German Cons (FedCon+):    ${deCons.length}`);
   console.log(`  Please.co VIP M&Gs:       ${pleaseCo.length}`);
   console.log(`  Legends 7 (UK):           ${l7.length}`);
   console.log(`  Palm Beach Autographs:    ${pba.length}`);
@@ -2540,7 +2755,7 @@ async function main() {
   if (repaired > 0) console.log(`  Repaired ${repaired} shifted Epic/Leap entries`);
 
   const existingByLink = new Map(existing.map((e) => [e.link, e]));
-  const incoming = [...cta, ...ss, ...a1, ...frontRowUk, ...tristarHou, ...wf, ...fane, ...mon, ...stS6i, ...euNews, ...esTtl, ...itMf, ...nbaExp, ...tse, ...tmVip, ...vipNation, ...pleaseCo, ...l7, ...pba, ...psm, ...fhq, ...pt12, ...gsc, ...epic, ...eb, ...cacLfcc, ...csm, ...css];
+  const incoming = [...cta, ...ss, ...a1, ...frontRowUk, ...tristarHou, ...wf, ...fane, ...mon, ...stS6i, ...euNews, ...esTtl, ...itMf, ...nbaExp, ...tse, ...tmVip, ...vipNation, ...vipNationEu, ...deCons, ...pleaseCo, ...l7, ...pba, ...psm, ...fhq, ...pt12, ...gsc, ...epic, ...eb, ...cacLfcc, ...csm, ...css];
 
   const byLink = new Map();
   // Keep valid upcoming existing events first
