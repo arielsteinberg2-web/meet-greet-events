@@ -396,6 +396,17 @@
       return;
     }
 
+    var quickTopicBtn = target.closest('[data-quick-topic]');
+    if (quickTopicBtn) {
+      e.preventDefault();
+      var qt = quickTopicBtn.getAttribute('data-quick-topic') || '';
+      var tIn = document.getElementById('not-topic');
+      var eIn = document.getElementById('not-email');
+      if (tIn) tIn.value = qt;
+      if (eIn) eIn.focus();
+      return;
+    }
+
     var openBtn = target.closest('[data-open-modal]');
     if (openBtn) {
       e.preventDefault();

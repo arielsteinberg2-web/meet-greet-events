@@ -34,34 +34,63 @@ function json(data, status = 200) {
 
 function buildConfirmationHtml(topic, matches) {
   const matchBlock = matches.length
-    ? `<p style="font-size:15px;color:#e2e8f0;margin:14px 0">Good news — we already found <strong>${matches.length} verified upcoming appearance${matches.length === 1 ? '' : 's'}</strong> matching <strong>${esc(topic)}</strong>:</p>
-       <table width="100%" cellpadding="0" cellspacing="0" style="background:#0f1d22;border:1px solid #1e293b;border-radius:10px;overflow:hidden;margin:12px 0">
-         ${matches.slice(0, 5).map((ev) => `
+    ? `<p style="font-size:15px;color:#d4f2ee;margin:14px 0;line-height:1.55">Great news — we already found <strong style="color:#00e5cc">${matches.length} verified upcoming appearance${matches.length === 1 ? '' : 's'}</strong> matching <strong style="color:#ffffff">${esc(topic)}</strong>:</p>
+       ${matches.slice(0, 5).map((ev) => `
+         <table width="100%" cellpadding="0" cellspacing="0" style="background:#102220;border:1px solid #1a3533;border-left:4px solid #00e5cc;border-radius:10px;margin:0 0 10px">
            <tr>
-             <td style="padding:12px 14px;border-bottom:1px solid #1e293b">
-               <div style="font-size:11px;font-weight:700;color:#00e5cc">${esc(ev.date)}</div>
-               <div style="font-size:15px;font-weight:700;color:#ffffff">${esc(ev.player)}</div>
-               <div style="font-size:12px;color:#94a3b8">${esc(ev.venue || '')}${ev.city ? ` · ${esc(ev.city)}` : ''}</div>
-             </td>
-             <td style="padding:12px 14px;border-bottom:1px solid #1e293b;text-align:right">
-               <a href="${esc(ev.url)}?utm_source=alert_confirm&utm_medium=email&utm_campaign=instant_match" style="display:inline-block;padding:7px 12px;border-radius:7px;background:#00e5cc;color:#041517;font-size:12px;font-weight:700;text-decoration:none">Tickets ↗</a>
+             <td style="padding:14px 16px">
+               <div style="font-size:11px;font-weight:800;letter-spacing:0.05em;color:#00e5cc;text-transform:uppercase">${esc(ev.date)}${ev.price ? ` · ${esc(ev.price)}` : ''}</div>
+               <div style="font-size:16px;font-weight:800;color:#ffffff;margin:3px 0">${esc(ev.player)}</div>
+               <div style="font-size:13px;color:#7ab0ab;margin-bottom:10px">${esc(ev.venue || '')}${ev.city ? ` · ${esc(ev.city)}` : ''}</div>
+               <a href="${esc(ev.url)}?utm_source=alert_confirm&utm_medium=email&utm_campaign=instant_match" style="display:inline-block;padding:8px 15px;border-radius:8px;background:linear-gradient(135deg,#00e5cc,#00a896);color:#07100f;font-size:13px;font-weight:800;text-decoration:none">Get Official Tickets &rarr;</a>
              </td>
            </tr>
-         `).join('')}
-       </table>`
-    : `<p style="font-size:15px;color:#e2e8f0;margin:14px 0">You're on the instant alert list for <strong>${esc(topic)}</strong>. We monitor 20+ official autograph promoters, Comic-Cons, and Instagram twice daily and will email you the moment a new appearance drops.</p>`;
+         </table>
+       `).join('')}`
+    : `<div style="padding:16px;border-radius:10px;background:#102220;border:1px solid #1a3533;border-left:4px solid #00e5cc;margin:14px 0">
+         <p style="font-size:14px;color:#d4f2ee;margin:0;line-height:1.6">You're on the instant alert list for <strong style="color:#00e5cc">${esc(topic)}</strong>. We scan 24+ official autograph promoters, Live Nation / VIP Nation, Ticketmaster, and Comic-Cons twice daily — the moment a new appearance drops, you'll be first to get the official ticket link.</p>
+       </div>`;
 
   return `<!DOCTYPE html>
-<html><body style="margin:0;padding:24px 16px;background:#071014;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#f8fafc">
-  <table width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;margin:0 auto">
-    <tr><td>
-      <div style="font-size:19px;font-weight:800;color:#00e5cc;margin-bottom:8px">Meet &amp; Greet Events Finder</div>
-      <h1 style="font-size:21px;margin:0 0 10px;color:#ffffff">Alert Active: ${esc(topic)}</h1>
-      ${matchBlock}
-      <p style="font-size:13px;color:#94a3b8;margin-top:18px">
-        Want live twice-daily signing drops? Follow <a href="https://x.com/meetgreetfinder" style="color:#00e5cc;text-decoration:none">@meetgreetfinder on X</a> or browse all live events at <a href="https://meetandgreet.events/" style="color:#00e5cc;text-decoration:none">meetandgreet.events</a>.
-      </p>
-    </td></tr>
+<html><body style="margin:0;padding:28px 14px;background:#07100f;font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;color:#d4f2ee">
+  <table width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#0c1a19;border:1px solid #1a3533;border-top:3px solid #00e5cc;border-radius:14px;overflow:hidden">
+    <tr>
+      <td style="padding:22px 24px 16px;border-bottom:1px solid #1a3533">
+        <table width="100%" cellpadding="0" cellspacing="0">
+          <tr>
+            <td style="vertical-align:middle">
+              <a href="https://meetandgreet.events/" style="text-decoration:none;display:inline-flex;align-items:center">
+                <img src="https://meetandgreet.events/logo.png?v=2" alt="Meet & Greet Events" width="44" style="height:36px;width:auto;vertical-align:middle;margin-right:10px" />
+                <span style="font-size:17px;font-weight:800;color:#ffffff;vertical-align:middle">Meet &amp; Greet Events</span>
+              </a>
+            </td>
+            <td align="right" style="vertical-align:middle">
+              <span style="display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(0,229,204,0.14);border:1px solid rgba(0,229,204,0.35);color:#00e5cc;font-size:11px;font-weight:800">VERIFIED ALERT</span>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:22px 24px">
+        <h1 style="font-size:21px;font-weight:800;margin:0 0 8px;color:#ffffff">Alert Active: ${esc(topic)}</h1>
+        ${matchBlock}
+        <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px;padding-top:16px;border-top:1px solid #1a3533">
+          <tr>
+            <td style="font-size:13px;color:#7ab0ab;line-height:1.6">
+              <a href="https://meetandgreet.events/top-10-meet-and-greets/" style="color:#00e5cc;font-weight:700;text-decoration:none">Top 10 Meet &amp; Greets</a> &nbsp;&bull;&nbsp;
+              <a href="https://x.com/meetgreetfinder" style="color:#00e5cc;font-weight:700;text-decoration:none">Follow @meetgreetfinder on X</a> &nbsp;&bull;&nbsp;
+              <a href="https://meetandgreet.events/wall/" style="color:#00e5cc;font-weight:700;text-decoration:none">Fan Hall of Fame</a>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding-top:10px;font-size:11px;color:#5a9490">
+              You received this email because you subscribed to free event alerts on meetandgreet.events. Reply "unsubscribe" anytime to opt out.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
   </table>
 </body></html>`;
 }
