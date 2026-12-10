@@ -487,7 +487,9 @@ html[data-theme='light'] .card.bok,
 html[data-theme='light'] .card.wre,
 html[data-theme='light'] .card.hky,
 html[data-theme='light'] .card.crd {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 /* Signature sport-colored detail icons */
