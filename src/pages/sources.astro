@@ -5,6 +5,27 @@ import { CATEGORY_BY_KEY } from '../lib/categories';
 import { addUTM } from '../lib/events';
 
 const canonicalUrl = 'https://meetandgreet.events/sources/';
+
+function getDomain(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return '';
+  }
+}
+
+function getDomainSlug(domain: string): string {
+  return domain.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+function getInitials(name: string): string {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0].toUpperCase())
+    .join('');
+}
 ---
 
 <BaseLayout
@@ -22,27 +43,55 @@ const canonicalUrl = 'https://meetandgreet.events/sources/';
     <section class="hero" style="padding-top:16px">
       <h1>Trusted <span class="accent">Organizers &amp; Promoters</span></h1>
       <p class="hero-desc">
-        We continuously monitor these official sports promoters, celebrity conventions, bookstores, and ticketing platforms to surface confirmed public meet &amp; greets.
+        We continuously monitor these {ORGANIZER_SOURCES.length} official sports promoters, celebrity conventions, bookstores, and ticketing platforms to surface confirmed public meet &amp; greets.
       </p>
     </section>
 
     <div class="hub-grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:48px">
-      {ORGANIZER_SOURCES.map((src) => (
-        <a href={addUTM(src.url, src.name, 'sources_directory')} target="_blank" rel="noopener" class="hub-card" style="gap:8px;padding:18px">
-          <div class="hub-card-top">
-            <span class="hub-title">{src.name}</span>
-            <span class="hub-count">{src.region}</span>
-          </div>
-          <p class="hub-sub" style="line-height:1.55">{src.description}</p>
-          <div class="card-badges" style="margin-top:auto">
-            {src.categories.map((k) => (
-              <span class="cat-badge" style={`--cat-color:${CATEGORY_BY_KEY[k].color};--cat-bg:${CATEGORY_BY_KEY[k].badgeBg}`}>
-                {CATEGORY_BY_KEY[k].label}
-              </span>
-            ))}
-          </div>
-        </a>
-      ))}
+      {ORGANIZER_SOURCES.map((src) => {
+        const domain = getDomain(src.url);
+        const logoUrl = domain ? `/organizers/${getDomainSlug(domain)}.png` : '';
+        const initials = getInitials(src.name);
+        return (
+          <a href={addUTM(src.url, src.name, 'sources_directory')} target="_blank" rel="noopener" class="hub-card" style="gap:10px;padding:18px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:44px;height:44px;border-radius:11px;background:rgba(0,229,204,0.08);border:1px solid rgba(0,229,204,0.28);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;padding:5px">
+                {logoUrl ? (
+                  <img
+                    src={logoUrl}
+                    alt={`${src.name} logo`}
+                    width="34"
+                    height="34"
+                    loading="lazy"
+                    decoding="async"
+                    style="width:100%;height:100%;object-fit:contain;border-radius:6px;display:block"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+                  />
+                ) : null}
+                <span style={`display:${logoUrl ? 'none' : 'flex'};width:100%;height:100%;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;color:#00e5cc`}>
+                  {initials}
+                </span>
+              </div>
+              <div style="flex:1;min-width:0">
+                <div class="hub-card-top" style="gap:8px">
+                  <span class="hub-title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{src.name}</span>
+                  <span class="hub-count" style="flex-shrink:0">{src.region}</span>
+                </div>
+                {domain && <div style="font-size:0.72rem;color:var(--dim);margin-top:2px">{domain}</div>}
+              </div>
+            </div>
+
+            <p class="hub-sub" style="line-height:1.55">{src.description}</p>
+            <div class="card-badges" style="margin-top:auto">
+              {src.categories.map((k) => (
+                <span class="cat-badge" style={`--cat-color:${CATEGORY_BY_KEY[k].color};--cat-bg:${CATEGORY_BY_KEY[k].badgeBg}`}>
+                  {CATEGORY_BY_KEY[k].label}
+                </span>
+              ))}
+            </div>
+          </a>
+        );
+      })}
     </div>
   </div>
 </BaseLayout>
