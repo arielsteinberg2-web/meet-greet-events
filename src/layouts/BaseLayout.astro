@@ -231,11 +231,31 @@ const updatedFormatted = new Date(bundle.generatedAt).toLocaleDateString('en-GB'
         <span class="emj">💬</span><span class="btn-lbl"> Feedback</span>
       </button>
     </div>
-    <!-- Subtle Holiday Fairy Lights Garland -->
+    <!-- Festive Curved Christmas Fairy Lights Garland -->
     <div class="xmas-lights" aria-hidden="true">
-      {Array.from({ length: 22 }).map((_, i) => (
-        <span class={`xmas-bulb b-${i % 4}`} style={`--d:${(i % 7) * 0.35}s`}></span>
-      ))}
+      <svg class="xmas-garland-svg" viewBox="0 0 1200 28" preserveAspectRatio="none">
+        <!-- Swooping pine-green cord -->
+        <path
+          d="M0,3 Q50,15 100,4 T200,4 T300,4 T400,4 T500,4 T600,4 T700,4 T800,4 T900,4 T1000,4 T1100,4 T1200,4"
+          fill="none"
+          stroke="#1f5c4d"
+          stroke-width="1.8"
+          opacity="0.85"
+        />
+        {Array.from({ length: 24 }).map((_, i) => {
+          const x = 25 + i * 50;
+          const y = i % 2 === 0 ? 9 : 7;
+          const colors = ['#ff3b5c', '#ffd166', '#00e5cc', '#22c55e'];
+          const c = colors[i % 4];
+          return (
+            <g class={`xmas-bulb-g g-${i % 4}`} style={`--d:${(i % 6) * 0.4}s`}>
+              <rect x={x - 2.2} y={y - 1} width="4.4" height="3.2" rx="0.8" fill="#2a5c4f" />
+              <ellipse cx={x} cy={y + 6.5} rx="3.8" ry="5.5" fill={c} class="xmas-bulb-el" />
+              <ellipse cx={x - 1.1} cy={y + 4.8} rx="1.1" ry="1.9" fill="#ffffff" opacity="0.55" />
+            </g>
+          );
+        })}
+      </svg>
     </div>
   </header>
   <canvas id="xmasSnow" class="xmas-snow" aria-hidden="true"></canvas>
@@ -480,50 +500,43 @@ const updatedFormatted = new Date(bundle.generatedAt).toLocaleDateString('en-GB'
     }
     .xmas-hat {
       position: absolute;
-      top: -11px;
-      right: -8px;
-      width: 26px;
-      height: 20px;
-      transform: rotate(14deg);
+      top: -12%;
+      left: 53%;
+      width: 24%;
+      height: auto;
+      transform: rotate(12deg);
       pointer-events: none;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
       z-index: 3;
     }
     .xmas-lights {
       position: absolute;
       left: 0;
       right: 0;
-      bottom: -6px;
-      height: 12px;
-      display: flex;
-      justify-content: space-around;
-      align-items: flex-start;
+      bottom: -24px;
+      height: 26px;
       pointer-events: none;
-      overflow: hidden;
+      overflow: visible;
       z-index: 5;
-      border-top: 1px dashed rgba(0, 229, 204, 0.22);
     }
-    html[data-theme='light'] .xmas-lights {
-      border-top-color: rgba(0, 128, 120, 0.22);
+    .xmas-garland-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
     }
-    .xmas-bulb {
-      width: 6px;
-      height: 9px;
-      border-radius: 50% 50% 60% 60%;
-      margin-top: 1px;
-      opacity: 0.85;
-      animation: xmasTwinkle 2.6s ease-in-out infinite;
+    .xmas-bulb-g {
+      animation: xmasTwinkle 2.8s ease-in-out infinite;
       animation-delay: var(--d, 0s);
     }
-    .xmas-bulb.b-0 { background: #00e5cc; box-shadow: 0 0 8px rgba(0, 229, 204, 0.85); }
-    .xmas-bulb.b-1 { background: #ffd166; box-shadow: 0 0 8px rgba(255, 209, 102, 0.85); }
-    .xmas-bulb.b-2 { background: #ff4d6d; box-shadow: 0 0 8px rgba(255, 77, 109, 0.85); }
-    .xmas-bulb.b-3 { background: #e0fbfc; box-shadow: 0 0 7px rgba(224, 251, 252, 0.8); }
-    html[data-theme='light'] .xmas-bulb.b-3 { background: #38bdf8; box-shadow: 0 0 6px rgba(56, 189, 248, 0.7); }
+    .xmas-bulb-g.g-0 .xmas-bulb-el { filter: drop-shadow(0 0 6px rgba(255, 59, 92, 0.9)); }
+    .xmas-bulb-g.g-1 .xmas-bulb-el { filter: drop-shadow(0 0 6px rgba(255, 209, 102, 0.9)); }
+    .xmas-bulb-g.g-2 .xmas-bulb-el { filter: drop-shadow(0 0 6px rgba(0, 229, 204, 0.9)); }
+    .xmas-bulb-g.g-3 .xmas-bulb-el { filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.9)); }
 
     @keyframes xmasTwinkle {
-      0%, 100% { opacity: 0.38; transform: scale(0.92); }
-      50% { opacity: 1; transform: scale(1.08); }
+      0%, 100% { opacity: 0.48; }
+      50% { opacity: 1; }
     }
     .xmas-snow {
       position: fixed;
@@ -541,7 +554,7 @@ const updatedFormatted = new Date(bundle.generatedAt).toLocaleDateString('en-GB'
       opacity: 0.45;
     }
     @media (prefers-reduced-motion: reduce) {
-      .xmas-bulb { animation: none; opacity: 0.75; }
+      .xmas-bulb-g { animation: none; opacity: 0.85; }
       .xmas-snow { display: none; }
     }
   </style>
