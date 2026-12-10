@@ -348,8 +348,9 @@ select.city-sel { max-width: 210px; }
 
 .stats {
   display: flex;
-  gap: 8px;
-  margin-bottom: 22px;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 18px;
   flex-wrap: wrap;
   overflow: visible;
 }
@@ -357,11 +358,11 @@ select.city-sel { max-width: 210px; }
 .stat {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--r);
-  padding: 9px 13px;
+  border-radius: 10px;
+  padding: 6px 10px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   transition: all 0.18s;
   flex: 0 1 auto;
   color: var(--text);
@@ -383,8 +384,8 @@ select.city-sel { max-width: 210px; }
 .stat.active-sav { border-color: #ffd740; background: rgba(255, 215, 64, 0.12); box-shadow: 0 0 12px rgba(255, 215, 64, 0.24); }
 
 .stat-coin {
-  width: 38px;
-  height: 38px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
@@ -394,16 +395,16 @@ select.city-sel { max-width: 210px; }
   box-shadow:
     inset 0 2px 3px rgba(255, 255, 255, 0.18),
     inset 0 -2px 3px rgba(0, 0, 0, 0.35),
-    0 0 14px rgba(0, 229, 204, 0.22),
-    0 4px 10px rgba(0, 0, 0, 0.3);
+    0 0 12px rgba(0, 229, 204, 0.22),
+    0 3px 8px rgba(0, 0, 0, 0.3);
   background: transparent;
   overflow: hidden;
-  font-size: 1.05rem;
+  font-size: 0.88rem;
 }
 .stat-coin .ci { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
 .stat-coin .ci svg { width: 100%; height: 100%; display: block; }
-.stat-n { font-size: 1.2rem; font-weight: 700; line-height: 1; }
-.stat-l { font-size: 0.72rem; color: var(--dim); margin-top: 2px; line-height: 1.2; }
+.stat-n { font-size: 0.95rem; font-weight: 800; line-height: 1.05; }
+.stat-l { font-size: 0.67rem; color: var(--dim); margin-top: 1px; line-height: 1.15; white-space: nowrap; }
 
 /* ── TIMELINE GROUPS ── */
 .tgroup { margin-bottom: 28px; }
@@ -1107,6 +1108,7 @@ textarea.field { min-height: 76px; resize: vertical; }
   .sbox { order: -1; flex: 1 1 100%; min-width: 100%; }
   select.city-sel, select.sort { flex: 1 1 calc(50% - 4px); min-width: 0; font-size: 0.8rem; }
   .stats {
+    justify-content: flex-start;
     flex-wrap: nowrap !important;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
