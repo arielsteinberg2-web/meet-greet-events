@@ -1037,7 +1037,7 @@ textarea.field { min-height: 76px; resize: vertical; }
   max-width: 1400px;
   margin: 0 auto 28px;
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  grid-template-columns: 1.45fr 1fr 1fr 1fr 1fr;
   gap: 24px;
 }
 .footer-col h3 { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); margin-bottom: 10px; }

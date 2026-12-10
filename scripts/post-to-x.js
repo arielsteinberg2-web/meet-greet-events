@@ -136,14 +136,15 @@ async function getOAuth2BearerToken(clientId, clientSecret, envRefreshToken) {
   return parsed.access_token;
 }
 
-async function postTweetBearer(text, bearerToken) {
+async function postTweetBearer(text, bearerToken, replyToId = null) {
+  const payload = replyToId ? { text, reply: { in_reply_to_tweet_id: String(replyToId) } } : { text };
   const res = await fetch('https://api.x.com/2/tweets', {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${bearerToken}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ text }),
+    body: JSON.stringify(payload),
     signal: AbortSignal.timeout(15000),
   });
   const body = await res.text();
@@ -252,18 +253,19 @@ function composeTweet(ev) {
   const extraTag = extraHashtag(ev);
   const tags = extraTag && !meta.tags.includes(extraTag) ? `${extraTag} ${meta.tags}` : meta.tags;
 
+  // No external link in the main tweet (avoids X's 70%+ outbound-link reach penalty!); link goes in immediate self-reply!
   const hook = cityShort && cityShort.length <= 16
-    ? `🚨 ${cityShort} fans! ${meta.emoji} ${ev.player} live Meet & Greet / Signing`
-    : `🚨 ${meta.emoji} ${ev.player} — Upcoming Meet & Greet / Signing`;
-  const details = `📅 ${dateLabel}${priceLine}\n📍 ${loc.slice(0, 60)}`;
-  const footer = `Official tickets:\n${url}\n\n${tags}`;
+    ? `🚨 ${cityShort} fans! ${meta.emoji} ${ev.player} — Confirmed Live Meet & Greet / Signing`
+    : `🚨 ${meta.emoji} ${ev.player} — Confirmed Live Meet & Greet / Signing`;
+  const details = `📅 ${dateLabel}${priceLine}\n📍 ${loc.slice(0, 65)}`;
+  const cta = `What item would you get signed? 👇\n(Official tickets link in reply 🧵)\n\n${tags}`;
 
-  let text = `${hook}\n${details}\n\n${footer}`;
-  // X counts URLs as 23 chars; keep well under 280 chars
-  if (text.replace(url, 'x'.repeat(23)).length > 265) {
-    text = `${meta.emoji} ${ev.player}\n📅 ${dateLabel} · 📍 ${(ev.city || ev.venue || '').slice(0, 42)}\n\n${url}\n${tags}`;
+  let main = `${hook}\n${details}\n\n${cta}`;
+  if (main.length > 270) {
+    main = `${meta.emoji} ${ev.player} — Live Meet & Greet\n📅 ${dateLabel} · 📍 ${(ev.city || ev.venue || '').slice(0, 42)}\n\nTickets link in reply 👇\n${tags}`;
   }
-  return text;
+  const reply = `🎟 Official tickets, venue details & calendar reminder for ${ev.player}:\n${url}`;
+  return { main, reply };
 }
 
 async function main() {
@@ -330,7 +332,8 @@ async function main() {
       console.log('---\n' + composeFlexFriday());
     } else {
       for (const ev of picked) {
-        console.log('---\n' + composeTweet(ev));
+        const pair = composeTweet(ev);
+        console.log('---\n[MAIN]\n' + pair.main + '\n[REPLY]\n' + pair.reply);
       }
     }
     return;
@@ -357,9 +360,19 @@ async function main() {
     sent++;
   } else {
     for (const ev of picked) {
-      const text = composeTweet(ev);
-      const res = hasOAuth2 ? await postTweetBearer(text, bearerToken) : await postTweetOAuth1(text, oauth1);
-      console.log(`Posted to X (id=${res?.data?.id || 'ok'}): ${ev.player}`);
+      const pair = composeTweet(ev);
+      const res = hasOAuth2 ? await postTweetBearer(pair.main, bearerToken) : await postTweetOAuth1(pair.main, oauth1);
+      const mainId = res?.data?.id;
+      console.log(`Posted to X (id=${mainId || 'ok'}): ${ev.player}`);
+      if (mainId && hasOAuth2) {
+        try {
+          await new Promise((r) => setTimeout(r, 1500));
+          await postTweetBearer(pair.reply, bearerToken, mainId);
+          console.log(`Posted ticket link reply under tweet ${mainId}`);
+        } catch (re) {
+          console.warn('Reply tweet failed:', re.message);
+        }
+      }
       postedSet.add(ev.id || ev.link);
       sent++;
     }
