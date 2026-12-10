@@ -236,7 +236,18 @@ function composeWeeklyRoundup(events) {
 
 function composeFlexFriday() {
   const url = 'https://meetandgreet.events/wall/?utm_source=x&utm_medium=social&utm_campaign=flex_friday';
-  return `📸 #FlexFriday — Show off your best Meet & Greet photo or signed item!\n\nMet a sports legend, singer, WWE superstar, or actor? Drop your photo in the replies 👇\n\nWe repost our favorites & feature them on our Fan Hall of Fame:\n${url}\n\n#Autographs #MeetAndGreet #SportsCards`;
+  return {
+    main: `📸 #FlexFriday — Show off your best Meet & Greet photo or signed item!\n\nMet a sports legend, singer, WWE superstar, or actor? Drop your photo in the replies 👇\n\nWe repost our favorites & feature them on our Fan Hall of Fame! (Submit link in reply 🧵)\n\n#Autographs #MeetAndGreet #SportsCards`,
+    reply: `🏆 Submit your photo directly to our Fan Hall of Fame:\n${url}`,
+  };
+}
+
+function composeDreamTuesday() {
+  const url = 'https://meetandgreet.events/wishlist/?utm_source=x&utm_medium=social&utm_campaign=dream_tuesday';
+  return {
+    main: `🎯 Collector Roll Call: If you could meet ONE athlete, musician, or WWE legend this year and get 1 item signed — who are you picking and what are they signing? 👇\n\nDrop your dream Meet & Greet below! (Free star alert tracker in reply 🧵)\n\n#NBA #NFL #WWE #Autographs #MeetAndGreet`,
+    reply: `🔔 Set a free instant email alert for your dream star here:\n${url}`,
+  };
 }
 
 function fmtShort(dateStr) {
@@ -303,15 +314,19 @@ async function main() {
     })
     .sort((a, b) => b.score - a.score || (a.ev.date || '').localeCompare(b.ev.date || ''));
 
-  // On Mondays & Fridays morning UTC slot (hour < 16): post a high-bookmark "Top 4 This Week" roundup.
-  // On Fridays afternoon UTC slot (hour >= 16): post the weekly #FlexFriday community photo thread!
+  // Mondays & Fridays morning UTC: Top 4 Roundup
+  // Tuesdays afternoon UTC (hour >= 16): Dream Meet & Greet Community Question Thread
+  // Fridays afternoon UTC (hour >= 16): #FlexFriday Community Photo Thread
   const nowUtc = new Date();
   const isRoundupSlot = (nowUtc.getUTCDay() === 1 || nowUtc.getUTCDay() === 5) && nowUtc.getUTCHours() < 16;
+  const isDreamSlot = nowUtc.getUTCDay() === 2 && nowUtc.getUTCHours() >= 16;
   const isFlexSlot = nowUtc.getUTCDay() === 5 && nowUtc.getUTCHours() >= 16;
   const roundupKey = `roundup_${today}`;
+  const dreamKey = `dream_${today}`;
   const flexKey = `flex_${today}`;
   const useRoundup = isRoundupSlot && !postedSet.has(roundupKey) && candidates.length >= 4;
-  const useFlex = !useRoundup && isFlexSlot && !postedSet.has(flexKey);
+  const useDream = !useRoundup && isDreamSlot && !postedSet.has(dreamKey);
+  const useFlex = !useRoundup && !useDream && isFlexSlot && !postedSet.has(flexKey);
 
   const picked = candidates.slice(0, MAX_POSTS).map((c) => c.ev);
   if (!picked.length) {
@@ -336,8 +351,12 @@ async function main() {
     console.log(DRY_RUN ? '[DRY RUN] Generated X posts:' : '[SKIP] X API secrets not configured yet — previewing post(s):');
     if (useRoundup) {
       console.log('---\n' + composeWeeklyRoundup(candidates.map((c) => c.ev)));
+    } else if (useDream) {
+      const pair = composeDreamTuesday();
+      console.log('---\n[MAIN]\n' + pair.main + '\n[REPLY]\n' + pair.reply);
     } else if (useFlex) {
-      console.log('---\n' + composeFlexFriday());
+      const pair = composeFlexFriday();
+      console.log('---\n[MAIN]\n' + pair.main + '\n[REPLY]\n' + pair.reply);
     } else {
       for (const ev of picked) {
         const pair = composeTweet(ev);
@@ -360,10 +379,24 @@ async function main() {
     console.log(`Posted weekly roundup to X (id=${res?.data?.id || 'ok'})`);
     postedSet.add(roundupKey);
     sent++;
+  } else if (useDream) {
+    const pair = composeDreamTuesday();
+    const res = hasOAuth2 ? await postTweetBearer(pair.main, bearerToken) : await postTweetOAuth1(pair.main, oauth1);
+    const mainId = res?.data?.id;
+    console.log(`Posted Dream Tuesday community prompt to X (id=${mainId || 'ok'})`);
+    if (mainId && hasOAuth2) {
+      try { await new Promise((r) => setTimeout(r, 1500)); await postTweetBearer(pair.reply, bearerToken, mainId); } catch {}
+    }
+    postedSet.add(dreamKey);
+    sent++;
   } else if (useFlex) {
-    const text = composeFlexFriday();
-    const res = hasOAuth2 ? await postTweetBearer(text, bearerToken) : await postTweetOAuth1(text, oauth1);
-    console.log(`Posted #FlexFriday community prompt to X (id=${res?.data?.id || 'ok'})`);
+    const pair = composeFlexFriday();
+    const res = hasOAuth2 ? await postTweetBearer(pair.main, bearerToken) : await postTweetOAuth1(pair.main, oauth1);
+    const mainId = res?.data?.id;
+    console.log(`Posted #FlexFriday community prompt to X (id=${mainId || 'ok'})`);
+    if (mainId && hasOAuth2) {
+      try { await new Promise((r) => setTimeout(r, 1500)); await postTweetBearer(pair.reply, bearerToken, mainId); } catch {}
+    }
     postedSet.add(flexKey);
     sent++;
   } else {

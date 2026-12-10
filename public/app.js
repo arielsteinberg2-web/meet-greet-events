@@ -770,6 +770,46 @@
     }
   })();
 
+  // ── INLINE ALERT FORMS ON ALL EVENT / STAR / CITY / STATE LANDING PAGES ───
+  document.querySelectorAll('.inline-alert-form').forEach(function (form) {
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var topic = form.getAttribute('data-topic') || 'Meet & Greet Alerts';
+      var emailIn = form.querySelector('input[name="email"]');
+      var statusEl = form.querySelector('.inline-alert-status');
+      var btn = form.querySelector('button[type="submit"]');
+      var email = emailIn ? emailIn.value.trim() : '';
+      if (!email) return;
+      if (btn) btn.disabled = true;
+      if (statusEl) statusEl.textContent = 'Saving your alert…';
+      try {
+        var r = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ topic: topic, email: email }),
+        });
+        var data = r.ok ? await r.json() : null;
+        if (data && data.ok) {
+          if (statusEl) {
+            statusEl.textContent = data.matchesCount > 0
+              ? '✅ Subscribed! Found ' + data.matchesCount + ' live event(s) — check your inbox!'
+              : '✅ Alert active! We will email you the moment a new ' + topic + ' signing drops.';
+          }
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'generate_lead', { lead_type: 'inline_alert', topic: topic, page_path: location.pathname });
+          }
+          form.reset();
+        } else {
+          throw new Error('fail');
+        }
+      } catch (err) {
+        if (statusEl) statusEl.textContent = '⚠️ Could not save right now. Try the Alerts button in the header.';
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+  });
+
   // ── BRAND TURQUOISE EMOJI TINT (leaves SVG category icons untouched) ──────
   (function tintSiteEmojis() {
     try {
