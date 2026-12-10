@@ -31,21 +31,29 @@ const bundle = getEventsBundle();
 const canonicalUrl = `https://meetandgreet.events/blog/${post.slug}/`;
 const relatedPosts = allPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
-// Pull 6 live matching events right into the article to convert readers into ticket clicks
+// Pull 6 verified, non-broken live events matching the article's topic
 function selectArticleEvents() {
-  const all = bundle.events;
-  let pool = all;
+  const confirmed = bundle.events.filter((e) => e.mgConfirmed && !e.linkBroken);
+  const base = confirmed.length >= 6 ? confirmed : bundle.events.filter((e) => !e.linkBroken);
+  let pool = base;
   if (post.eventFilter === 'concert-vip') {
-    pool = all.filter((e) => /vipnation|ticketmaster|please\.co/i.test(e.source || '') || e.sport === 'celeb');
+    pool = base.filter((e) => /vipnation|ticketmaster|please\.co/i.test(e.source || ''));
   } else if (post.eventFilter === 'this-month') {
     const cutoff = new Date(Date.now() + 31 * 86400000).toISOString().slice(0, 10);
-    pool = all.filter((e) => e.date <= cutoff);
+    pool = base.filter((e) => e.date <= cutoff);
   } else if (post.eventFilter === 'sports-signings') {
-    pool = all.filter((e) => ['basketball', 'soccer', 'football', 'baseball', 'wrestling'].includes(e.sport));
+    pool = base.filter((e) => ['basketball', 'soccer', 'football', 'baseball', 'wrestling'].includes(e.sport));
   } else if (post.eventFilter === 'conventions') {
-    pool = all.filter((e) => /fedcon|monopoly|tristar|cravetheauto|chicago|epic|fanatics/i.test(`${e.source} ${e.title}`));
+    pool = base.filter((e) =>
+      /fanexpohq|comicconvention|mcmcomiccon|fortheloveofwrestling|fedcon|monopoly|tristar|chicago|epic|fanatics|nscc|germanstrangercon/i.test(
+        `${e.source} ${e.title}`
+      )
+    );
   }
-  const scored = [...(pool.length >= 6 ? pool : all)].sort((a, b) => {
+  const scored = [...(pool.length >= 6 ? pool : base)].sort((a, b) => {
+    const ca = a.mgConfirmed ? 1 : 0;
+    const cb = b.mgConfirmed ? 1 : 0;
+    if (cb !== ca) return cb - ca;
     const fa = fameFor(a.player);
     const fb = fameFor(b.player);
     if (fb !== fa) return fb - fa;
@@ -64,7 +72,7 @@ function selectArticleEvents() {
 }
 
 const liveEvents = selectArticleEvents();
-const partnerCards = post.featuredPartners.map((k) => buildPartnerLink(k));
+const partnerCards = post.featuredPartners.map((k) => buildPartnerLink(k, undefined, `blog_${post.slug}`));
 
 const jsonLd = [
   {
@@ -72,10 +80,11 @@ const jsonLd = [
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.description,
+    image: ['https://meetandgreet.events/og-image.png'],
     url: canonicalUrl,
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
-    author: { '@type': 'Organization', name: post.author },
+    author: { '@type': 'Person', name: post.author },
     publisher: {
       '@type': 'Organization',
       name: 'Meet & Greet Events',
@@ -105,7 +114,7 @@ const jsonLd = [
 ---
 
 <BaseLayout
-  title={`${post.title} | Meet & Greet Events Blog`}
+  title={post.seoTitle}
   description={post.description}
   canonical={canonicalUrl}
   ogType="article"
@@ -124,12 +133,17 @@ const jsonLd = [
       <div class="art-meta-row">
         <span class="art-cat" style={`--bc:${post.categoryColor}`}>{post.category}</span>
         <span class="art-meta-dot">·</span>
+        <span>{post.author}</span>
+        <span class="art-meta-dot">·</span>
         <span>{post.readMinutes} min read</span>
         <span class="art-meta-dot">·</span>
-        <span>Updated {post.updatedAt}</span>
+        <span>Updated {post.updatedLabel}</span>
       </div>
       <h1>{post.title}</h1>
       <p class="art-lead">{post.excerpt}</p>
+      <p class="art-ftc">
+        Editorial note: We only feature verified primary organizers. Some ticket and collector supply links on this page may earn us a small commission at no extra cost to you.
+      </p>
 
       <!-- Table of contents -->
       <nav class="art-toc" aria-label="Article contents">
@@ -147,8 +161,19 @@ const jsonLd = [
         <section id={sec.id} class="art-section">
           <h2>{sec.heading}</h2>
           {sec.paragraphs.map((p) => (
-            <p class="art-p">{p}</p>
+            <p class="art-p" set:html={p} />
           ))}
+
+          {sec.bullets && (
+            <ul class="art-list">
+              {sec.bullets.map((b) => (
+                <li>
+                  <strong>{b.lead}</strong>{' '}
+                  <span set:html={b.text} />
+                </li>
+              ))}
+            </ul>
+          )}
 
           {sec.table && (
             <div class="art-table-wrap">
@@ -174,19 +199,19 @@ const jsonLd = [
           {sec.callout && (
             <aside class={`art-callout tone-${sec.callout.tone || 'tip'}`}>
               <div class="art-callout-title">{sec.callout.title}</div>
-              <p>{sec.callout.body}</p>
+              <p set:html={sec.callout.body} />
             </aside>
           )}
 
           {sec.cta && (() => {
             const partnerInfo = sec.cta.partnerKey
-              ? buildPartnerLink(sec.cta.partnerKey, sec.cta.partnerTargetUrl)
+              ? buildPartnerLink(sec.cta.partnerKey, sec.cta.partnerTargetUrl, `blog_${post.slug}`)
               : null;
             return (
               <div class="art-cta-box">
                 <div class="art-cta-eyebrow">{sec.cta.eyebrow}</div>
                 <h3>{sec.cta.title}</h3>
-                <p>{sec.cta.description}</p>
+                <p set:html={sec.cta.description} />
                 <div class="art-cta-btns">
                   <a href={sec.cta.internalHref} class="btn btn-g">{sec.cta.internalLabel}</a>
                   {partnerInfo && (
@@ -228,7 +253,7 @@ const jsonLd = [
     <section class="art-partners">
       <div class="art-partners-head">
         <h3>Official Ticket &amp; Collector Partners</h3>
-        <span class="art-disclosure">We link directly to verified primary platforms &amp; official merch partners.</span>
+        <span class="art-disclosure">Affiliate disclosure: Links below may earn a commission at no extra cost to you.</span>
       </div>
       <div class="art-partner-grid">
         {partnerCards.map((p) => (
@@ -242,6 +267,7 @@ const jsonLd = [
           >
             <div class="art-partner-name">{p.partner.name}</div>
             <div class="art-partner-tag">{p.partner.tagline}</div>
+            {p.partner.warningNote && <div class="art-partner-warn">⚠️ {p.partner.warningNote}</div>}
             <div class="art-partner-cta">{p.partner.ctaLabel}</div>
           </a>
         ))}
@@ -253,9 +279,9 @@ const jsonLd = [
       <h2>Frequently Asked Questions</h2>
       <div class="art-faq-list">
         {post.faqs.map((f) => (
-          <details class="art-faq-item" open>
+          <details class="faq-item" open>
             <summary>{f.q}</summary>
-            <p>{f.a}</p>
+            <div class="faq-body">{f.a}</div>
           </details>
         ))}
       </div>
@@ -280,8 +306,8 @@ const jsonLd = [
 
     <InlineAlertBox
       topic={post.shortTitle}
-      title="Never Miss a Newly Announced Signing or VIP Drop"
-      subtitle="Tell us which stars or cities you follow—we’ll email you the moment verified tickets go live."
+      headline="Never Miss a Newly Announced Signing or VIP Drop"
+      subtext="Tell us which stars or cities you follow—we’ll email you the moment verified tickets go live."
     />
   </main>
 
@@ -295,7 +321,7 @@ const jsonLd = [
       gap: 8px;
       flex-wrap: wrap;
       font-size: 0.84rem;
-      color: var(--mut);
+      color: var(--text-muted, var(--dim));
       margin-bottom: 12px;
     }
     .art-cat {
@@ -321,8 +347,15 @@ const jsonLd = [
     .art-lead {
       font-size: 1.08rem;
       line-height: 1.65;
-      color: var(--mut);
-      margin: 0 0 22px;
+      color: var(--text-muted, var(--dim));
+      margin: 0 0 12px;
+    }
+    .art-ftc {
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--text-muted, var(--dim));
+      opacity: 0.85;
+      margin: 0 0 20px;
     }
     .art-toc {
       padding: 16px 20px;
@@ -354,7 +387,7 @@ const jsonLd = [
       font-size: 0.9rem;
     }
     .art-toc a {
-      color: var(--txt);
+      color: var(--text);
       text-decoration: none;
     }
     .art-toc a:hover {
@@ -389,14 +422,35 @@ const jsonLd = [
       font-size: 1.32rem;
       line-height: 1.3;
       margin: 0 0 12px;
-      color: var(--txt);
+      color: var(--text);
     }
     .art-p {
       font-size: 1rem;
       line-height: 1.75;
-      color: var(--txt);
-      opacity: 0.92;
+      color: var(--text);
+      opacity: 0.93;
       margin: 0 0 14px;
+    }
+    .art-body :global(a:not(.btn)) {
+      color: #00e5cc;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+    }
+    html[data-theme='light'] .art-body :global(a:not(.btn)) {
+      color: #00796b;
+    }
+    .art-list {
+      margin: 6px 0 16px;
+      padding-left: 20px;
+      display: grid;
+      gap: 11px;
+      font-size: 0.97rem;
+      line-height: 1.68;
+      color: var(--text);
+    }
+    .art-list li::marker {
+      color: #00e5cc;
     }
 
     .art-table-wrap {
@@ -488,7 +542,7 @@ const jsonLd = [
     .art-cta-box p {
       margin: 0 0 14px;
       font-size: 0.92rem;
-      color: var(--mut);
+      color: var(--text-muted, var(--dim));
       line-height: 1.55;
     }
     .art-cta-btns {
@@ -546,7 +600,7 @@ const jsonLd = [
     }
     .art-disclosure {
       font-size: 0.78rem;
-      color: var(--mut);
+      color: var(--text-muted, var(--dim));
     }
     .art-partner-grid {
       display: grid;
@@ -586,9 +640,14 @@ const jsonLd = [
     }
     .art-partner-tag {
       font-size: 0.82rem;
-      color: var(--mut);
+      color: var(--text-muted, var(--dim));
       line-height: 1.45;
       flex: 1;
+    }
+    .art-partner-warn {
+      font-size: 0.75rem;
+      color: #ffb300;
+      line-height: 1.35;
     }
     .art-partner-cta {
       font-size: 0.82rem;
@@ -610,27 +669,6 @@ const jsonLd = [
     .art-faq-list {
       display: grid;
       gap: 10px;
-    }
-    .art-faq-item {
-      padding: 15px 18px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      background: rgba(12, 24, 34, 0.56);
-    }
-    html[data-theme='light'] .art-faq-item {
-      background: rgba(255, 255, 255, 0.68);
-      border-color: rgba(15, 35, 50, 0.1);
-    }
-    .art-faq-item summary {
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.96rem;
-    }
-    .art-faq-item p {
-      margin: 10px 0 0;
-      font-size: 0.92rem;
-      line-height: 1.6;
-      color: var(--mut);
     }
 
     .art-related {
@@ -688,7 +726,7 @@ const jsonLd = [
     }
     .art-rel-card span:last-child {
       font-size: 0.82rem;
-      color: var(--mut);
+      color: var(--text-muted, var(--dim));
       line-height: 1.45;
     }
   </style>

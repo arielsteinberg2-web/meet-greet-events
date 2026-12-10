@@ -28,10 +28,11 @@ const jsonLd = [
       '@type': 'BlogPosting',
       headline: p.title,
       description: p.description,
+      image: ['https://meetandgreet.events/og-image.png'],
       url: `https://meetandgreet.events/blog/${p.slug}/`,
       datePublished: p.publishedAt,
       dateModified: p.updatedAt,
-      author: { '@type': 'Organization', name: p.author },
+      author: { '@type': 'Person', name: p.author },
     })),
   },
   {
@@ -46,7 +47,7 @@ const jsonLd = [
 ---
 
 <BaseLayout
-  title={`Meet & Greet Blog — Insider Guides, VIP Economics & Monthly Calendars (${bundle.yearLabel})`}
+  title={`Meet & Greet Blog — Insider Guides & VIP Playbooks (${bundle.yearLabel})`}
   description="Real-world guides to meeting celebrities and athletes in person: how meet & greet pricing works, concert VIP traps to avoid, collector playbooks, and the biggest monthly events."
   canonical={canonicalUrl}
   jsonLd={jsonLd}
@@ -68,9 +69,9 @@ const jsonLd = [
 
     <!-- Category filter pills -->
     <div class="blog-filter-bar" role="tablist" aria-label="Filter articles by topic">
-      <button type="button" class="blog-pill active" data-blog-cat="all">All Articles ({posts.length})</button>
+      <button type="button" class="blog-pill active" role="tab" aria-selected="true" data-blog-cat="all">All Articles ({posts.length})</button>
       {categories.map((cat) => (
-        <button type="button" class="blog-pill" data-blog-cat={cat}>{cat}</button>
+        <button type="button" class="blog-pill" role="tab" aria-selected="false" data-blog-cat={cat}>{cat}</button>
       ))}
     </div>
 
@@ -78,7 +79,7 @@ const jsonLd = [
     <article class="blog-featured" data-cat={featured.category}>
       <div class="blog-featured-meta">
         <span class="blog-badge" style={`--bc:${featured.categoryColor}`}>{featured.category}</span>
-        <span class="blog-meta-txt">Featured Guide · {featured.readMinutes} min read</span>
+        <span class="blog-meta-txt">Featured Guide · {featured.readMinutes} min read · {featured.updatedLabel}</span>
       </div>
       <h2>
         <a href={`/blog/${featured.slug}/`}>{featured.title}</a>
@@ -91,7 +92,7 @@ const jsonLd = [
     </article>
 
     <!-- Article Grid -->
-    <section class="blog-grid" aria-label="Latest articles">
+    <section class="blog-grid" id="blogGrid" aria-label="Latest articles">
       {rest.map((post) => (
         <article class="blog-card" data-cat={post.category} style={`--bc:${post.categoryColor}`}>
           <div class="blog-card-top">
@@ -124,8 +125,8 @@ const jsonLd = [
 
     <InlineAlertBox
       topic="New Meet & Greet Drops"
-      title="Get Free Alerts When New Signings & VIP Tours Drop"
-      subtitle="Join fans tracking over 1,200 verified athlete, music, and celebrity appearances—zero spam, instant email alerts."
+      headline="Get Free Alerts When New Signings & VIP Tours Drop"
+      subtext="Join fans tracking over 1,200 verified athlete, music, and celebrity appearances—zero spam, instant email alerts."
     />
   </main>
 
@@ -142,7 +143,7 @@ const jsonLd = [
       border-radius: 999px;
       border: 1px solid rgba(0, 229, 204, 0.22);
       background: rgba(12, 24, 34, 0.55);
-      color: var(--txt);
+      color: var(--text);
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
@@ -205,7 +206,7 @@ const jsonLd = [
     }
     .blog-meta-txt {
       font-size: 0.8rem;
-      color: var(--mut);
+      color: var(--text-muted, var(--dim));
     }
     .blog-featured h2 {
       font-size: clamp(1.35rem, 2.5vw, 1.85rem);
@@ -228,7 +229,7 @@ const jsonLd = [
     .blog-excerpt {
       font-size: 1rem;
       line-height: 1.65;
-      color: var(--mut);
+      color: var(--text-muted, var(--dim));
       margin: 0 0 18px;
       max-width: 78ch;
     }
@@ -243,6 +244,9 @@ const jsonLd = [
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
       margin-bottom: 32px;
+    }
+    .blog-grid.single-col {
+      grid-template-columns: 1fr;
     }
     @media (max-width: 760px) {
       .blog-grid {
@@ -280,7 +284,7 @@ const jsonLd = [
     .blog-card-desc {
       font-size: 0.92rem;
       line-height: 1.6;
-      color: var(--mut);
+      color: var(--text-muted, var(--dim));
       margin: 0 0 18px;
       flex: 1;
     }
@@ -306,7 +310,7 @@ const jsonLd = [
     }
     .blog-live-chip {
       font-size: 0.78rem;
-      color: var(--mut);
+      color: var(--text-muted, var(--dim));
       text-decoration: none;
       padding: 4px 9px;
       border-radius: 999px;
@@ -347,13 +351,22 @@ const jsonLd = [
     (function () {
       const pills = document.querySelectorAll('[data-blog-cat]');
       const cards = document.querySelectorAll('[data-cat]');
+      const grid = document.getElementById('blogGrid');
       pills.forEach((btn) => {
         btn.addEventListener('click', () => {
           const cat = btn.getAttribute('data-blog-cat');
-          pills.forEach((p) => p.classList.toggle('active', p === btn));
-          cards.forEach((c) => {
-            c.style.display = cat === 'all' || c.getAttribute('data-cat') === cat ? '' : 'none';
+          pills.forEach((p) => {
+            const active = p === btn;
+            p.classList.toggle('active', active);
+            p.setAttribute('aria-selected', active ? 'true' : 'false');
           });
+          let gridVisible = 0;
+          cards.forEach((c) => {
+            const show = cat === 'all' || c.getAttribute('data-cat') === cat;
+            c.style.display = show ? '' : 'none';
+            if (show && c.classList.contains('blog-card')) gridVisible++;
+          });
+          if (grid) grid.classList.toggle('single-col', gridVisible === 1);
         });
       });
     })();
