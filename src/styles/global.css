@@ -1062,3 +1062,17 @@ textarea.field { min-height: 76px; resize: vertical; }
   .stat-coin { width: 30px; height: 30px; }
   .form-grid, .footer-grid { grid-template-columns: 1fr; }
 }
+
+/* ── BRAND TURQUOISE EMOJI TINT (preserves 3D SVG category icons) ── */
+.emj {
+  display: inline-block;
+  color: transparent !important;
+  text-shadow: 0 0 0 #00e5cc;
+  filter: drop-shadow(0 0 4px rgba(0, 229, 204, 0.28));
+  font-style: normal;
+  line-height: 1;
+}
+html[data-theme='light'] .emj {
+  text-shadow: 0 0 0 #00a896;
+  filter: none;
+}

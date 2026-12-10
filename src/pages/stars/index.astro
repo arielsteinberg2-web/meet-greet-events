@@ -5,7 +5,7 @@ import { getEventsBundle } from '../../lib/events';
 import { getStarProfiles } from '../../lib/stars';
 
 const bundle = getEventsBundle();
-const stars = getStarProfiles();
+const stars = getStarProfiles().filter((s) => s.events.length > 0);
 const canonicalUrl = 'https://meetandgreet.events/stars/';
 
 const TURQUOISE_STAR_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="#00e5cc" aria-hidden="true" style="flex-shrink:0;filter:drop-shadow(0 0 6px rgba(0,229,204,0.65))"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>`;
@@ -29,7 +29,7 @@ const TURQUOISE_STAR_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill
         <span>Athletes &amp; Celebrities <span class="accent">Meet &amp; Greet Tracker</span></span>
       </h1>
       <p class="hero-desc">
-        {stars.length} permanent star pages — follow your favorite soccer legends, NBA/NFL/MLB Hall of Famers, WWE superstars, musicians, and actors for upcoming signing dates and instant alerts.
+        {stars.length} athletes, musicians, WWE superstars, and celebrities with confirmed upcoming meet &amp; greet dates — ranked by global popularity.
       </p>
       <div style="margin-top:14px;max-width:420px">
         <input

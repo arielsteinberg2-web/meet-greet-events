@@ -1,5 +1,8 @@
 import { CATEGORY_BY_KEY, type SportKey } from './categories';
 import { getEventsBundle, slugify, type EventItem } from './events';
+import starFameData from '../../data/star-fame.json';
+
+const FAME_SCORES: Record<string, number> = (starFameData as { scores?: Record<string, number> })?.scores || {};
 
 export interface StarProfile {
   name: string;
@@ -311,12 +314,16 @@ export function getStarProfiles(): StarProfile[] {
     }
   }
 
-  // Sort: stars with upcoming events first (by count desc), then evergreen icons, then A-Z
-  cachedStars = [...map.values()].sort(
-    (a, b) =>
+  // Sort by objective global fame & live Wikipedia 30-day trend (biggest superstars first!), then event count, then A-Z
+  cachedStars = [...map.values()].sort((a, b) => {
+    const fa = FAME_SCORES[a.slug] || (a.isEvergreenIcon ? 8000 : 0);
+    const fb = FAME_SCORES[b.slug] || (b.isEvergreenIcon ? 8000 : 0);
+    return (
+      fb - fa ||
       b.events.length - a.events.length ||
       Number(b.isEvergreenIcon) - Number(a.isEvergreenIcon) ||
       a.name.localeCompare(b.name)
-  );
+    );
+  });
   return cachedStars;
 }

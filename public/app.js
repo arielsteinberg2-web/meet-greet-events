@@ -590,4 +590,41 @@
       }
     }
   })();
+
+  // ── BRAND TURQUOISE EMOJI TINT (leaves SVG category icons untouched) ──────
+  (function tintSiteEmojis() {
+    try {
+      var EMOJI_RE = /([\u{1F1E6}-\u{1F1FF}]{2}|\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*)/gu;
+      var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, OPTION: 1, SELECT: 1, SVG: 1, CODE: 1, PRE: 1, NOSCRIPT: 1 };
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      var nodes = [];
+      var n;
+      while ((n = walker.nextNode())) {
+        if (!n.nodeValue || !EMOJI_RE.test(n.nodeValue)) continue;
+        EMOJI_RE.lastIndex = 0;
+        var p = n.parentNode;
+        if (!p || SKIP_TAGS[p.nodeName]) continue;
+        if (p.closest && p.closest('.emj, svg, .stat-coin, .av-fb')) continue;
+        nodes.push(n);
+      }
+      for (var i = 0; i < nodes.length; i++) {
+        var txtNode = nodes[i];
+        var str = txtNode.nodeValue;
+        EMOJI_RE.lastIndex = 0;
+        var frag = document.createDocumentFragment();
+        var last = 0;
+        var m;
+        while ((m = EMOJI_RE.exec(str)) !== null) {
+          if (m.index > last) frag.appendChild(document.createTextNode(str.slice(last, m.index)));
+          var sp = document.createElement('span');
+          sp.className = 'emj';
+          sp.textContent = m[0];
+          frag.appendChild(sp);
+          last = m.index + m[0].length;
+        }
+        if (last < str.length) frag.appendChild(document.createTextNode(str.slice(last)));
+        if (txtNode.parentNode) txtNode.parentNode.replaceChild(frag, txtNode);
+      }
+    } catch (e) {}
+  })();
 })();
