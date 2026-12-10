@@ -6,6 +6,7 @@ import { getTeamProfiles } from '../lib/teams';
 import { getExpoProfiles } from '../lib/expos';
 import { getHubProfiles } from '../lib/hubs';
 import { getStateProfiles } from '../lib/states';
+import { getAllBlogPosts } from '../lib/blog';
 
 const SITE = 'https://meetandgreet.events';
 
@@ -44,6 +45,13 @@ export const GET: APIRoute = () => {
     { loc: `${SITE}/embed/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.65' },
     { loc: `${SITE}/guides/how-to-meet-athletes/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE}/guides/meet-and-greet-prices/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${SITE}/blog/`, lastmod: lastMod, changefreq: 'weekly', priority: '0.85' },
+    ...getAllBlogPosts().map((p) => ({
+      loc: `${SITE}/blog/${p.slug}/`,
+      lastmod: p.updatedAt,
+      changefreq: 'monthly',
+      priority: '0.82',
+    })),
     { loc: `${SITE}/sources/`, lastmod: lastMod, changefreq: 'weekly', priority: '0.6' },
     { loc: `${SITE}/advertise/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.5' },
     { loc: `${SITE}/about/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.5' },

@@ -1,0 +1,708 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EventCard from '../../components/EventCard.astro';
+import InlineAlertBox from '../../components/InlineAlertBox.astro';
+import { getAllBlogPosts, type BlogPost } from '../../lib/blog';
+import { buildPartnerLink } from '../../lib/affiliates';
+import { getEventsBundle } from '../../lib/events';
+import starFameData from '../../../data/star-fame.json';
+
+const FAME_SCORES: Record<string, number> = (starFameData as { scores?: Record<string, number> })?.scores || {};
+function fameFor(name: string): number {
+  const slug = name.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return FAME_SCORES[slug] || 0;
+}
+
+export function getStaticPaths() {
+  const posts = getAllBlogPosts();
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post, allPosts: posts },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+  allPosts: BlogPost[];
+}
+
+const { post, allPosts } = Astro.props;
+const bundle = getEventsBundle();
+const canonicalUrl = `https://meetandgreet.events/blog/${post.slug}/`;
+const relatedPosts = allPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
+
+// Pull 6 live matching events right into the article to convert readers into ticket clicks
+function selectArticleEvents() {
+  const all = bundle.events;
+  let pool = all;
+  if (post.eventFilter === 'concert-vip') {
+    pool = all.filter((e) => /vipnation|ticketmaster|please\.co/i.test(e.source || '') || e.sport === 'celeb');
+  } else if (post.eventFilter === 'this-month') {
+    const cutoff = new Date(Date.now() + 31 * 86400000).toISOString().slice(0, 10);
+    pool = all.filter((e) => e.date <= cutoff);
+  } else if (post.eventFilter === 'sports-signings') {
+    pool = all.filter((e) => ['basketball', 'soccer', 'football', 'baseball', 'wrestling'].includes(e.sport));
+  } else if (post.eventFilter === 'conventions') {
+    pool = all.filter((e) => /fedcon|monopoly|tristar|cravetheauto|chicago|epic|fanatics/i.test(`${e.source} ${e.title}`));
+  }
+  const scored = [...(pool.length >= 6 ? pool : all)].sort((a, b) => {
+    const fa = fameFor(a.player);
+    const fb = fameFor(b.player);
+    if (fb !== fa) return fb - fa;
+    return a.date.localeCompare(b.date);
+  });
+  const seenPlayers = new Set<string>();
+  const picked = [];
+  for (const ev of scored) {
+    const key = ev.player.toLowerCase();
+    if (seenPlayers.has(key)) continue;
+    seenPlayers.add(key);
+    picked.push(ev);
+    if (picked.length >= 6) break;
+  }
+  return picked;
+}
+
+const liveEvents = selectArticleEvents();
+const partnerCards = post.featuredPartners.map((k) => buildPartnerLink(k));
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    url: canonicalUrl,
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt,
+    author: { '@type': 'Organization', name: post.author },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Meet & Greet Events',
+      logo: { '@type': 'ImageObject', url: 'https://meetandgreet.events/logo.png' },
+    },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://meetandgreet.events/' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://meetandgreet.events/blog/' },
+      { '@type': 'ListItem', position: 3, name: post.shortTitle, item: canonicalUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: post.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={`${post.title} | Meet & Greet Events Blog`}
+  description={post.description}
+  canonical={canonicalUrl}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <main class="container" style="max-width:960px">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <a href="/blog/">Blog</a>
+      <span class="sep">/</span>
+      <span aria-current="page">{post.shortTitle}</span>
+    </nav>
+
+    <header class="art-header">
+      <div class="art-meta-row">
+        <span class="art-cat" style={`--bc:${post.categoryColor}`}>{post.category}</span>
+        <span class="art-meta-dot">·</span>
+        <span>{post.readMinutes} min read</span>
+        <span class="art-meta-dot">·</span>
+        <span>Updated {post.updatedAt}</span>
+      </div>
+      <h1>{post.title}</h1>
+      <p class="art-lead">{post.excerpt}</p>
+
+      <!-- Table of contents -->
+      <nav class="art-toc" aria-label="Article contents">
+        <div class="art-toc-title">In This Guide</div>
+        <ol>
+          {post.sections.map((s) => (
+            <li><a href={`#${s.id}`}>{s.heading}</a></li>
+          ))}
+        </ol>
+      </nav>
+    </header>
+
+    <article class="art-body">
+      {post.sections.map((sec) => (
+        <section id={sec.id} class="art-section">
+          <h2>{sec.heading}</h2>
+          {sec.paragraphs.map((p) => (
+            <p class="art-p">{p}</p>
+          ))}
+
+          {sec.table && (
+            <div class="art-table-wrap">
+              <table class="art-table">
+                <thead>
+                  <tr>
+                    {sec.table.headers.map((h) => <th>{h}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {sec.table.rows.map((row) => (
+                    <tr>
+                      {row.map((cell, idx) => (
+                        idx === 0 ? <td><strong>{cell}</strong></td> : <td>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {sec.callout && (
+            <aside class={`art-callout tone-${sec.callout.tone || 'tip'}`}>
+              <div class="art-callout-title">{sec.callout.title}</div>
+              <p>{sec.callout.body}</p>
+            </aside>
+          )}
+
+          {sec.cta && (() => {
+            const partnerInfo = sec.cta.partnerKey
+              ? buildPartnerLink(sec.cta.partnerKey, sec.cta.partnerTargetUrl)
+              : null;
+            return (
+              <div class="art-cta-box">
+                <div class="art-cta-eyebrow">{sec.cta.eyebrow}</div>
+                <h3>{sec.cta.title}</h3>
+                <p>{sec.cta.description}</p>
+                <div class="art-cta-btns">
+                  <a href={sec.cta.internalHref} class="btn btn-g">{sec.cta.internalLabel}</a>
+                  {partnerInfo && (
+                    <a
+                      href={partnerInfo.href}
+                      target="_blank"
+                      rel={partnerInfo.rel}
+                      class="btn btn-s"
+                      data-outbound-partner={partnerInfo.partner.key}
+                    >
+                      {partnerInfo.partner.ctaLabel}
+                    </a>
+                  )}
+                </div>
+              </div>
+            );
+          })()}
+        </section>
+      ))}
+    </article>
+
+    <!-- Live Upcoming Events Matching This Article -->
+    <section class="art-live-section">
+      <div class="art-live-head">
+        <div>
+          <div class="art-live-eyebrow">Live Verified Schedule</div>
+          <h2>{post.eventFeedTitle}</h2>
+        </div>
+        <a href={post.eventFeedHref} class="btn btn-s">{post.eventFeedCta}</a>
+      </div>
+      <div class="grid">
+        {liveEvents.map((ev) => (
+          <EventCard event={ev} />
+        ))}
+      </div>
+    </section>
+
+    <!-- Affiliate-Ready Partner Strip -->
+    <section class="art-partners">
+      <div class="art-partners-head">
+        <h3>Official Ticket &amp; Collector Partners</h3>
+        <span class="art-disclosure">We link directly to verified primary platforms &amp; official merch partners.</span>
+      </div>
+      <div class="art-partner-grid">
+        {partnerCards.map((p) => (
+          <a
+            href={p.href}
+            target="_blank"
+            rel={p.rel}
+            class="art-partner-card"
+            style={`--pc:${p.partner.accent}`}
+            data-outbound-partner={p.partner.key}
+          >
+            <div class="art-partner-name">{p.partner.name}</div>
+            <div class="art-partner-tag">{p.partner.tagline}</div>
+            <div class="art-partner-cta">{p.partner.ctaLabel}</div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="art-faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="art-faq-list">
+        {post.faqs.map((f) => (
+          <details class="art-faq-item" open>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- Related Articles -->
+    <section class="art-related">
+      <div class="art-related-head">
+        <h2>Keep Reading</h2>
+        <a href="/blog/" style="color:#00e5cc;font-weight:700;font-size:0.88rem">All Blog Guides →</a>
+      </div>
+      <div class="art-related-grid">
+        {relatedPosts.map((rp) => (
+          <a href={`/blog/${rp.slug}/`} class="art-rel-card" style={`--bc:${rp.categoryColor}`}>
+            <span class="art-rel-cat">{rp.category} · {rp.readMinutes} min</span>
+            <strong>{rp.shortTitle}</strong>
+            <span>{rp.excerpt.slice(0, 110)}…</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <InlineAlertBox
+      topic={post.shortTitle}
+      title="Never Miss a Newly Announced Signing or VIP Drop"
+      subtitle="Tell us which stars or cities you follow—we’ll email you the moment verified tickets go live."
+    />
+  </main>
+
+  <style>
+    .art-header {
+      margin: 12px 0 28px;
+    }
+    .art-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--mut);
+      margin-bottom: 12px;
+    }
+    .art-cat {
+      display: inline-flex;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--bc, #00e5cc);
+      border: 1px solid color-mix(in srgb, var(--bc, #00e5cc) 45%, transparent);
+      background: color-mix(in srgb, var(--bc, #00e5cc) 14%, transparent);
+    }
+    html[data-theme='light'] .art-cat {
+      filter: brightness(0.75);
+    }
+    .art-header h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+      line-height: 1.2;
+      margin: 0 0 14px;
+    }
+    .art-lead {
+      font-size: 1.08rem;
+      line-height: 1.65;
+      color: var(--mut);
+      margin: 0 0 22px;
+    }
+    .art-toc {
+      padding: 16px 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(0, 229, 204, 0.22);
+      background: rgba(12, 24, 34, 0.58);
+      backdrop-filter: blur(6px);
+    }
+    html[data-theme='light'] .art-toc {
+      background: rgba(255, 255, 255, 0.7);
+      border-color: rgba(0, 137, 123, 0.24);
+    }
+    .art-toc-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #00e5cc;
+      margin-bottom: 8px;
+    }
+    html[data-theme='light'] .art-toc-title {
+      color: #00796b;
+    }
+    .art-toc ol {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 5px;
+      font-size: 0.9rem;
+    }
+    .art-toc a {
+      color: var(--txt);
+      text-decoration: none;
+    }
+    .art-toc a:hover {
+      color: #00e5cc;
+      text-decoration: underline;
+    }
+
+    .art-body {
+      padding: 28px 30px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(12, 24, 34, 0.66);
+      backdrop-filter: blur(6px);
+      margin-bottom: 34px;
+    }
+    html[data-theme='light'] .art-body {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(15, 35, 50, 0.1);
+    }
+    @media (max-width: 680px) {
+      .art-body {
+        padding: 20px 18px;
+      }
+    }
+    .art-section {
+      margin-bottom: 30px;
+    }
+    .art-section:last-child {
+      margin-bottom: 0;
+    }
+    .art-section h2 {
+      font-size: 1.32rem;
+      line-height: 1.3;
+      margin: 0 0 12px;
+      color: var(--txt);
+    }
+    .art-p {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--txt);
+      opacity: 0.92;
+      margin: 0 0 14px;
+    }
+
+    .art-table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    html[data-theme='light'] .art-table-wrap {
+      border-color: rgba(15, 35, 50, 0.12);
+    }
+    .art-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 520px;
+    }
+    .art-table th,
+    .art-table td {
+      padding: 11px 13px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .art-table th {
+      background: rgba(0, 229, 204, 0.1);
+      color: #00e5cc;
+      font-weight: 700;
+    }
+    html[data-theme='light'] .art-table th {
+      background: rgba(0, 137, 123, 0.1);
+      color: #00695c;
+    }
+    html[data-theme='light'] .art-table td {
+      border-bottom-color: rgba(15, 35, 50, 0.08);
+    }
+
+    .art-callout {
+      padding: 15px 18px;
+      border-radius: 12px;
+      margin: 18px 0;
+      border-left: 4px solid #00e5cc;
+      background: rgba(0, 229, 204, 0.08);
+    }
+    .art-callout.tone-warning {
+      border-left-color: #ffb300;
+      background: rgba(255, 179, 0, 0.1);
+    }
+    .art-callout.tone-money {
+      border-left-color: #10b981;
+      background: rgba(16, 185, 129, 0.1);
+    }
+    .art-callout-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 5px;
+    }
+    .art-callout p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .art-cta-box {
+      padding: 20px 22px;
+      border-radius: 14px;
+      margin: 22px 0 8px;
+      border: 1px solid rgba(0, 229, 204, 0.34);
+      background: linear-gradient(135deg, rgba(0, 229, 204, 0.12), rgba(10, 24, 34, 0.72));
+    }
+    html[data-theme='light'] .art-cta-box {
+      background: linear-gradient(135deg, rgba(0, 191, 184, 0.12), rgba(255, 255, 255, 0.85));
+      border-color: rgba(0, 137, 123, 0.32);
+    }
+    .art-cta-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #00e5cc;
+      margin-bottom: 6px;
+    }
+    html[data-theme='light'] .art-cta-eyebrow {
+      color: #00796b;
+    }
+    .art-cta-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+    }
+    .art-cta-box p {
+      margin: 0 0 14px;
+      font-size: 0.92rem;
+      color: var(--mut);
+      line-height: 1.55;
+    }
+    .art-cta-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .art-live-section {
+      margin-bottom: 34px;
+    }
+    .art-live-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .art-live-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #00e5cc;
+      margin-bottom: 4px;
+    }
+    .art-live-head h2 {
+      margin: 0;
+      font-size: 1.32rem;
+    }
+
+    .art-partners {
+      margin-bottom: 34px;
+      padding: 20px 22px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(12, 24, 34, 0.56);
+    }
+    html[data-theme='light'] .art-partners {
+      background: rgba(255, 255, 255, 0.68);
+      border-color: rgba(15, 35, 50, 0.1);
+    }
+    .art-partners-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .art-partners-head h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+    .art-disclosure {
+      font-size: 0.78rem;
+      color: var(--mut);
+    }
+    .art-partner-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 760px) {
+      .art-partner-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .art-partner-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 15px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-left: 3px solid var(--pc, #00e5cc);
+      background: rgba(8, 18, 26, 0.52);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .art-partner-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--pc, #00e5cc);
+    }
+    html[data-theme='light'] .art-partner-card {
+      background: rgba(255, 255, 255, 0.82);
+      border-color: rgba(15, 35, 50, 0.1);
+      border-left: 3px solid var(--pc, #00897b);
+    }
+    .art-partner-name {
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+    .art-partner-tag {
+      font-size: 0.82rem;
+      color: var(--mut);
+      line-height: 1.45;
+      flex: 1;
+    }
+    .art-partner-cta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #00e5cc;
+      margin-top: 4px;
+    }
+    html[data-theme='light'] .art-partner-cta {
+      color: #00796b;
+    }
+
+    .art-faq {
+      margin-bottom: 34px;
+    }
+    .art-faq h2 {
+      font-size: 1.25rem;
+      margin: 0 0 12px;
+    }
+    .art-faq-list {
+      display: grid;
+      gap: 10px;
+    }
+    .art-faq-item {
+      padding: 15px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(12, 24, 34, 0.56);
+    }
+    html[data-theme='light'] .art-faq-item {
+      background: rgba(255, 255, 255, 0.68);
+      border-color: rgba(15, 35, 50, 0.1);
+    }
+    .art-faq-item summary {
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.96rem;
+    }
+    .art-faq-item p {
+      margin: 10px 0 0;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--mut);
+    }
+
+    .art-related {
+      margin-bottom: 30px;
+    }
+    .art-related-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .art-related-head h2 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    .art-related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 760px) {
+      .art-related-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .art-rel-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 16px;
+      border-radius: 14px;
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-top: 3px solid var(--bc, #00e5cc);
+      background: rgba(12, 24, 34, 0.56);
+    }
+    html[data-theme='light'] .art-rel-card {
+      background: rgba(255, 255, 255, 0.68);
+      border-color: rgba(15, 35, 50, 0.1);
+      border-top: 3px solid var(--bc, #00897b);
+    }
+    .art-rel-cat {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #00e5cc;
+      text-transform: uppercase;
+    }
+    html[data-theme='light'] .art-rel-cat {
+      color: #00796b;
+    }
+    .art-rel-card strong {
+      font-size: 0.95rem;
+      line-height: 1.35;
+    }
+    .art-rel-card span:last-child {
+      font-size: 0.82rem;
+      color: var(--mut);
+      line-height: 1.45;
+    }
+  </style>
+
+  <script is:inline>
+    document.querySelectorAll('[data-outbound-partner]').forEach((el) => {
+      el.addEventListener('click', () => {
+        if (typeof gtag === 'function') {
+          gtag('event', 'outbound_ticket_click', {
+            partner: el.getAttribute('data-outbound-partner'),
+            source_page: window.location.pathname,
+          });
+        }
+      });
+    });
+  </script>
+</BaseLayout>
