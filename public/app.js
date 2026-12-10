@@ -199,6 +199,74 @@
 
   var alertAcItems = null;
   var alertAcLoaded = false;
+  var selectedAlertTopics = [];
+
+  function findIndexItem(label) {
+    if (!alertAcItems || !label) return null;
+    var q = normSearch(label);
+    for (var i = 0; i < alertAcItems.length; i++) {
+      if (normSearch(alertAcItems[i].label) === q) return alertAcItems[i];
+    }
+    return null;
+  }
+
+  function renderSelectedAlertChips() {
+    var tray = document.getElementById('notSelectedChips');
+    if (!tray) return;
+    tray.innerHTML = '';
+    selectedAlertTopics.forEach(function (item, idx) {
+      var chip = document.createElement('span');
+      chip.className = 'not-chip' + (item.matched ? ' verified' : '');
+      var txt = document.createElement('span');
+      txt.textContent = (item.matched ? '✓ ' : '• ') + item.label + (item.sub ? ' · ' + item.sub : '');
+      chip.appendChild(txt);
+      var rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'not-chip-x';
+      rm.setAttribute('aria-label', 'Remove ' + item.label);
+      rm.textContent = '×';
+      rm.addEventListener('click', function () {
+        selectedAlertTopics.splice(idx, 1);
+        renderSelectedAlertChips();
+      });
+      chip.appendChild(rm);
+      tray.appendChild(chip);
+    });
+  }
+
+  function showMatchHint(msg, isVerified) {
+    var hint = document.getElementById('notMatchHint');
+    if (!hint) return;
+    hint.textContent = msg || '';
+    hint.className = 'not-match-hint' + (isVerified ? ' verified' : '');
+  }
+
+  function addAlertTopic(raw) {
+    var clean = String(raw || '').trim();
+    if (!clean) return false;
+    var exact = findIndexItem(clean);
+    var corrected = !exact && alertAcItems ? resolveBestMatch(clean, alertAcItems) : null;
+    var matchedItem = exact || (corrected ? findIndexItem(corrected) : null);
+    var finalLabel = matchedItem ? matchedItem.label : clean;
+    var key = normSearch(finalLabel);
+    if (selectedAlertTopics.some(function (t) { return normSearch(t.label) === key; })) {
+      showMatchHint('✓ "' + finalLabel + '" is already added — add another or enter your email below.', Boolean(matchedItem));
+      return true;
+    }
+    var subShort = matchedItem && matchedItem.sub
+      ? (matchedItem.sub.match(/\d+\s+live/i) ? matchedItem.sub.match(/\d+\s+live/i)[0] : 'Verified')
+      : '';
+    selectedAlertTopics.push({ label: finalLabel, matched: Boolean(matchedItem), sub: subShort });
+    renderSelectedAlertChips();
+    if (matchedItem) {
+      var correctedNote = (corrected && normSearch(corrected) !== normSearch(clean)) ? 'Auto-matched "' + finalLabel + '"' : 'Matched "' + finalLabel + '"';
+      showMatchHint('✓ ' + correctedNote + ' (' + matchedItem.sub + ') — add more or enter your email!', true);
+    } else {
+      showMatchHint('✓ Tracking "' + finalLabel + '" — you can add more names or enter your email!', false);
+    }
+    return true;
+  }
+
   function ensureAlertAutocomplete() {
     var topicIn = document.getElementById('not-topic');
     if (!topicIn || alertAcLoaded) return;
@@ -208,11 +276,23 @@
       .then(function (items) {
         if (!Array.isArray(items) || !items.length) return;
         alertAcItems = items;
-        attachAutocomplete(topicIn, items, function () {
-          var emailIn = document.getElementById('not-email');
-          if (emailIn && !emailIn.value) emailIn.focus();
+        // Upgrade any prefilled chip with verified badge now that index loaded
+        if (selectedAlertTopics.length) {
+          selectedAlertTopics.forEach(function (t) {
+            var m = findIndexItem(t.label);
+            if (m) {
+              t.label = m.label;
+              t.matched = true;
+              t.sub = m.sub.match(/\d+\s+live/i) ? m.sub.match(/\d+\s+live/i)[0] : 'Verified';
+            }
+          });
+          renderSelectedAlertChips();
+        }
+        attachAutocomplete(topicIn, items, function (pickedLabel) {
+          addAlertTopic(pickedLabel);
+          topicIn.value = '';
+          topicIn.focus();
         });
-        // If user already typed while index was loading, trigger dropdown immediately
         if (topicIn.value.trim().length >= 2 && document.activeElement === topicIn) {
           topicIn.dispatchEvent(new Event('input', { bubbles: true }));
         }
@@ -410,9 +490,10 @@
     if (!el) return;
     if (id === 'notifyModal') {
       ensureAlertAutocomplete();
-      if (prefillTopic) {
+      if (prefillTopic && prefillTopic !== 'Custom Star Request') {
+        addAlertTopic(prefillTopic);
         var topicIn = document.getElementById('not-topic');
-        if (topicIn) topicIn.value = prefillTopic;
+        if (topicIn) topicIn.value = '';
       }
     }
     el.classList.add('open');
@@ -458,10 +539,10 @@
     if (quickTopicBtn) {
       e.preventDefault();
       var qt = quickTopicBtn.getAttribute('data-quick-topic') || '';
+      ensureAlertAutocomplete();
+      addAlertTopic(qt);
       var tIn = document.getElementById('not-topic');
-      var eIn = document.getElementById('not-email');
-      if (tIn) tIn.value = qt;
-      if (eIn) eIn.focus();
+      if (tIn) tIn.value = '';
       return;
     }
 
@@ -531,6 +612,16 @@
   var notifyTopicIn = document.getElementById('not-topic');
   if (notifyTopicIn) {
     notifyTopicIn.addEventListener('focus', ensureAlertAutocomplete, { once: true });
+    notifyTopicIn.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ',') && notifyTopicIn.value.trim()) {
+        // Let autocomplete pick active item if dropdown has one highlighted
+        var activeAc = notifyTopicIn.parentNode && notifyTopicIn.parentNode.querySelector('.ac-item.active');
+        if (e.key === 'Enter' && activeAc) return;
+        e.preventDefault();
+        addAlertTopic(notifyTopicIn.value.replace(/,+$/, ''));
+        notifyTopicIn.value = '';
+      }
+    });
   }
   if (notifyForm) {
     notifyForm.addEventListener('submit', async function (e) {
@@ -538,44 +629,60 @@
       var status = document.getElementById('notStatus');
       var btn = notifyForm.querySelector('button[type="submit"]');
       var topicEl = document.getElementById('not-topic');
-      var rawTopic = topicEl.value.trim();
-      var topic = rawTopic;
-      var corrected = alertAcItems ? resolveBestMatch(rawTopic, alertAcItems) : null;
-      if (corrected && corrected.toLowerCase() !== rawTopic.toLowerCase()) {
-        topic = corrected;
-        topicEl.value = corrected;
+      var rawTyping = topicEl.value.trim();
+      if (rawTyping) {
+        rawTyping.split(',').forEach(function (part) { addAlertTopic(part); });
+        topicEl.value = '';
+      }
+      var topics = selectedAlertTopics.map(function (t) { return t.label; });
+      if (!topics.length) {
+        status.textContent = 'Please add at least one star, team, or city above.';
+        topicEl.focus();
+        return;
       }
       var email = document.getElementById('not-email').value.trim();
       btn.disabled = true;
-      status.textContent = (corrected && corrected.toLowerCase() !== rawTopic.toLowerCase())
-        ? ('✨ Matched "' + corrected + '" · Saving…')
-        : 'Saving…';
-      var handled = false;
-      try {
-        var r = await fetch('/api/subscribe', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ topic: topic, email: email }),
-        });
-        if (r.ok) {
-          var data = await r.json();
-          handled = Boolean(data && data.ok);
-          if (handled && data.matchesCount > 0) {
-            status.textContent = '✅ Saved! Found ' + data.matchesCount + ' live event(s) — check your inbox!';
+      status.textContent = topics.length > 1
+        ? ('Saving ' + topics.length + ' alerts…')
+        : ('Saving alert for "' + topics[0] + '"…');
+
+      var totalMatches = 0;
+      var anyHandled = false;
+      await Promise.all(topics.map(async function (topic) {
+        var handled = false;
+        try {
+          var r = await fetch('/api/subscribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ topic: topic, email: email }),
+          });
+          if (r.ok) {
+            var data = await r.json();
+            handled = Boolean(data && data.ok);
+            if (handled) {
+              anyHandled = true;
+              totalMatches += Number(data.matchesCount || 0);
+            }
           }
+        } catch (err) {}
+        if (!handled) {
+          await sendW3F(
+            '[meetandgreet.events] Notify Me: ' + topic,
+            'Topic: ' + topic + '\nEmail: ' + email
+          );
         }
-      } catch (err) {}
-      if (!handled) {
-        await sendW3F(
-          '[meetandgreet.events] Notify Me: ' + topic,
-          'Topic: ' + topic + '\nEmail: ' + email
-        );
+      }));
+
+      if (anyHandled && totalMatches > 0) {
+        status.textContent = '✅ Saved ' + topics.length + ' alert(s)! Found ' + totalMatches + ' live event(s) — check your inbox!';
+      } else {
+        status.textContent = '✅ Saved ' + topics.length + ' alert(s)! We will email you whenever new matching events drop.';
       }
-      if (!status.textContent || status.textContent === 'Saving…') {
-        status.textContent = '✅ Done! We will email you when matching events are added.';
-      }
+      selectedAlertTopics = [];
+      renderSelectedAlertChips();
+      showMatchHint('', false);
       notifyForm.reset(); btn.disabled = false;
-      setTimeout(function () { status.textContent = ''; closeAllModals(); }, 2200);
+      setTimeout(function () { status.textContent = ''; closeAllModals(); }, 2500);
     });
   }
 

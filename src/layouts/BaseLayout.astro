@@ -190,7 +190,12 @@ const updatedFormatted = new Date(bundle.generatedAt).toLocaleDateString('en-GB'
       </div>
       <a href="/this-week/" class="nav-link" aria-current={currentPath.startsWith('/this-week') ? 'page' : undefined}>This Week</a>
       <a href="/top-10-meet-and-greets/" class="nav-link" aria-current={currentPath.startsWith('/top') ? 'page' : undefined}>Top 10</a>
-      <a href="/stars/" class="nav-link" aria-current={currentPath.startsWith('/star') ? 'page' : undefined}>Stars</a>
+      <a href="/stars/" class="nav-link nav-link-stars" aria-current={currentPath.startsWith('/star') ? 'page' : undefined}>
+        <svg class="nav-star-badge" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" fill="#00e5cc"/>
+        </svg>
+        Stars
+      </a>
       <a href="/cities/" class="nav-link" aria-current={currentPath.startsWith('/cit') ? 'page' : undefined}>Cities</a>
       <a href="/blog/" class="nav-link" aria-current={currentPath.startsWith('/blog') ? 'page' : undefined}>Blog</a>
       <a href="/sources/" class="nav-link" aria-current={currentPath.startsWith('/sources') ? 'page' : undefined}>Organizers</a>
@@ -423,7 +428,7 @@ const updatedFormatted = new Date(bundle.generatedAt).toLocaleDateString('en-GB'
         <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
       </div>
       <p style="font-size:0.83rem;color:var(--dim);margin-bottom:12px;line-height:1.45">
-        Pick a star, team, or city — we'll check our 1,200+ live events right now and email you instantly whenever new official tickets drop.
+        Pick <strong>one or more</strong> stars, teams, or cities — we'll check our 1,200+ live events right now and email you every time new official tickets drop.
       </p>
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px" aria-label="Popular alert topics">
         {['NBA Legends', 'Soccer Legends', 'WWE', 'Lionel Messi', 'John Cena', 'Calvin Harris', 'Free Events'].map((t) => (
@@ -439,8 +444,10 @@ const updatedFormatted = new Date(bundle.generatedAt).toLocaleDateString('en-GB'
       </div>
       <form id="notifyForm">
         <div class="form-group">
-          <label for="not-topic">Who or where do you want to track? *</label>
-          <input id="not-topic" class="field" required placeholder="e.g. Dennis Rodman, New York, Lakers, Taylor Swift" />
+          <label for="not-topic">Who or where do you want to track? * <span style="font-weight:500;text-transform:none;letter-spacing:0;color:var(--dim)">(Add 1 or more)</span></label>
+          <div id="notSelectedChips" class="not-chips" aria-live="polite"></div>
+          <input id="not-topic" class="field" placeholder="Type a star, team, or city (press Enter to add multiple)…" />
+          <div id="notMatchHint" class="not-match-hint" aria-live="polite"></div>
         </div>
         <div class="form-group">
           <label for="not-email">Your email *</label>
@@ -489,6 +496,22 @@ const updatedFormatted = new Date(bundle.generatedAt).toLocaleDateString('en-GB'
   </div>
 
   <style>
+    .nav-link-stars {
+      position: relative;
+    }
+    .nav-star-badge {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 13px;
+      height: 13px;
+      pointer-events: none;
+      filter: drop-shadow(0 0 6px rgba(0, 229, 204, 0.85));
+    }
+    html[data-theme='light'] .nav-star-badge path {
+      fill: #00897b;
+    }
     .xmas-header {
       position: relative;
       overflow: visible;
