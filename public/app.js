@@ -165,7 +165,62 @@
       }
     });
   }
-  window.MngSearch = { matches: fuzzyMatches, attachAutocomplete: attachAutocomplete, norm: normSearch };
+  function resolveBestMatch(raw, items) {
+    var q = normSearch(raw);
+    if (!q || q.length < 3 || !items || !items.length) return null;
+    // Exact match already? Return canonical casing
+    for (var i = 0; i < items.length; i++) {
+      if (normSearch(items[i].label) === q) return items[i].label;
+    }
+    var tokens = q.split(/\s+/).filter(Boolean);
+    var best = null;
+    var bestDist = 99;
+    for (var j = 0; j < items.length; j++) {
+      var lbl = items[j].label;
+      var n = normSearch(lbl);
+      var words = n.split(/[^a-z0-9]+/).filter(Boolean);
+      // Require similar word count for full-name typo auto-correction (avoids turning "NBA" into a random player)
+      if (tokens.length !== words.length) continue;
+      var totalDist = 0;
+      var ok = true;
+      for (var k = 0; k < tokens.length; k++) {
+        var maxD = tokens[k].length >= 6 ? 2 : (tokens[k].length >= 4 ? 1 : 0);
+        var d = editDist(tokens[k], words[k], maxD);
+        if (d > maxD) { ok = false; break; }
+        totalDist += d;
+      }
+      if (ok && totalDist > 0 && totalDist <= 3 && totalDist < bestDist) {
+        bestDist = totalDist;
+        best = lbl;
+      }
+    }
+    return best;
+  }
+
+  var alertAcItems = null;
+  var alertAcLoaded = false;
+  function ensureAlertAutocomplete() {
+    var topicIn = document.getElementById('not-topic');
+    if (!topicIn || alertAcLoaded) return;
+    alertAcLoaded = true;
+    fetch('/search-index.json')
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (items) {
+        if (!Array.isArray(items) || !items.length) return;
+        alertAcItems = items;
+        attachAutocomplete(topicIn, items, function () {
+          var emailIn = document.getElementById('not-email');
+          if (emailIn && !emailIn.value) emailIn.focus();
+        });
+        // If user already typed while index was loading, trigger dropdown immediately
+        if (topicIn.value.trim().length >= 2 && document.activeElement === topicIn) {
+          topicIn.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      })
+      .catch(function () { alertAcLoaded = false; });
+  }
+
+  window.MngSearch = { matches: fuzzyMatches, attachAutocomplete: attachAutocomplete, norm: normSearch, resolveBestMatch: resolveBestMatch };
 
   function getSavedSet() {
     try { return new Set(JSON.parse(localStorage.getItem(SAVED_KEY) || '[]')); }
@@ -353,9 +408,12 @@
   function openModal(id, prefillTopic) {
     var el = document.getElementById(id);
     if (!el) return;
-    if (id === 'notifyModal' && prefillTopic) {
-      var topicIn = document.getElementById('not-topic');
-      if (topicIn) topicIn.value = prefillTopic;
+    if (id === 'notifyModal') {
+      ensureAlertAutocomplete();
+      if (prefillTopic) {
+        var topicIn = document.getElementById('not-topic');
+        if (topicIn) topicIn.value = prefillTopic;
+      }
     }
     el.classList.add('open');
   }
@@ -470,14 +528,28 @@
   }
 
   var notifyForm = document.getElementById('notifyForm');
+  var notifyTopicIn = document.getElementById('not-topic');
+  if (notifyTopicIn) {
+    notifyTopicIn.addEventListener('focus', ensureAlertAutocomplete, { once: true });
+  }
   if (notifyForm) {
     notifyForm.addEventListener('submit', async function (e) {
       e.preventDefault();
       var status = document.getElementById('notStatus');
       var btn = notifyForm.querySelector('button[type="submit"]');
-      var topic = document.getElementById('not-topic').value.trim();
+      var topicEl = document.getElementById('not-topic');
+      var rawTopic = topicEl.value.trim();
+      var topic = rawTopic;
+      var corrected = alertAcItems ? resolveBestMatch(rawTopic, alertAcItems) : null;
+      if (corrected && corrected.toLowerCase() !== rawTopic.toLowerCase()) {
+        topic = corrected;
+        topicEl.value = corrected;
+      }
       var email = document.getElementById('not-email').value.trim();
-      btn.disabled = true; status.textContent = 'Saving…';
+      btn.disabled = true;
+      status.textContent = (corrected && corrected.toLowerCase() !== rawTopic.toLowerCase())
+        ? ('✨ Matched "' + corrected + '" · Saving…')
+        : 'Saving…';
       var handled = false;
       try {
         var r = await fetch('/api/subscribe', {

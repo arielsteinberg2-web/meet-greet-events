@@ -1151,7 +1151,7 @@ html[data-theme='light'] .emj {
   top: calc(100% + 5px);
   left: 0;
   right: 0;
-  z-index: 450;
+  z-index: 1200;
   background: var(--surface);
   border: 1px solid rgba(0, 229, 204, 0.35);
   border-radius: 10px;
@@ -1160,6 +1160,8 @@ html[data-theme='light'] .emj {
   max-height: 290px;
   overflow-y: auto;
 }
+#notifyModal .modal-box { overflow: visible; }
+#notifyModal .ac-dropdown { max-height: 210px; }
 .ac-item {
   display: flex;
   align-items: center;
