@@ -21,6 +21,8 @@ import crypto from 'crypto';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_FILE = join(__dirname, '../data/live-events.json');
+const SEEDS_FILE = join(__dirname, '../data/seeds.json');
+const FAME_FILE = join(__dirname, '../data/star-fame.json');
 const POSTED_FILE = join(__dirname, '../data/posted-x.json');
 const OAUTH_STATE_FILE = join(__dirname, '../data/x-oauth-state.enc');
 
@@ -275,22 +277,28 @@ async function main() {
   }
 
   const raw = JSON.parse(readFileSync(DATA_FILE, 'utf8'));
-  const events = Array.isArray(raw.events) ? raw.events : [];
-  const posted = existsSync(POSTED_FILE) ? JSON.parse(readFileSync(POSTED_FILE, 'utf8')) : { ids: [] };
+  const seedsRaw = existsSync(SEEDS_FILE) ? JSON.parse(readFileSync(SEEDS_FILE, 'utf8')) : { events: [] };
+  const fameScores = existsSync(FAME_FILE) ? (JSON.parse(readFileSync(FAME_FILE, 'utf8')).scores || {}) : {};
+  const events = [...(Array.isArray(raw.events) ? raw.events : []), ...(Array.isArray(seedsRaw.events) ? seedsRaw.events : [])];
+  const posted = existsSync(POSTED_FILE) ? JSON.parse(readFileSync(POSTED_FILE, 'utf8')) : { ids: [], players: [] };
   const postedSet = new Set(posted.ids || []);
+  const recentPlayers = new Set((posted.players || []).slice(-35));
 
   const today = new Date().toISOString().slice(0, 10);
-  const in60Days = new Date(Date.now() + 60 * 86400000).toISOString().slice(0, 10);
+  const in120Days = new Date(Date.now() + 120 * 86400000).toISOString().slice(0, 10);
 
   const candidates = events
-    .filter((ev) => ev.date && ev.date >= today && ev.date <= in60Days)
+    .filter((ev) => ev.date && ev.date >= today && ev.date <= in120Days)
     .filter((ev) => ev.link && !ev.linkBroken && !postedSet.has(ev.id || ev.link))
+    .filter((ev) => !recentPlayers.has(slugify(ev.player)))
     .map((ev) => {
-      let score = SPORT_PRIORITY[ev.sport] || 10;
+      const pSlug = slugify(ev.player);
+      const fame = Number(fameScores[pSlug] || 0);
+      let score = Math.round(fame / 250) + (SPORT_PRIORITY[ev.sport] || 10);
       if (ev.img) score += 15;
       if (ev.price) score += 5;
       if (/USA|NY|CA|IL|TX|FL|AZ|NV|PA|MA|UK|London|Manchester/i.test(ev.city || '')) score += 12;
-      if (ev.date <= new Date(Date.now() + 21 * 86400000).toISOString().slice(0, 10)) score += 10;
+      if (ev.date <= new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10)) score += 10;
       return { ev, score };
     })
     .sort((a, b) => b.score - a.score || (a.ev.date || '').localeCompare(b.ev.date || ''));
@@ -374,6 +382,7 @@ async function main() {
         }
       }
       postedSet.add(ev.id || ev.link);
+      recentPlayers.add(slugify(ev.player));
       sent++;
     }
   }
@@ -381,7 +390,11 @@ async function main() {
   if (sent > 0) {
     writeFileSync(
       POSTED_FILE,
-      JSON.stringify({ updatedAt: new Date().toISOString(), ids: [...postedSet].slice(-500) }, null, 2) + '\n'
+      JSON.stringify({
+        updatedAt: new Date().toISOString(),
+        ids: [...postedSet].slice(-500),
+        players: [...recentPlayers].slice(-100),
+      }, null, 2) + '\n'
     );
   }
 }
