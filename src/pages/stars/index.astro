@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { COIN_SVGS, SPORT_CLS } from '../../components/SportIcons';
+import { CATEGORIES, CATEGORY_BY_KEY } from '../../lib/categories';
 import { getEventsBundle } from '../../lib/events';
 import { getStarProfiles } from '../../lib/stars';
 
@@ -8,7 +9,14 @@ const bundle = getEventsBundle();
 const stars = getStarProfiles().filter((s) => s.events.length > 0);
 const canonicalUrl = 'https://meetandgreet.events/stars/';
 
-const TURQUOISE_STAR_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="#00e5cc" aria-hidden="true" style="flex-shrink:0;filter:drop-shadow(0 0 6px rgba(0,229,204,0.65))"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>`;
+const countBySport: Record<string, number> = {};
+for (const s of stars) {
+  countBySport[s.sport] = (countBySport[s.sport] || 0) + 1;
+}
+
+function starSvg(color: string, size = 16) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}" aria-hidden="true" style="flex-shrink:0;filter:drop-shadow(0 0 6px ${color}88)"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>`;
+}
 ---
 
 <BaseLayout
@@ -23,15 +31,15 @@ const TURQUOISE_STAR_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill
       <span aria-current="page">Athletes &amp; Celebrities</span>
     </nav>
 
-    <section class="hero" style="padding-top:14px">
+    <section class="hero" style="padding-top:14px;padding-bottom:14px">
       <h1 style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <span set:html={TURQUOISE_STAR_SVG.replace('width="16" height="16"', 'width="28" height="28"')} />
+        <span set:html={starSvg('#00e5cc', 28)} />
         <span>Athletes &amp; Celebrities <span class="accent">Meet &amp; Greet Tracker</span></span>
       </h1>
       <p class="hero-desc">
         {stars.length} athletes, musicians, WWE superstars, and celebrities with confirmed upcoming meet &amp; greet dates — ranked by global popularity.
       </p>
-      <div style="margin-top:14px;max-width:420px">
+      <div style="margin-top:14px;max-width:440px">
         <input
           id="starsSearch"
           type="search"
@@ -42,14 +50,56 @@ const TURQUOISE_STAR_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill
       </div>
     </section>
 
+    <!-- SAME 3D GLOWING SPORT COIN CATEGORY FILTER BAR AS HOMEPAGE -->
+    <div class="stats" id="starsFilterBar" role="group" aria-label="Filter stars by category" style="margin-bottom:18px">
+      <button type="button" class="stat filterable active-all" data-star-cat="all" data-active-cls="active-all">
+        <span class="stat-coin"><span class="ci" set:html={COIN_SVGS.calendar} /></span>
+        <div>
+          <div class="stat-n">{stars.length}</div>
+          <div class="stat-l">All Stars</div>
+        </div>
+      </button>
+
+      {CATEGORIES.map((cat) => {
+        const cnt = countBySport[cat.key] || 0;
+        if (cnt === 0) return null;
+        const cls = SPORT_CLS[cat.key];
+        return (
+          <button
+            type="button"
+            class="stat filterable"
+            data-star-cat={cat.key}
+            data-active-cls={`active-${cls}`}
+            title={`Filter ${cat.label} stars`}
+          >
+            <span class="stat-coin">
+              <span class="ci" set:html={COIN_SVGS[cat.key]} />
+            </span>
+            <div>
+              <div class="stat-n">{cnt}</div>
+              <div class="stat-l">{cat.label}</div>
+            </div>
+          </button>
+        );
+      })}
+    </div>
+
+    <div class="results-meta" style="margin-bottom:14px">
+      <div>Showing <strong id="starsVisibleCount">{stars.length}</strong> stars with live events</div>
+      <button type="button" class="reset-btn" id="starsReset" style="display:none">Clear filters</button>
+    </div>
+
     <div class="grid" id="starsGrid" style="margin-bottom:48px">
       {stars.map((s) => {
         const cls = SPORT_CLS[s.sport] || 'oth';
+        const cat = CATEGORY_BY_KEY[s.sport];
+        const catColor = cat?.color || '#00e5cc';
         const sportSvg = COIN_SVGS[s.sport] || COIN_SVGS.other;
         return (
           <a
             href={`/star/${s.slug}/`}
             class={`card ${cls} star-hub-card`}
+            data-star-sport={s.sport}
             data-star-search={`${s.name} ${s.categoryLabel}`.toLowerCase()}
             style="text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:12px;padding:16px"
           >
@@ -83,7 +133,7 @@ const TURQUOISE_STAR_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill
 
               <div style="flex:1;min-width:0">
                 <div class="pname" style="display:flex;align-items:center;gap:6px">
-                  <span set:html={TURQUOISE_STAR_SVG} />
+                  <span set:html={starSvg(catColor, 16)} />
                   <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{s.name}</span>
                 </div>
                 <div class="badge-row" style="margin-top:7px;align-items:center;gap:7px">
@@ -107,15 +157,67 @@ const TURQUOISE_STAR_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill
     (function () {
       const input = document.getElementById('starsSearch');
       const grid = document.getElementById('starsGrid');
-      if (!input || !grid) return;
+      const bar = document.getElementById('starsFilterBar');
+      const countEl = document.getElementById('starsVisibleCount');
+      const resetBtn = document.getElementById('starsReset');
+      if (!grid || !bar) return;
+
       const cards = Array.from(grid.querySelectorAll('.star-hub-card'));
-      input.addEventListener('input', () => {
-        const q = input.value.trim().toLowerCase();
+      const chips = Array.from(bar.querySelectorAll('[data-star-cat]'));
+      let activeCat = 'all';
+
+      function applyFilters() {
+        const q = (input ? input.value : '').trim();
+        let visible = 0;
         for (const c of cards) {
+          const sp = c.getAttribute('data-star-sport') || '';
           const hay = c.getAttribute('data-star-search') || '';
-          c.style.display = !q || hay.includes(q) ? '' : 'none';
+          const matchCat = activeCat === 'all' || sp === activeCat;
+          const matchQ = !q || (window.MngSearch ? window.MngSearch.matches(hay, q) : hay.includes(q.toLowerCase()));
+          const show = matchCat && matchQ;
+          c.style.display = show ? '' : 'none';
+          if (show) visible++;
+        }
+        if (countEl) countEl.textContent = String(visible);
+        if (resetBtn) resetBtn.style.display = (activeCat !== 'all' || q) ? '' : 'none';
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        if (input && window.MngSearch) {
+          const items = cards.map((c) => ({
+            label: (c.querySelector('.pname span:last-child')?.textContent || '').trim(),
+            sub: (c.querySelector('.badge span:last-child')?.textContent || '').trim(),
+          })).filter((x) => x.label);
+          window.MngSearch.attachAutocomplete(input, items, applyFilters);
         }
       });
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const cat = chip.getAttribute('data-star-cat') || 'all';
+          activeCat = (activeCat === cat && cat !== 'all') ? 'all' : cat;
+          chips.forEach((b) => {
+            const cls = b.getAttribute('data-active-cls') || 'active-all';
+            b.classList.remove(cls);
+            if ((b.getAttribute('data-star-cat') || 'all') === activeCat) b.classList.add(cls);
+          });
+          applyFilters();
+        });
+      });
+
+      if (input) input.addEventListener('input', applyFilters);
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          activeCat = 'all';
+          if (input) input.value = '';
+          chips.forEach((b) => {
+            const cls = b.getAttribute('data-active-cls') || 'active-all';
+            b.classList.remove(cls);
+            if (b.getAttribute('data-star-cat') === 'all') b.classList.add(cls);
+          });
+          applyFilters();
+        });
+      }
     })();
   </script>
 </BaseLayout>

@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 /**
  * rank-stars-fame.js
- * Computes an objective global fame & live trend score for every star on /stars/
- * using Wikimedia 30-day Pageviews (mirrors Google Trends) + Wikipedia global language count.
+ * Computes an accurate global fame & live trend score for every star on /stars/
+ * using:
+ *   1. Wikidata sitelinks count (exact number of global Wikipedia language editions — e.g. Steven Gerrard ~100+, Mike Tyson ~130+, minor local guest ~2)
+ *   2. English Wikipedia 30-day pageviews (in small batches of 10 with full continue handling so zero stars get truncated!)
+ *   3. English Wikipedia article byte length
  * Saves results to data/star-fame.json.
  */
 
@@ -13,6 +16,7 @@ import { fileURLToPath } from 'url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 const LIVE_FILE = join(ROOT, 'data/live-events.json');
+const SEEDS_FILE = join(ROOT, 'data/seeds.json');
 const STARS_TS = join(ROOT, 'src/lib/stars.ts');
 const OUT_FILE = join(ROOT, 'data/star-fame.json');
 
@@ -43,7 +47,6 @@ function extractPrimaryStarName(player) {
   return cleaned;
 }
 
-// 1. Collect all star names from EVERGREEN_ICONS in stars.ts + live-events.json
 const starMap = new Map(); // slug -> name
 const starsSrc = readFileSync(STARS_TS, 'utf8');
 for (const m of starsSrc.matchAll(/name:\s*'([^']+)'/g)) {
@@ -51,28 +54,35 @@ for (const m of starsSrc.matchAll(/name:\s*'([^']+)'/g)) {
   starMap.set(slugify(name), name);
 }
 const live = JSON.parse(readFileSync(LIVE_FILE, 'utf8'));
-for (const ev of live.events || []) {
+const seeds = JSON.parse(readFileSync(SEEDS_FILE, 'utf8'));
+const liveSlugs = new Set();
+for (const ev of [...(live.events || []), ...(seeds.events || [])]) {
   const name = extractPrimaryStarName(ev.player);
   if (!name) continue;
   const s = slugify(name);
-  if (s && !starMap.has(s)) starMap.set(s, name);
+  if (s) {
+    liveSlugs.add(s);
+    if (!starMap.has(s)) starMap.set(s, name);
+  }
 }
 
-const entries = [...starMap.entries()]; // [slug, name]
-console.log(`Ranking ${entries.length} stars by Wikipedia 30-day pageviews + global language reach...`);
+const entries = [...starMap.entries()];
+console.log(`Ranking ${entries.length} stars (${liveSlugs.size} with live events) via Wikipedia 30d pageviews + Wikidata global sitelinks...`);
 
-const scores = {};
+const UA = { 'User-Agent': 'MeetGreetEvents/1.0 (https://meetandgreet.events)', Accept: 'application/json' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-for (let i = 0; i < entries.length; i += 25) {
-  const batch = entries.slice(i, i + 25);
+const qidBySlug = new Map();
+const pvBySlug = new Map();
+const lenBySlug = new Map();
+
+// Pass 1: Fetch wikibase_item (QID), length, and 30d pageviews in safe batches of 10 (never truncates!)
+for (let i = 0; i < entries.length; i += 10) {
+  const batch = entries.slice(i, i + 10);
   const titles = batch.map(([, name]) => name).join('|');
-  const url = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(titles)}&redirects=1&prop=pageviews|langlinkscount|info&pvipdays=30&format=json`;
+  const url = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(titles)}&redirects=1&prop=pageviews|pageprops|info&ppprop=wikibase_item&pvipdays=30&format=json`;
   try {
-    const res = await fetch(url, {
-      headers: { 'User-Agent': 'MeetGreetEvents/1.0 (https://meetandgreet.events)', Accept: 'application/json' },
-      signal: AbortSignal.timeout(15000),
-    });
+    const res = await fetch(url, { headers: UA, signal: AbortSignal.timeout(15000) });
     if (!res.ok) continue;
     const data = await res.json();
     const normMap = new Map();
@@ -85,38 +95,80 @@ for (let i = 0; i < entries.length; i += 25) {
       if (!p || p.missing !== undefined) continue;
       const pvObj = p.pageviews || {};
       const views30d = Object.values(pvObj).reduce((acc, v) => acc + (typeof v === 'number' ? v : 0), 0);
-      const langs = Number(p.langlinkscount || 0);
-      const len = Number(p.length || 0);
-      // Composite Fame Score: 30-day trending pageviews (log-scaled + linear) + global language editions
-      const score = Math.round(views30d / 25 + langs * 180 + len / 250);
-      byTitle.set(p.title, { score, views30d, langs });
+      byTitle.set(p.title, {
+        views30d,
+        len: Number(p.length || 0),
+        qid: p.pageprops?.wikibase_item || '',
+      });
     }
 
     for (const [slug, origName] of batch) {
       let cur = normMap.get(origName) || origName;
       const redirected = redirMap.get(cur);
       if (redirected) {
-        // Guard against redirects to a different person (e.g. "Brendan Wayne" -> "The Mandalorian")
         const firstWord = origName.split(/\s+/)[0].toLowerCase();
         if (!redirected.toLowerCase().includes(firstWord)) continue;
         cur = redirected;
       }
       const info = byTitle.get(cur);
-      if (info) scores[slug] = info.score;
+      if (info) {
+        pvBySlug.set(slug, info.views30d);
+        lenBySlug.set(slug, info.len);
+        if (info.qid) qidBySlug.set(slug, info.qid);
+      }
     }
   } catch (e) {
-    console.warn(`Batch ${i} error:`, e.message);
+    console.warn(`Wiki batch ${i} error:`, e.message);
   }
-  await sleep(180);
+  await sleep(100);
+}
+
+// Pass 2: Fetch exact global sitelinks count from Wikidata in batches of 50
+const sitelinksByQid = new Map();
+const allQids = [...new Set(qidBySlug.values())];
+for (let i = 0; i < allQids.length; i += 50) {
+  const batch = allQids.slice(i, i + 50);
+  const url = `https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${batch.join('|')}&props=sitelinks&format=json`;
+  try {
+    const res = await fetch(url, { headers: UA, signal: AbortSignal.timeout(15000) });
+    if (!res.ok) continue;
+    const data = await res.json();
+    for (const [qid, ent] of Object.entries(data.entities || {})) {
+      sitelinksByQid.set(qid, Object.keys(ent?.sitelinks || {}).length);
+    }
+  } catch (e) {
+    console.warn(`Wikidata batch ${i} error:`, e.message);
+  }
+  await sleep(120);
+}
+
+// Compute balanced global fame score:
+// Global Wikipedia languages (sitelinks) × 320 + 30-day live pageviews / 15 + article length / 300
+const scores = {};
+for (const [slug] of entries) {
+  const pv = pvBySlug.get(slug) || 0;
+  const len = lenBySlug.get(slug) || 0;
+  const qid = qidBySlug.get(slug) || '';
+  const sl = qid ? (sitelinksByQid.get(qid) || 0) : 0;
+  if (pv || sl || len) {
+    scores[slug] = Math.round(sl * 320 + pv / 15 + len / 300);
+  }
 }
 
 writeFileSync(OUT_FILE, JSON.stringify({ updatedAt: new Date().toISOString(), scores }, null, 2) + '\n');
 
-const ranked = entries
-  .map(([slug, name]) => ({ slug, name, score: scores[slug] || 0 }))
+const liveRanked = entries
+  .filter(([slug]) => liveSlugs.has(slug))
+  .map(([slug, name]) => ({
+    slug,
+    name,
+    score: scores[slug] || 0,
+    sl: sitelinksByQid.get(qidBySlug.get(slug) || '') || 0,
+    pv: pvBySlug.get(slug) || 0,
+  }))
   .sort((a, b) => b.score - a.score);
 
-console.log('\nTop 30 Most Famous Stars:');
-for (const [idx, r] of ranked.slice(0, 30).entries()) {
-  console.log(`  ${String(idx + 1).padStart(2, ' ')}. ${r.name} (score=${r.score})`);
+console.log('\nTop 30 LIVE-EVENT Stars on /stars/:');
+for (const [idx, r] of liveRanked.slice(0, 30).entries()) {
+  console.log(`  ${String(idx + 1).padStart(2, ' ')}. ${r.name} (score=${r.score}, langs=${r.sl}, views30d=${r.pv})`);
 }

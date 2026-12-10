@@ -1,17 +1,33 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { COIN_SVGS, SPORT_CLS } from '../../components/SportIcons';
+import { CATEGORIES } from '../../lib/categories';
 import { getEventsBundle } from '../../lib/events';
+import cityPhotosData from '../../../data/city-photos.json';
 
 const bundle = getEventsBundle();
 const canonicalUrl = 'https://meetandgreet.events/cities/';
+const CITY_PHOTOS: Record<string, string> = (cityPhotosData as { photos?: Record<string, string> })?.photos || {};
 
-// Group cities by region
+// Group cities by region + compute per-country and per-sport counts
 const byRegion = new Map<string, typeof bundle.cities>();
+const countryCounts = new Map<string, number>();
+const citiesBySport: Record<string, number> = {};
+
 for (const c of bundle.cities) {
   const arr = byRegion.get(c.region) || [];
   arr.push(c);
   byRegion.set(c.region, arr);
+  if (c.country) countryCounts.set(c.country, (countryCounts.get(c.country) || 0) + 1);
+  const sportsInCity = new Set(c.events.map((e) => e.sport));
+  for (const sp of sportsInCity) {
+    citiesBySport[sp] = (citiesBySport[sp] || 0) + 1;
+  }
 }
+
+const countries = [...countryCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
+const PIN_FALLBACK_SVG = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00e5cc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2" fill="#00e5cc"/></svg>`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -35,30 +51,221 @@ const jsonLd = {
       <span aria-current="page">Cities</span>
     </nav>
 
-    <section class="hero" style="padding-top:16px">
+    <section class="hero" style="padding-top:16px;padding-bottom:14px">
       <h1>Meet &amp; Greet Events <span class="accent">by City</span></h1>
       <p class="hero-desc">
-        {bundle.events.length} verified upcoming signings and fan appearances across {bundle.cities.length} active cities.
+        {bundle.events.length} verified upcoming signings and fan appearances across {bundle.cities.length} active cities worldwide.
       </p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;max-width:680px">
+        <select
+          id="citiesCountry"
+          aria-label="Filter by country"
+          style="padding:10px 14px;border-radius:10px;border:1px solid rgba(0,229,204,0.28);background:var(--card);color:inherit;font-size:0.9rem;min-width:200px;cursor:pointer"
+        >
+          <option value="">All Countries ({countries.length})</option>
+          {countries.map(([country, cnt]) => (
+            <option value={country.toLowerCase()}>{country} ({cnt})</option>
+          ))}
+        </select>
+
+        <input
+          id="citiesSearch"
+          type="search"
+          placeholder="Search city or country…"
+          aria-label="Search cities"
+          style="flex:1;min-width:220px;padding:10px 14px;border-radius:10px;border:1px solid rgba(0,229,204,0.28);background:rgba(255,255,255,0.04);color:inherit;font-size:0.9rem"
+        />
+      </div>
     </section>
 
+    <!-- SAME 3D GLOWING SPORT COIN CATEGORY FILTER BAR AS HOMEPAGE -->
+    <div class="stats" id="citiesFilterBar" role="group" aria-label="Filter cities by event category" style="margin-bottom:18px">
+      <button type="button" class="stat filterable active-all" data-city-cat="all" data-active-cls="active-all">
+        <span class="stat-coin"><span class="ci" set:html={COIN_SVGS.calendar} /></span>
+        <div>
+          <div class="stat-n">{bundle.cities.length}</div>
+          <div class="stat-l">All Cities</div>
+        </div>
+      </button>
+
+      {CATEGORIES.map((cat) => {
+        const cnt = citiesBySport[cat.key] || 0;
+        if (cnt === 0) return null;
+        const cls = SPORT_CLS[cat.key];
+        return (
+          <button
+            type="button"
+            class="stat filterable"
+            data-city-cat={cat.key}
+            data-active-cls={`active-${cls}`}
+            title={`Show cities with ${cat.label} events`}
+          >
+            <span class="stat-coin">
+              <span class="ci" set:html={COIN_SVGS[cat.key]} />
+            </span>
+            <div>
+              <div class="stat-n">{cnt}</div>
+              <div class="stat-l">{cat.label}</div>
+            </div>
+          </button>
+        );
+      })}
+    </div>
+
+    <div class="results-meta" style="margin-bottom:10px">
+      <div>Showing <strong id="citiesVisibleCount">{bundle.cities.length}</strong> active cities</div>
+      <button type="button" class="reset-btn" id="citiesReset" style="display:none">Clear filters</button>
+    </div>
+
     {[...byRegion.entries()].map(([region, cities]) => (
-      <section class="section-block" style="margin-top:20px">
+      <section class="section-block city-region-section" style="margin-top:20px">
         <div class="section-head">
           <h2>{region}</h2>
         </div>
-        <div class="hub-grid">
-          {cities.map((c) => (
-            <a href={`/city/${c.slug}/`} class="hub-card">
-              <div class="hub-card-top">
-                <span class="hub-title">{c.name}</span>
-                <span class="hub-count">{c.events.length}</span>
-              </div>
-              <span class="hub-sub">{c.country}</span>
-            </a>
-          ))}
+        <div class="hub-grid" style="grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:12px">
+          {cities.map((c) => {
+            const photo = CITY_PHOTOS[c.slug];
+            const sportCounts = Object.create(null);
+            for (const ev of c.events) sportCounts[ev.sport] = (sportCounts[ev.sport] || 0) + 1;
+            const sportsList = Object.keys(sportCounts).join(',');
+            return (
+              <a
+                href={`/city/${c.slug}/`}
+                class="hub-card city-hub-card"
+                data-city-country={(c.country || '').toLowerCase()}
+                data-city-sports={sportsList}
+                data-city-counts={JSON.stringify(sportCounts)}
+                data-city-total={c.events.length}
+                data-city-search={`${c.name} ${c.country}`.toLowerCase()}
+                style="flex-direction:row;align-items:center;gap:12px;padding:10px 12px"
+              >
+                <div style="width:54px;height:54px;border-radius:10px;overflow:hidden;flex-shrink:0;background:rgba(0,229,204,0.08);border:1px solid rgba(0,229,204,0.25);display:flex;align-items:center;justify-content:center;position:relative">
+                  {photo ? (
+                    <img
+                      src={photo}
+                      alt={c.name}
+                      width="54"
+                      height="54"
+                      loading="lazy"
+                      decoding="async"
+                      referrerpolicy="no-referrer"
+                      style="width:100%;height:100%;object-fit:cover;display:block"
+                      onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+                    />
+                  ) : null}
+                  <span style={`display:${photo ? 'none' : 'flex'};align-items:center;justify-content:center;width:100%;height:100%`} set:html={PIN_FALLBACK_SVG} />
+                </div>
+
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+                  <div class="hub-card-top" style="gap:6px">
+                    <span class="hub-title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{c.name}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                    <span class="hub-sub">{c.country}</span>
+                    <span
+                      class="city-ev-badge"
+                      style="font-size:0.72rem;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(0,229,204,0.14);color:#00e5cc;border:1px solid rgba(0,229,204,0.38);white-space:nowrap"
+                    >
+                      {c.events.length} {c.events.length === 1 ? 'Event' : 'Events'}
+                    </span>
+                  </div>
+                </div>
+              </a>
+            );
+          })}
         </div>
       </section>
     ))}
   </div>
+
+  <script is:inline>
+    (function () {
+      const countrySel = document.getElementById('citiesCountry');
+      const searchInput = document.getElementById('citiesSearch');
+      const bar = document.getElementById('citiesFilterBar');
+      const countEl = document.getElementById('citiesVisibleCount');
+      const resetBtn = document.getElementById('citiesReset');
+      const sections = Array.from(document.querySelectorAll('.city-region-section'));
+      const cards = Array.from(document.querySelectorAll('.city-hub-card'));
+      const chips = bar ? Array.from(bar.querySelectorAll('[data-city-cat]')) : [];
+      let activeCat = 'all';
+
+      function applyFilters() {
+        const country = (countrySel ? countrySel.value : '').trim().toLowerCase();
+        const q = (searchInput ? searchInput.value : '').trim();
+        let visibleTotal = 0;
+
+        for (const c of cards) {
+          const cCountry = c.getAttribute('data-city-country') || '';
+          const cSports = (c.getAttribute('data-city-sports') || '').split(',');
+          const cSearch = c.getAttribute('data-city-search') || '';
+          const matchCountry = !country || cCountry === country;
+          const matchCat = activeCat === 'all' || cSports.includes(activeCat);
+          const matchQ = !q || (window.MngSearch ? window.MngSearch.matches(cSearch, q) : cSearch.includes(q.toLowerCase()));
+          const show = matchCountry && matchCat && matchQ;
+          c.style.display = show ? '' : 'none';
+
+          if (show) {
+            visibleTotal++;
+            const badge = c.querySelector('.city-ev-badge');
+            if (badge) {
+              let n = Number(c.getAttribute('data-city-total') || '0');
+              if (activeCat !== 'all') {
+                try { n = JSON.parse(c.getAttribute('data-city-counts') || '{}')[activeCat] || 0; } catch {}
+              }
+              badge.textContent = n + (n === 1 ? ' Event' : ' Events');
+            }
+          }
+        }
+
+        for (const sec of sections) {
+          const anyVisible = Array.from(sec.querySelectorAll('.city-hub-card')).some((el) => el.style.display !== 'none');
+          sec.style.display = anyVisible ? '' : 'none';
+        }
+
+        if (countEl) countEl.textContent = String(visibleTotal);
+        if (resetBtn) resetBtn.style.display = (activeCat !== 'all' || country || q) ? '' : 'none';
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        if (searchInput && window.MngSearch) {
+          const items = cards.map((c) => ({
+            label: (c.querySelector('.hub-title')?.textContent || '').trim(),
+            sub: (c.querySelector('.hub-sub')?.textContent || '').trim(),
+          })).filter((x) => x.label);
+          window.MngSearch.attachAutocomplete(searchInput, items, applyFilters);
+        }
+      });
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const cat = chip.getAttribute('data-city-cat') || 'all';
+          activeCat = (activeCat === cat && cat !== 'all') ? 'all' : cat;
+          chips.forEach((b) => {
+            const cls = b.getAttribute('data-active-cls') || 'active-all';
+            b.classList.remove(cls);
+            if ((b.getAttribute('data-city-cat') || 'all') === activeCat) b.classList.add(cls);
+          });
+          applyFilters();
+        });
+      });
+
+      if (countrySel) countrySel.addEventListener('change', applyFilters);
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          activeCat = 'all';
+          if (countrySel) countrySel.value = '';
+          if (searchInput) searchInput.value = '';
+          chips.forEach((b) => {
+            const cls = b.getAttribute('data-active-cls') || 'active-all';
+            b.classList.remove(cls);
+            if (b.getAttribute('data-city-cat') === 'all') b.classList.add(cls);
+          });
+          applyFilters();
+        });
+      }
+    })();
+  </script>
 </BaseLayout>

@@ -6,6 +6,167 @@
   var THEME_KEY = 'mng_theme';
   var VIEW_KEY = 'mng_view';
 
+  // ── SMART FUZZY SEARCH + AUTOCOMPLETE (Typo-tolerant across entire site) ──
+  function normSearch(s) {
+    return String(s || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/ø/gi, 'o')
+      .toLowerCase();
+  }
+  function editDist(a, b, maxD) {
+    var la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > maxD) return maxD + 1;
+    if (a === b) return 0;
+    var prev = new Array(lb + 1);
+    var cur = new Array(lb + 1);
+    for (var j = 0; j <= lb; j++) prev[j] = j;
+    for (var i = 1; i <= la; i++) {
+      cur[0] = i;
+      var rowMin = i;
+      for (var k = 1; k <= lb; k++) {
+        var cost = a.charCodeAt(i - 1) === b.charCodeAt(k - 1) ? 0 : 1;
+        var v = Math.min(prev[k] + 1, cur[k - 1] + 1, prev[k - 1] + cost);
+        if (i > 1 && k > 1 && a.charCodeAt(i - 1) === b.charCodeAt(k - 2) && a.charCodeAt(i - 2) === b.charCodeAt(k - 1)) {
+          v = Math.min(v, prev[k - 1]);
+        }
+        cur[k] = v;
+        if (v < rowMin) rowMin = v;
+      }
+      if (rowMin > maxD) return maxD + 1;
+      var tmp = prev; prev = cur; cur = tmp;
+    }
+    return prev[lb];
+  }
+  function fuzzyTokenMatch(hayNorm, hayWords, tok) {
+    if (hayNorm.indexOf(tok) !== -1) return 1;
+    if (tok.length < 3) return 0;
+    var maxD = tok.length >= 7 ? 2 : 1;
+    for (var i = 0; i < hayWords.length; i++) {
+      var w = hayWords[i];
+      if (w.length < 3) continue;
+      if (editDist(tok, w, maxD) <= maxD) return 2;
+      if (w.length > tok.length && editDist(tok, w.slice(0, tok.length), 1) <= 1) return 2;
+    }
+    return 0;
+  }
+  function fuzzyMatches(haystack, query) {
+    var q = normSearch(query).trim();
+    if (!q) return true;
+    var hayNorm = normSearch(haystack);
+    if (hayNorm.indexOf(q) !== -1) return true;
+    var tokens = q.split(/\s+/).filter(Boolean);
+    var hayWords = hayNorm.split(/[^a-z0-9]+/).filter(Boolean);
+    for (var i = 0; i < tokens.length; i++) {
+      if (!fuzzyTokenMatch(hayNorm, hayWords, tokens[i])) return false;
+    }
+    return true;
+  }
+  function attachAutocomplete(inputEl, items, onPick) {
+    if (!inputEl || !items || !items.length) return;
+    var parent = inputEl.parentNode;
+    if (parent && getComputedStyle(parent).position === 'static') parent.classList.add('ac-wrap');
+    inputEl.setAttribute('autocomplete', 'off');
+
+    var box = document.createElement('div');
+    box.className = 'ac-dropdown';
+    box.style.display = 'none';
+    parent.appendChild(box);
+
+    var prepped = items.map(function (it) {
+      var n = normSearch(it.label);
+      return { label: it.label, sub: it.sub || '', norm: n, words: n.split(/[^a-z0-9]+/).filter(Boolean) };
+    });
+    var activeIdx = -1;
+    var currentMatches = [];
+
+    function close() { box.style.display = 'none'; activeIdx = -1; }
+    function pick(label) {
+      inputEl.value = label;
+      close();
+      if (onPick) onPick(label);
+      else inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    function render() {
+      var raw = inputEl.value.trim();
+      var q = normSearch(raw);
+      if (q.length < 2) { close(); return; }
+      var tokens = q.split(/\s+/).filter(Boolean);
+      var scored = [];
+      for (var i = 0; i < prepped.length; i++) {
+        var it = prepped[i];
+        var score = 0;
+        var isFuzzy = false;
+        if (it.norm.indexOf(q) === 0) score = 100;
+        else if (it.norm.indexOf(q) !== -1) score = 80;
+        else {
+          var allOk = true;
+          for (var t = 0; t < tokens.length; t++) {
+            var m = fuzzyTokenMatch(it.norm, it.words, tokens[t]);
+            if (!m) { allOk = false; break; }
+            if (m === 2) isFuzzy = true;
+          }
+          if (allOk) score = isFuzzy ? 50 : 70;
+        }
+        if (score > 0) scored.push({ label: it.label, sub: it.sub, score: score, isFuzzy: isFuzzy });
+      }
+      scored.sort(function (a, b) { return b.score - a.score || a.label.length - b.label.length; });
+      currentMatches = scored.slice(0, 7);
+      if (!currentMatches.length || (currentMatches.length === 1 && normSearch(currentMatches[0].label) === q)) {
+        close();
+        return;
+      }
+      box.innerHTML = '';
+      currentMatches.forEach(function (m) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ac-item';
+        var left = document.createElement('span');
+        left.textContent = m.label;
+        if (m.isFuzzy) {
+          var tag = document.createElement('span');
+          tag.className = 'ac-item-fuzzy';
+          tag.textContent = 'auto-match';
+          left.appendChild(tag);
+        }
+        btn.appendChild(left);
+        if (m.sub) {
+          var right = document.createElement('span');
+          right.className = 'ac-item-sub';
+          right.textContent = m.sub;
+          btn.appendChild(right);
+        }
+        btn.addEventListener('mousedown', function (e) { e.preventDefault(); pick(m.label); });
+        box.appendChild(btn);
+      });
+      activeIdx = -1;
+      box.style.display = 'block';
+    }
+
+    inputEl.addEventListener('input', render);
+    inputEl.addEventListener('focus', render);
+    inputEl.addEventListener('blur', function () { setTimeout(close, 160); });
+    inputEl.addEventListener('keydown', function (e) {
+      if (box.style.display === 'none') return;
+      var btns = box.querySelectorAll('.ac-item');
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        activeIdx = (activeIdx + 1) % btns.length;
+        btns.forEach(function (b, i) { b.classList.toggle('active', i === activeIdx); });
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        activeIdx = (activeIdx - 1 + btns.length) % btns.length;
+        btns.forEach(function (b, i) { b.classList.toggle('active', i === activeIdx); });
+      } else if (e.key === 'Enter' && activeIdx >= 0 && currentMatches[activeIdx]) {
+        e.preventDefault();
+        pick(currentMatches[activeIdx].label);
+      } else if (e.key === 'Escape') {
+        close();
+      }
+    });
+  }
+  window.MngSearch = { matches: fuzzyMatches, attachAutocomplete: attachAutocomplete, norm: normSearch };
+
   function getSavedSet() {
     try { return new Set(JSON.parse(localStorage.getItem(SAVED_KEY) || '[]')); }
     catch (e) { return new Set(); }
@@ -458,9 +619,7 @@
           else if (!activeSpecial && activeSport !== 'all' && sport !== activeSport) ok = false;
           if (ok && cityVal && city !== cityVal) ok = false;
           if (ok && qTokens.length) {
-            for (var i = 0; i < qTokens.length; i++) {
-              if (blob.indexOf(qTokens[i]) === -1) { ok = false; break; }
-            }
+            if (!fuzzyMatches(blob, q)) ok = false;
           }
           card.style.display = ok ? '' : 'none';
           if (ok) vis++;
@@ -499,6 +658,26 @@
     });
 
     if (searchIn) {
+      var seenAc = new Set();
+      var acItems = [];
+      document.querySelectorAll('#directoryRoot .card').forEach(function (card) {
+        var pEl = card.querySelector('.pname a');
+        var pName = pEl ? pEl.textContent.trim() : '';
+        if (pName && !seenAc.has('p:' + pName.toLowerCase())) {
+          seenAc.add('p:' + pName.toLowerCase());
+          acItems.push({ label: pName, sub: 'Star / Event' });
+        }
+      });
+      if (cityIn) {
+        Array.from(cityIn.options).forEach(function (opt) {
+          var cTxt = (opt.textContent || '').replace(/\s*\(\d+\)\s*$/, '').replace(/^[^\w]+/, '').trim();
+          if (opt.value && cTxt && !seenAc.has('c:' + cTxt.toLowerCase())) {
+            seenAc.add('c:' + cTxt.toLowerCase());
+            acItems.push({ label: cTxt, sub: 'City' });
+          }
+        });
+      }
+      attachAutocomplete(searchIn, acItems, function () { applyFilters(true); });
       searchIn.addEventListener('input', function () { applyFilters(true); });
       searchIn.addEventListener('keydown', function (e) {
         if (e.key === 'Enter') { e.preventDefault(); applyFilters(true); searchIn.blur(); }
