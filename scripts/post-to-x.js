@@ -27,7 +27,38 @@ const POSTED_FILE = join(__dirname, '../data/posted-x.json');
 const OAUTH_STATE_FILE = join(__dirname, '../data/x-oauth-state.enc');
 
 const DRY_RUN = process.argv.includes('--dry-run');
+const FORCE_BLOG = process.argv.includes('--blog');
 const MAX_POSTS = Number(process.env.X_MAX_POSTS || 1);
+
+// 5 Insider Blog Articles — published one at a time (18:00 UTC on Mon/Wed/Thu/Sat/Sun),
+// zero outbound link in the main tweet + full article link in immediate self-reply!
+const BLOG_TWEETS = [
+  {
+    slug: 'how-to-actually-meet-celebrities-and-athletes',
+    main: `🎯 Waiting outside stadium tunnels rarely works anymore.\n\nHere are the 5 real ways fans meet NBA, soccer, NFL, WWE & Hollywood stars face-to-face — plus the 2026 DM & fake-site scams to avoid.\n\nFull guide in reply 👇\n\n#MeetAndGreet #Autographs`,
+    reply: `📖 Read the full guide + browse 1,200+ verified live appearances:\nhttps://meetandgreet.events/blog/how-to-actually-meet-celebrities-and-athletes/?utm_source=x&utm_medium=social&utm_campaign=blog_promo`,
+  },
+  {
+    slug: 'economics-behind-meet-and-greet-pricing',
+    main: `💸 Why does one Hall of Famer charge $65 while another charges $275+ at the exact same show?\n\nWe broke down Meet & Greet pricing: appearance guarantees, hidden checkout fees & where the real bargains sit.\n\nFull breakdown in reply 👇\n\n#Autographs #SportsCards`,
+    reply: `📊 Read the full Meet & Greet pricing breakdown + live price guide:\nhttps://meetandgreet.events/blog/economics-behind-meet-and-greet-pricing/?utm_source=x&utm_medium=social&utm_campaign=blog_promo`,
+  },
+  {
+    slug: 'biggest-meet-and-greet-events-every-month',
+    main: `📅 Planning your year around signings & fan expos?\n\nFrom TRISTAR Houston & Chicago Sports to WrestleMania World, FedCon Germany, Fanatics Fest & NSCC — our 12-month calendar of the biggest Meet & Greet events.\n\nFull calendar in reply 👇\n\n#ComicCon #NSCC`,
+    reply: `🗓️ Bookmark the full 12-month Meet & Greet calendar + this month's live drops:\nhttps://meetandgreet.events/blog/biggest-meet-and-greet-events-every-month/?utm_source=x&utm_medium=social&utm_campaign=blog_promo`,
+  },
+  {
+    slug: 'concert-vip-meet-and-greet-packages-worth-it',
+    main: `🎤 Buying a $400–$900 Concert VIP Meet & Greet?\n\nRead this first:\n• 4 "fake VIP" names with ZERO artist contact\n• Club soundcheck ($175) vs. arena photo chute ($600+)\n• Why resale VIP gets denied at check-in\n\nFull guide in reply 👇\n\n#ConcertVIP #LiveMusic`,
+    reply: `🎟️ Read the full Concert VIP guide + verified real-artist VIP tours:\nhttps://meetandgreet.events/blog/concert-vip-meet-and-greet-packages-worth-it/?utm_source=x&utm_medium=social&utm_campaign=blog_promo`,
+  },
+  {
+    slug: 'first-autograph-signing-collectors-playbook',
+    main: `✍️ First autograph signing or Comic-Con?\n\n4 veteran rules that save hundreds:\n• Blue Bic ballpoint ONLY on leather baseballs\n• Prime paint pens the night before\n• Split 1 Pro Photo Op between 2–4 friends\n• Bring cash for tables\n\nPlaybook in reply 👇\n\n#Autographs`,
+    reply: `📘 Read the full Collector's Playbook + pen & prep cheat sheet:\nhttps://meetandgreet.events/blog/first-autograph-signing-collectors-playbook/?utm_source=x&utm_medium=social&utm_campaign=blog_promo`,
+  },
+];
 
 const SPORT_META = {
   basketball: { emoji: '🏀', tags: '#NBA #Autographs #MeetAndGreet' },
@@ -291,9 +322,10 @@ async function main() {
   const seedsRaw = existsSync(SEEDS_FILE) ? JSON.parse(readFileSync(SEEDS_FILE, 'utf8')) : { events: [] };
   const fameScores = existsSync(FAME_FILE) ? (JSON.parse(readFileSync(FAME_FILE, 'utf8')).scores || {}) : {};
   const events = [...(Array.isArray(raw.events) ? raw.events : []), ...(Array.isArray(seedsRaw.events) ? seedsRaw.events : [])];
-  const posted = existsSync(POSTED_FILE) ? JSON.parse(readFileSync(POSTED_FILE, 'utf8')) : { ids: [], players: [] };
+  const posted = existsSync(POSTED_FILE) ? JSON.parse(readFileSync(POSTED_FILE, 'utf8')) : { ids: [], players: [], blogSlugs: [] };
   const postedSet = new Set(posted.ids || []);
   const recentPlayers = new Set((posted.players || []).slice(-35));
+  const postedBlogSlugs = Array.isArray(posted.blogSlugs) ? [...posted.blogSlugs] : [];
 
   const today = new Date().toISOString().slice(0, 10);
   const in120Days = new Date(Date.now() + 120 * 86400000).toISOString().slice(0, 10);
@@ -317,16 +349,29 @@ async function main() {
   // Mondays & Fridays morning UTC: Top 4 Roundup
   // Tuesdays afternoon UTC (hour >= 16): Dream Meet & Greet Community Question Thread
   // Fridays afternoon UTC (hour >= 16): #FlexFriday Community Photo Thread
+  // Mon/Wed/Thu/Sat/Sun 18:00 UTC slot: 1 Insider Blog Article (rotates one-by-one through all 5!)
   const nowUtc = new Date();
-  const isRoundupSlot = (nowUtc.getUTCDay() === 1 || nowUtc.getUTCDay() === 5) && nowUtc.getUTCHours() < 16;
-  const isDreamSlot = nowUtc.getUTCDay() === 2 && nowUtc.getUTCHours() >= 16;
-  const isFlexSlot = nowUtc.getUTCDay() === 5 && nowUtc.getUTCHours() >= 16;
+  const utcDay = nowUtc.getUTCDay();
+  const utcHour = nowUtc.getUTCHours();
+  const isRoundupSlot = (utcDay === 1 || utcDay === 5) && utcHour < 16;
+  const isDreamSlot = utcDay === 2 && utcHour >= 16;
+  const isFlexSlot = utcDay === 5 && utcHour >= 16;
+  const isBlogSlot = FORCE_BLOG || (!isDreamSlot && !isFlexSlot && utcHour >= 17 && utcHour < 21);
   const roundupKey = `roundup_${today}`;
   const dreamKey = `dream_${today}`;
   const flexKey = `flex_${today}`;
-  const useRoundup = isRoundupSlot && !postedSet.has(roundupKey) && candidates.length >= 4;
-  const useDream = !useRoundup && isDreamSlot && !postedSet.has(dreamKey);
-  const useFlex = !useRoundup && !useDream && isFlexSlot && !postedSet.has(flexKey);
+  const blogDayKey = `blog_day_${today}`;
+  const useRoundup = !FORCE_BLOG && isRoundupSlot && !postedSet.has(roundupKey) && candidates.length >= 4;
+  const useDream = !FORCE_BLOG && !useRoundup && isDreamSlot && !postedSet.has(dreamKey);
+  const useFlex = !FORCE_BLOG && !useRoundup && !useDream && isFlexSlot && !postedSet.has(flexKey);
+  const useBlog = (FORCE_BLOG || (!useRoundup && !useDream && !useFlex && isBlogSlot && !postedSet.has(blogDayKey)));
+
+  // Pick next unposted blog article in rotation (resets cleanly once all 5 have been published)
+  let nextBlog = null;
+  if (useBlog) {
+    const remaining = BLOG_TWEETS.filter((b) => !postedBlogSlugs.includes(b.slug));
+    nextBlog = remaining.length > 0 ? remaining[0] : BLOG_TWEETS[0];
+  }
 
   const picked = candidates.slice(0, MAX_POSTS).map((c) => c.ev);
   if (!picked.length) {
@@ -357,6 +402,8 @@ async function main() {
     } else if (useFlex) {
       const pair = composeFlexFriday();
       console.log('---\n[MAIN]\n' + pair.main + '\n[REPLY]\n' + pair.reply);
+    } else if (useBlog && nextBlog) {
+      console.log(`---\n[BLOG: ${nextBlog.slug}]\n[MAIN] (${nextBlog.main.length} chars)\n${nextBlog.main}\n[REPLY]\n${nextBlog.reply}`);
     } else {
       for (const ev of picked) {
         const pair = composeTweet(ev);
@@ -399,6 +446,24 @@ async function main() {
     }
     postedSet.add(flexKey);
     sent++;
+  } else if (useBlog && nextBlog) {
+    const res = hasOAuth2 ? await postTweetBearer(nextBlog.main, bearerToken) : await postTweetOAuth1(nextBlog.main, oauth1);
+    const mainId = res?.data?.id;
+    console.log(`Posted Insider Blog article to X (id=${mainId || 'ok'}): ${nextBlog.slug}`);
+    if (mainId && hasOAuth2) {
+      try {
+        await new Promise((r) => setTimeout(r, 1500));
+        await postTweetBearer(nextBlog.reply, bearerToken, mainId);
+        console.log(`Posted blog link reply under tweet ${mainId}`);
+      } catch (re) {
+        console.warn('Blog reply tweet failed:', re.message);
+      }
+    }
+    postedSet.add(blogDayKey);
+    const nextHistory = postedBlogSlugs.includes(nextBlog.slug) ? [nextBlog.slug] : [...postedBlogSlugs, nextBlog.slug];
+    postedBlogSlugs.length = 0;
+    postedBlogSlugs.push(...nextHistory);
+    sent++;
   } else {
     for (const ev of picked) {
       const pair = composeTweet(ev);
@@ -427,6 +492,7 @@ async function main() {
         updatedAt: new Date().toISOString(),
         ids: [...postedSet].slice(-500),
         players: [...recentPlayers].slice(-100),
+        blogSlugs: postedBlogSlugs,
       }, null, 2) + '\n'
     );
   }
