@@ -99,6 +99,8 @@ img { max-width: 100%; display: block; }
 
 /* ── ORIGINAL HEADER ── */
 .site-header {
+  position: relative;
+  z-index: 600;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
   padding: 14px 32px;
