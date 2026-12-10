@@ -32,6 +32,7 @@ export const GET: APIRoute = () => {
     { loc: `${SITE}/teams/`, lastmod: lastMod, changefreq: 'daily', priority: '0.85' },
     { loc: `${SITE}/expos/`, lastmod: lastMod, changefreq: 'daily', priority: '0.85' },
     { loc: `${SITE}/wishlist/`, lastmod: lastMod, changefreq: 'weekly', priority: '0.8' },
+    { loc: `${SITE}/wall/`, lastmod: lastMod, changefreq: 'weekly', priority: '0.75' },
     { loc: `${SITE}/cities/`, lastmod: lastMod, changefreq: 'daily', priority: '0.8' },
     { loc: `${SITE}/submit-event/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.7' },
     { loc: `${SITE}/embed/`, lastmod: lastMod, changefreq: 'monthly', priority: '0.65' },
@@ -89,20 +90,24 @@ export const GET: APIRoute = () => {
   }
 
   for (const st of states) {
+    // Only submit states with at least 1 active upcoming event to avoid thin-page crawl waste
+    if (st.events.length === 0) continue;
     entries.push({
       loc: `${SITE}/state/${st.slug}/`,
       lastmod: lastMod,
       changefreq: 'daily',
-      priority: st.events.length > 0 ? '0.85' : '0.7',
+      priority: '0.85',
     });
   }
 
   for (const city of bundle.cities) {
+    // Focus Google crawl budget on active city hubs (2+ events); 1-event towns remain live for users
+    if (city.events.length < 2) continue;
     entries.push({
       loc: `${SITE}/city/${city.slug}/`,
       lastmod: lastMod,
       changefreq: 'daily',
-      priority: '0.75',
+      priority: city.events.length >= 5 ? '0.85' : '0.75',
     });
   }
 

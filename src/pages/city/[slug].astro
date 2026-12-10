@@ -18,10 +18,27 @@ interface Props {
 const { city } = Astro.props;
 const bundle = getEventsBundle();
 const canonicalUrl = `https://meetandgreet.events/city/${city.slug}/`;
-const otherCities = bundle.cities.filter((c) => c.slug !== city.slug).slice(0, 8);
+const otherCities = bundle.cities.filter((c) => c.slug !== city.slug && c.events.length >= 2).slice(0, 8);
+const cityShort = city.name.split(',')[0].trim();
+const topVenues = [...new Set(city.events.map((e) => e.venue).filter(Boolean))].slice(0, 4);
+const topStars = [...new Set(city.events.map((e) => e.player).filter(Boolean))].slice(0, 5);
+const nextEvent = city.events[0];
 
-const pageTitle = `Meet & Greet Events in ${city.name} (${bundle.yearLabel}) — Autograph Signings & Photo Ops | meetandgreet.events`;
-const pageDesc = `Find ${city.events.length} verified upcoming athlete, WWE & celebrity meet and greet events, autograph signings, and fan conventions in ${city.name}.`;
+const cityFaqs = [
+  {
+    q: `What upcoming meet & greet events are happening in ${cityShort}?`,
+    a: `There are currently ${city.events.length} verified upcoming meet & greet and autograph signing events in ${city.name} for ${bundle.yearLabel}${topStars.length ? `, including ${topStars.join(', ')}` : ''}${nextEvent ? `. The next scheduled appearance is on ${nextEvent.date} at ${nextEvent.venue}` : ''}.`,
+  },
+  {
+    q: `Where are autograph signings and VIP meet & greets held in ${cityShort}?`,
+    a: topVenues.length
+      ? `Upcoming verified events in ${city.name} take place at venues including ${topVenues.join(', ')}. Every listing links directly to the official organizer or primary ticket box office.`
+      : `Signings in ${city.name} take place at local convention centers, arenas, theatres, and sports card shops. Click any event card above for exact venue details and official tickets.`,
+  },
+];
+
+const pageTitle = `Meet & Greet Events in ${city.name} (${bundle.yearLabel}) — ${city.events.length} Upcoming Signings | meetandgreet.events`;
+const pageDesc = `Find ${city.events.length} verified upcoming athlete, music, WWE & celebrity meet and greet events, autograph signings, and VIP photo ops in ${city.name}${topStars.length ? ` featuring ${topStars.slice(0, 3).join(', ')}` : ''}.`;
 
 const jsonLd = [
   {
@@ -49,6 +66,15 @@ const jsonLd = [
       { '@type': 'ListItem', position: 2, name: 'Cities', item: 'https://meetandgreet.events/cities/' },
       { '@type': 'ListItem', position: 3, name: city.name, item: canonicalUrl },
     ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: cityFaqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
   },
 ];
 ---
@@ -95,6 +121,23 @@ const jsonLd = [
     <section class="section-block" style="margin-top:8px">
       <div class="events-grid">
         {city.events.map((ev) => <EventCard event={ev} />)}
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="cityGuideHeading">
+      <div class="section-head">
+        <div>
+          <h2 id="cityGuideHeading">{cityShort} Autograph Signings &amp; Meet &amp; Greet FAQ</h2>
+          <p>Local venues, official ticket verification, and upcoming schedule tips for {city.name}.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        {cityFaqs.map((f) => (
+          <details class="faq-item" open>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
       </div>
     </section>
 
