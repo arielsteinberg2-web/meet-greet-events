@@ -86,13 +86,13 @@ const TURQUOISE_STAR_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill
                   <span set:html={TURQUOISE_STAR_SVG} />
                   <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{s.name}</span>
                 </div>
-                <div class="badge-row" style="margin-top:6px">
-                  <span class={`badge ${cls}`}>
+                <div class="badge-row" style="margin-top:7px;align-items:center;gap:7px">
+                  <span style="display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;background:rgba(0,229,204,0.16);color:#00e5cc;border:1px solid rgba(0,229,204,0.48);font-size:0.78rem;font-weight:800;letter-spacing:0.01em;box-shadow:0 0 10px rgba(0,229,204,0.14)">
+                    {s.events.length} {s.events.length === 1 ? 'Live Event' : 'Live Events'}
+                  </span>
+                  <span class={`badge ${cls}`} style="font-size:0.68rem;padding:2px 7px;opacity:0.82">
                     <span set:html={sportSvg} />
                     <span>{s.categoryLabel}</span>
-                  </span>
-                  <span class={s.events.length > 0 ? 'verified-badge' : 'hub-count'} style={s.events.length > 0 ? '' : 'font-size:0.72rem;padding:2px 8px;border-radius:999px;background:rgba(0,229,204,0.12);color:#00e5cc;border:1px solid rgba(0,229,204,0.28)'}>
-                    {s.events.length > 0 ? `${s.events.length} Live` : '🔔 Alerts'}
                   </span>
                 </div>
               </div>
