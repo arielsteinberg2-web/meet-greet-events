@@ -24,6 +24,12 @@ export const GET: APIRoute = () => {
 
   const entries: { loc: string; lastmod: string; changefreq: string; priority: string }[] = [
     { loc: `${SITE}/`, lastmod: lastMod, changefreq: 'daily', priority: '1.0' },
+    { loc: `${SITE}/top-10-meet-and-greets/`, lastmod: lastMod, changefreq: 'daily', priority: '0.95' },
+    { loc: `${SITE}/top/sports-meet-and-greets/`, lastmod: lastMod, changefreq: 'daily', priority: '0.9' },
+    { loc: `${SITE}/top/nba-meet-and-greets/`, lastmod: lastMod, changefreq: 'daily', priority: '0.9' },
+    { loc: `${SITE}/top/soccer-legends-meet-and-greets/`, lastmod: lastMod, changefreq: 'daily', priority: '0.9' },
+    { loc: `${SITE}/top/wwe-wrestling-meet-and-greets/`, lastmod: lastMod, changefreq: 'daily', priority: '0.9' },
+    { loc: `${SITE}/top/music-celebrity-vip-meet-and-greets/`, lastmod: lastMod, changefreq: 'daily', priority: '0.9' },
     { loc: `${SITE}/this-week/`, lastmod: lastMod, changefreq: 'daily', priority: '0.9' },
     { loc: `${SITE}/this-month/`, lastmod: lastMod, changefreq: 'daily', priority: '0.9' },
     { loc: `${SITE}/free/`, lastmod: lastMod, changefreq: 'daily', priority: '0.85' },

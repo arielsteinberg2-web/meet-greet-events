@@ -1,0 +1,220 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { COIN_SVGS, SPORT_CLS } from '../../components/SportIcons';
+import { CATEGORY_BY_KEY, type SportKey } from '../../lib/categories';
+import { addUTM, formatEventDate, getEventsBundle, parseOfferPrice, toIsoCountry } from '../../lib/events';
+import { getStarProfiles } from '../../lib/stars';
+
+interface TopListDef {
+  slug: string;
+  h1: string;
+  shortName: string;
+  titlePrefix: string;
+  desc: string;
+  sports: SportKey[];
+}
+
+export function getStaticPaths() {
+  const lists: TopListDef[] = [
+    {
+      slug: 'sports-meet-and-greets',
+      h1: 'Top 10 Sports & Athlete Meet & Greets',
+      shortName: 'Top 10 Sports',
+      titlePrefix: 'Top 10 Sports & Athlete Meet & Greets & Autograph Signings',
+      desc: 'The 10 biggest verified upcoming athlete autograph signings across Soccer, NBA, NFL, MLB, WWE, Boxing & NHL — ranked daily by global star power.',
+      sports: ['soccer', 'basketball', 'football', 'baseball', 'hockey', 'wrestling', 'other'],
+    },
+    {
+      slug: 'nba-meet-and-greets',
+      h1: 'Top 10 NBA & Basketball Meet & Greets',
+      shortName: 'Top 10 NBA',
+      titlePrefix: 'Top 10 NBA & Basketball Meet & Greets & Autograph Signings',
+      desc: 'Ranked daily: the top upcoming NBA Hall of Famer signings, basketball legends appearances, and VIP photo ops with official ticket links.',
+      sports: ['basketball'],
+    },
+    {
+      slug: 'soccer-legends-meet-and-greets',
+      h1: 'Top 10 Soccer & Football Legends Meet & Greets',
+      shortName: 'Top 10 Soccer',
+      titlePrefix: 'Top 10 Soccer & Football Legends Meet & Greets',
+      desc: 'The biggest verified upcoming Premier League, European, and World Cup football legends dinners, Q&As, and VIP photo ops.',
+      sports: ['soccer'],
+    },
+    {
+      slug: 'wwe-wrestling-meet-and-greets',
+      h1: 'Top 10 WWE, Wrestling & Boxing Meet & Greets',
+      shortName: 'Top 10 WWE & Boxing',
+      titlePrefix: 'Top 10 WWE, Pro Wrestling & Boxing Meet & Greets',
+      desc: 'The top verified upcoming WWE superstar photo ops, wrestling convention signings, and heavyweight boxing legend appearances.',
+      sports: ['wrestling'],
+    },
+    {
+      slug: 'music-celebrity-vip-meet-and-greets',
+      h1: 'Top 10 Celebrity & Music VIP Meet & Greets',
+      shortName: 'Top 10 Celebrity & Music',
+      titlePrefix: 'Top 10 Celebrity, Music & Comic-Con VIP Meet & Greets',
+      desc: 'The biggest verified Live Nation VIP Nation, Ticketmaster, Please.co & Comic-Con music and Hollywood celebrity meet & greet packages.',
+      sports: ['celeb', 'book'],
+    },
+  ];
+  return lists.map((def) => ({
+    params: { slug: def.slug },
+    props: { def, allLists: lists },
+  }));
+}
+
+interface Props {
+  def: TopListDef;
+  allLists: TopListDef[];
+}
+
+const { def, allLists: TOP_LISTS } = Astro.props;
+const bundle = getEventsBundle();
+const sportSet = new Set(def.sports);
+const topStars = getStarProfiles()
+  .filter((s) => s.events.length > 0 && sportSet.has(s.sport))
+  .slice(0, 10);
+
+const canonicalUrl = `https://meetandgreet.events/top/${def.slug}/`;
+const pageTitle = `${def.titlePrefix} (${bundle.yearLabel}) | meetandgreet.events`;
+const pageDesc = `${def.desc}${topStars.length ? ` Featuring ${topStars.slice(0, 4).map((s) => s.name).join(', ')} and more.` : ''}`;
+
+const eventSchemas = topStars.slice(0, 5).map((star) => {
+  const ev = star.events[0];
+  const cat = CATEGORY_BY_KEY[ev.sport];
+  const cityParts = ev.city ? ev.city.split(',').map((s) => s.trim()) : [];
+  const parsedOffer = parseOfferPrice(ev.price, ev.country);
+  return {
+    '@context': 'https://schema.org',
+    '@type': cat.schemaType,
+    name: `${star.name} — ${ev.title}`,
+    startDate: ev.time ? `${ev.date}T${ev.time}:00` : ev.date,
+    endDate: ev.endDate || ev.date,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    image: [ev.img || star.img || 'https://meetandgreet.events/og-image.png'],
+    url: `https://meetandgreet.events/events/${ev.slug}/`,
+    performer: { '@type': 'Person', name: star.name },
+    location: {
+      '@type': 'Place',
+      name: ev.venue,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: cityParts[0] || ev.venue,
+        addressCountry: toIsoCountry(ev.country),
+      },
+    },
+    ...(ev.link.startsWith('http')
+      ? {
+          offers: {
+            '@type': 'Offer',
+            url: ev.link,
+            availability: 'https://schema.org/InStock',
+            ...(parsedOffer ? { price: parsedOffer.price, priceCurrency: parsedOffer.priceCurrency } : {}),
+          },
+        }
+      : {}),
+  };
+});
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `${def.h1} (${bundle.yearLabel})`,
+    url: canonicalUrl,
+    numberOfItems: topStars.length,
+    itemListElement: topStars.map((s, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      url: `https://meetandgreet.events/events/${s.events[0].slug}/`,
+      name: `${s.name} — ${s.events[0].title} (${s.events[0].date})`,
+    })),
+  },
+  ...eventSchemas,
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://meetandgreet.events/' },
+      { '@type': 'ListItem', position: 2, name: 'Top 10 Meet & Greets', item: 'https://meetandgreet.events/top-10-meet-and-greets/' },
+      { '@type': 'ListItem', position: 3, name: def.shortName, item: canonicalUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDesc} canonical={canonicalUrl} jsonLd={jsonLd}>
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span class="sep">/</span>
+      <a href="/top-10-meet-and-greets/">Top 10 Meet &amp; Greets</a> <span class="sep">/</span>
+      <span aria-current="page">{def.shortName}</span>
+    </nav>
+
+    <section class="hero" style="padding-top:16px">
+      <div class="hero-eyebrow">🏆 LIVE RANKING · UPDATED DAILY</div>
+      <h1>{def.h1} <span class="accent">({bundle.yearLabel})</span></h1>
+      <p class="hero-desc">{def.desc}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+        <a href="/top-10-meet-and-greets/" class="btn btn-s" style="font-size:0.8rem;padding:7px 12px">🏆 Overall Top 10</a>
+        {TOP_LISTS.filter((x) => x.slug !== def.slug).map((x) => (
+          <a href={`/top/${x.slug}/`} class="btn btn-s" style="font-size:0.8rem;padding:7px 12px">{x.shortName}</a>
+        ))}
+      </div>
+    </section>
+
+    <section class="section-block" style="margin-top:12px">
+      <div style="display:grid;gap:14px">
+        {topStars.map((star, idx) => {
+          const ev = star.events[0];
+          const cls = SPORT_CLS[star.sport] || 'oth';
+          const cat = CATEGORY_BY_KEY[star.sport];
+          const sportSvg = COIN_SVGS[star.sport] || COIN_SVGS.other;
+          const ticketHref = ev.link.startsWith('http') ? addUTM(ev.link, star.name, 'top10_cat') : `/events/${ev.slug}/`;
+          return (
+            <article class={`card ${cls}`} style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px">
+              <div style="display:flex;align-items:center;gap:14px;flex:1;min-width:260px">
+                <div style="width:40px;height:40px;border-radius:10px;background:rgba(0,229,204,0.14);border:1px solid rgba(0,229,204,0.4);color:#00e5cc;font-weight:900;font-size:1.05rem;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                  #{idx + 1}
+                </div>
+                <a href={`/star/${star.slug}/`} class={`av ${cls}`} style="width:62px;height:62px;flex-shrink:0">
+                  {(star.img || ev.img) ? (
+                    <img class="av-img" src={star.img || ev.img} alt={star.name} width="62" height="62" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+                  ) : null}
+                  <span class="av-fb" aria-hidden="true" set:html={sportSvg} />
+                </a>
+                <div style="min-width:0;flex:1">
+                  <div class="badge-row" style="margin-top:0;margin-bottom:5px">
+                    <a href={`/category/${cat.slug}/`} class={`badge ${cls}`}>
+                      <span set:html={sportSvg} />
+                      <span>{cat.label}</span>
+                    </a>
+                    {star.events.length > 1 && (
+                      <span style="font-size:0.72rem;font-weight:700;color:#00e5cc">{star.events.length} Upcoming Dates</span>
+                    )}
+                  </div>
+                  <h2 style="font-size:1.12rem;font-weight:800;margin:0">
+                    <a href={`/events/${ev.slug}/`}>{star.name}</a>
+                  </h2>
+                  <div style="font-size:0.84rem;color:var(--dim);margin-top:3px">
+                    {formatEventDate(ev.date, ev.time)} · {ev.venue}{ev.city ? `, ${ev.city}` : ''}{ev.price ? ` · ${ev.price}` : ''}
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <a href={ticketHref} target="_blank" rel="noopener" class={`rl ${cls}`} style="width:auto;padding:9px 16px">
+                  🎟 Official Tickets →
+                </a>
+                <a href={`/star/${star.slug}/`} class="btn btn-s" style="padding:9px 13px;font-size:0.8rem">
+                  All Dates
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

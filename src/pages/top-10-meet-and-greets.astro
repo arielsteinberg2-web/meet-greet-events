@@ -1,0 +1,195 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { COIN_SVGS, SPORT_CLS } from '../components/SportIcons';
+import { CATEGORY_BY_KEY } from '../lib/categories';
+import { addUTM, formatEventDate, getEventsBundle, parseOfferPrice, toIsoCountry } from '../lib/events';
+import { getStarProfiles } from '../lib/stars';
+
+const bundle = getEventsBundle();
+const topStars = getStarProfiles().filter((s) => s.events.length > 0).slice(0, 10);
+const canonicalUrl = 'https://meetandgreet.events/top-10-meet-and-greets/';
+const updatedLabel = new Date(bundle.generatedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
+const pageTitle = `Top 10 Meet & Greet Events Right Now (${bundle.yearLabel}) — Best Athlete & Celebrity Signings | meetandgreet.events`;
+const pageDesc = `Ranked daily by global star power: the Top 10 verified upcoming meet & greet events and autograph signings for ${bundle.yearLabel}, featuring ${topStars.slice(0, 4).map((s) => s.name).join(', ')} and more.`;
+
+const TOP_HUBS = [
+  { href: '/top/sports-meet-and-greets/', label: 'Top 10 Sports & Athletes' },
+  { href: '/top/nba-meet-and-greets/', label: 'Top 10 NBA & Basketball' },
+  { href: '/top/soccer-legends-meet-and-greets/', label: 'Top 10 Soccer Legends' },
+  { href: '/top/wwe-wrestling-meet-and-greets/', label: 'Top 10 WWE & Boxing' },
+  { href: '/top/music-celebrity-vip-meet-and-greets/', label: 'Top 10 Celebrity & Music VIP' },
+];
+
+const faqs = [
+  {
+    q: `What are the biggest meet & greet events happening in ${bundle.yearLabel}?`,
+    a: `The top verified upcoming meet & greet events right now include ${topStars.slice(0, 5).map((s, i) => `#${i + 1} ${s.name} (${s.events[0].city || s.events[0].venue}, ${s.events[0].date})`).join(', ')}. Rankings update automatically every day as new signings drop.`,
+  },
+  {
+    q: `How are the Top 10 meet & greets ranked?`,
+    a: `We rank verified upcoming appearances from official promoters, Live Nation / VIP Nation, Ticketmaster, and Comic-Cons by global star popularity and live search interest — ensuring every listing links directly to official tickets.`,
+  },
+];
+
+const eventSchemas = topStars.slice(0, 5).map((star) => {
+  const ev = star.events[0];
+  const cat = CATEGORY_BY_KEY[ev.sport];
+  const cityParts = ev.city ? ev.city.split(',').map((s) => s.trim()) : [];
+  const parsedOffer = parseOfferPrice(ev.price, ev.country);
+  return {
+    '@context': 'https://schema.org',
+    '@type': cat.schemaType,
+    name: `${star.name} — ${ev.title}`,
+    startDate: ev.time ? `${ev.date}T${ev.time}:00` : ev.date,
+    endDate: ev.endDate || ev.date,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    image: [ev.img || star.img || 'https://meetandgreet.events/og-image.png'],
+    url: `https://meetandgreet.events/events/${ev.slug}/`,
+    performer: { '@type': 'Person', name: star.name },
+    location: {
+      '@type': 'Place',
+      name: ev.venue,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: cityParts[0] || ev.venue,
+        addressCountry: toIsoCountry(ev.country),
+      },
+    },
+    ...(ev.link.startsWith('http')
+      ? {
+          offers: {
+            '@type': 'Offer',
+            url: ev.link,
+            availability: 'https://schema.org/InStock',
+            ...(parsedOffer ? { price: parsedOffer.price, priceCurrency: parsedOffer.priceCurrency } : {}),
+          },
+        }
+      : {}),
+  };
+});
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `Top 10 Meet & Greet Events (${bundle.yearLabel})`,
+    description: pageDesc,
+    url: canonicalUrl,
+    numberOfItems: topStars.length,
+    itemListElement: topStars.map((s, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      url: `https://meetandgreet.events/events/${s.events[0].slug}/`,
+      name: `${s.name} — ${s.events[0].title} (${s.events[0].date})`,
+    })),
+  },
+  ...eventSchemas,
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://meetandgreet.events/' },
+      { '@type': 'ListItem', position: 2, name: 'Top 10 Meet & Greets', item: canonicalUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDesc} canonical={canonicalUrl} jsonLd={jsonLd}>
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span class="sep">/</span> <span aria-current="page">Top 10 Meet &amp; Greets</span>
+    </nav>
+
+    <section class="hero" style="padding-top:16px">
+      <div class="hero-eyebrow">🏆 UPDATED {updatedLabel.toUpperCase()} · RANKED BY GLOBAL STAR POWER</div>
+      <h1>Top 10 Meet &amp; Greet Events <span class="accent">Right Now ({bundle.yearLabel})</span></h1>
+      <p class="hero-desc">
+        The 10 biggest verified upcoming athlete autograph signings, music VIP meet &amp; greets, WWE photo ops, and celebrity appearances on sale today — updated automatically from {bundle.events.length}+ live events.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
+        {TOP_HUBS.map((h) => (
+          <a href={h.href} class="btn btn-s" style="font-size:0.8rem;padding:7px 12px">{h.label} →</a>
+        ))}
+      </div>
+    </section>
+
+    <section class="section-block" style="margin-top:12px">
+      <div style="display:grid;gap:14px">
+        {topStars.map((star, idx) => {
+          const ev = star.events[0];
+          const cls = SPORT_CLS[star.sport] || 'oth';
+          const cat = CATEGORY_BY_KEY[star.sport];
+          const sportSvg = COIN_SVGS[star.sport] || COIN_SVGS.other;
+          const ticketHref = ev.link.startsWith('http') ? addUTM(ev.link, star.name, 'top10_list') : `/events/${ev.slug}/`;
+          return (
+            <article class={`card ${cls}`} style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px">
+              <div style="display:flex;align-items:center;gap:14px;flex:1;min-width:260px">
+                <div style="width:40px;height:40px;border-radius:10px;background:rgba(0,229,204,0.14);border:1px solid rgba(0,229,204,0.4);color:#00e5cc;font-weight:900;font-size:1.05rem;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                  #{idx + 1}
+                </div>
+                <a href={`/star/${star.slug}/`} class={`av ${cls}`} style="width:62px;height:62px;flex-shrink:0">
+                  {(star.img || ev.img) ? (
+                    <img class="av-img" src={star.img || ev.img} alt={star.name} width="62" height="62" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+                  ) : null}
+                  <span class="av-fb" aria-hidden="true" set:html={sportSvg} />
+                </a>
+                <div style="min-width:0;flex:1">
+                  <div class="badge-row" style="margin-top:0;margin-bottom:5px">
+                    <a href={`/category/${cat.slug}/`} class={`badge ${cls}`}>
+                      <span set:html={sportSvg} />
+                      <span>{cat.label}</span>
+                    </a>
+                    {star.events.length > 1 && (
+                      <span style="font-size:0.72rem;font-weight:700;color:#00e5cc">{star.events.length} Upcoming Dates</span>
+                    )}
+                  </div>
+                  <h2 style="font-size:1.12rem;font-weight:800;margin:0">
+                    <a href={`/events/${ev.slug}/`}>{star.name}</a>
+                  </h2>
+                  <div style="font-size:0.84rem;color:var(--dim);margin-top:3px">
+                    {formatEventDate(ev.date, ev.time)} · {ev.venue}{ev.city ? `, ${ev.city}` : ''}{ev.price ? ` · ${ev.price}` : ''}
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <a href={ticketHref} target="_blank" rel="noopener" class={`rl ${cls}`} style="width:auto;padding:9px 16px">
+                  🎟 Official Tickets →
+                </a>
+                <a href={`/star/${star.slug}/`} class="btn btn-s" style="padding:9px 13px;font-size:0.8rem">
+                  All Dates
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="top10FaqHeading">
+      <div class="section-head">
+        <h2 id="top10FaqHeading">Top 10 Meet &amp; Greets FAQ</h2>
+      </div>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="faq-item" open>
+            <summary>{f.q}</summary>
+            <div class="faq-body">{f.a}</div>
+          </details>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>
