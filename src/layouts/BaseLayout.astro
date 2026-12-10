@@ -209,6 +209,16 @@ const updatedFormatted = new Date(bundle.generatedAt).toLocaleDateString('en-GB'
     </div>
   </header>
 
+  <nav class="mobile-nav" aria-label="Mobile quick navigation">
+    <a href="/" class="mnav-link" aria-current={currentPath === '/' ? 'page' : undefined}>Events</a>
+    <a href="/this-week/" class="mnav-link" aria-current={currentPath.startsWith('/this-week') ? 'page' : undefined}>This Week</a>
+    <a href="/stars/" class="mnav-link" aria-current={currentPath.startsWith('/star') ? 'page' : undefined}>Stars</a>
+    <a href="/cities/" class="mnav-link" aria-current={currentPath.startsWith('/cit') ? 'page' : undefined}>Cities</a>
+    <a href="/states/" class="mnav-link" aria-current={currentPath.startsWith('/state') ? 'page' : undefined}>States</a>
+    <a href="/free/" class="mnav-link" aria-current={currentPath.startsWith('/free') ? 'page' : undefined}>Free</a>
+    <a href="/wall/" class="mnav-link" aria-current={currentPath.startsWith('/wall') ? 'page' : undefined}>Fan Wall</a>
+  </nav>
+
   <slot />
 
   <footer class="site-footer">

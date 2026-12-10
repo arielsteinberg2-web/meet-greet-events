@@ -33,18 +33,24 @@
 
 html[data-theme='light'] {
   --bg: #e8f8f7;
-  --surface: #ffffff;
-  --card: #f2fffe;
+  --surface: rgba(255, 255, 255, 0.86);
+  --card: rgba(255, 255, 255, 0.74);
   --border: #b2e0db;
   --text: #0d2422;
   --dim: #3a7a76;
-  --bg-elev: #ffffff;
-  --surface-hover: #e2f5f3;
+  --bg-elev: rgba(255, 255, 255, 0.88);
+  --surface-hover: rgba(226, 245, 243, 0.88);
   --border-strong: rgba(0, 150, 136, 0.45);
   --text-muted: #2d625e;
   --text-faint: #4b827e;
   --accent: #00897b;
   --accent-ink: #ffffff;
+}
+html[data-theme='light'] .card,
+html[data-theme='light'] .hub-card,
+html[data-theme='light'] .stat {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -57,6 +63,7 @@ body {
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   min-height: 100vh;
   line-height: 1.5;
+  overflow-x: clip;
 }
 
 /* ── ORIGINAL SIGNATURE BACKGROUND PATTERN ── */
@@ -295,7 +302,9 @@ html[data-theme='light'] .ts-chip { color: var(--dim); }
   top: 50%;
   transform: translateY(-50%);
   font-size: 0.8rem;
-  filter: drop-shadow(0 0 5px rgba(0, 229, 204, 0.7));
+  color: transparent;
+  text-shadow: 0 0 0 #00e5cc;
+  filter: drop-shadow(0 0 5px rgba(0, 229, 204, 0.55));
   pointer-events: none;
 }
 select.sort, select.city-sel {
@@ -1046,22 +1055,75 @@ textarea.field { min-height: 76px; resize: vertical; }
   color: var(--dim);
 }
 
+.mobile-nav {
+  display: none;
+  gap: 6px;
+  padding: 8px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.mobile-nav::-webkit-scrollbar { display: none; }
+.mnav-link {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--dim);
+  background: var(--card);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.mnav-link[aria-current='page'] {
+  color: #07100f;
+  background: linear-gradient(135deg, #00e5cc, #008878);
+  border-color: transparent;
+}
+
 @media (max-width: 960px) {
   .main-nav { display: none; }
+  .mobile-nav { display: flex; }
   .event-hero { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 700px) {
   .site-header, .controls, .main, .container, .site-footer { padding-left: 12px; padding-right: 12px; }
-  .header-brand img { height: 52px; }
-  .header-title { font-size: 1.05rem; }
+  .site-header { padding-top: 10px; padding-bottom: 10px; gap: 8px; flex-wrap: nowrap; }
+  .header-brand { gap: 8px; min-width: 0; }
+  .header-brand img { height: 38px; width: auto; flex-shrink: 0; }
+  .header-title { font-size: 0.95rem; line-height: 1.2; }
+  .ts-chip { font-size: 0.66rem; }
+  .hbtns { gap: 5px; flex-shrink: 0; }
+  .hbtns .btn { padding: 7px 9px; min-height: 36px; }
   .btn-lbl { display: none; }
   .view-toggle { display: none; }
+  .controls { padding-top: 10px; padding-bottom: 10px; gap: 8px; }
+  .sbox { order: -1; flex: 1 1 100%; min-width: 100%; }
+  select.city-sel, select.sort { flex: 1 1 calc(50% - 4px); min-width: 0; font-size: 0.8rem; }
+  .stats {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    gap: 7px;
+  }
+  .stats::-webkit-scrollbar { display: none; }
+  .stat { flex: 0 0 auto; padding: 7px 10px; gap: 7px; }
+  .stat-coin { width: 28px; height: 28px; }
   .grid, .events-grid { grid-template-columns: 1fr; gap: 10px; }
-  .stat { padding: 8px 11px; gap: 7px; }
-  .stat-coin { width: 30px; height: 30px; }
+  .hub-grid { grid-template-columns: 1fr !important; gap: 10px; }
+  .event-main-card, .event-side-card { padding: 16px; }
+  .event-main-head { gap: 12px; }
+  .event-main-head .av { width: 58px; height: 58px; }
+  .hero { padding: 18px 0 14px; }
+  .hero h1 { font-size: 1.4rem; }
   .form-grid, .footer-grid { grid-template-columns: 1fr; }
+  .ac-dropdown { max-height: 230px; }
 }
 
 /* ── BRAND TURQUOISE EMOJI TINT (preserves 3D SVG category icons) ── */
