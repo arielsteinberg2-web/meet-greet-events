@@ -1,11 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { COIN_SVGS, SPORT_CLS } from '../../components/SportIcons';
 import { getEventsBundle } from '../../lib/events';
 import { getStarProfiles } from '../../lib/stars';
 
 const bundle = getEventsBundle();
 const stars = getStarProfiles();
 const canonicalUrl = 'https://meetandgreet.events/stars/';
+
+const TURQUOISE_STAR_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="#00e5cc" aria-hidden="true" style="flex-shrink:0;filter:drop-shadow(0 0 6px rgba(0,229,204,0.65))"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>`;
 ---
 
 <BaseLayout
@@ -21,22 +24,98 @@ const canonicalUrl = 'https://meetandgreet.events/stars/';
     </nav>
 
     <section class="hero" style="padding-top:14px">
-      <h1>Athletes &amp; Celebrities <span class="accent">Meet &amp; Greet Tracker</span></h1>
+      <h1 style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span set:html={TURQUOISE_STAR_SVG.replace('width="16" height="16"', 'width="28" height="28"')} />
+        <span>Athletes &amp; Celebrities <span class="accent">Meet &amp; Greet Tracker</span></span>
+      </h1>
       <p class="hero-desc">
-        {stars.length} permanent star pages — follow your favorite soccer legends, NBA/NFL/MLB Hall of Famers, WWE superstars, and actors for upcoming signing dates and instant alerts.
+        {stars.length} permanent star pages — follow your favorite soccer legends, NBA/NFL/MLB Hall of Famers, WWE superstars, musicians, and actors for upcoming signing dates and instant alerts.
       </p>
+      <div style="margin-top:14px;max-width:420px">
+        <input
+          id="starsSearch"
+          type="search"
+          placeholder="Search star, athlete, band, or sport…"
+          aria-label="Filter stars"
+          style="width:100%;padding:10px 14px;border-radius:10px;border:1px solid rgba(0,229,204,0.28);background:rgba(255,255,255,0.04);color:inherit;font-size:0.9rem"
+        />
+      </div>
     </section>
 
-    <div class="hub-grid" style="margin-bottom:48px">
-      {stars.map((s) => (
-        <a href={`/star/${s.slug}/`} class="hub-card">
-          <div class="hub-card-top">
-            <span class="hub-title">{s.name}</span>
-            <span class="hub-count">{s.events.length > 0 ? `${s.events.length} live` : 'Alerts'}</span>
-          </div>
-          <span class="hub-sub">{s.categoryLabel}</span>
-        </a>
-      ))}
+    <div class="grid" id="starsGrid" style="margin-bottom:48px">
+      {stars.map((s) => {
+        const cls = SPORT_CLS[s.sport] || 'oth';
+        const sportSvg = COIN_SVGS[s.sport] || COIN_SVGS.other;
+        return (
+          <a
+            href={`/star/${s.slug}/`}
+            class={`card ${cls} star-hub-card`}
+            data-star-search={`${s.name} ${s.categoryLabel}`.toLowerCase()}
+            style="text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:12px;padding:16px"
+          >
+            <div class="ch" style="margin-bottom:0;align-items:center">
+              <div class={`av ${cls}`} style="width:58px;height:58px;flex-shrink:0">
+                {s.img ? (
+                  <img
+                    class="av-img"
+                    src={s.img}
+                    alt={s.name}
+                    width="58"
+                    height="58"
+                    loading="lazy"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                    onerror="this.style.display='none'"
+                  />
+                ) : (
+                  <img
+                    class="av-img"
+                    data-wiki-player={s.name}
+                    alt={s.name}
+                    style="display:none"
+                    loading="lazy"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                  />
+                )}
+                <span class="av-fb" aria-hidden="true" set:html={sportSvg} />
+              </div>
+
+              <div style="flex:1;min-width:0">
+                <div class="pname" style="display:flex;align-items:center;gap:6px">
+                  <span set:html={TURQUOISE_STAR_SVG} />
+                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{s.name}</span>
+                </div>
+                <div class="badge-row" style="margin-top:6px">
+                  <span class={`badge ${cls}`}>
+                    <span set:html={sportSvg} />
+                    <span>{s.categoryLabel}</span>
+                  </span>
+                  <span class={s.events.length > 0 ? 'verified-badge' : 'hub-count'} style={s.events.length > 0 ? '' : 'font-size:0.72rem;padding:2px 8px;border-radius:999px;background:rgba(0,229,204,0.12);color:#00e5cc;border:1px solid rgba(0,229,204,0.28)'}>
+                    {s.events.length > 0 ? `${s.events.length} Live` : '🔔 Alerts'}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+        );
+      })}
     </div>
   </main>
+
+  <script is:inline>
+    (function () {
+      const input = document.getElementById('starsSearch');
+      const grid = document.getElementById('starsGrid');
+      if (!input || !grid) return;
+      const cards = Array.from(grid.querySelectorAll('.star-hub-card'));
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        for (const c of cards) {
+          const hay = c.getAttribute('data-star-search') || '';
+          c.style.display = !q || hay.includes(q) ? '' : 'none';
+        }
+      });
+    })();
+  </script>
 </BaseLayout>
