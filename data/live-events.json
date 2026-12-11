@@ -1,155 +1,7 @@
 {
-  "generatedAt": "2026-12-10T06:55:10.630Z",
-  "count": 1232,
+  "generatedAt": "2026-12-11T01:25:12.358Z",
+  "count": 1256,
   "events": [
-    {
-      "id": "mond_25037",
-      "player": "Pinguini Tattici Nucleari",
-      "title": "I Pinguini Tattici Nucleari incontrano il pubblico e firmano le copie del nuovo album: \"REPLAY\" - Epic/Sony Music I",
-      "sport": "celeb",
-      "date": "2026-12-10",
-      "time": "18:00",
-      "venue": "Mondadori Bookstore Marcianise - c/o CC Campania",
-      "city": "Marcianise, Italy",
-      "link": "https://eventi.mondadoristore.it/it/event/2026/12/10/i-pinguini-tattici-nucleari-incontrano-il-pubblico-e-firmano-le-copie-/25037/",
-      "notes": "Official Mondadori Store firmacopie / meet & greet in Marcianise, Italy. 10/12/2026 ore 18:00 - Mondadori Bookstore - CC Campania Marcianise - LOCALITÀ AURNO C/O C.C. CAMPANIA MARCIANISE (CE) -",
-      "source": "eventi.mondadoristore.it",
-      "lang": "it",
-      "addedAt": "2026-12-07",
-      "img": "https://static.tredipi.cloud/blobs/photo_ext_v/9/6/1/b/961b78d6-7ec3-41b8-9f1f-8f312e134df5_large.jpg?_639313964586941264"
-    },
-    {
-      "id": "vipn_590220",
-      "player": "Riley Green",
-      "title": "Riley Green — RILEY GREEN VIP MEET & GREET EXPERIENCE",
-      "sport": "celeb",
-      "date": "2026-12-10",
-      "time": "20:30",
-      "venue": "Resorts World Theatre",
-      "city": "Las Vegas",
-      "price": "From $300",
-      "link": "https://www.axs.com/events/1468087/riley-green-cowboy-as-it-gets-tour-2026-tickets",
-      "notes": "Official Live Nation / VIP Nation package (RILEY GREEN VIP MEET & GREET EXPERIENCE) for Riley Green (Cowboy As It Gets Tour 2026) at Resorts World Theatre. Premium tickets, Meet & Greet and photo op with Riley Green, exclusive access to the VIP Lounge, specially designed gift item & more!",
-      "source": "vipnation.com",
-      "addedAt": "2026-12-08",
-      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_rileygreen_2026_national_1758032889.jpg"
-    },
-    {
-      "id": "vipn_596246",
-      "player": "Kip Moore",
-      "title": "Kip Moore — KIP MOORE VIP Q&A EXPERIENCE",
-      "sport": "celeb",
-      "date": "2026-12-10",
-      "time": "19:30",
-      "venue": "Vic Theatre",
-      "city": "Chicago, IL",
-      "price": "From $150",
-      "link": "https://www.axs.com/events/1605535/kip-moore-reason-to-believe-acoustic-tour-tickets",
-      "notes": "Official Live Nation / VIP Nation package (KIP MOORE VIP Q&A EXPERIENCE) for Kip Moore (Reason To Believe Acoustic Tour) at Vic Theatre. Premium tickets, private pre-show Q&A and group photo with Kip Moore, VIP-exclusive gift item & more!",
-      "source": "vipnation.com",
-      "addedAt": "2026-12-08",
-      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/kip_moore_2026_1280x1280_1788888990.jpg"
-    },
-    {
-      "id": "cta_12/10/marquette-king",
-      "player": "Marquette King",
-      "title": "Former Oakland Raiders & Fort Valley State Wildcats — Public Autograph Signing",
-      "sport": "basketball",
-      "date": "2026-12-10",
-      "venue": "7-Eleven",
-      "city": "Macon, GA",
-      "link": "https://www.cravetheauto.com/autograph-appearances/12/10/marquette-king",
-      "notes": "CRAVETHEAUTO.COM Event Verification Link 7-Eleven Grand Opening - See event verification link for details. Need something to have signed at your event? Order the item from us! Free shipping. Order Helmets / Footballs | Minis, F/S Speed Reps, Authentic Speed We",
-      "source": "cravetheauto.com",
-      "addedAt": "2026-12-09",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Marquette_King.JPG/330px-Marquette_King.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "id": "eb_2004953766688",
-      "player": "Ben Fogle",
-      "title": "An Evening with Ben Fogle",
-      "sport": "book",
-      "date": "2026-12-10",
-      "venue": "Tiso Glasgow Outdoor Experience",
-      "city": "Glasgow, UK",
-      "link": "https://www.eventbrite.co.uk/e/an-evening-with-ben-fogle-tickets-2004953766688",
-      "notes": "Join adventurer and broadcaster Ben Fogle for an evening on Buffalo Systems.",
-      "source": "eventbrite.co.uk",
-      "addedAt": "2026-12-05",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Ben_Fogle_in_2023_in_Antarctica_04.jpg/330px-Ben_Fogle_in_2023_in_Antarctica_04.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "id": "eb_2005035560335",
-      "player": "Dialogo con Giuseppe Conte - presentazione del libro Una Nuova Primavera",
-      "title": "Dialogo con Giuseppe Conte - presentazione del libro Una Nuova Primavera",
-      "sport": "book",
-      "date": "2026-12-10",
-      "venue": "Salsedine Spazio Eventi",
-      "city": "Isola Sacra, Fiumicino, Italy",
-      "link": "https://www.eventbrite.com/e/biglietti-dialogo-con-giuseppe-conte-presentazione-del-libro-una-nuova-primavera-2005035560335",
-      "notes": "Incontro con Giuseppe Conte per parlare del suo libro *Una Nuova Primavera* e dialogare con il pubblico. Modera Annalisa Girardi.",
-      "source": "eventbrite.com",
-      "addedAt": "2026-12-07",
-      "img": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198253976%2F257224439695%2F1%2Foriginal.20261118-164856?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.471&fp-y=0.089&s=349b1ccf82f5a1058cff305bd7d39646"
-    },
-    {
-      "id": "eb_2003121393009",
-      "player": "Liam Brady",
-      "title": "Dog & Duck Presents A Night with Liam Brady",
-      "sport": "soccer",
-      "date": "2026-12-10",
-      "venue": "The Dog & Duck",
-      "city": "London, UK",
-      "link": "https://www.eventbrite.com/e/dog-duck-presents-a-night-with-liam-brady-tickets-2003121393009",
-      "notes": "Arsenal and Ireland Legend. Live Q & A hosted by Lansdowne roar. Raffle on night. All proceeds go to London horseplay centre !",
-      "source": "eventbrite.com",
-      "addedAt": "2026-12-05",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Liam_Brady_2021_RT%C3%89_Sport.png/330px-Liam_Brady_2021_RT%C3%89_Sport.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "id": "eb_2005711356660",
-      "player": "Dédicace François HOLLANDE",
-      "title": "Dédicace François HOLLANDE",
-      "sport": "celeb",
-      "date": "2026-12-10",
-      "venue": "Gibert Dijon",
-      "city": "Dijon, France",
-      "link": "https://www.eventbrite.fr/e/dedicace-francois-hollande-tickets-2005711356660",
-      "notes": "Dédicace François HOLLANDE",
-      "source": "eventbrite.fr",
-      "addedAt": "2026-12-05",
-      "img": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199000136%2F952326786873%2F1%2Foriginal.20261201-171235?w=512&auto=format%2Ccompress&q=75&sharp=10&rect=0%2C0%2C2160%2C1080&s=d3d943875c0fbff8e33d6b647cdc9168"
-    },
-    {
-      "id": "vipn_592382",
-      "player": "Drake White",
-      "title": "Drake White — DRAKE WHITE VIP EXPERIENCE - UPGRADE",
-      "sport": "celeb",
-      "date": "2026-12-10",
-      "time": "19:30",
-      "venue": "Ludlow Garage",
-      "city": "Cincinnati",
-      "price": "From $75",
-      "link": "https://www.vipnation.com/tour_date/drake-white-cincinnati-oh-12-10-2026",
-      "notes": "Official Live Nation / VIP Nation package (DRAKE WHITE VIP EXPERIENCE - UPGRADE) for Drake White (2026) at Ludlow Garage. Already have tickets to the show!? Upgrade to the VIP experience!",
-      "source": "vipnation.com",
-      "addedAt": "2026-12-08",
-      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/drake_white_2026_1280x1280_1770258024.jpg"
-    },
-    {
-      "id": "tm_vv1A7ZkfwGkdWZeTB",
-      "player": "Syd - Early Entry VIP Upgrade",
-      "sport": "celeb",
-      "date": "2026-12-10",
-      "time": "20:00",
-      "venue": "Ramova Theatre",
-      "city": "Chicago, IL 🇺🇸",
-      "link": "https://www.vipnation.com/tour_date/syd-chicago-il-12-10-2026",
-      "notes": "Ticketmaster VIP M&G upgrade. Concert ticket sold separately.",
-      "source": "ticketmaster.com (Discovery API)",
-      "addedAt": "2026-12-05",
-      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Syd_tha_Kid_Toronto_2011.jpg/330px-Syd_tha_Kid_Toronto_2011.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
     {
       "id": "please_sara-evans-12-11-2026-millville-nj",
       "player": "Sara Evans",
@@ -195,6 +47,20 @@
       "img": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Chuck_Foreman%2C_1972.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
+      "id": "cta_12/10/roy-hibbert",
+      "player": "Roy Hibbert",
+      "title": "Former Indiana Pacers & NBA — Public Autograph Signing",
+      "sport": "basketball",
+      "date": "2026-12-11",
+      "venue": "Lids - Fashion Mall at Keystone",
+      "city": "Indianapolis, IN",
+      "link": "https://www.cravetheauto.com/autograph-appearances/12/10/roy-hibbert",
+      "notes": "CRAVETHEAUTO.COM Event Verification Link Lids Meet & Greet Event - See link. We list every public autograph signing in America. Let us get you to the players!! Check your state below! CLICK FOR ALL LISTINGS MLB NBA NFL NHL AL AR AZ CA CO CT DC DE FL GA HI IA I",
+      "source": "cravetheauto.com",
+      "addedAt": "2026-12-11",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Corey_Fisher_Villanova.jpg/330px-Corey_Fisher_Villanova.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
       "id": "cta_12/11-13/philly-show",
       "player": "Mike Tyson & Floyd Mayweather",
       "title": "THE PHILLY SHOW",
@@ -235,6 +101,20 @@
       "source": "cravetheauto.com",
       "addedAt": "2026-12-09",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Super_Bowl_44_Emmitt_Smith_%284344089199%29_%28cropped%29.jpg/330px-Super_Bowl_44_Emmitt_Smith_%284344089199%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "cta_12/11/mariano-rivera",
+      "player": "Mariano Rivera",
+      "title": "New York Yankees Great — Public Autograph Signing",
+      "sport": "baseball",
+      "date": "2026-12-11",
+      "venue": "Stew Leonard's",
+      "city": "Danbury, CT",
+      "link": "https://www.cravetheauto.com/autograph-appearances/12/11/mariano-rivera",
+      "notes": "CRAVETHEAUTO.COM Event Verification Link Promotional Event - Sometimes the talent will sign outside items, but not always guaranteed. We suggest you bring an item just in case. Need something to have signed at your event? Order the item from us! Free shipping.",
+      "source": "cravetheauto.com",
+      "addedAt": "2026-12-11",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Mariano_Rivera_allison_7_29_07.jpg/330px-Mariano_Rivera_allison_7_29_07.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "id": "cta_12/11/tyler-glasnow",
@@ -578,6 +458,34 @@
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Trenin_Yakov.jpg/330px-Trenin_Yakov.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
+      "id": "cta_12/12-13/todd-gurley",
+      "player": "Todd Gurley & Isaac Bruce",
+      "title": "LA Card Show",
+      "sport": "cardshows",
+      "date": "2026-12-12",
+      "venue": "Sofi Stadium",
+      "city": "Inglewood, CA",
+      "link": "https://www.cravetheauto.com/autograph-appearances/12/12-13/todd-gurley",
+      "notes": "CRAVETHEAUTO.COM Event Verification Link LA Card Show | December 12-13, 2026 | 10am-5pm - $39 General Admission See event verification link for details. Additional info found here Need something to have signed at your event? Order the item from us! Free shippi",
+      "source": "cravetheauto.com",
+      "addedAt": "2026-12-11",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Todd_Gurley_hosts_Football_ProCamp_%287%29_%28cropped%29.jpg/330px-Todd_Gurley_hosts_Football_ProCamp_%287%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "cta_12/12/adrian-peterson",
+      "player": "Adrian Peterson",
+      "title": "Minnesota Vikings Great — Public Autograph Signing",
+      "sport": "football",
+      "date": "2026-12-12",
+      "venue": "Fan HQ Ridgedale",
+      "city": "Minnetonka, MN",
+      "link": "https://www.cravetheauto.com/autograph-appearances/12/12/adrian-peterson",
+      "notes": "CRAVETHEAUTO.COM Event Verification Link Autograph Signing Details: $125 Autograph, $25 Inscription Need something to have signed at your event? Order the item from us! Free shipping. Order Helmets / Footballs | Minis, F/S Speed Reps, Authentic Speed We list e",
+      "source": "cravetheauto.com",
+      "addedAt": "2026-12-11",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Adrian_Peterson_2026_%28cropped%29.jpg/330px-Adrian_Peterson_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
       "id": "cta_12/12/chris-henry-jr",
       "player": "CHRIS HENRY JR. Ohio State Buckeyes",
       "title": "Public Autograph Signing",
@@ -590,6 +498,34 @@
       "source": "cravetheauto.com",
       "addedAt": "2026-12-05",
       "img": "https://static1.squarespace.com/static/5361973ee4b0482b3e2dd960/6ae351233692e279a079cd52/6ae351233692e279a079cd5b/1563223527909/IMG_7568sm.jpg?format=1500w"
+    },
+    {
+      "id": "cta_12/12/chris-speier",
+      "player": "Chris Speier",
+      "title": "San Francisco Giants Great — Public Autograph Signing",
+      "sport": "baseball",
+      "date": "2026-12-12",
+      "venue": "The Card Attic",
+      "city": "Concord, CA",
+      "link": "https://www.cravetheauto.com/autograph-appearances/12/12/chris-speier",
+      "notes": "CRAVETHEAUTO.COM Event Verification Link Autograph Event Details: $25 Baseball Card $40 Regular Item $50 Premium Item $15 Inscription Need something to have signed at your event? Order the item from us! Free shipping. Order Baseballs | Official MLB, World Seri",
+      "source": "cravetheauto.com",
+      "addedAt": "2026-12-11",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/2013_05_18_061_Reds_Chris_Speier.jpg/330px-2013_05_18_061_Reds_Chris_Speier.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "cta_12/12/chuck-foreman",
+      "player": "Chuck Foreman",
+      "title": "Minnesota Vikings Great — Public Autograph Signing",
+      "sport": "football",
+      "date": "2026-12-12",
+      "venue": "Walmart Supercenter",
+      "city": "Rochester, MN",
+      "link": "https://www.cravetheauto.com/autograph-appearances/12/12/chuck-foreman",
+      "notes": "CRAVETHEAUTO.COM Event Verification Link Fundraising Event w/ Foreman. See link. Need something to have signed at your event? Order the item from us! Free shipping. Order Helmets / Footballs | Minis, F/S Speed Reps, Authentic Speed We list every public autogra",
+      "source": "cravetheauto.com",
+      "addedAt": "2026-12-11",
+      "img": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Chuck_Foreman%2C_1972.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
       "id": "cta_12/12/denver-card-show",
@@ -648,6 +584,48 @@
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Fletcher_Cox.JPG/330px-Fletcher_Cox.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
+      "id": "cta_12/12/fred-biletnikoff",
+      "player": "FRED BILETNIKOFF Oakland Raiders Great",
+      "title": "Public Autograph Signing",
+      "sport": "football",
+      "date": "2026-12-12",
+      "venue": "Inscriptagraphs - Flamingo Hotel",
+      "city": "Las Vegas, NV",
+      "link": "https://www.cravetheauto.com/autograph-appearances/12/12/fred-biletnikoff",
+      "notes": "CRAVETHEAUTO.COM Event Verification Link Autograph Event Details: $89-$249 $49 Inscriptions Need something to have signed at your event? Order the item from us! Free shipping. Order Helmets / Footballs | Minis, F/S Speed Reps, Authentic Speed We list every pub",
+      "source": "cravetheauto.com",
+      "addedAt": "2026-12-11",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/FredBiletnikoff1961.png/330px-FredBiletnikoff1961.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "cta_12/12/jordan-blu",
+      "player": "JORDAN BLU Professional Wrestler",
+      "title": "Public Autograph Signing",
+      "sport": "wrestling",
+      "date": "2026-12-12",
+      "venue": "The Wrestling Guy Store",
+      "city": "Huntington Park, CA",
+      "link": "https://www.cravetheauto.com/autograph-appearances/12/12/jordan-blu",
+      "notes": "CRAVETHEAUTO.COM BONUS LISTING Event Verification Link Holiday toy drive. Autograph Event Details: Bring a new, unwrapped toy valued at $10 or more and receive a FREE PHOTO OP with Jordan Blu! We list every public autograph signing in America. Let us get you t",
+      "source": "cravetheauto.com",
+      "addedAt": "2026-12-11",
+      "img": "https://static1.squarespace.com/static/5361973ee4b0482b3e2dd960/6b1a9375cd7b2d1fce09396e/6b1a9375cd7b2d1fce093977/1563223527909/IMG_7568sm.jpg?format=1500w"
+    },
+    {
+      "id": "cta_12/12/mariano-rivera",
+      "player": "Mariano Rivera",
+      "title": "New York Yankees Great — Public Autograph Signing",
+      "sport": "baseball",
+      "date": "2026-12-12",
+      "venue": "Uncle Giuseppe's",
+      "city": "Melville, NY",
+      "link": "https://www.cravetheauto.com/autograph-appearances/12/12/mariano-rivera",
+      "notes": "CRAVETHEAUTO.COM Event Verification Link Promotional Event - Sometimes the talent will sign outside items, but not always guaranteed. We suggest you bring an item just in case. Need something to have signed at your event? Order the item from us! Free shipping.",
+      "source": "cravetheauto.com",
+      "addedAt": "2026-12-11",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Mariano_Rivera_allison_7_29_07.jpg/330px-Mariano_Rivera_allison_7_29_07.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
       "id": "cta_12/12/michael-irvin",
       "player": "Michael Irvin",
       "title": "Dallas Cowboys Great — Public Autograph Signing",
@@ -688,6 +666,20 @@
       "source": "cravetheauto.com",
       "addedAt": "2026-12-05",
       "img": "https://upload.wikimedia.org/wikipedia/commons/7/7e/McNabb_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "id": "cta_12/12/reds",
+      "player": "BRONSON ARROYO & GEORGE FOSTER Cincinnati Reds Greats (Photos Only)",
+      "title": "Public Autograph Signing",
+      "sport": "baseball",
+      "date": "2026-12-12",
+      "venue": "Cincinnati Reds Hall Of Fame and Museum",
+      "city": "Cincinnati, OH",
+      "link": "https://www.cravetheauto.com/autograph-appearances/12/12/reds",
+      "notes": "CRAVETHEAUTO.COM Event Verification Link Deck the Hall Event - See link for full details. It states meet & greets are photos only. Need something to have signed at your event? Order the item from us! Free shipping. Order Baseballs | Official MLB, World Series,",
+      "source": "cravetheauto.com",
+      "addedAt": "2026-12-11",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/George_Foster_%285937514923%29_%28cropped%29.jpg/330px-George_Foster_%285937514923%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "id": "cta_12/12/ruben-sierra",
@@ -881,6 +873,20 @@
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Dylan_Laube.jpg/330px-Dylan_Laube.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
+      "id": "cta_12/12/josh-metellus",
+      "player": "Josh Metellus",
+      "title": "Minnesota Vikings — Public Autograph Signing",
+      "sport": "football",
+      "date": "2026-12-13",
+      "venue": "Viking Lakes",
+      "city": "Eagan, MN",
+      "link": "https://www.cravetheauto.com/autograph-appearances/12/12/josh-metellus",
+      "notes": "CRAVETHEAUTO.COM Event Verification Link Autograph Event Details: 🏈 JOSH METELLUS is coming to Winter SKOLstice! Join us Saturday, December 12, for Meet Your Heroes Weekend, featuring a special appearance by Vikings safety Josh Metellus from 4-5 PM, plus Viki",
+      "source": "cravetheauto.com",
+      "addedAt": "2026-12-11",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Josh_Metellus_Vikings_NOV2022_%28cropped%29.jpg/330px-Josh_Metellus_Vikings_NOV2022_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
       "id": "cta_12/13/dave-winfield",
       "player": "Dave Winfield",
       "title": "New York Yankees & MLB Great — Public Autograph Signing",
@@ -923,6 +929,20 @@
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Dennis_Rodman_02_%2834649289162%29_%28cropped%29.jpg/330px-Dennis_Rodman_02_%2834649289162%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
+      "id": "cta_12/13/mike-norris",
+      "player": "MIKE NORRIS Oakland Athletics Great",
+      "title": "Public Autograph Signing",
+      "sport": "baseball",
+      "date": "2026-12-13",
+      "venue": "The Card Attic",
+      "city": "Concord, CA",
+      "link": "https://www.cravetheauto.com/autograph-appearances/12/13/mike-norris",
+      "notes": "CRAVETHEAUTO.COM Event Verification Link Autograph Event Details: $20 Baseball Cards $25 Regular Items $30 Premium Items $10 Inscriptions Need something to have signed at your event? Order the item from us! Free shipping. Order Baseballs | Official MLB, World",
+      "source": "cravetheauto.com",
+      "addedAt": "2026-12-11",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Mike_Norris_%283780926035%29_%28cropped%29.jpg/330px-Mike_Norris_%283780926035%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
       "id": "cta_12/13/northeast-collectors-fest",
       "player": "Jaylen Reed New England Patriots & Bob Ryan Sports Writer",
       "title": "Northeast Collectors Fest",
@@ -937,6 +957,20 @@
       "img": "https://a.espncdn.com/i/headshots/nfl/players/full/4432758.png"
     },
     {
+      "id": "cta_12/13/pittsburgh-penguins",
+      "player": "EVGENI MALKIN & ELMER SODERBLOM Pittsburgh Penguins",
+      "title": "Public Autograph Signing",
+      "sport": "hockey",
+      "date": "2026-12-13",
+      "venue": "Mario's South Side Saloon",
+      "city": "Pittsburgh, PA",
+      "link": "https://www.cravetheauto.com/autograph-appearances/12/13/pittsburgh-penguins",
+      "notes": "CRAVETHEAUTO.COM Event Verification Link Autograph Event Details: Evgeni Malkin: $139 Regular Item, $169 Premium Item, $275 Game Used Elmer Soderblom: $30 Any Item Autograph, $40 Any Item Autograph + Inscription Need something to have signed at your event? Ord",
+      "source": "cravetheauto.com",
+      "addedAt": "2026-12-11",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Evgeni_Malkin_2019-04-14.jpg/330px-Evgeni_Malkin_2019-04-14.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
       "id": "cta_12/13/ron-karkovice",
       "player": "Ron Karkovice",
       "title": "Chicago White Sox Great — Public Autograph Signing",
@@ -949,6 +983,20 @@
       "source": "cravetheauto.com",
       "addedAt": "2026-12-05",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Ron_Karkovice_1997_%28cropped%29.jpg/330px-Ron_Karkovice_1997_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "cta_12/13/wally-backman",
+      "player": "Wally Backman & Hawks Manager",
+      "title": "Holiday with the Hawks Festival",
+      "sport": "baseball",
+      "date": "2026-12-13",
+      "venue": "SIUH Community Park",
+      "city": "Staten Island, NY",
+      "link": "https://www.cravetheauto.com/autograph-appearances/12/13/wally-backman",
+      "notes": "CRAVETHEAUTO.COM Event Verification Link Autograph Event Details: See event verification link for details. Need something to have signed at your event? Order the item from us! Free shipping. Order Baseballs | Official MLB, World Series, All-Star & More Special",
+      "source": "cravetheauto.com",
+      "addedAt": "2026-12-11",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Wally_Backman_2015_Queens_Baseball_Convention.jpg/330px-Wally_Backman_2015_Queens_Baseball_Convention.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "id": "eb_2005108406219",
@@ -1494,6 +1542,34 @@
       "img": "https://static1.squarespace.com/static/5361973ee4b0482b3e2dd960/6b14145a5dbc5c75f74d1dc4/6b14145a5dbc5c75f74d1dcd/1563223527909/IMG_7568sm.jpg?format=1500w"
     },
     {
+      "id": "cta_12/14/maliek-collins",
+      "player": "Maliek Collins",
+      "title": "Cleveland Browns — Public Autograph Signing",
+      "sport": "football",
+      "date": "2026-12-15",
+      "venue": "Meijer",
+      "city": "Seven Hills, OH",
+      "link": "https://www.cravetheauto.com/autograph-appearances/12/14/maliek-collins",
+      "notes": "CRAVETHEAUTO.COM Event Verification Link Autograph Event Details: FCA Metro Cleveland & Right Choice Foundation are excited to be teaming up again with Cleveland Browns Defensive Tackle Maliek Collins for the annual “All Pro Christmas” event! Looking forward t",
+      "source": "cravetheauto.com",
+      "addedAt": "2026-12-11",
+      "img": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a3/Brown-Roger-1963.jpg/330px-Brown-Roger-1963.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "cta_12/15/indiana-pacers",
+      "player": "Larry Nance JR & Lloyd Pierce",
+      "title": "Coach Lloyd Pierce's Coat Drive",
+      "sport": "basketball",
+      "date": "2026-12-15",
+      "venue": "Shepherd Community Center",
+      "city": "Indianapolis, IN",
+      "link": "https://www.cravetheauto.com/autograph-appearances/12/15/indiana-pacers",
+      "notes": "CRAVETHEAUTO.COM Event Verification Link Coach Lloyd Pierce's Coat Drive Join us for Coach Lloyd Pierce's Coat Drive December 15 from 3-5pm. Donate your new or gently used coats and stop by for your chance to meet Larry Nance Jr., Jay Huff and Assistant Coach",
+      "source": "cravetheauto.com",
+      "addedAt": "2026-12-11",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Larry_Nance_%2851658853155%29_%28cropped%29.jpg/330px-Larry_Nance_%2851658853155%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
       "id": "eb_2005146309589",
       "player": "Troy Fautanu autograph signing. Dec. 15,2026. 6:00pm -7:00pm",
       "title": "Troy Fautanu autograph signing. Dec. 15,2026. 6:00pm -7:00pm",
@@ -1551,6 +1627,34 @@
       "img": "https://cdn.shopify.com/s/files/1/0655/5457/9678/files/cb2d3146-0bbe-434a-875c-593f3ffa6668_c8e039de-e359-42dd-a714-8e5800190cda.jpg?v=1794337167"
     },
     {
+      "id": "cta_12/15/cole-knuble",
+      "player": "Cole Knuble",
+      "title": "Philadelphia Flyers — Public Autograph Signing",
+      "sport": "hockey",
+      "date": "2026-12-16",
+      "venue": "Dynasty Sports & Framing - Oxford Valley Mall",
+      "city": "Langhorne, PA",
+      "link": "https://www.cravetheauto.com/autograph-appearances/12/15/cole-knuble",
+      "notes": "CRAVETHEAUTO.COM Event Verification Link Autograph Event Details: $39 Autograph, $12 Inscription Need something to have signed at your event? Order the item from us! Free shipping. Order NHL Official Game Pucks | Free Shipping! We list every public autograph s",
+      "source": "cravetheauto.com",
+      "addedAt": "2026-12-11",
+      "img": "https://a.espncdn.com/i/headshots/nhl/players/full/5188341.png"
+    },
+    {
+      "id": "cta_12/15/dennis-rodman",
+      "player": "Dennis Rodman",
+      "title": "Chicago Bulls & NBA Great — Public Autograph Signing",
+      "sport": "basketball",
+      "date": "2026-12-16",
+      "venue": "Sports N More",
+      "city": "Lombard, IL",
+      "link": "https://www.cravetheauto.com/autograph-appearances/12/15/dennis-rodman",
+      "notes": "CRAVETHEAUTO.COM Event Verification Link Autograph Event Details: $100 Flats to 16x20, Cards, Magazine $130 Any Other Item $60 Inscription We list every public autograph signing in America. Let us get you to the players!! Check your state below! CLICK FOR ALL",
+      "source": "cravetheauto.com",
+      "addedAt": "2026-12-11",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Dennis_Rodman_02_%2834649289162%29_%28cropped%29.jpg/330px-Dennis_Rodman_02_%2834649289162%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
       "id": "cta_12/15/jaquan-mcmillian",
       "player": "Ja'quan Mcmillian",
       "title": "Denver Broncos — Public Autograph Signing",
@@ -1577,6 +1681,20 @@
       "source": "cravetheauto.com",
       "addedAt": "2026-12-08",
       "img": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Malachi_Fields.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "id": "cta_12/15/robert-spears-jennings",
+      "player": "Robert Spears-Jennings",
+      "title": "Pittsburgh Steelers — Public Autograph Signing",
+      "sport": "football",
+      "date": "2026-12-16",
+      "venue": "Milk House Meats",
+      "city": "Beaver Falls, PA",
+      "link": "https://www.cravetheauto.com/autograph-appearances/12/15/robert-spears-jennings",
+      "notes": "CRAVETHEAUTO.COM Event Verification Link Free Customer Appreciation Event - One Autograph Per Person Need something to have signed at your event? Order the item from us! Free shipping. Order Helmets / Footballs | Minis, F/S Speed Reps, Authentic Speed We list",
+      "source": "cravetheauto.com",
+      "addedAt": "2026-12-11",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Steelers_vs_Bucs_10.18.2026_3_%28cropped%29.jpg/330px-Steelers_vs_Bucs_10.18.2026_3_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "id": "cta_12/15/troy-fautanu",
@@ -1661,7 +1779,7 @@
       "city": "Trenton, NJ",
       "price": "From $700",
       "link": "https://please.co/products/wwe-12-17-2026-trenton-nj",
-      "notes": "Official Please & Thank You VIP Meet & Greet upgrade for WWE in Trenton, NJ. - Pre-Show Meet & Greet with WWE Superstars - VIP Check-In & Early Entry - Pre-Show VIP Merchandise Shopping - Official WWE Program EXPERIENCE PURCHAS",
+      "notes": "Official Please & Thank You VIP Meet & Greet upgrade for WWE in Trenton, NJ. - Pre-Show Meet & Greet with WWE Superstars - VIP Check-In & Early Entry - Pre-Show VIP Merchandise Shopping - Official WWE Program Please Note: Guest",
       "source": "please.co",
       "addedAt": "2026-12-08",
       "img": "https://cdn.shopify.com/s/files/1/0655/5457/9678/files/4d8c4d8f-f8fc-45f5-8a1b-8fbd8e807d17_fa415282-7b96-4e07-a74a-9258049d8e96.jpg?v=1796247857"
@@ -1769,6 +1887,20 @@
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Kyle_Williams_%28defensive_tackle%29.JPG/330px-Kyle_Williams_%28defensive_tackle%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
+      "id": "cta_12/17/noah-ostlund",
+      "player": "Noah Ostlund",
+      "title": "Buffalo Sabres — Public Autograph Signing",
+      "sport": "hockey",
+      "date": "2026-12-18",
+      "venue": "Dave & Adam's",
+      "city": "Williamsville, NY",
+      "link": "https://www.cravetheauto.com/autograph-appearances/12/17/noah-ostlund",
+      "notes": "CRAVETHEAUTO.COM Event Verification Link Autograph Event Details: $31.45 Small Item $41.70 Large Item $13.95 Inscription Need something to have signed at your event? Order the item from us! Free shipping. Order NHL Official Game Pucks | Free Shipping! We list",
+      "source": "cravetheauto.com",
+      "addedAt": "2026-12-11",
+      "img": "https://a.espncdn.com/i/headshots/nhl/players/full/5080160.png"
+    },
+    {
       "id": "cta_12/17/wild",
       "player": "JESPER WALLSTEDT & JOEL ERIKSSON EK Minnesota Wild",
       "title": "Public Autograph Signing",
@@ -1873,6 +2005,20 @@
       "source": "vipnation.com",
       "addedAt": "2026-12-08",
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/kip_moore_2026_1280x1280_1788888990.jpg"
+    },
+    {
+      "id": "cta_12/18/baltimore-ravens",
+      "player": "Ray Rice & Teddye Buchanan",
+      "title": "Toys for Tots",
+      "sport": "football",
+      "date": "2026-12-19",
+      "venue": "Woody's Pub",
+      "city": "Essex, MD",
+      "link": "https://www.cravetheauto.com/autograph-appearances/12/18/baltimore-ravens",
+      "notes": "CRAVETHEAUTO.COM Event Verification Link Autograph Event Details: Autograph from each player in exchange for a new unwrapped toy or $25 donation. Limit 2 per person. Only toys valued at $20 or more will be accepted....please, no Five Below or Dollar Store spec",
+      "source": "cravetheauto.com",
+      "addedAt": "2026-12-11",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/RayRice27.jpg/330px-RayRice27.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "id": "cta_12/19/mariano-rivera",
@@ -2034,6 +2180,38 @@
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Andre_Johnson_2010.jpg/330px-Andre_Johnson_2010.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
+      "id": "psm_jeff_garcia_autograph_signing_1",
+      "player": "Jeff Garcia",
+      "title": "Jeff Garcia — Authenticated Autograph Signing (Mail-In / Send-In)",
+      "sport": "other",
+      "date": "2026-12-22",
+      "venue": "Powers Sports Memorabilia (Send-In)",
+      "city": "Houston, TX",
+      "price": "From $59",
+      "link": "https://www.powerssportsmemorabilia.com/products/jeff-garcia-autograph-signing-1",
+      "notes": "Authenticated mail-in / send-in autograph signing with Jeff Garcia. Confirm submission deadline and pricing on Powers Sports Memorabilia.",
+      "source": "powerssportsmemorabilia.com",
+      "noMG": true,
+      "addedAt": "2026-12-11",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Jeff_Garcia_Eagles.jpg/330px-Jeff_Garcia_Eagles.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "psm_ricky_watters_autograph_signing_1",
+      "player": "Ricky Watters",
+      "title": "Ricky Watters — Authenticated Autograph Signing (Mail-In / Send-In)",
+      "sport": "other",
+      "date": "2026-12-22",
+      "venue": "Powers Sports Memorabilia (Send-In)",
+      "city": "Houston, TX",
+      "price": "From $79",
+      "link": "https://www.powerssportsmemorabilia.com/products/ricky-watters-autograph-signing-1",
+      "notes": "Authenticated mail-in / send-in autograph signing with Ricky Watters. Confirm submission deadline and pricing on Powers Sports Memorabilia.",
+      "source": "powerssportsmemorabilia.com",
+      "noMG": true,
+      "addedAt": "2026-12-11",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Ricky_Watters.jpg/330px-Ricky_Watters.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
       "id": "psm_santana_moss_autograph_signing_1",
       "player": "Santana Moss",
       "title": "Santana Moss — Authenticated Autograph Signing (Mail-In / Send-In)",
@@ -2091,7 +2269,7 @@
       "city": "Wilkes-Barre, PA",
       "price": "From $700",
       "link": "https://please.co/products/wwe-12-26-2026-wilkes-barre-pa",
-      "notes": "Official Please & Thank You VIP Meet & Greet upgrade for WWE in Wilkes-Barre, PA. - Pre-Show Meet & Greet with WWE Superstars - VIP Check-In & Early Entry - Pre-Show VIP Merchandise Shopping - Official WWE Program EXPERIENCE PURCHAS",
+      "notes": "Official Please & Thank You VIP Meet & Greet upgrade for WWE in Wilkes-Barre, PA. - Pre-Show Meet & Greet with WWE Superstars - VIP Check-In & Early Entry - Pre-Show VIP Merchandise Shopping - Official WWE Program Please Note: Guest",
       "source": "please.co",
       "addedAt": "2026-12-08",
       "img": "https://cdn.shopify.com/s/files/1/0655/5457/9678/files/4d8c4d8f-f8fc-45f5-8a1b-8fbd8e807d17_34d474c9-a6ba-4957-bd8f-bd195b91c8da.jpg?v=1796247856"
@@ -2106,7 +2284,7 @@
       "city": "Hampton, VA",
       "price": "From $700",
       "link": "https://please.co/products/wwe-12-27-2026-hampton-va",
-      "notes": "Official Please & Thank You VIP Meet & Greet upgrade for WWE in Hampton, VA. - Pre-Show Meet & Greet with WWE Superstars - VIP Check-In & Early Entry - Pre-Show VIP Merchandise Shopping - Official WWE Program EXPERIENCE PURCHAS",
+      "notes": "Official Please & Thank You VIP Meet & Greet upgrade for WWE in Hampton, VA. - Pre-Show Meet & Greet with WWE Superstars - VIP Check-In & Early Entry - Pre-Show VIP Merchandise Shopping - Official WWE Program Please Note: Guest",
       "source": "please.co",
       "addedAt": "2026-12-08",
       "img": "https://cdn.shopify.com/s/files/1/0655/5457/9678/files/4d8c4d8f-f8fc-45f5-8a1b-8fbd8e807d17.jpg?v=1796247856"
@@ -2140,6 +2318,22 @@
       "img": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198870746%2F2743006807631%2F1%2Foriginal.20261129-193911?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=a1f211430e57c25e5012c3947bd1b3af"
     },
     {
+      "id": "psm_brett_favre_autograph_signing",
+      "player": "Brett Favre",
+      "title": "Brett Favre — Authenticated Autograph Signing (Mail-In / Send-In)",
+      "sport": "football",
+      "date": "2026-12-28",
+      "venue": "Powers Sports Memorabilia (Send-In)",
+      "city": "Houston, TX",
+      "price": "From $299",
+      "link": "https://www.powerssportsmemorabilia.com/products/brett-favre-autograph-signing",
+      "notes": "Authenticated mail-in / send-in autograph signing with Brett Favre. Confirm submission deadline and pricing on Powers Sports Memorabilia.",
+      "source": "powerssportsmemorabilia.com",
+      "noMG": true,
+      "addedAt": "2026-12-11",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Brett_Favre_Super_Bowl_50.jpg/330px-Brett_Favre_Super_Bowl_50.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
       "id": "please_govt-mule-12-29-2026-port-chester-ny",
       "player": "Gov't Mule",
       "title": "Gov't Mule (12/29/2026 @ Port Chester, NY)",
@@ -2164,7 +2358,7 @@
       "city": "Nashville, TN",
       "price": "From $700",
       "link": "https://please.co/products/wwe-12-29-2026-nashville-tn",
-      "notes": "Official Please & Thank You VIP Meet & Greet upgrade for WWE in Nashville, TN. - Pre-Show Meet & Greet with WWE Superstars - VIP Check-In & Early Entry - Pre-Show VIP Merchandise Shopping - Official WWE Program EXPERIENCE PURCHAS",
+      "notes": "Official Please & Thank You VIP Meet & Greet upgrade for WWE in Nashville, TN. - Pre-Show Meet & Greet with WWE Superstars - VIP Check-In & Early Entry - Pre-Show VIP Merchandise Shopping - Official WWE Program Please Note: Guest",
       "source": "please.co",
       "addedAt": "2026-12-08",
       "img": "https://cdn.shopify.com/s/files/1/0655/5457/9678/files/4d8c4d8f-f8fc-45f5-8a1b-8fbd8e807d17_ab1190c1-07e1-468a-b29c-2c040fa3bff1.jpg?v=1796247856"
@@ -2179,7 +2373,7 @@
       "city": "Columbus, GA",
       "price": "From $700",
       "link": "https://please.co/products/wwe-12-30-2026-columbus-ga",
-      "notes": "Official Please & Thank You VIP Meet & Greet upgrade for WWE in Columbus, GA. - Pre-Show Meet & Greet with WWE Superstars - VIP Check-In & Early Entry - Pre-Show VIP Merchandise Shopping - Official WWE Program EXPERIENCE PURCHAS",
+      "notes": "Official Please & Thank You VIP Meet & Greet upgrade for WWE in Columbus, GA. - Pre-Show Meet & Greet with WWE Superstars - VIP Check-In & Early Entry - Pre-Show VIP Merchandise Shopping - Official WWE Program Please Note: Guest",
       "source": "please.co",
       "addedAt": "2026-12-08",
       "img": "https://cdn.shopify.com/s/files/1/0655/5457/9678/files/4d8c4d8f-f8fc-45f5-8a1b-8fbd8e807d17_03df07e6-2abc-45cb-9537-241b0d4d1002.jpg?v=1796247856"
@@ -3194,6 +3388,22 @@
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Craig_Biggio_HOF_%28cropped%29.jpg/330px-Craig_Biggio_HOF_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
+      "id": "psm_fred_mcgriff_autograph_signing",
+      "player": "Fred McGriff",
+      "title": "Fred McGriff — Authenticated Autograph Signing (Mail-In / Send-In)",
+      "sport": "other",
+      "date": "2027-01-11",
+      "venue": "Powers Sports Memorabilia (Send-In)",
+      "city": "Houston, TX",
+      "price": "From $129",
+      "link": "https://www.powerssportsmemorabilia.com/products/fred-mcgriff-autograph-signing",
+      "notes": "Authenticated mail-in / send-in autograph signing with Fred McGriff. Confirm submission deadline and pricing on Powers Sports Memorabilia.",
+      "source": "powerssportsmemorabilia.com",
+      "noMG": true,
+      "addedAt": "2026-12-11",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Fred_McGriff.jpg/330px-Fred_McGriff.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
       "id": "psm_jeff_bagwell_autograph_signing",
       "player": "Jeff Bagwell",
       "title": "Jeff Bagwell — Authenticated Autograph Signing (Mail-In / Send-In)",
@@ -3208,6 +3418,22 @@
       "noMG": true,
       "addedAt": "2026-12-09",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Jeff_Bagwell_2009_%28cropped%29.jpg/330px-Jeff_Bagwell_2009_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "psm_jeff_kent_autograph_signing",
+      "player": "Jeff Kent",
+      "title": "Jeff Kent — Authenticated Autograph Signing (Mail-In / Send-In)",
+      "sport": "other",
+      "date": "2027-01-11",
+      "venue": "Powers Sports Memorabilia (Send-In)",
+      "city": "Houston, TX",
+      "price": "From $99",
+      "link": "https://www.powerssportsmemorabilia.com/products/jeff-kent-autograph-signing",
+      "notes": "Authenticated mail-in / send-in autograph signing with Jeff Kent. Confirm submission deadline and pricing on Powers Sports Memorabilia.",
+      "source": "powerssportsmemorabilia.com",
+      "noMG": true,
+      "addedAt": "2026-12-11",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Kent-crop.jpg/330px-Kent-crop.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "id": "psm_roger_clemens_autograph_signing",
@@ -3585,6 +3811,38 @@
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Luke_Evangelista.jpg/330px-Luke_Evangelista.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
+      "id": "psm_dave_winfield_autograph_signing",
+      "player": "Dave Winfield",
+      "title": "Dave Winfield — Authenticated Autograph Signing (Mail-In / Send-In)",
+      "sport": "other",
+      "date": "2027-01-20",
+      "venue": "Powers Sports Memorabilia (Send-In)",
+      "city": "Houston, TX",
+      "price": "From $149",
+      "link": "https://www.powerssportsmemorabilia.com/products/dave-winfield-autograph-signing",
+      "notes": "Authenticated mail-in / send-in autograph signing with Dave Winfield. Confirm submission deadline and pricing on Powers Sports Memorabilia.",
+      "source": "powerssportsmemorabilia.com",
+      "noMG": true,
+      "addedAt": "2026-12-11",
+      "img": "https://upload.wikimedia.org/wikipedia/commons/7/77/Dave_Winfield_-_San_Diego_Padres_-_1978.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "id": "psm_graig_nettles_autograph_signing",
+      "player": "Graig Nettles",
+      "title": "Graig Nettles — Authenticated Autograph Signing (Mail-In / Send-In)",
+      "sport": "other",
+      "date": "2027-01-20",
+      "venue": "Powers Sports Memorabilia (Send-In)",
+      "city": "Houston, TX",
+      "price": "From $69",
+      "link": "https://www.powerssportsmemorabilia.com/products/graig-nettles-autograph-signing",
+      "notes": "Authenticated mail-in / send-in autograph signing with Graig Nettles. Confirm submission deadline and pricing on Powers Sports Memorabilia.",
+      "source": "powerssportsmemorabilia.com",
+      "noMG": true,
+      "addedAt": "2026-12-11",
+      "img": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Graig_Nettles_-_New_York_Yankees_-_1981.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
       "id": "nbaexp_nba_paris_game_2027",
       "player": "NBA Legends — NBA Paris Game 2027",
       "title": "NBA Paris Game 2027 — Official NBA Legends VIP Meet & Greet",
@@ -3690,6 +3948,22 @@
       "noMG": true,
       "addedAt": "2026-12-05",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Mariano_Rivera_allison_7_29_07.jpg/330px-Mariano_Rivera_allison_7_29_07.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "id": "psm_reggie_jackson_autograph_signing",
+      "player": "Reggie Jackson",
+      "title": "Reggie Jackson — Authenticated Autograph Signing (Mail-In / Send-In)",
+      "sport": "other",
+      "date": "2027-01-22",
+      "venue": "Powers Sports Memorabilia (Send-In)",
+      "city": "Houston, TX",
+      "price": "From $249",
+      "link": "https://www.powerssportsmemorabilia.com/products/reggie-jackson-autograph-signing",
+      "notes": "Authenticated mail-in / send-in autograph signing with Reggie Jackson. Confirm submission deadline and pricing on Powers Sports Memorabilia.",
+      "source": "powerssportsmemorabilia.com",
+      "noMG": true,
+      "addedAt": "2026-12-11",
+      "img": "https://upload.wikimedia.org/wikipedia/commons/5/52/Reggie_Jackson_-_New_York_Yankees_-_1981.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
       "id": "psm_wade_boggs_autograph_signing",
@@ -3802,7 +4076,7 @@
       "date": "2027-01-23",
       "venue": "UK Theatre Tour (Multiple Venues)",
       "city": "London, UK",
-      "price": "from &pound;81.55 - &pound;109.50",
+      "price": "from &pound;76.30 - &pound;109.50",
       "link": "https://www.fane.co.uk/judi-dench",
       "notes": "In this intimate, joyful, and utterly disarming evening, Judi Dench joins her friend and writing partner Brendan O'Hea in conversation about her extraordinary new memoir—over ninety years in the making, and unlike anything she has shared before.",
       "source": "fane.co.uk",
@@ -4783,7 +5057,7 @@
       "date": "2027-02-04",
       "venue": "UK Stadium / Theatre",
       "city": "High Wycombe, UK",
-      "price": "From £42",
+      "price": "From £45",
       "link": "https://frontrowpromotions.co.uk/events/an-evening-with-harry-redknapp-at-adams-park/",
       "notes": "See Harry Redknapp live at Adams Park, High Wycombe on 4 February 2027 for football stories, humour and an audience Q&A. Book official tickets.",
       "source": "frontrowpromotions.co.uk",
@@ -5167,6 +5441,21 @@
       "source": "tristarproductions.com",
       "addedAt": "2026-12-08",
       "img": "https://www.tristarproductions.com/shows/photos/Craig-Biggio.jpg"
+    },
+    {
+      "id": "tristar_2027-02-05_dusty-baker",
+      "player": "Dusty Baker",
+      "title": "TRISTAR Houston Show — Public Autograph Signing & Photo Op",
+      "sport": "baseball",
+      "date": "2027-02-05",
+      "endDate": "2027-02-07",
+      "venue": "NRG Arena",
+      "city": "Houston, TX",
+      "link": "https://www.tristarproductions.com/schedule.html#dusty-baker",
+      "notes": "Dusty Baker appearing in person for public autographs & photo ops at the 41st Annual TRISTAR Houston Collectors Show (Feb 5-7, 2027), NRG Arena, Houston, TX.",
+      "source": "tristarproductions.com",
+      "addedAt": "2026-12-11",
+      "img": "https://www.tristarproductions.com/shows/photos/Dusty-Baker.jpg"
     },
     {
       "id": "tristar_2027-02-05_dwight-gooden",
@@ -6161,6 +6450,22 @@
       "source": "fane.co.uk",
       "addedAt": "2026-12-09",
       "img": "https://fane-9a2.kxcdn.com/static_fane/images/campaign/820x500/terence_tao-7912832200.jpg"
+    },
+    {
+      "id": "psm_jim_palmer_autograph_signing",
+      "player": "Jim Palmer",
+      "title": "Jim Palmer — Authenticated Autograph Signing (Mail-In / Send-In)",
+      "sport": "other",
+      "date": "2027-02-07",
+      "venue": "Powers Sports Memorabilia (Send-In)",
+      "city": "Houston, TX",
+      "price": "From $79",
+      "link": "https://www.powerssportsmemorabilia.com/products/jim-palmer-autograph-signing",
+      "notes": "Authenticated mail-in / send-in autograph signing with Jim Palmer. Confirm submission deadline and pricing on Powers Sports Memorabilia.",
+      "source": "powerssportsmemorabilia.com",
+      "noMG": true,
+      "addedAt": "2026-12-11",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Jim_Palmer_1972.jpg/330px-Jim_Palmer_1972.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "id": "vipn_597135",
@@ -11206,6 +11511,20 @@
       "img": "https://www.vipnation.eu/sites/default/files/styles/preview_image/public/Silica_Gel_BoY_Europe_Tour_1080x1350_0.jpg?itok=gIi4pUBx"
     },
     {
+      "id": "vipneu_2027_03_26_silica_gel_london",
+      "player": "Silica Gel",
+      "title": "Silica Gel 2027 Tour — VIP Meet & Greet / Photo Op Package",
+      "sport": "celeb",
+      "date": "2027-03-26",
+      "venue": "The Garage",
+      "city": "London, UK",
+      "link": "http://www.livenation.co.uk",
+      "notes": "Official VIP Nation Europe package for Silica Gel in London, UK: Group photo opportunity with Silica Gel (6 guests per photo)",
+      "source": "vipnation.eu",
+      "addedAt": "2026-12-10",
+      "img": "https://www.vipnation.eu/sites/default/files/styles/preview_image/public/Arthouse_Babymonster_2027_VIP_AnnOS_1080x600_National_0.jpg?itok=EBofReIC"
+    },
+    {
       "id": "please_cameron-whitcomb-03-26-2027-indianapolis-in",
       "player": "Cameron Whitcomb",
       "title": "Cameron Whitcomb (03/26/2027 @ Indianapolis, IN)",
@@ -11278,6 +11597,22 @@
       "source": "superstarspeakers.co.uk",
       "addedAt": "2026-12-05",
       "img": "https://static.wixstatic.com/media/01be3d_d8a86bcfe96e44a1a77ba95a506359d1~mv2.webp/v1/fill/w_1440,h_853,al_c/01be3d_d8a86bcfe96e44a1a77ba95a506359d1~mv2.webp"
+    },
+    {
+      "id": "vipn_598366",
+      "player": "Ayra Starr",
+      "title": "Ayra Starr — MEET & GREET VIP PACKAGE",
+      "sport": "celeb",
+      "date": "2027-03-26",
+      "time": "20:00",
+      "venue": "Brooklyn Bowl Philadelphia",
+      "city": "Philadelphia, PA",
+      "price": "From $100",
+      "link": "https://www.ticketmaster.com/ayra-starr-starrgirl-world-tour-philadelphia-pennsylvania-03-26-2027/event/02006549270DBADD",
+      "notes": "Official Live Nation / VIP Nation package (MEET & GREET VIP PACKAGE) for Ayra Starr (Starr Girl World Tour) at Brooklyn Bowl Philadelphia. Premium tickets, post-show meet & greet and photo opportunity, autographed tour poster, early entry & more!",
+      "source": "vipnation.com",
+      "addedAt": "2026-12-11",
+      "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_ayrastarr_2027_national_1791590468.jpg"
     },
     {
       "id": "vipn_597751",
@@ -12007,20 +12342,6 @@
       "source": "vipnation.com",
       "addedAt": "2026-12-08",
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/static_vip_1280x1280_sashakeable_2027_national_1794616437.jpg"
-    },
-    {
-      "id": "vipneu_2027_04_04_babymonster_amsterdam",
-      "player": "BABYMONSTER",
-      "title": "BABYMONSTER — VIP Meet & Greet / Photo Op Package",
-      "sport": "celeb",
-      "date": "2027-04-04",
-      "venue": "AFAS Live",
-      "city": "Amsterdam, Netherlands",
-      "link": "http://www.livenation.co.uk",
-      "notes": "Official VIP Nation Europe package for BABYMONSTER in Amsterdam, Netherlands: Access to the post show BABYMONSTER send-off event​",
-      "source": "vipnation.eu",
-      "addedAt": "2026-12-10",
-      "img": "https://www.vipnation.eu/sites/default/files/styles/preview_image/public/Arthouse_Babymonster_2027_VIP_AnnOS_1080x600_National_0.jpg?itok=EBofReIC"
     },
     {
       "id": "please_cameron-whitcomb-04-04-2027-brooklyn-ny",
@@ -16500,7 +16821,8 @@
       "notes": "Millie Bobby Brown appearing at German Stranger Con in Oberhausen, Germany for autographs (Autogrammstunde), photo ops & Meet & Greet.",
       "source": "germanstrangercon.com",
       "lang": "de",
-      "addedAt": "2026-12-10"
+      "addedAt": "2026-12-10",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Millie_Bobby_Brown_2025_%281%29.png/330px-Millie_Bobby_Brown_2025_%281%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "id": "gscde_2027_06_19_tom_wlaschiha",
@@ -16515,7 +16837,8 @@
       "notes": "Tom Wlaschiha appearing at German Stranger Con in Oberhausen, Germany for autographs (Autogrammstunde), photo ops & Meet & Greet.",
       "source": "germanstrangercon.com",
       "lang": "de",
-      "addedAt": "2026-12-10"
+      "addedAt": "2026-12-10",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Tom_Wlaschiha_Holland_2023.jpg/330px-Tom_Wlaschiha_Holland_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "id": "ss_an_evening_with_boxing_legend_nigel_benn_portsmouth_19th",
@@ -18205,6 +18528,21 @@
       "img": "https://s3.amazonaws.com/busites_www/vipnation/1-default/2-vipnationcom/arthouse_russelldickerson_2027_vip_national_1280x1280_1796076702.jpg"
     },
     {
+      "id": "frp_an-evening-with-spurs-legends-at-wolverhampton-wanderers",
+      "player": "Spurs Legends in Wolverhampton | 3 September 2027",
+      "title": "Spurs Legends in Wolverhampton | 3 September 2027",
+      "sport": "soccer",
+      "date": "2027-09-03",
+      "venue": "UK Stadium / Theatre",
+      "city": "UK",
+      "price": "From £39",
+      "link": "https://frontrowpromotions.co.uk/events/an-evening-with-spurs-legends-at-wolverhampton-wanderers-glenn-hoddle-steve-perryman-ossie-ardiles/",
+      "notes": "Join Glenn Hoddle, Steve Perryman and Ossie Ardiles at Molineux Stadium on 3 September 2027 for an evening of Spurs stories, an audience Q&A and a VIP meet and greet.",
+      "source": "frontrowpromotions.co.uk",
+      "addedAt": "2026-12-11",
+      "img": "https://frontrowpromotions.co.uk/wp-content/uploads/2026/12/Website-header-2.jpg"
+    },
+    {
       "id": "frp_an-evening-with-spurs-legends-glenn-hoddle-chris-waddle-",
       "player": "Spurs Legends",
       "title": "Spurs Legends at Stamford Corn Exchange | 10 September 2027",
@@ -18354,6 +18692,21 @@
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Bruce_Grobbelaar.png/330px-Bruce_Grobbelaar.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
+      "id": "frp_an-evening-with-west-ham-legends-at-mercure-northampton-",
+      "player": "West Ham Legends in Northampton | 30 September 2027",
+      "title": "West Ham Legends in Northampton | 30 September 2027",
+      "sport": "soccer",
+      "date": "2027-09-30",
+      "venue": "UK Stadium / Theatre",
+      "city": "Northampton, UK",
+      "price": "From £39",
+      "link": "https://frontrowpromotions.co.uk/events/an-evening-with-west-ham-legends-at-mercure-northampton-tony-cottee-julian-dicks-frank-mcavennie-carlton-cole/",
+      "notes": "Join Tony Cottee, Julian Dicks, Frank McAvennie and Carlton Cole at Mercure Northampton on 30 September 2027 for an evening of West Ham stories, an audience Q&A and a VIP meet and greet.",
+      "source": "frontrowpromotions.co.uk",
+      "addedAt": "2026-12-11",
+      "img": "https://frontrowpromotions.co.uk/wp-content/uploads/2026/12/Website-header.jpg"
+    },
+    {
       "id": "frp_an-evening-with-spurs-legends-at-mercure-northampton-gle",
       "player": "Spurs Legends",
       "title": "Spurs Legends at Mercure Northampton | 1 October 2027",
@@ -18499,6 +18852,21 @@
       "source": "fane.co.uk",
       "addedAt": "2026-12-09",
       "img": "https://fane-9a2.kxcdn.com/static_fane/images/campaign/820x500/empresses_of_rome-7967284043.jpg"
+    },
+    {
+      "id": "frp_an-evening-with-spurs-legends-at-portsmouth-marriott-hot",
+      "player": "Spurs Legends in Portsmouth | 12 November 2027",
+      "title": "Spurs Legends in Portsmouth | 12 November 2027",
+      "sport": "soccer",
+      "date": "2027-11-12",
+      "venue": "UK Stadium / Theatre",
+      "city": "UK",
+      "price": "From £39",
+      "link": "https://frontrowpromotions.co.uk/events/an-evening-with-spurs-legends-at-portsmouth-marriott-hotel-glenn-hoddle-ossie-ardiles-steve-perryman/",
+      "notes": "Join Glenn Hoddle, Ossie Ardiles and Steve Perryman at Portsmouth Marriott Hotel on 12 November 2027 for an evening of Spurs stories, an audience Q&A and a VIP meet and greet.",
+      "source": "frontrowpromotions.co.uk",
+      "addedAt": "2026-12-11",
+      "img": "https://frontrowpromotions.co.uk/wp-content/uploads/2026/12/Website-header-1.jpg"
     },
     {
       "id": "fane__lenny_henry",
