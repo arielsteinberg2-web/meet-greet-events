@@ -1,11 +1,14 @@
 {
-  "updatedAt": "2026-12-11T06:56:23.100Z",
+  "updatedAt": "2026-12-12T06:54:40.105Z",
   "ids": [
     "psm_larry_bird_autograph_signing",
     "psm_austin_reaves_autograph_signing",
     "psm_allen_iverson_autograph_signing",
-    "roundup_2026-12-11"
+    "roundup_2026-12-11",
+    "pba_mike_tyson_boxing_autograph_event_nashville_the_mall_at"
   ],
-  "players": [],
+  "players": [
+    "mike-tyson"
+  ],
   "blogSlugs": []
 }
